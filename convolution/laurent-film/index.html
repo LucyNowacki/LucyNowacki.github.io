@@ -2,57 +2,151 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Laurent expansion on a Bernstein ellipse · Narrated Laurent lesson</title>
-  <link rel="stylesheet" href="film.css?v=12695968db4b">
-  <link rel="stylesheet" href="../joukowski/laurent-correspondence.css?v=487eb61332f0">
-  <script defer src="../mathjax-config.js?v=fb5c0f9a8785"></script>
-  <script defer src="../vendor/tex-svg.js?v=d4295dc33744"></script>
-  <script defer src="../joukowski/joukowski-math.js?v=3427a013034b"></script>
-  <script defer src="../joukowski/laurent-correspondence.js?v=7bc2cbc6d40b"></script>
-  <script defer src="player.js?v=9e60855b7308"></script>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Joukowski–Legendre Laurent expansion · Convolution Atlas</title>
+  <link rel="stylesheet" href="film.css?v=8818a3353ecf">
+  <link rel="stylesheet" href="../real-line-film/palette.css?v=48a10c65aeaa">
+  <style>
+    .film-stage .film-cover-action { inset: 50% auto auto 44%; transform: translate(-50%, -50%); width: clamp(1.55rem, 5.4%, 3rem); aspect-ratio: 1; padding: 0; display: grid; place-content: center; font-size: clamp(.75rem, 1.5vw, 1.3rem); }
+    .replay-passages summary { cursor: pointer; color: #ebb0fa; }
+    .replay-passages ul { margin: .35rem 0 .8rem; padding-inline-start: 1.45rem; }
+    .replay-passages a { display: inline-block; padding: .2em 0; }
+    .film-roadmap { grid-column: 1 / -1; border-top: 1px solid #79518d; margin-top: 1rem; }
+    .film-roadmap h2 { font-size: 1.1rem; margin-bottom: .35rem; }
+    .film-roadmap ul { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; padding: 0; margin: 0; list-style: none; }
+    .film-roadmap a { display: inline-block; padding: .35rem 0; }
+  </style>
+  <script>
+    const oldViews = ['#four-arrows', '#infinite-arrows', '#forty-arrow-film', '#entry-to-arrow', '#opening-script', '#watch-correspondence'];
+    if (oldViews.includes(location.hash)) location.replace('worked-example.html' + location.hash);
+  </script>
+  <script defer src="player.js?v=1d2bd17afe84"></script>
 </head>
-<body class="film-page">
-  <main class="film-layout">
-    <header class="film-heading">
-      <a href="../joukowski/index.html">← Laurent expansion lesson</a>
-      <h1>Laurent expansion on a Bernstein ellipse</h1>
-    </header>
-    <section class="film-screen" aria-label="Narrated animation">
-      <div class="film-stage">
-        <video id="film" width="1920" height="1080" controls playsinline preload="none"
-               poster="laurent-expansion-poster.jpg?v=24d081e97122" aria-label="Laurent expansion on a Bernstein ellipse with English narration">
-          <source src="laurent-expansion.webm?v=400e57433911" type='video/webm; codecs="vp9, opus"'>
-          <source src="laurent-expansion.mp4?v=3df73fd79637" type="video/mp4">
-          <track kind="captions" srclang="en" label="English" src="laurent-expansion.vtt?v=01590e9a27cd">
-        </video>
-        <button class="film-cover" id="film-cover" aria-label="Play Laurent expansion on a Bernstein ellipse with narration" hidden>
-          <img src="laurent-expansion-poster.jpg?v=24d081e97122" width="1280" height="720" alt="">
-          <span class="film-cover-action"><span aria-hidden="true">▶</span> Play with narration</span>
-        </button>
-      </div>
-      <div class="film-tools">
-        <button id="film-toggle" type="button" aria-controls="film" hidden>Play film</button>
-        <button id="watch-correspondence" type="button" hidden>Play the four-arrow walkthrough</button>
-        <span class="film-duration">6:41</span>
-        <a href="laurent-expansion.mp4?v=3df73fd79637" download>Download MP4</a>
-      </div>
-      <p class="film-status" role="status" id="film-status"></p>
-    </section>
-    <nav class="film-chapters" aria-label="Laurent films">
-      <h2>Watch by step</h2>
-      <a href="index.html" aria-current="page"><span>Full lesson</span><small>6:41</small></a>
-<a href="circle-to-ellipse.html"><span>1. Circle to ellipse</span><small>1:16</small></a>
-<a href="extract-one-degree.html"><span>2. Extract one degree</span><small>2:02</small></a>
-<a href="finite-packet.html"><span>3. Read the finite packet</span><small>2:00</small></a>
-<a href="swap-preimages.html"><span>4. Swap the preimages</span><small>0:19</small></a>
-    </nav>
-    <details class="film-script" id="opening-script">
-      <summary>Read the introduction script</summary>
-      <h3>How the two binomial factors give the Laurent weights</h3><p>Here is our destination. Choose the Legendre degree n. The index j runs from zero to n and selects one term. Fix the radius rho. J sends the complex circle point z to omega on the ellipse boundary. Each term has coefficient alpha sub n comma j and exponent n minus twice j. Where does that coefficient come from? The variable s counts degree in the Legendre generating function. At omega equals J of z, it splits into two inverse square roots. Expand each factor using the binomial series. The first coefficients are one, one half, three eighths, and five sixteenths. Why these numbers? The binomial rule gives the product of the first ell odd numbers, divided by two to the power ell times ell factorial. Multiply top and bottom by the missing even factors. This gives the central binomial coefficient divided by four to the power ell. For ell equal to two, this gives three eighths. For s to the power n, choose degree n minus j from the first factor and j from the second. Multiply their coefficients. The powers of z subtract to give n minus twice j. At degree three, choose j equal to one. Three eighths times one half gives three sixteenths. The term is three sixteenths times z. Once n is fixed, write this coefficient as the weight w sub j. It is the same number. This gives the weighted sum of rotating powers.</p><h3>From a circle point to a Fourier mode</h3><p>Take a complex point z on a circle of radius rho, at angle theta. The Joukowski map sends z to omega on the ellipse. The pullback expresses P sub n at omega as a function of the original circle angle. In the cubic term, five sixteenths is the Laurent coefficient, and three is the exponent. At fixed radius, z cubed is rho cubed times the Fourier mode, e to the power three i theta. So the Fourier coefficient is five sixteenths times rho cubed, and the mode makes three turns per circuit.</p><h3>Omega and s in one generating function</h3><p>Fix the circle radius. Omega is the point on the boundary of the ellipse where we evaluate the polynomial. In the generating function, s is a separate variable. Its exponent tells us which Legendre polynomial to read. Look beside s squared. Its coefficient is P two of omega. Move the point along the ellipse and that value changes, while the power of s stays two.</p><h3>What the variable s counts</h3><p>The auxiliary variable s keeps track of the Legendre degree. Choose s to the power p from the first factor, and s to the power q from the second. Their product is s to the power p plus q. For example, s squared times s gives s cubed, so this pair contributes to degree three. Its power of z is p minus q. Here, two minus one equals one.</p>
-      <a href="opening-script.txt?v=9b303d012a73" download>Download the spoken text</a>
+<body class="film-page rl-film"><main class="film-layout">
+  <header class="film-heading">
+    <a href="../joukowski/index.html">← Lesson 1 · Laurent expansion</a>
+    <h1>Joukowski–Legendre Laurent expansion</h1>
+    <p>Follow the two factors of the generating function in the complex plane. Slide their coefficients into place, then watch the same four waves draw the cubic on an ellipse and on the real interval.</p>
+  </header>
+  <section class="film-screen" aria-label="Full narrated lesson">
+    <div class="film-stage">
+      <video id="film" width="1280" height="720" playsinline controls preload="none" poster="laurent-context-poster.jpg?v=d414d17b2d91" aria-label="Joukowski–Legendre Laurent expansion with English narration">
+        <source src="laurent-context.webm?v=c25be7e4076d" type='video/webm; codecs="vp9, opus"'>
+        <source src="laurent-context.mp4?v=75900ad72900" type="video/mp4">
+        <track kind="captions" srclang="en" label="English" default src="laurent-context.vtt?v=a0d929a95afd">
+      </video>
+      <button id="film-cover" class="film-cover" type="button" hidden aria-label="Play the full lesson with narration">
+        <img src="laurent-context-poster.jpg?v=d414d17b2d91" width="1280" height="720" alt=""><span class="film-cover-action" aria-hidden="true">▶</span>
+      </button>
+    </div>
+    <div class="film-tools"><button id="film-toggle" type="button" aria-controls="film" hidden>Play film</button>
+      <span class="film-duration">14:16</span><a href="laurent-context.mp4?v=75900ad72900" download>Download MP4</a>
+    </div>
+    <p class="film-status" id="film-status" role="status"></p>
+    <details class="replay-passages geometry-examples">
+      <summary>Explore the generating function and the real graph</summary>
+      <ul><li><a class="film-time" href="#t=136.933">Rotate the inputs of the two factors</a></li>
+<li><a class="film-time" href="#t=165.470">Multiply the two complex factor values</a></li>
+<li><a class="film-time" href="#t=197.347">Extract the quadratic by averaging</a></li>
+<li><a class="film-time" href="#t=583.749">Trace the quadratic on the ellipse</a></li>
+<li><a class="film-time" href="#t=622.484">Compare the quadratic and cubic waves</a></li>
+<li><a class="film-time" href="#t=731.160">Shrink the ellipse to the interval</a></li>
+<li><a class="film-time" href="#t=755.484">Pair conjugate arrows into two cosines</a></li>
+<li><a class="film-time" href="#t=783.253">Draw the cubic graph on the real interval</a></li></ul>
     </details>
-    <section id="entry-to-arrow" class="film-correspondence" data-start="318" data-end="362.5" data-cues="[318.23, 325.8403, 332.9944, 339.6599, 346.7735, 355.5558]" data-infinite-start="362.5" aria-label="Match matrix entries to arrows" hidden></section>
-  </main>
-</body>
-</html>
+    <details class="replay-passages shift-examples">
+      <summary>Replay a shift</summary>
+      <ul><li><a class="film-time" href="#t=261.000">Degree 1 · Align the first pair</a></li>
+<li><a class="film-time" href="#t=289.437">Degree 2 · A constant appears</a></li>
+<li><a class="film-time" href="#t=313.676">Degree 3 · Which pairs drop out?</a></li>
+<li><a class="film-time" href="#t=352.784">Degree 4 · The middle pair returns</a></li>
+<li><a class="film-time" href="#t=383.743">Slide back · Compare the two values</a></li>
+<li><a class="film-time" href="#t=414.147">Hold degree 3 · Turn the angle</a></li></ul>
+    </details>
+    <a class="narrated-film-link" href="../lemma-1-1-proof/index.html">Watch the detailed proof of Lemma 1.1</a>
+    <p>Thesis Lemma 3.17. The proof follows the two binomial series and shows which products supply each rotating vector.</p>
+  </section>
+  <nav class="film-chapters" aria-label="Chapters"><h2>Watch by chapter</h2>
+    <a class="film-time" href="#t=0.000"><span>What are z and s?</span><small>0:00</small></a>
+<a class="film-time" href="#t=69.000"><span>Where do the two lists of weights come from?</span><small>1:09</small></a>
+<a class="film-time" href="#t=261.000"><span>Flip and slide to choose a degree</span><small>4:21</small></a>
+<a class="film-time" href="#t=444.000"><span>Which product reaches which frequency?</span><small>7:24</small></a>
+<a class="film-time" href="#t=517.000"><span>How does one term become a wave?</span><small>8:37</small></a>
+<a class="film-time" href="#t=658.000"><span>Add the arrows to recover the polynomial</span><small>10:58</small></a>
+<a class="film-time" href="#t=823.000"><span>Where does the thesis use this expansion?</span><small>13:43</small></a>
+  </nav>
+  <nav class="film-roadmap" aria-label="Lessons in the closing diagram" hidden>
+    <h2>Follow a branch of the diagram</h2>
+    <ul>
+      <li><a href="../joukowski/real-line/index.html">1.2 · Real-line stability</a></li>
+      <li><a href="../joukowski/ellipse-growth/index.html">1.6 · Growth on an ellipse</a></li>
+      <li><a href="../joukowski/kernel-structure/index.html">1.8 · Kernel frequencies</a></li>
+      <li><a href="../joukowski/contour-coefficients/index.html">1.7 · The contour formula</a></li>
+      <li><a href="../joukowski/hinf-coefficients/index.html">1.9 · Bounded analytic coefficients</a></li>
+      <li><a href="../joukowski/hardy-coefficients/index.html">1.10 · Hardy coefficients</a></li>
+    </ul>
+  </nav>
+  <details class="film-script"><summary>Read the timed transcript</summary><h3>What are z and s?</h3>
+<p><a class="film-time" href="#t=0.000">0:00</a> What are z and s? Start with z, a point in the complex plane. Draw an arrow to it from the origin. Its length is rho, and its angle is t. Keep the length at three halves and increase t. The tip traces a circle. The lemma works for every nonzero z. This circle gives us one example we can follow.</p>
+<p><a class="film-time" href="#t=18.709">0:19</a> Freeze z and introduce s in a separate plane. It is an independent complex variable, taken close to zero. Look at its powers in order. One marks degree zero, s marks degree one, s squared marks degree two, and s cubed marks degree three. Collecting what multiplies a chosen power will give us one Legendre polynomial.</p>
+<p><a class="film-time" href="#t=39.460">0:39</a> Return to z and mark its reciprocal on the smaller circle. Its radius is two thirds and its angle is minus t. Join the two points. Their midpoint, omega, is the Joukowski image of z. As z turns, omega traces an ellipse. Evaluating the polynomial at that moving image pulls its value back to the circle. Lemma three point seventeen in the thesis gives that value as a finite sum of rotating terms. It is Bandtlow&#x27;s Lemma one point one.</p>
+<h3>Where do the two lists of weights come from?</h3>
+<p><a class="film-time" href="#t=69.000">1:09</a> Where do the two lists of weights come from? In the Legendre generating function, look under the square root. Substitute the midpoint for omega. The quadratic factors as one minus s times z, multiplied by one minus s divided by z. Take both inverse square roots to equal one at s equal to zero. Choose the modulus of s below both the modulus of z and its reciprocal. Then both series converge absolutely.</p>
+<p><a class="film-time" href="#t=95.741">1:36</a> The two factors have the same exponent, minus one half, so both use the same binomial weights. Read the first bars. Alpha zero is one and alpha one is one half. For alpha two, multiply one half by three quarters. That gives three eighths. Alpha three is five sixteenths. Each list continues beyond the bars shown.</p>
+<p><a class="film-time" href="#t=116.236">1:56</a> Pick degree one from the first list and degree two from the second. The indices are p equal to one and q equal to two. Multiply the weights to get three sixteenths. The powers of s add to three. The powers of z add to one minus two, which is minus one. This one product is three sixteenths times s cubed times the reciprocal of z.</p>
+<p><a class="film-time" href="#t=136.933">2:17</a> First, watch the two inputs move. Fix s at one third, a positive real number. Turn z once anticlockwise on the circle of radius three halves. Multiplying by s scales that moving point. The first input, s times z, turns anticlockwise at radius one half. The second input, s divided by z, turns clockwise at radius two ninths. Both paths lie inside the unit disk. Read both dots together. Their angles are t and minus t.</p>
+<p><a class="film-time" href="#t=165.470">2:45</a> Now follow the value of each inverse square root in its own complex plane. Each branch starts at the value one when its input is zero. The dots now mark the outputs of those two functions. For any single angle, take the arrow to the first output and the arrow to the second. Multiply their lengths and add their angles. The resulting arrow ends at the generating function in the third output plane. As t varies, its tip draws the path of the product. This path records the values of the whole generating function at our fixed s.</p>
+<p><a class="film-time" href="#t=197.347">3:17</a> To isolate one polynomial, switch which variable moves. Freeze z at three halves on the real axis. Its ellipse image is thirteen twelfths. Let s go around its own small circle of radius one third, and call its angle phi. At this fixed ellipse point, each power of s turns at its own speed. The degree-two term goes around twice. Turn every contribution backwards through two phi. The degree-two term now stands still. Every other degree makes a nonzero whole number of turns, so its mean is zero. The stationary term still carries the radius squared, which is one ninth. Divide by that factor, or multiply by nine, to recover its original size. Follow the moving sample while the integral accumulates. Dividing by two pi gives equal angular weight over one complete revolution. At the finish the average is P two of thirteen twelfths, exactly one hundred twenty-one over ninety-six. Now let t vary again. The ellipse point moves, and the extracted value traces this chosen polynomial along the ellipse boundary.</p>
+<h3>Flip and slide to choose a degree</h3>
+<p><a class="film-time" href="#t=261.000">4:21</a> Flip and slide to choose a degree. Read p across the top row, starting at zero. Underneath, reverse the list indexed by q. Put q equal to zero below p equal to one. This asks for degree one, because the overlapping indices must add to one. Follow column one. Its partner is q equal to zero. Their product is one half, and the exponent p minus q is plus one. The other overlap gives minus one. Both frequencies appear in the output.</p>
+<p><a class="film-time" href="#t=289.437">4:49</a> Slide the reversed row one place to the right. We are now collecting s squared. Keep the first finger on p equal to one. The second finger now lands on q equal to one, so the weight is one half times one half, or one quarter. The exponent is one minus one, which is zero. See where the bar lands. It is the constant term in degree two. Its neighbours in the output are frequencies minus two and plus two.</p>
+<p><a class="film-time" href="#t=313.676">5:14</a> Slide right again to degree three. At the same column, p is still one but q is now two. The product is three sixteenths and its exponent is minus one. Which cells disappeared from this degree? The cell one, one has total degree two. The cell two, two has total degree four. Neither contributes to s cubed. Read across a single diagonal. Moving one column right raises p by one and lowers q by one, so the frequency jumps by two. Follow the four filled output bars. Their frequencies are minus three, minus one, plus one, and plus three. The hollow positions at minus two, zero, and plus two have weight zero in the cubic.</p>
+<p><a class="film-time" href="#t=352.784">5:53</a> One more slide to the right selects degree four. At column one, the new partner is q equal to three. Multiply one half by five sixteenths to get five thirty-seconds. The exponent is one minus three, or minus two. Now watch the cell two, two. Both indices add to four, so this previously excluded cell contributes. Three eighths times three eighths gives nine sixty-fourths, at frequency zero. The degree-four output has five filled bars, at minus four, minus two, zero, plus two, and plus four.</p>
+<p><a class="film-time" href="#t=383.743">6:24</a> Slide back one place to degree three. At column one the partner returns from three to two. The minus-two term gives way to the minus-one term. The constant from cell two, two leaves with degree four. The same weights have been paired differently. Does the value of the whole polynomial also change? Hold the circle point fixed at three halves on the real axis. Its ellipse image stays at thirteen twelfths. The degree-four value is nearly two. The degree-three value at that very same point is about one point five five.</p>
+<p><a class="film-time" href="#t=414.147">6:54</a> Now keep degree three and move only the angle. Look first at the bars. The degree fixes which coefficients pair up, so the four frequencies and their weights stay in place. Look next at the selected arrow. With radius three halves it keeps its length of one eighth but rotates clockwise. The other arrows turn at their own signed frequencies. Their moving endpoint gives the cubic at the new ellipse point. Sliding the degree chooses a new convolution coefficient. Turning the angle evaluates the chosen one.</p>
+<h3>Which product reaches which frequency?</h3>
+<p><a class="film-time" href="#t=444.000">7:24</a> Which product reaches which frequency? Look down the degree-three diagonal. Read the pairs from three, zero to zero, three. The numerators of their weights are five, three, three, and five. All four denominators are sixteen. Place them at their respective powers of z, three, one, minus one, and minus three. Every other pair has a different total degree. Within the cubic there is no term at frequency zero or at either even frequency between the bars.</p>
+<p><a class="film-time" href="#t=471.903">7:52</a> Select the square at column one and row two. Its product is one half times three eighths, or three sixteenths. In the final thesis formula, j is the second index, so here j is two. The exponent n minus two j is three minus four, which is minus one. The highlighted bar therefore stands for three sixteenths times z to the minus one.</p>
+<p><a class="film-time" href="#t=493.060">8:13</a> Compare the partner at column two and row one. The same weights multiply in reverse order. Its bar also has height three sixteenths, but its exponent is plus one. To obtain the arrow lengths on this circle, include the radial power. Divide by three halves for the negative frequency and you get one eighth. Multiply by three halves for the positive frequency and you get nine thirty-seconds.</p>
+<h3>How does one term become a wave?</h3>
+<p><a class="film-time" href="#t=517.000">8:37</a> How does one term become a wave? Follow the arrow of length one eighth. Its angle is minus t, so it turns clockwise as t increases. Its horizontal coordinate is the real part and its vertical coordinate is the imaginary part. At a quarter turn the arrow points straight down. Its real part is zero and its imaginary part is minus one eighth.</p>
+<p><a class="film-time" href="#t=539.229">8:59</a> Watch that real coordinate become a signed height above the circle. The unlifted rim marks zero. At the matching point on the ellipse, draw the very same height. Above the rim means positive and below it means negative. Follow the two markers through a turn. They sample one wave at the same angle through the Joukowski map. The height gives a function value. The underlying ellipse stays fixed.</p>
+<p><a class="film-time" href="#t=562.252">9:22</a> Bring back the plus-one partner, whose length is nine thirty-seconds. Its arrow turns anticlockwise. Add the two real heights at each angle. At angle zero their sum is thirteen thirty-seconds. A quarter turn later both real heights are zero, although the arrows still have their full lengths. This combined wave describes just this pair. Two more frequencies belong to the cubic.</p>
+<p><a class="film-time" href="#t=583.749">9:44</a> What does the whole quadratic draw? Keep rho at three halves and move the circle point z through one turn. Its midpoint omega moves along the ellipse. Now evaluate P two at omega. In the output plane the tip follows this polynomial value, with both a real and an imaginary coordinate. The quadratic uses frequencies plus two, zero, and minus two. The constant term, one quarter, shifts the real wave upward. Read the real and imaginary traces at the same angle as the marked input. At t equal to zero, the ellipse point is thirteen twelfths and its quadratic value is about one point two six.</p>
+<p><a class="film-time" href="#t=622.484">10:22</a> Change the degree to three on that same ellipse. The cubic combines four frequencies, plus three, plus one, minus one, and minus three. The displayed wave now includes all four contributions. Start at angle zero, where its real value is about one point five five. Advance a quarter turn. The ellipse point is now purely imaginary. The quadratic there is real and negative, while the cubic is purely imaginary. The cubic&#x27;s real height is zero, yet its output tip is away from the origin. One angle links the input point, the two wave readings, and the complex value.</p>
+<h3>Add the arrows to recover the polynomial</h3>
+<p><a class="film-time" href="#t=658.000">10:58</a> Add the arrows to recover the polynomial. Match each of the four terms to its arrow. The two outer weights are five sixteenths and the two inner weights are three sixteenths. Their true boundary lengths include the powers of the radius. Read them from frequency three down to minus three. The first is one hundred thirty-five over one hundred twenty-eight. The middle two are nine thirty-seconds and one eighth. The last is five over fifty-four.</p>
+<p><a class="film-time" href="#t=683.471">11:23</a> Place the four arrows head to tail. Stop after two additions. That tip gives a partial sum. Add the remaining two. The last tip gives the entire cubic evaluated at omega. Turn t while keeping the degree and radius fixed. The intermediate tips move, and so does the final value. At angle zero all four arrows point right. At a quarter turn their sum lies on the imaginary axis.</p>
+<p><a class="film-time" href="#t=706.932">11:47</a> Exchange z with its reciprocal. Each term trades places with its opposite-frequency partner. Their weights match, so the sum still ends at the same point. Omega is the midpoint of the same pair. For a general degree n the positive weights fill every power from n down to minus n in steps of two. That gives exactly n plus one terms. For an even degree the zero-frequency term stays still.</p>
+<p><a class="film-time" href="#t=731.160">12:11</a> Bring the circle radius down from three halves to one. Hold t fixed during the change. Watch the ellipse in the input plane flatten towards the real interval. On the other plane, the marked tip gives P three at that changing input. Its complex value moves too. At radius one the circle point and its reciprocal are conjugates. Their midpoint is real. Its coordinate is x equal to cosine t.</p>
+<p><a class="film-time" href="#t=755.484">12:35</a> At radius one, look at the arrows with frequencies plus three and minus three. They now have equal lengths and opposite angles. Their vertical components cancel. Their horizontal components add to five eighths times cosine of three t. The plus-one and minus-one arrows do the same, giving three eighths times cosine t. Add these two real waves at the same t. Their sum is P three of cosine t, and its imaginary part is zero throughout the turn.</p>
+<p><a class="film-time" href="#t=783.253">13:03</a> Now draw the graph of the polynomial itself. On the horizontal axis put the real input x, equal to cosine t. On the vertical axis put its real value, P three of x. Begin at angle zero, where the graph starts at one, one. Advance to pi over three. The input is one half. The triple angle is pi, so the two cosine contributions are minus five eighths and plus three sixteenths. Their sum is minus seven sixteenths. Mark that graph point, one half, minus seven sixteenths. Complete the half turn to pi. The input runs all the way to minus one. Through the next half turn the input travels back and retraces the same graph.</p>
+<h3>Where does the thesis use this expansion?</h3>
+<p><a class="film-time" href="#t=823.000">13:43</a> Where does the thesis use this expansion? On the unit circle, Lemma one point one gives interval stability in one point two. Larger radii give basis growth in one point six. Its positive weights and the interval bound help control the kernel in one point eight. Combine that with the separate Cauchy contour formula in one point seven. The result bounds coefficients for bounded analytic input in one point nine and Hardy input in one point ten. For the algebra of the finite expansion, open the separate proof.</p></details>
+  <div class="film-tools" style="grid-column:1/-1;justify-content:flex-start">
+    <a style="margin-inline-start:0" href="../joukowski/index.html#convolutions">Explore the convolution bars</a>
+    <a style="margin-inline-start:0" href="worked-example.html">Four-arrow walkthrough and original step films</a>
+  </div>
+</main>
+<script>
+  const film = document.getElementById('film');
+  const chapters = [...document.querySelectorAll('.film-chapters a.film-time')];
+  const roadmap = document.querySelector('.film-roadmap');
+  function markChapter() {
+    const active = chapters.filter(link => Number(link.hash.slice(3)) <= film.currentTime + .001).pop();
+    roadmap.hidden = active !== chapters[chapters.length - 1];
+    for (const link of chapters) {
+      if (link === active) link.setAttribute('aria-current', 'step');
+      else link.removeAttribute('aria-current');
+    }
+  }
+  document.querySelector('.film-layout').addEventListener('click', event => {
+    const link = event.target.closest('.film-chapters a.film-time, .replay-passages a.film-time');
+    if (!link || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    if (location.hash === link.hash) window.dispatchEvent(new Event('hashchange'));
+    film.scrollIntoView({block:'center'});
+  });
+  film.addEventListener('timeupdate', markChapter);
+  film.addEventListener('seeked', markChapter);
+  markChapter();
+</script></body></html>

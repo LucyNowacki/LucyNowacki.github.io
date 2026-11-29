@@ -1,0 +1,548 @@
+WEBVTT
+
+00:00:00.260 --> 00:00:02.888
+Which boundary controls one coefficient?
+
+00:00:02.888 --> 00:00:08.329
+Fix a circle radius rho greater than one and a nonnegative Legendre degree n.
+
+00:00:08.329 --> 00:00:15.455
+Its image is the outer ellipse boundary, and the right tip is halfway between rho and its reciprocal on the real axis.
+
+00:00:15.455 --> 00:00:20.085
+Start with a function holomorphic inside and continuous up to that boundary.
+
+00:00:20.085 --> 00:00:22.539
+These functions are dense in the Hardy space.
+
+00:00:22.539 --> 00:00:28.364
+Our target is a bound on a single coefficient, with a geometric factor rho to the minus n.
+
+00:00:28.364 --> 00:00:31.856
+The constant shown here depends only on the ellipse.
+
+00:00:31.856 --> 00:00:33.972
+Carry the tangent around the ellipse.
+
+00:00:33.972 --> 00:00:41.248
+Lemma one point seven writes the coefficient as a contour integral around this positively oriented boundary.
+
+00:00:41.248 --> 00:00:44.235
+Follow the gold point as its angle increases.
+
+00:00:44.235 --> 00:00:47.905
+The arrow is the derivative of the contour with respect to angle.
+
+00:00:47.905 --> 00:00:54.626
+Over a small angular step, the displacement follows this arrow, carrying both its length and its direction.
+
+00:00:54.626 --> 00:00:57.315
+Substitution gives the integral below.
+
+00:00:57.315 --> 00:01:05.863
+The normalized angular measure assigns one twelfth of a turn to each marked sector, even though the corresponding arcs have different lengths.
+
+00:01:05.863 --> 00:01:07.915
+Where do the contour arrows end?
+
+00:01:07.915 --> 00:01:11.543
+Take the function that squares its argument and choose degree two.
+
+00:01:11.543 --> 00:01:19.053
+On the real interval, x squared is one third of the constant polynomial plus two thirds of the second Legendre polynomial.
+
+00:01:19.053 --> 00:01:21.229
+Follow the gold point on the ellipse.
+
+00:01:21.229 --> 00:01:25.646
+Each short arc contributes a complex increment to that same coefficient.
+
+00:01:25.646 --> 00:01:30.639
+In the value plane, join the increments head to tail as the point makes one turn.
+
+00:01:30.639 --> 00:01:32.410
+Their endpoint is two thirds.
+
+00:01:32.410 --> 00:01:34.885
+Changing the angle changes the running sum.
+
+00:01:34.885 --> 00:01:38.314
+The completed circuit gives one fixed coefficient.
+
+00:01:38.314 --> 00:01:40.430
+Separate the two boundary energies.
+
+00:01:40.430 --> 00:01:48.239
+For the drawings, take degree two and the function that squares its boundary point on the ellipse with radius parameter one and a half.
+
+00:01:48.239 --> 00:01:52.634
+The cyan height is the squared magnitude of the function at the moving point.
+
+00:01:52.634 --> 00:01:58.736
+The pink height multiplies the squared magnitude of the kernel by the squared speed of that same point.
+
+00:01:58.736 --> 00:02:03.366
+Sweep once around the boundary, averaging each height with equal weight per angle.
+
+00:02:03.366 --> 00:02:09.831
+Cauchy Schwarz bounds the squared coefficient by the product of these means, times two n plus one squared.
+
+00:02:09.831 --> 00:02:12.264
+The first mean is the squared Hardy norm.
+
+00:02:12.264 --> 00:02:14.931
+The second is the kernel energy, little q.
+
+00:02:14.931 --> 00:02:17.123
+We now need to bound that energy.
+
+00:02:17.123 --> 00:02:19.217
+What does the kernel energy measure?
+
+00:02:19.217 --> 00:02:26.514
+Capital Q is the second-kind kernel, obtained by integrating the Legendre polynomial against the Cauchy kernel.
+
+00:02:26.514 --> 00:02:31.037
+At the gold point it has a complex value, which changes as the point moves.
+
+00:02:31.037 --> 00:02:35.838
+The pink height is its squared magnitude times the squared speed of the ellipse point.
+
+00:02:35.838 --> 00:02:41.620
+Unroll the angle from zero to two pi, carrying that very same height across to the graph.
+
+00:02:41.620 --> 00:02:48.959
+The shaded area divided by two pi gives little q, one nonnegative number for this degree and this ellipse.
+
+00:02:48.959 --> 00:02:51.499
+The horizontal line is that mean height.
+
+00:02:51.499 --> 00:02:55.638
+Changing the input function leaves this kernel energy unchanged.
+
+00:02:55.638 --> 00:03:00.368
+The input enters through the separate Hardy norm in the coefficient bound.
+
+00:03:01.193 --> 00:03:03.736
+Read the kernel as a ladder of waves.
+
+00:03:03.736 --> 00:03:07.683
+Lemma one point eight gives the first frequency as n plus one.
+
+00:03:07.683 --> 00:03:13.615
+The series index ell starts at zero, so n plus one plus two ell picks every other frequency.
+
+00:03:13.615 --> 00:03:19.333
+The length of the wave at frequency k is sigma sub n, k, times rho to the minus k.
+
+00:03:19.333 --> 00:03:27.974
+The real coefficient sigma comes from integrating the Legendre polynomial in cosine t against the sine wave of frequency k.
+
+00:03:27.974 --> 00:03:31.174
+The missing frequencies have sigma equal to zero.
+
+00:03:31.174 --> 00:03:36.060
+Watch the first three waves for degree two as the boundary point makes one turn.
+
+00:03:36.060 --> 00:03:37.682
+Each sigma is at most two.
+
+00:03:37.682 --> 00:03:44.972
+The geometric bound below holds at every angle, so we may multiply the series and integrate term by term.
+
+00:03:44.972 --> 00:03:47.558
+Read three frequencies from the tangent.
+
+00:03:47.558 --> 00:03:51.974
+Follow the moving tangent from the right tip to the top of the outer ellipse.
+
+00:03:51.974 --> 00:03:56.498
+Squaring its length multiplies the tangent by its complex conjugate.
+
+00:03:56.498 --> 00:04:03.176
+The two squared lengths give the constant part, one quarter of rho squared plus one quarter of its reciprocal square.
+
+00:04:03.176 --> 00:04:08.681
+The two cross terms rotate by plus two and minus two, each with weight minus one quarter.
+
+00:04:08.681 --> 00:04:12.728
+Their sum makes the speed squared rise and fall twice per turn.
+
+00:04:12.728 --> 00:04:15.591
+Subtract the frequencies when you square the kernel.
+
+00:04:15.591 --> 00:04:26.023
+In the double sum, k is the row frequency and straight l is the column frequency, while the curled ell in the earlier single sum counts positions starting at zero.
+
+00:04:26.023 --> 00:04:31.763
+The row wave turns clockwise, while conjugating the column wave reverses its rotation.
+
+00:04:31.763 --> 00:04:34.686
+Watch row three times conjugate column five.
+
+00:04:34.686 --> 00:04:36.500
+The product turns forward twice.
+
+00:04:36.500 --> 00:04:43.498
+Its length is the product of the two sigma coefficients times rho to the minus eight, since three plus five is eight.
+
+00:04:43.498 --> 00:04:46.443
+For the full squared kernel, add every ordered pair.
+
+00:04:46.443 --> 00:04:51.600
+The amplitudes use the sum of the indices, and the phase uses their difference.
+
+00:04:51.600 --> 00:04:53.652
+Where does the double sum come from?
+
+00:04:53.652 --> 00:04:58.090
+Keep just the first two waves of degree two so that you can see every product.
+
+00:04:58.090 --> 00:05:03.658
+The cyan arrow is the frequency three term and the pink arrow is the frequency five term.
+
+00:05:03.658 --> 00:05:05.238
+Add the arrows head to tail.
+
+00:05:05.238 --> 00:05:09.740
+Their gold endpoint gives the partial kernel value at the selected angle.
+
+00:05:09.740 --> 00:05:14.647
+Its squared distance from the origin is the partial kernel times its conjugate.
+
+00:05:14.647 --> 00:05:16.120
+Distribute that product.
+
+00:05:16.120 --> 00:05:22.307
+Each of the two row waves meets each of the two conjugated column waves, giving four ordered pairs.
+
+00:05:22.307 --> 00:05:28.424
+With the full expansion, the very same multiplication gives the double sum written in the appendix.
+
+00:05:28.424 --> 00:05:30.839
+When does a frequency average to zero?
+
+00:05:30.839 --> 00:05:36.898
+Watch the pink unit arrow make two full turns as the boundary angle runs from zero to two pi.
+
+00:05:36.898 --> 00:05:38.712
+The mint arrow always points right.
+
+00:05:38.712 --> 00:05:44.665
+Below each arrow, draw the running angular integral with the same normalization as the thesis.
+
+00:05:44.665 --> 00:05:47.631
+The turning arrow gives a closed path back to zero.
+
+00:05:47.631 --> 00:05:51.237
+The stationary arrow adds in one direction and ends at one.
+
+00:05:51.237 --> 00:05:59.941
+For any nonzero integer frequency the exponential returns to one at two pi, so the difference at the integration endpoints is zero.
+
+00:05:59.941 --> 00:06:06.186
+To test a term in the matrix, add its two exponents and check whether the total frequency is zero.
+
+00:06:06.186 --> 00:06:08.409
+How do you test a matrix entry?
+
+00:06:08.409 --> 00:06:13.892
+The row is the kernel frequency k, and the column is the conjugated frequency l.
+
+00:06:13.892 --> 00:06:15.856
+First subtract row from column.
+
+00:06:15.856 --> 00:06:21.744
+Then try each of the three frequencies in the squared speed, zero, plus two, and minus two.
+
+00:06:21.744 --> 00:06:25.329
+For row three and column three, only the constant survives.
+
+00:06:25.329 --> 00:06:30.940
+At radius one and a half its value is ninety-seven over one hundred and forty-four.
+
+00:06:30.940 --> 00:06:34.141
+For row three and column seven, the difference is four.
+
+00:06:34.141 --> 00:06:38.622
+Four plus zero, four plus two, and four minus two are all nonzero.
+
+00:06:38.622 --> 00:06:44.973
+Every rotating piece averages to zero, even though this pair contributes at individual angles.
+
+00:06:44.973 --> 00:06:47.367
+Why does the neighbour keep a minus sign?
+
+00:06:47.367 --> 00:06:49.607
+Choose row three and column five.
+
+00:06:49.607 --> 00:06:53.789
+The row and conjugated column give a forward rotation of two.
+
+00:06:53.789 --> 00:06:58.142
+Only the minus two wave of the squared speed can undo that rotation.
+
+00:06:58.142 --> 00:07:01.087
+Watch their phases turn in opposite directions.
+
+00:07:01.087 --> 00:07:07.679
+Multiplying the exponentials adds their exponents, so the product of the phases is one at every angle.
+
+00:07:07.679 --> 00:07:11.584
+The numerical weight of the tangent wave is still minus one quarter.
+
+00:07:11.584 --> 00:07:17.637
+Restore the two kernel amplitudes to obtain the actual contribution of this ordered pair.
+
+00:07:17.637 --> 00:07:20.201
+What happens at row five, column three?
+
+00:07:20.201 --> 00:07:23.103
+Swapping the indices reverses the rotation.
+
+00:07:23.103 --> 00:07:29.717
+Three minus five is minus two, so this time the plus two wave of the squared speed makes the exponent zero.
+
+00:07:29.717 --> 00:07:32.128
+Its weight is again minus one quarter.
+
+00:07:32.128 --> 00:07:34.220
+Multiply the two radial powers.
+
+00:07:34.220 --> 00:07:39.746
+Five plus three still gives eight, and the same two sigma factors appear in reverse order.
+
+00:07:39.746 --> 00:07:43.587
+The two entries therefore make equal negative contributions.
+
+00:07:43.587 --> 00:07:49.981
+Count each position once and their sum is minus one half times the same positive product.
+
+00:07:49.981 --> 00:07:52.438
+Where do the two wave amplitudes appear?
+
+00:07:52.438 --> 00:07:55.831
+For one comparison, choose degree three on the same ellipse.
+
+00:07:55.831 --> 00:07:58.306
+Its first two frequencies are four and six.
+
+00:07:58.306 --> 00:08:05.475
+Their amplitudes are sigma three four times rho to the minus four, and sigma three six times rho to the minus six.
+
+00:08:05.475 --> 00:08:13.262
+Multiplying those lengths gives about zero point zero zero six four four and sets the scale of both coloured ridges.
+
+00:08:13.262 --> 00:08:18.831
+The cyan height is the real part of this ordered pair after the tangent weight is included.
+
+00:08:18.831 --> 00:08:22.992
+The pink height is its imaginary part, on the same vertical scale.
+
+00:08:22.992 --> 00:08:24.656
+Average one complete turn.
+
+00:08:24.656 --> 00:08:31.178
+The imaginary part cancels, and the real part leaves minus one quarter of the amplitude product.
+
+00:08:31.178 --> 00:08:33.316
+Add the three surviving diagonals.
+
+00:08:33.316 --> 00:08:35.364
+Read the main diagonal first.
+
+00:08:35.364 --> 00:08:41.637
+Its contribution is the constant part of the squared speed times the sum of the squared kernel amplitudes.
+
+00:08:41.637 --> 00:08:44.155
+Each neighbouring pair occurs in both orders.
+
+00:08:44.155 --> 00:08:48.700
+Each order contributes minus one quarter of the product of its two amplitudes.
+
+00:08:48.700 --> 00:08:51.410
+Together the two orders give minus one half.
+
+00:08:51.410 --> 00:08:56.488
+The two radial powers multiply to rho to the minus quantity two k plus two.
+
+00:08:56.488 --> 00:09:02.099
+Now add the main diagonal and both neighbours to obtain the exact weighted kernel energy.
+
+00:09:02.099 --> 00:09:05.087
+Every sigma in the neighbour sum is nonnegative.
+
+00:09:05.087 --> 00:09:08.622
+This is what lets us bound the energy in the next step.
+
+00:09:09.460 --> 00:09:11.661
+The diagonal gives an upper bound.
+
+00:09:11.661 --> 00:09:14.606
+The cyan segment measures the diagonal sum.
+
+00:09:14.606 --> 00:09:20.367
+The rose arrow subtracts the two neighbour contributions, and its endpoint gives the kernel energy.
+
+00:09:20.367 --> 00:09:26.277
+Every sigma in the neighbour sum is nonnegative, so that subtraction can only lower the energy.
+
+00:09:26.277 --> 00:09:32.052
+Keeping the diagonal gives the upper bound shown here, summed over the surviving frequencies.
+
+00:09:32.052 --> 00:09:34.104
+Where did the factor of four go?
+
+00:09:34.104 --> 00:09:36.878
+We have kept the main diagonal as an upper bound.
+
+00:09:36.878 --> 00:09:38.564
+Choose one of its terms.
+
+00:09:38.564 --> 00:09:44.325
+The squared speed supplies one quarter of rho squared plus one quarter of its reciprocal square.
+
+00:09:44.325 --> 00:09:49.168
+Lemma one point eight bounds each sigma by two, so its square is bounded by four.
+
+00:09:49.168 --> 00:09:52.668
+Multiply that four by the quarter in the diagonal weight.
+
+00:09:52.668 --> 00:09:54.162
+The denominator cancels.
+
+00:09:54.162 --> 00:09:59.539
+Apply the same estimate to every surviving index to get the geometric upper bound.
+
+00:09:59.539 --> 00:10:04.183
+The original kernel energy can be smaller at both inequality steps.
+
+00:10:04.183 --> 00:10:06.982
+The remaining lengths form a geometric series.
+
+00:10:06.982 --> 00:10:09.201
+Read the power in the sum directly.
+
+00:10:09.201 --> 00:10:12.679
+The index ell counts the surviving waves, starting at zero.
+
+00:10:12.679 --> 00:10:14.003
+Set ell to zero.
+
+00:10:14.003 --> 00:10:18.398
+The first power is rho raised to minus two times the quantity n plus one.
+
+00:10:18.398 --> 00:10:19.508
+Set ell to one.
+
+00:10:19.508 --> 00:10:23.989
+The frequency is now n plus three, so the exponent has fallen by four.
+
+00:10:23.989 --> 00:10:27.574
+For ell equal to two and three, the same pattern continues.
+
+00:10:27.574 --> 00:10:31.478
+The bars show lengths relative to the first term on one common scale.
+
+00:10:31.478 --> 00:10:33.548
+Divide the second power by the first.
+
+00:10:33.548 --> 00:10:38.328
+The ratio is rho to the minus four, about twenty percent at the radius shown.
+
+00:10:38.328 --> 00:10:41.742
+Since rho exceeds one, this ratio is less than one.
+
+00:10:41.742 --> 00:10:46.542
+Summing all the powers gives the first term divided by one minus the ratio.
+
+00:10:46.542 --> 00:10:49.658
+Multiply by the factor from the squared tangent speed.
+
+00:10:49.658 --> 00:10:54.089
+Simplifying gives exactly the kernel energy estimate in the proof.
+
+00:10:54.089 --> 00:10:56.717
+How does the ellipse radius produce decay?
+
+00:10:56.717 --> 00:11:01.753
+Pulling the kernel back to the circle writes each wave as a negative power of z.
+
+00:11:01.753 --> 00:11:06.660
+On the circle of radius rho, its magnitude contains rho to the minus k.
+
+00:11:06.660 --> 00:11:11.354
+Lemma one point eight puts the first possible frequency at n plus one.
+
+00:11:11.354 --> 00:11:19.504
+Increasing the degree by one therefore introduces one more reciprocal power into the first wave bound, or two more after squaring.
+
+00:11:19.504 --> 00:11:23.217
+Factor rho to the minus two n out of the geometric sum.
+
+00:11:23.217 --> 00:11:28.572
+Multiply the numerator and denominator of the remaining fraction by rho squared.
+
+00:11:28.572 --> 00:11:33.430
+The result is precisely the square of the constant in Lemma one point ten.
+
+00:11:33.430 --> 00:11:36.400
+Taking the square root gives the coefficient bound.
+
+00:11:36.400 --> 00:11:41.926
+Taking the square root of the energy bound leaves the geometric factor rho to the minus n.
+
+00:11:41.926 --> 00:11:48.092
+Multiply by the Hardy norm and by two n plus one, as in the earlier Cauchy–Schwarz estimate.
+
+00:11:48.092 --> 00:11:52.672
+At a fixed outer radius the constant is the same for every degree.
+
+00:11:52.672 --> 00:11:55.855
+Density carries the bound to every Hardy function.
+
+00:11:55.855 --> 00:12:01.082
+Choose a sequence of functions from the dense class that approaches f in Hardy norm.
+
+00:12:01.082 --> 00:12:05.606
+Apply the same coefficient estimate to the difference of any two approximants.
+
+00:12:05.606 --> 00:12:10.385
+Their coefficient values are then Cauchy in the complex plane, so they have a limit.
+
+00:12:10.385 --> 00:12:18.834
+A second sequence approaching the same function produces the same limit, since the Hardy distance between the two sequences tends to zero.
+
+00:12:18.834 --> 00:12:21.565
+This defines the unique continuous extension.
+
+00:12:21.565 --> 00:12:26.658
+Taking limits preserves the coefficient bound with the very same constant.
+
+00:12:26.658 --> 00:12:28.731
+Which ellipse supplies each power?
+
+00:12:28.731 --> 00:12:32.615
+The proof is complete on one ellipse, whose circle radius is rho.
+
+00:12:32.615 --> 00:12:36.861
+Lemma one point ten measures the input by its angular Hardy norm.
+
+00:12:36.861 --> 00:12:41.491
+Lemma one point nine uses a supremum norm for its parallel estimate.
+
+00:12:41.491 --> 00:12:47.614
+To reconstruct on a smaller ellipse, now choose a separate radius r strictly between one and rho.
+
+00:12:47.614 --> 00:12:53.737
+Lemma one point six bounds the size of each Legendre polynomial there by r to the n.
+
+00:12:53.737 --> 00:12:58.111
+Multiply that growth by the coefficient decay from the outer ellipse.
+
+00:12:58.111 --> 00:13:03.189
+Each omitted term carries the geometric factor r over rho to the n.
+
+00:13:03.189 --> 00:13:08.581
+As the number of retained terms increases, the entire tail bound tends to zero.
+

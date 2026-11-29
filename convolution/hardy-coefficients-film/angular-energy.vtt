@@ -54,3 +54,45 @@ Divide the full area by two pi to get the mean, about zero point five seven nine
 00:01:08.877 --> 00:01:15.783
 Its square root, about zero point seven six one, is the Hardy norm of this function on the outer ellipse.
 
+00:01:16.593 --> 00:01:18.432
+How tall is one sample?
+
+00:01:18.432 --> 00:01:22.166
+Follow the gold point from the right tip to the top of the ellipse.
+
+00:01:22.166 --> 00:01:25.431
+The cyan stem stands perpendicular to the boundary.
+
+00:01:25.431 --> 00:01:28.866
+Its length measures the squared magnitude of omega squared.
+
+00:01:28.866 --> 00:01:32.508
+The tapered sides help you follow that single measurement.
+
+00:01:32.508 --> 00:01:34.411
+Give two arcs the same angle.
+
+00:01:34.411 --> 00:01:38.657
+Advance fifteen degrees from the right tip, then fifteen degrees from the top.
+
+00:01:38.657 --> 00:01:42.647
+The second arc is longer because the boundary point moves faster there.
+
+00:01:42.647 --> 00:01:46.417
+Both arcs receive one twenty-fourth of the angular measure.
+
+00:01:46.417 --> 00:01:47.893
+Unroll the full turn.
+
+00:01:47.893 --> 00:01:51.606
+Each gold point now sets the height of one vertical slice.
+
+00:01:51.606 --> 00:01:55.958
+Watch the shaded area grow as the angle runs through a full turn.
+
+00:01:55.958 --> 00:01:58.967
+Divide the area by two pi to get the mean square.
+
+00:01:58.967 --> 00:02:01.926
+Taking its square root gives the Hardy norm.
+

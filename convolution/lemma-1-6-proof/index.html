@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Proof of Lemma 1.6 · Geometric growth · Convolution Atlas</title>
+<link rel="stylesheet" href="../laurent-film/film.css?v=8818a3353ecf"><link rel="stylesheet" href="../real-line-film/palette.css?v=48a10c65aeaa">
+<script defer src="../laurent-film/player.js?v=1d2bd17afe84"></script></head>
+<body class="film-page rl-film"><main class="film-layout">
+<header class="film-heading"><a href="../joukowski/ellipse-growth/index.html">← Lesson 3 · Geometric growth</a>
+<h1>Geometric growth of Legendre modes</h1><p>Proof of Bandtlow’s Lemma 1.6 · thesis Lemma 3.19</p></header>
+<section class="film-screen" aria-label="Narrated proof"><div class="film-stage">
+<video id="film" width="1280" height="720" playsinline controls preload="none" poster="lemma-1-6-poster.jpg?v=1169eaee1733" aria-label="Narrated proof of the supremum and Hardy bounds on a Bernstein ellipse">
+<source src="lemma-1-6.webm?v=a1735dfaabe9" type='video/webm; codecs="vp9, opus"'><source src="lemma-1-6.mp4?v=d4ae49d99022" type="video/mp4">
+<track kind="captions" srclang="en" label="English" default src="lemma-1-6.vtt?v=7a680942244c"></video>
+<button id="film-cover" class="film-cover" hidden aria-label="Play the proof with narration"><img src="lemma-1-6-poster.jpg?v=1169eaee1733" width="1280" height="720" alt=""><span class="film-cover-action">▶ Play with narration</span></button></div>
+<div class="film-tools"><button id="film-toggle" type="button" aria-controls="film" hidden>Play film</button>
+<span class="film-duration">5:54</span><a href="lemma-1-6.mp4?v=d4ae49d99022" download>Download MP4</a><a href="../joukowski/ellipse-growth/index.html">Explore the interactive lesson</a></div>
+<p class="film-status" id="film-status" role="status"></p>
+<a class="narrated-film-link" href="../geometric-growth-film/index.html">Watch the full narrated lesson</a></section>
+<nav class="film-chapters" aria-label="Proof steps"><h2>Watch by proof step</h2><a class="film-time" href="#t=0.000"><span>1. Two bounds for one Legendre polynomial</span><small>0:00</small></a>
+<a class="film-time" href="#t=27.000"><span>2. A circle traces the boundary</span><small>0:27</small></a>
+<a class="film-time" href="#t=63.000"><span>3. A finite sum of rotating arrows</span><small>1:03</small></a>
+<a class="film-time" href="#t=114.000"><span>4. Opposite frequencies share a weight</span><small>1:54</small></a>
+<a class="film-time" href="#t=165.000"><span>5. From the arrow lengths to the supremum</span><small>2:45</small></a>
+<a class="film-time" href="#t=225.000"><span>6. Average the squared magnitude over one turn</span><small>3:45</small></a>
+<a class="film-time" href="#t=271.000"><span>7. The same pairing with doubled exponents</span><small>4:31</small></a>
+<a class="film-time" href="#t=322.000"><span>8. Take the square root</span><small>5:22</small></a></nav>
+<details class="film-script"><summary>Read the timed transcript</summary><h3>Two bounds for one Legendre polynomial</h3>
+<p><a class="film-time" href="#t=0.230">0:00</a> Bandtlow&#x27;s Lemma one point six is thesis Lemma three point nineteen.</p>
+<p><a class="film-time" href="#t=4.678">0:04</a> P sub n is the standard Legendre polynomial of nonnegative integer degree n.</p>
+<p><a class="film-time" href="#t=10.598">0:10</a> Rho, greater than one, sets the size of the Bernstein ellipse, E sub rho.</p>
+<p><a class="film-time" href="#t=15.477">0:15</a> The maximum magnitude is bounded by the mean of rho to the n and its reciprocal.</p>
+<p><a class="film-time" href="#t=20.543">0:20</a> The boundary root mean square is bounded by the root mean square of those same two numbers.</p>
+<h3>A circle traces the boundary</h3>
+<p><a class="film-time" href="#t=27.230">0:27</a> To trace the boundary, choose a point z on the circle of radius rho, and call its angle theta.</p>
+<p><a class="film-time" href="#t=33.342">0:33</a> The Joukowski map takes the midpoint of z and its reciprocal, and we call that midpoint Gamma sub rho of theta.</p>
+<p><a class="film-time" href="#t=40.734">0:40</a> As z makes one turn, the midpoint draws the ellipse, starting at its rightmost tip.</p>
+<p><a class="film-time" href="#t=46.146">0:46</a> Set rho equal to two and start with z equal to two.</p>
+<p><a class="film-time" href="#t=49.570">0:49</a> Its reciprocal is one half, so the ellipse begins at five quarters on the real axis.</p>
+<p><a class="film-time" href="#t=54.871">0:54</a> At degree zero the polynomial is constantly one, and both bounds equal one, so we can now take n at least one.</p>
+<h3>A finite sum of rotating arrows</h3>
+<p><a class="film-time" href="#t=63.230">1:03</a> Bandtlow&#x27;s Lemma one point one expresses the Legendre value at this midpoint as a finite sum, with index j running from zero to n.</p>
+<p><a class="film-time" href="#t=72.627">1:12</a> The power of z is n minus two j, so each term rotates through that many turns, counted with sign, while z makes one turn.</p>
+<p><a class="film-time" href="#t=80.851">1:20</a> Its length is its weight, alpha sub n comma j, times rho raised to that signed power.</p>
+<p><a class="film-time" href="#t=86.647">1:26</a> To find the weight, take alpha sub j times alpha sub n minus j, where alpha sub j is the binomial coefficient two j choose j, divided by four to the j.</p>
+<p><a class="film-time" href="#t=98.285">1:38</a> These weights are nonnegative, and exchanging j with n minus j leaves the product unchanged.</p>
+<p><a class="film-time" href="#t=104.610">1:44</a> Set z equal to one in the Laurent identity and every power becomes one, so the weights add to P sub n of one, which is one.</p>
+<h3>Opposite frequencies share a weight</h3>
+<p><a class="film-time" href="#t=114.230">1:54</a> At degree three, the signed frequencies are three, one, minus one and minus three, and their weights, measured in sixteenths, are five, three, three and five.</p>
+<p><a class="film-time" href="#t=123.713">2:03</a> At radius two, the first arrow has length five sixteenths times eight, while its partner has length five sixteenths times one eighth.</p>
+<p><a class="film-time" href="#t=131.830">2:11</a> They rotate in opposite directions, and the inner pair follows the same pattern at frequencies one and minus one.</p>
+<p><a class="film-time" href="#t=138.949">2:18</a> For any j below n over two, call the positive frequency k sub j, equal to n minus two j, and pair it with the negative frequency at index n minus j.</p>
+<p><a class="film-time" href="#t=150.479">2:30</a> If the degree is odd, every term has a partner and we set b equal to zero.</p>
+<p><a class="film-time" href="#t=155.333">2:35</a> If the degree is even, the middle term has frequency zero and we call its weight b, as in degree two where the middle weight is one quarter.</p>
+<h3>From the arrow lengths to the supremum</h3>
+<p><a class="film-time" href="#t=165.230">2:45</a> Because P sub n is a polynomial, the maximum modulus principle gives the same supremum inside the ellipse as the largest magnitude on its boundary.</p>
+<p><a class="film-time" href="#t=175.587">2:55</a> On the boundary, the triangle inequality bounds the distance to the endpoint by the sum of all the arrow lengths, with equality at angle zero when the arrows point right.</p>
+<p><a class="film-time" href="#t=185.923">3:05</a> Each pair contributes its common weight times the sum of rho to the k sub j and its reciprocal, and the unpaired middle contributes b.</p>
+<p><a class="film-time" href="#t=194.578">3:14</a> As k increases from zero to n, the sum of rho to the k and its reciprocal increases, so the largest possible pair factor occurs at n.</p>
+<p><a class="film-time" href="#t=203.783">3:23</a> The middle weight is b, so the weights on the positive side add to half of one minus b, with the other half on the negative side.</p>
+<p><a class="film-time" href="#t=211.517">3:31</a> Call the mean of rho to the n and its reciprocal A sub n, and our bound is a weighted mean of one and A sub n, with weights b and one minus b, so it is at most A sub n because A sub n is at least one.</p>
+<h3>Average the squared magnitude over one turn</h3>
+<p><a class="film-time" href="#t=225.230">3:45</a> For the Hardy norm, square the magnitude of the endpoint and average it over one full turn, giving equal weight to equal increments of the circle angle theta.</p>
+<p><a class="film-time" href="#t=234.841">3:54</a> Those angle increments cover unequal lengths of the ellipse, so averaging by arclength would give a different measure.</p>
+<p><a class="film-time" href="#t=241.273">4:01</a> The resulting angular average is the square of the Hardy norm.</p>
+<p><a class="film-time" href="#t=245.213">4:05</a> When we multiply the packet by its complex conjugate, two different frequencies contribute a rotating factor whose frequency is their difference.</p>
+<p><a class="film-time" href="#t=253.735">4:13</a> For example, three paired with one gives two turns, and that factor averages to zero over the full circle.</p>
+<p><a class="film-time" href="#t=260.381">4:20</a> All packet frequencies are distinct, so only a term multiplied by its own conjugate survives, and Parseval gives the sum of the squared arrow lengths.</p>
+<h3>The same pairing with doubled exponents</h3>
+<p><a class="film-time" href="#t=271.230">4:31</a> In Parseval&#x27;s sum each term is the weight squared times rho to twice the signed frequency.</p>
+<p><a class="film-time" href="#t=277.214">4:37</a> Because the nonnegative weights sum to one, each weight lies between zero and one, so its square is at most the weight itself.</p>
+<p><a class="film-time" href="#t=284.691">4:44</a> Replacing each squared weight by its original value gives an upper bound while leaving those doubled exponents in place.</p>
+<p><a class="film-time" href="#t=292.087">4:52</a> Pair the opposite frequencies again, counting the middle term just once with weight b.</p>
+<p><a class="film-time" href="#t=296.898">4:56</a> Each pair now contributes its weight times the sum of rho to twice k sub j and its reciprocal, and the largest such factor occurs at k sub j equal to n.</p>
+<p><a class="film-time" href="#t=307.490">5:07</a> Call half that largest factor B sub n, and the bound for the squared norm is a weighted mean of one and B sub n, again with weights b and one minus b, so it is at most B sub n since B sub n is at least one.</p>
+<h3>Take the square root</h3>
+<p><a class="film-time" href="#t=322.230">5:22</a> The Hardy norm is nonnegative, so take the square root of the bound for its square.</p>
+<p><a class="film-time" href="#t=326.721">5:26</a> This gives the square root of half the sum of rho to the two n and rho to the minus two n.</p>
+<p><a class="film-time" href="#t=331.915">5:31</a> For the supremum we obtained half the sum of rho to the n and rho to the minus n.</p>
+<p><a class="film-time" href="#t=337.370">5:37</a> The supremum estimate came from adding lengths at a single angle, while the Hardy estimate came from averaging squared magnitudes through a whole turn.</p>
+<p><a class="film-time" href="#t=346.127">5:46</a> In each case the opposite frequencies shared a weight, letting the two extreme frequencies control every degree.</p></details>
+</main><script>
+const film = document.getElementById('film');
+const steps = Array.from(document.querySelectorAll('.film-chapters a'));
+function markStep() {
+  const active = steps.filter(link => Number(link.hash.slice(3)) <= film.currentTime + 0.001).pop();
+  for (const link of steps) {
+    if (link === active) link.setAttribute('aria-current', 'step');
+    else link.removeAttribute('aria-current');
+  }
+}
+document.querySelector('.film-chapters').addEventListener('click', event => {
+  const link = event.target.closest('a.film-time');
+  if (!link || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  if (location.hash === link.hash) window.dispatchEvent(new Event('hashchange'));
+  film.scrollIntoView({ block: 'center' });
+});
+film.addEventListener('timeupdate', markStep);
+film.addEventListener('seeked', markStep);
+markStep();
+</script></body></html>

@@ -4,11 +4,13 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hardy coefficient bounds and projection tails · Joukowski–Legendre</title>
 <meta name="description" content="Explore angular Hardy energy, the negative nearest-neighbour correction in the second-kind kernel, and the geometric Legendre projection-tail envelope.">
-<link rel="stylesheet" href="../joukowski.css?v=18fb31094624"><link rel="stylesheet" href="../math-window.css?v=2bca698ac08e"><link rel="stylesheet" href="../coefficient-lessons.css?v=cff5ff89777e"><link rel="stylesheet" href="style.css?v=3a8dc347dc25">
+<link rel="stylesheet" href="../joukowski.css?v=56d6031a8be3"><link rel="stylesheet" href="../math-window.css?v=2bca698ac08e"><link rel="stylesheet" href="../coefficient-lessons.css?v=cff5ff89777e"><link rel="stylesheet" href="style.css?v=3a8dc347dc25">
 <script defer src="../../mathjax-config.js?v=fb5c0f9a8785"></script><script defer src="../../vendor/tex-svg.js?v=d4295dc33744"></script>
 <script defer src="../../vendor/d3.min.js?v=f2094bbf6141"></script><script defer src="../coefficient-math.js?v=ede7bfda9876"></script>
-<script defer src="../math-window.js?v=31277e048601"></script><script defer src="../lesson-navigation.js?v=bb9ff39db220"></script><script defer src="../coefficient-lessons.js?v=ad2d0604d318"></script><script defer src="boundary-lab.js?v=c1abdf09214c"></script><script defer src="lesson.js?v=77a275a09aaa"></script>
+<script defer src="../math-window.js?v=31277e048601"></script><script defer src="../lesson-navigation.js?v=bb9ff39db220"></script><script defer src="pair-proof.js?v=599cb4fe34d1"></script><script defer src="extension-proof.js?v=5846c40dd15f"></script><script defer src="../coefficient-lessons.js?v=ad2d0604d318"></script><script defer src="boundary-lab.js?v=0b30bb591f3d"></script><script defer src="lesson.js?v=77a275a09aaa"></script>
 <link rel="stylesheet" href="../home-palette.css?v=7aed544b8fa9">
+<link rel="stylesheet" href="proof.css?v=68fa64da65f0"><link rel="stylesheet" href="pair-proof.css?v=dcb3b7c3aef9"><link rel="stylesheet" href="extension-proof.css?v=b09add3ca061">
+<script defer src="proof.js?v=bd76c10a03cb"></script>
 </head>
 <body class="coefficient-page">
 <a class="skip" href="#lesson-lab">Skip to the interactive lesson</a>
@@ -19,7 +21,7 @@
   <h1>Hardy energy controls the discarded modes</h1>
   <p>Lesson 6 controls the coefficient by the largest modulus on an ellipse. Here the Hardy norm measures the root mean square over one turn of its preimage circle. Fourier orthogonality turns the weighted kernel energy into a diagonal sum minus a neighbour correction. The resulting coefficient decay then competes with mode growth on a smaller ellipse.</p>
   <div class="math-static coefficient-theorem">\[|a_n(f)|\le(2n+1)C_2(\varrho)\,\|f\|_{H^2(E_\varrho)}\,\varrho^{-n}.\]</div>
-<a class="het-film" href="../../hardy-coefficients-film/index.html">▶ Watch the narrated lesson</a>
+<a class="het-film" href="../../hardy-coefficients-film/index.html?v=e8d6fe7de884">▶ Watch the narrated lesson · 11:20</a> <a class="het-film" href="../../lemma-1-10-proof/index.html?v=8f853c38536f">Watch detailed proof of Lemma 1.10</a> <a class="het-proof-link" href="#het-proof">Explore the proof ↓</a>
 </header>
 <nav class="thesis-switcher" data-lesson-navigation data-lesson="hardy-coefficients" aria-label="Switch thesis lesson"><a href="../index.html"><span>1 · Laurent expansion</span><small>How the finite packet is formed</small></a><a href="../real-line/index.html"><span>2 · Real-line stability</span><small>The neutral radius-one case</small></a><a href="../ellipse-growth/index.html"><span>3 · Geometric growth</span><small>Radial weights on an ellipse</small></a><a href="../contour-coefficients/index.html"><span>4 · Boundary coefficients</span><small>Recover a coefficient from a circuit</small></a><a href="../kernel-structure/index.html"><span>5 · Kernel frequencies</span><small>The surviving parity ladder</small></a><a href="../hinf-coefficients/index.html"><span>6 · Bounded analytic coefficients</span><small>From boundary size to decay</small></a><a href="index.html" aria-current="page"><span>7 · Hardy coefficients and tails</span><small>Viewing this lesson</small></a><a href="../factorisation/index.html"><span>8 · Factorisation and embeddings</span><small>Follow the function through three operations</small></a><a href="../weighted-synthesis/index.html"><span>9 · Weighted synthesis and tails</span><small>Split the coefficient budget</small></a><a href="../hardy-to-uniform/index.html"><span>10 · Hardy to uniform</span><small>From angular energy to a pointwise ceiling</small></a><a href="../uniform-to-hardy/index.html"><span>11 · Uniform to Hardy</span><small>From a ceiling to angular energy</small></a><a href="../transfer-tails/index.html"><span>12 · Two gaps and operator tails</span><small>Balance the input and output restrictions</small></a></nav>
 <noscript><p>The proof below remains readable without the controls. Enable JavaScript to explore the figures and render the formulas.</p></noscript>
@@ -60,22 +62,23 @@
     <div class="het-sweep"><label for="het-theta">Boundary angle <output id="het-theta-value" for="het-theta">45°</output></label><input id="het-theta" type="range" min="0" max="360" step="1" value="45"><button type="button" id="het-play" aria-pressed="false">Play one turn</button></div>
     <section id="het-contour" class="het-scene" aria-labelledby="het-contour-title">
       <h3 id="het-contour-title" data-chapter="angular-energy">One angle on the circle and the ellipse</h3>
-      <a class="het-chapter" href="../../hardy-coefficients-film/angular-energy.html">▶ Watch 1 · Angular energy</a>
+      <a class="het-chapter" href="../../hardy-coefficients-film/angular-energy.html?v=e8efa0ee7b2f">▶ Watch 1 · Angular energy</a>
       <p class="math-static">Move \(z=Re^{i\theta}\) around the preimage circle. The dotted line joins it to \(\omega=J(z)\) on the outer boundary \(\partial E_R\). The arrows give the directions of travel. The real interval has endpoints at the two foci.</p>
       <div class="het-panel-grid">
         <figure><figcaption>Circle to outer ellipse</figcaption><svg id="het-map" viewBox="0 0 440 226" role="img" aria-label="Preimage circle and outer ellipse with mapped points and positive tangents"></svg><p id="het-map-values" class="het-readout"></p></figure>
         <figure><figcaption>Energy along the same outer boundary</figcaption>
           <div class="het-switch" role="group" aria-label="Energy on outer boundary"><button type="button" data-het-layer="input" aria-pressed="true">Input energy</button><button type="button" data-het-layer="kernel" aria-pressed="false">Kernel energy</button></div>
+          <label class="het-zoom-label"><input type="checkbox" id="het-hump-zoom"> Magnify small heights</label>
           <svg id="het-hump" viewBox="0 0 440 218" role="img" aria-label="Local outward ridge of angular energy on the outer ellipse"></svg>
           <p class="het-readout" id="het-hump-values"></p>
         </figure>
       </div>
       <figure class="het-strip"><figcaption>Unroll one turn into equal steps in angle</figcaption><svg id="het-profile" viewBox="0 0 600 136" role="img" aria-label="Angular density with the visited part filled in and the full-turn mean marked"></svg><p id="het-arc-values" class="het-readout"></p></figure>
-      <p class="math-static">The hump shows the density on a short arc of the outer ellipse. The two layers use separate height scales. The graph unrolls the selected density through a full turn. Its shaded area divided by \(2\pi\) is the contribution collected so far. The input uses \(d\theta/(2\pi)\). The kernel includes the extra factor \(W=|\Gamma'_R|^2\). The horizontal dashed line marks the full-turn mean.</p>
+      <p class="math-static">Drag the ellipse or move the boundary-angle slider. The central height of the hump reads the density at the marked point on the outer ellipse. Its flanks taper to locate that sample. Each layer uses its own height scale. The graph below gives the actual density at every angle of a full turn. Its shaded area divided by \(2\pi\) is the contribution collected so far. The input uses \(d\theta/(2\pi)\). The kernel includes the extra factor \(W=|\Gamma'_R|^2\). The horizontal dashed line marks the full-turn mean.</p>
     </section>
     <section id="het-pairs" class="het-scene" aria-labelledby="het-pair-title" hidden>
       <h3 id="het-pair-title" data-chapter="three-diagonals">Which mode pairs survive a turn?</h3>
-      <a class="het-chapter" href="../../hardy-coefficients-film/three-diagonals.html">▶ Watch 3 · Three diagonals</a>
+      <a class="het-chapter" href="../../hardy-coefficients-film/three-diagonals.html?v=37a980765d2a">▶ Watch 3 · Three diagonals</a>
       <p class="math-static">Lesson 5 (Lemma 1.8) supplies the one-sided Fourier series of the kernel. Each square pairs one term of \(Q_{n,L}\) with one term of its complex conjugate. The tangent weight \(W(\theta)=|\Gamma'_R(\theta)|^2\) has frequencies \(0,\,2,\,-2\). Select a square to follow its two coefficients into the integral.</p>
       <div class="het-panel-grid">
         <figure><figcaption>Angular mean for each ordered pair</figcaption><div id="het-matrix-slot"></div><p id="het-matrix-key" class="het-readout"></p></figure>
@@ -85,7 +88,7 @@
     </section>
     <section id="het-bound" class="het-scene" aria-labelledby="het-bound-title" hidden>
       <h3 id="het-bound-title" data-chapter="contour-pairing">Two measurements of the same function</h3>
-      <a class="het-chapter" href="../../hardy-coefficients-film/contour-pairing.html">▶ Watch 2 · Contour pairing</a>
+      <a class="het-chapter" href="../../hardy-coefficients-film/contour-pairing.html?v=06734535aeea">▶ Watch 2 · Contour pairing</a>
       <p class="math-static">Lesson 4 (Lemma 1.7) supplies the contour formula. Use the entire function \(f(\omega)=\omega^2\). Lesson 6 (Bandtlow’s Lemma 1.9) measures its largest modulus on \(\partial E_R\). Lesson 7 (Lemma 1.10) measures its angular mean square on the same ellipse, then takes the square root. Move the point to compare its local value with both full-turn measurements.</p>
       <div class="het-panel-grid"><figure><figcaption>One function on the outer ellipse</figcaption><svg id="het-bound-plot" viewBox="0 0 440 210" role="img" aria-label="Quadratic’s angular modulus with its boundary peak and root mean square"></svg><p id="het-bound-size" class="het-readout"></p></figure>
       <div class="het-note"><h4>From two energies to one coefficient</h4><div class="het-formula">\(\displaystyle |a_n(f)|\le(2n+1)\|f\|_{H^2(E_R)}\sqrt{q_{n,R}}\)</div><p class="math-static">Cauchy–Schwarz pairs the input with the tangent-weighted kernel. Bounding \(\sqrt{q_{n,R}}\) by \(C_2(R)R^{-n}\) gives the Hardy ceiling.</p><div class="het-formula">\(\displaystyle b_L(\theta)=\frac{2n+1}{i}\, f(\Gamma_R(\theta))Q_{n,L}(\theta)\,\Gamma_R^{\prime}(\theta)\)</div><p id="het-bound-local" class="het-readout"></p><p id="het-bound-result" class="het-readout"></p></div></div>
@@ -93,7 +96,7 @@
     </section>
     <section id="het-target" class="het-scene" aria-labelledby="het-target-title" hidden>
       <h3 id="het-target-title" data-chapter="projection-tail">Carry the series to a smaller ellipse</h3>
-      <a class="het-chapter" href="../../hardy-coefficients-film/projection-tail.html">▶ Watch 4 · Projection tail</a>
+      <a class="het-chapter" href="../../hardy-coefficients-film/projection-tail.html?v=091d5ddc3791">▶ Watch 4 · Projection tail</a>
       <p class="math-static">On the violet outer ellipse \(E_R\), Bandtlow’s Lemma 1.10 supplies the Hardy coefficient decay \(R^{-n}\). On the gold inner ellipse \(E_r\), Lemma 1.6 from Lesson 3 bounds mode growth by \(r^n\). The dotted line pairs points at equal preimage angles. Restriction evaluates the same analytic function throughout the smaller domain.</p>
       <div class="het-panel-grid"><figure><figcaption>Outer Hardy domain and inner error domain</figcaption><svg id="het-nested" viewBox="0 0 440 230" role="img" aria-label="Confocal source and target ellipses, both sampled at the selected angle"></svg><p id="het-target-radii" class="het-readout"></p></figure>
       <div class="het-note"><h4>Actual error for the quadratic</h4><p class="math-static">\(\displaystyle f=\tfrac13 P_0+\tfrac23 P_2\). Keeping the first \(N\) modes retains degrees \(0,\ldots,N-1\).</p><div class="het-switch" role="group" aria-label="Quadratic truncation"><button type="button" data-het-count="2">Keep 2 terms</button><button type="button" data-het-count="3">Keep 3 terms</button></div><p id="het-target-error" class="het-readout"></p><p id="het-target-envelope" class="het-readout"></p></div></div>
@@ -139,13 +142,62 @@
   </details>
 </div>
 </section>
-<section class="lesson-proof math-static" aria-labelledby="het-proof-heading">
+<section id="het-proof" class="lesson-proof math-static" aria-labelledby="het-proof-heading">
   <h2 id="het-proof-heading">Why the Hilbert-space estimate works</h2>
-  <div class="coefficient-proof-grid">
-    <article class="card"><h3>1 · Separate two boundary energies</h3><p>Apply Cauchy–Schwarz to the contour formula with normalized angular measure. One factor is the Hardy norm of the function. The other is the weighted kernel energy.</p><div class="math-block">\[|a_n(f)|^2\le(2n+1)^2\|f\|_{H^2(E_R)}^2q_{n,R}.\]</div><p>The factor \(|\Gamma'_R|^2\) belongs inside \(q_{n,R}\). The Hardy norm itself uses \(d\theta/(2\pi)\), not arclength.</p></article>
-    <article class="card"><h3>2 · Keep only allowed interactions</h3><p>The kernel uses one parity ladder. The boundary weight has only frequencies \(0,2,-2\), so it couples a coefficient only with itself and its two neighbours.</p><div class="math-block">\[|\Gamma'_R(\theta)|^2=\tfrac14(R^2+R^{-2}-e^{2i\theta}-e^{-2i\theta}).\]</div><p>All surviving kernel coefficients are nonnegative. Their neighbour correction is therefore subtracted; discarding it gives an upper bound. Then use \(\sigma_{n,k}\le2\) to sum a geometric series.</p></article>
-    <article class="card"><h3>3 · Extend, then restrict inward</h3><p>First prove the coefficient bound for functions holomorphic inside the ellipse and continuous on its closure, \(f\in A(E_R)\). Density extends the bounded coefficient functional to all of \(H^2(E_R)\).</p><p>On a smaller ellipse, the mode-growth estimate pays at most \(r^n\), while the coefficient contributes \(R^{-n}\). The remaining factor is \((r/R)^n\), with \(r/R&lt;1\).</p><div class="math-block">\[R^{-n}r^n=(r/R)^n.\]</div></article>
+  <p>Follow Bandtlow’s Lemma 1.10 from a directed contour integral on the outer ellipse to a coefficient bound. Then see what the bound buys on a smaller ellipse.</p>
+  <div class="het-proof-nav" aria-label="Steps in the Hardy proof" hidden>
+    <button id="tab-energy" type="button" aria-controls="proof-energy">1 · Separate the energies</button>
+    <button id="tab-pairing" type="button" aria-controls="proof-pairing">2 · Pair the frequencies</button>
+    <button id="tab-extension" type="button" aria-controls="proof-extension">3 · Extend and restrict</button>
   </div>
+  <section class="proof-panel" id="proof-energy" aria-labelledby="tab-energy">
+    <h3>How much of a coefficient has this arc collected?</h3>
+    <p>Take \(f(\omega)=\omega^2\), degree \(n=2\), and outer ellipse \(E_R\) with \(R=1.50\). As \(\omega=\Gamma_R(\theta)\) travels counterclockwise, add the complex increments from Lesson 4 (Lemma 1.7). Their running sum is the gold path.</p>
+    <div class="math-block">\[A(\Theta)=\frac{5}{2\pi i}\int_0^\Theta f(\Gamma_R(\theta))\,Q_2(\Gamma_R(\theta))\,\Gamma'_R(\theta)\,d\theta.\]</div>
+    <div class="proof-sweep">
+      <label for="cs-angle">End of the arc <output id="cs-angle-out" for="cs-angle">90°</output></label>
+      <input id="cs-angle" type="range" min="0" max="360" step="1" value="90">
+      <div class="cs-presets" role="group" aria-label="Arc length in angle">
+        <button type="button" data-cs-angle="90">Quarter turn</button><button type="button" data-cs-angle="180">Half turn</button><button type="button" data-cs-angle="360">Full turn</button>
+      </div>
+    </div>
+    <div class="cs-plots">
+      <figure><figcaption>Sum the directed increments</figcaption>
+        <svg id="cs-path" viewBox="0 0 360 196" role="img" aria-label="Complex plane with the accumulated contour integral and its displacement from zero"></svg>
+        <p>Gold follows the sum. The straight dashed segment joins zero to its current value. At a full turn the endpoint is \(a_2(f)=2/3\).</p>
+      </figure>
+      <figure><figcaption>Collect the two angular energies</figcaption>
+        <svg id="cs-energies" viewBox="0 0 360 196" role="img" aria-label="The squared input and squared tangent-weighted kernel amplitudes, shaded through the chosen angle"></svg>
+        <p>Each profile has its own height scale. Each shaded integral is divided by \(2\pi\), even on a partial turn. Only the kernel profile includes the squared tangent speed.</p>
+      </figure>
+    </div>
+    <div class="cs-integrals">
+      <div class="math-block">\(F(\Theta)=\displaystyle\frac1{2\pi}\int_0^\Theta |f(\Gamma_R(\theta))|^2\,d\theta\)</div>
+      <div class="math-block">\(K(\Theta)=\displaystyle\frac1{2\pi}\int_0^\Theta |Q_2(\Gamma_R(\theta))\,\Gamma'_R(\theta)|^2\,d\theta\)</div>
+    </div>
+    <div class="cs-comparison"><b>Cauchy–Schwarz on this arc</b>
+      <div class="math-block">\(\displaystyle |A(\Theta)|^2\le 25\,F(\Theta)K(\Theta)\)</div>
+      <p id="cs-compare"></p><p id="cs-values"></p>
+    </div>
+    <p>At a full turn, \(F(2\pi)=\|f\|_{H^2(E_R)}^2\) and \(K(2\pi)=q_{2,R}\). The next step bounds the kernel factor for every degree. The plotted numbers use numerical quadrature.</p>
+  </section>
+  <section class="proof-panel" id="proof-pairing" aria-labelledby="tab-pairing">
+    <h3>Which pairs survive one full turn?</h3>
+    <p>Lesson 5 (Lemma 1.8) supplies a ladder of nonnegative coefficients spaced two frequencies apart. The squared tangent speed carries three frequencies, so angular averaging keeps a mode paired with itself or with an immediate neighbour.</p>
+    <div id="pair-proof"></div>
+    <details class="proof-algebra"><summary>From the full matrix to the shape constant</summary>
+      <p>For \(R>1\), the kernel series converges absolutely and uniformly around the outer ellipse. Multiply by its conjugate and by \(W\), then integrate each ordered pair. The two neighbour diagonals contribute equally.</p>
+      <div class="math-block">\[q_{n,R}=A\sum_{j=0}^\infty c_j^2-\frac12\sum_{j=0}^\infty c_jc_{j+1}.\]</div>
+      <p>Omitting this nonpositive correction and using \(0\le\sigma_{n,k}\le 2\) leaves a geometric series with ratio \(R^{-4}\). Its sum gives</p>
+      <div class="math-block">\[q_{n,R}\le\frac{4A R^{-2(n+1)}}{1-R^{-4}}=\frac{R^2+R^{-2}}{R^2-R^{-2}}R^{-2n}.\]</div>
+      <p>Take the square root in the Cauchy–Schwarz bound. The resulting shape factor is \(C_2(R)=\sqrt{(R^2+R^{-2})/(R^2-R^{-2})}\).</p>
+    </details>
+  </section>
+  <section class="proof-panel" id="proof-extension" aria-labelledby="tab-extension">
+    <h3>Where does the coefficient bound extend, and where does the tail shrink?</h3>
+    <p>Density extends the coefficient functional to the whole Hardy space on the fixed outer ellipse \(E_R\). Reconstructing the function uniformly on a smaller ellipse \(E_r\) uses another ingredient, the growth of its Legendre modes.</p>
+    <div id="extension-proof"></div>
+  </section>
 </section>
 <details class="coefficient-source card math-static"><summary>Source, normalization and numerical meaning</summary>
   <p>This lesson follows <strong>Subsection <bdi data-thesis-ref="legEDMD:subsec-H2-coefficient-bound">3.2.7</bdi> — \(H^2\) coefficient bound and bridge to projection tails</strong> and <strong>Lemma <bdi data-thesis-ref="legEDMD:lem-1-10">3.28</bdi></strong>, in thesis Section <bdi data-thesis-ref="legEDMD:sec-legendre-coefficient-bounds">3.2</bdi>. Bandtlow’s original result is EDMD–Legendre Lemma 1.10.</p>

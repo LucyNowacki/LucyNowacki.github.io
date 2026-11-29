@@ -1,0 +1,56 @@
+#pair-proof {
+  --pp-cyan: #66dcf0;
+  --pp-rose: #ff8bd5;
+  --pp-gold: #ffcc70;
+  --pp-line: #614775;
+  --pp-muted: #d0c0da;
+}
+#pair-proof p { max-width: 86ch; }
+#pair-proof .pp-formula { min-width:0; max-width:100%; overflow-x:auto; padding:.45rem 0; }
+#pair-proof .pp-controls {
+  display:flex; flex-wrap:wrap; align-items:end; gap:.85rem 1.35rem; padding:.9rem 0;
+}
+#pair-proof .pp-controls label { display:grid; grid-template-columns:auto auto; align-content:end; gap:.3rem .6rem; }
+#pair-proof .pp-controls select,#pair-proof .pp-controls input { grid-column:1/-1; min-height:32px; }
+#pair-proof input[type=range] { accent-color:var(--pp-rose); }
+#pair-proof output { color:var(--pp-gold); font-variant-numeric:tabular-nums; }
+#pair-proof .pp-grid { display:grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,315px),1fr)); gap:.85rem; }
+#pair-proof .pp-figure { min-width:0; padding:clamp(.75rem,1.5vw,1.15rem); border:1px solid var(--pp-line); border-radius:9px; background:#20152c; }
+#pair-proof .pp-figure h4 { font-size:1.06rem; margin:0 0 .55rem; }
+#pair-proof #pp-matrix table { border-collapse:separate; border-spacing:3px; width:100%; max-width:380px; margin:.85rem auto .5rem; }
+#pair-proof #pp-matrix th { padding:0; color:var(--pp-muted); text-align:center; font-size:.88rem; font-weight:500; }
+#pair-proof #pp-matrix caption { padding-bottom:.4rem; color:var(--pp-muted); }
+#pair-proof #pp-matrix td { padding:0; }
+#pair-proof #pp-matrix button { min-width:0; min-height:38px; padding:.15rem; width:100%; border:1px solid #866f95; border-radius:4px; font-size:1rem; }
+#pair-proof #pp-matrix .diag { background:#204158; color:#aff6ff; }
+#pair-proof #pp-matrix .near { background:#532946; color:#ffd2f0; }
+#pair-proof #pp-matrix .zero { background:#2a1e32; color:var(--pp-muted); }
+#pair-proof #pp-matrix button[aria-pressed=true] { outline:2px solid var(--pp-gold); outline-offset:-2px; }
+#pair-proof #pp-matrix button:focus-visible { box-shadow:0 0 0 2px white; }
+#pair-proof .pp-key { display:flex; align-items:baseline; flex-wrap:wrap; justify-content:center; gap:.2rem .5rem; font-size:.88rem; }
+#pair-proof .pp-re,#pair-proof .pp-pos { color:var(--pp-cyan); }
+#pair-proof .pp-im,#pair-proof .pp-neg { color:var(--pp-rose); }
+#pair-proof .pp-mean { color:var(--pp-gold); }
+#pair-proof #pp-trace { display:block; width:100%; max-width:560px; height:auto; margin:.4rem auto; }
+#pair-proof #pp-trace path { fill:none; }
+#pair-proof .pp-guides { stroke:var(--pp-line); }
+#pair-proof .pp-ticks { fill:var(--pp-muted); font:10.5px system-ui,sans-serif; }
+#pair-proof .pp-im-stroke { stroke:var(--pp-rose); stroke-width:2.2; }
+#pair-proof .pp-re-stroke { stroke:var(--pp-cyan); stroke-width:2.2; }
+#pair-proof .pp-mean-stroke { stroke:var(--pp-gold); stroke-width:1.5; stroke-dasharray:4 4; }
+#pair-proof .pp-cross { stroke:#d0b9db; stroke-dasharray:2 3; }
+#pair-proof .pp-re-dot { fill:var(--pp-cyan); stroke:#1c1026; }
+#pair-proof .pp-im-dot { fill:var(--pp-rose); stroke:#1c1026; }
+#pair-proof .pp-angle { display:flex; flex-wrap:wrap; align-items:center; gap:.5rem; }
+#pair-proof .pp-angle input { flex:1 1 100px; }
+#pair-proof .pp-track { margin:.85rem 0; }
+#pair-proof .pp-shifts { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,135px),1fr)); gap:.55rem; }
+#pair-proof .pp-shifts>div { display:grid; gap:.25rem; padding:.65rem; border:1px solid var(--pp-line); border-radius:5px; }
+#pair-proof .pp-shifts span { font-size:.9rem; color:var(--pp-muted); }
+#pair-proof .pp-shifts .pp-survives { background:#3a2a30; border-color:var(--pp-gold); }
+#pair-proof .pp-shifts .pp-survives strong { color:var(--pp-gold); }
+#pair-proof .pp-numbers { font-variant-numeric:tabular-nums; color:#efe2f7; }
+#pair-proof #pp-majorant { display:flex; overflow:hidden; height:15px; margin:1rem 0 .5rem; border-radius:3px; background:#342749; }
+#pair-proof #pp-majorant span { background:var(--pp-cyan); box-shadow:inset -1px 0 #251931; }
+#pair-proof #pp-majorant span:nth-child(even) { background:#c5a4f1; }
+#pair-proof #pp-majorant .pp-rest { background:repeating-linear-gradient(130deg,#634e30 0 3px,var(--pp-gold) 3px 5px); }

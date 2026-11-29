@@ -75,3 +75,81 @@ Its sum gives the explicit constant C two of R.
 00:01:48.686 --> 00:01:53.139
 Bandtlow’s Lemma one point ten follows by taking the square root.
 
+00:01:53.960 --> 00:01:55.905
+How fast does a pair turn?
+
+00:01:55.905 --> 00:01:58.637
+Take degree two and radius one and a half.
+
+00:01:58.637 --> 00:02:00.557
+Pick row three and column five.
+
+00:02:00.557 --> 00:02:02.926
+The row arrow makes three clockwise turns.
+
+00:02:02.926 --> 00:02:07.876
+Conjugation reverses the column arrow, giving five counterclockwise turns.
+
+00:02:07.876 --> 00:02:13.460
+Multiplication adds the signed angles, so the product turns twice counterclockwise.
+
+00:02:13.460 --> 00:02:15.554
+Which part of the speed survives?
+
+00:02:15.554 --> 00:02:18.158
+The squared boundary speed has three frequencies.
+
+00:02:18.158 --> 00:02:20.057
+Combine each with our two turns.
+
+00:02:20.057 --> 00:02:23.642
+The results make two turns, four turns, and zero turns.
+
+00:02:23.642 --> 00:02:28.378
+Each rotating arrow averages to zero because opposite directions cancel.
+
+00:02:28.378 --> 00:02:32.347
+The stationary product keeps the minus one quarter from the speed.
+
+00:02:32.347 --> 00:02:39.146
+Multiplying by both amplitudes gives about minus zero point zero zero four seven six.
+
+00:02:39.146 --> 00:02:41.476
+What changes across the matrix?
+
+00:02:41.476 --> 00:02:42.927
+Swap row and column.
+
+00:02:42.927 --> 00:02:47.664
+The pair now turns twice clockwise, so the opposite speed wave brings it to rest.
+
+00:02:47.664 --> 00:02:50.886
+The reflected entry contributes the same amount again.
+
+00:02:50.886 --> 00:02:52.423
+Now pair three with seven.
+
+00:02:52.423 --> 00:02:58.013
+Four turns survive even conjugation, and shifting by two cannot bring four to zero.
+
+00:02:58.013 --> 00:02:59.841
+That corner vanishes.
+
+00:02:59.841 --> 00:03:01.573
+Why does the bound shrink?
+
+00:03:01.573 --> 00:03:04.945
+Only equal frequencies and immediate neighbours survive.
+
+00:03:04.945 --> 00:03:11.516
+The neighbour products are nonnegative and enter with a minus sign, so dropping them raises the estimate.
+
+00:03:11.516 --> 00:03:13.159
+Bound each sigma by two.
+
+00:03:13.159 --> 00:03:16.552
+Along the odd ladder, each step adds two to the frequency.
+
+00:03:16.552 --> 00:03:23.458
+Squaring the radial factor doubles that increment, so successive upper bars have ratio R to the minus four.
+

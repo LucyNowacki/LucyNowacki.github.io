@@ -9,3 +9,5 @@
 .rl-watch { padding: .58rem .9rem; margin-top: .75rem; font-weight: 650; }
 .rl-watch-step { padding: .35rem .65rem; font-size: .9rem; margin-bottom: .45rem; }
 .rl-watch:hover, .rl-watch-step:hover { color: white; border-color: #75e7f9; background: #552957; }
+
+.rl-watch-links { display: flex; flex-wrap: wrap; column-gap: .65rem; align-items: center; }

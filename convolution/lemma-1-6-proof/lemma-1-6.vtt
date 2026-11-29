@@ -1,0 +1,212 @@
+WEBVTT
+
+00:00:00.230 --> 00:00:04.518
+Bandtlow's Lemma one point six is thesis Lemma three point
+nineteen.
+
+00:00:04.678 --> 00:00:10.438
+P sub n is the standard Legendre polynomial of nonnegative
+integer degree n.
+
+00:00:10.598 --> 00:00:15.057
+Rho, greater than one, sets the size of the Bernstein
+ellipse, E sub rho.
+
+00:00:15.477 --> 00:00:20.383
+The maximum magnitude is bounded by the mean of rho to the
+n and its reciprocal.
+
+00:00:20.543 --> 00:00:25.642
+The boundary root mean square is bounded by the root mean
+square of those same two numbers.
+
+00:00:27.230 --> 00:00:33.182
+To trace the boundary, choose a point z on the circle of
+radius rho, and call its angle theta.
+
+00:00:33.342 --> 00:00:40.574
+The Joukowski map takes the midpoint of z and its
+reciprocal, and we call that midpoint Gamma sub rho of
+theta.
+
+00:00:40.734 --> 00:00:45.726
+As z makes one turn, the midpoint draws the ellipse,
+starting at its rightmost tip.
+
+00:00:46.146 --> 00:00:49.410
+Set rho equal to two and start with z equal to two.
+
+00:00:49.570 --> 00:00:54.711
+Its reciprocal is one half, so the ellipse begins at five
+quarters on the real axis.
+
+00:00:54.871 --> 00:01:01.591
+At degree zero the polynomial is constantly one, and both
+bounds equal one, so we can now take n at least one.
+
+00:01:03.230 --> 00:01:12.467
+Bandtlow's Lemma one point one expresses the Legendre
+value at this midpoint as a finite sum, with index j
+running from zero to n.
+
+00:01:12.627 --> 00:01:20.691
+The power of z is n minus two j, so each term rotates
+through that many turns, counted with sign, while z makes
+one turn.
+
+00:01:20.851 --> 00:01:26.227
+Its length is its weight, alpha sub n comma j, times rho
+raised to that signed power.
+
+00:01:26.647 --> 00:01:38.125
+To find the weight, take alpha sub j times alpha sub n
+minus j, where alpha sub j is the binomial coefficient two
+j choose j, divided by four to the j.
+
+00:01:38.285 --> 00:01:44.450
+These weights are nonnegative, and exchanging j with n
+minus j leaves the product unchanged.
+
+00:01:44.610 --> 00:01:52.589
+Set z equal to one in the Laurent identity and every power
+becomes one, so the weights add to P sub n of one, which
+is one.
+
+00:01:54.230 --> 00:02:03.553
+At degree three, the signed frequencies are three, one,
+minus one and minus three, and their weights, measured in
+sixteenths, are five, three, three and five.
+
+00:02:03.713 --> 00:02:11.670
+At radius two, the first arrow has length five sixteenths
+times eight, while its partner has length five sixteenths
+times one eighth.
+
+00:02:11.830 --> 00:02:18.529
+They rotate in opposite directions, and the inner pair
+follows the same pattern at frequencies one and minus one.
+
+00:02:18.949 --> 00:02:30.319
+For any j below n over two, call the positive frequency k
+sub j, equal to n minus two j, and pair it with the
+negative frequency at index n minus j.
+
+00:02:30.479 --> 00:02:35.173
+If the degree is odd, every term has a partner and we set
+b equal to zero.
+
+00:02:35.333 --> 00:02:43.418
+If the degree is even, the middle term has frequency zero
+and we call its weight b, as in degree two where the
+middle weight is one quarter.
+
+00:02:45.230 --> 00:02:55.427
+Because P sub n is a polynomial, the maximum modulus
+principle gives the same supremum inside the ellipse as
+the largest magnitude on its boundary.
+
+00:02:55.587 --> 00:03:05.763
+On the boundary, the triangle inequality bounds the
+distance to the endpoint by the sum of all the arrow
+lengths, with equality at angle zero when the arrows point
+right.
+
+00:03:05.923 --> 00:03:14.158
+Each pair contributes its common weight times the sum of
+rho to the k sub j and its reciprocal, and the unpaired
+middle contributes b.
+
+00:03:14.578 --> 00:03:23.623
+As k increases from zero to n, the sum of rho to the k and
+its reciprocal increases, so the largest possible pair
+factor occurs at n.
+
+00:03:23.783 --> 00:03:31.357
+The middle weight is b, so the weights on the positive
+side add to half of one minus b, with the other half on
+the negative side.
+
+00:03:31.517 --> 00:03:44.253
+Call the mean of rho to the n and its reciprocal A sub n,
+and our bound is a weighted mean of one and A sub n, with
+weights b and one minus b, so it is at most A sub n
+because A sub n is at least one.
+
+00:03:45.230 --> 00:03:54.681
+For the Hardy norm, square the magnitude of the endpoint
+and average it over one full turn, giving equal weight to
+equal increments of the circle angle theta.
+
+00:03:54.841 --> 00:04:01.113
+Those angle increments cover unequal lengths of the
+ellipse, so averaging by arclength would give a different
+measure.
+
+00:04:01.273 --> 00:04:04.793
+The resulting angular average is the square of the Hardy
+norm.
+
+00:04:05.213 --> 00:04:13.575
+When we multiply the packet by its complex conjugate, two
+different frequencies contribute a rotating factor whose
+frequency is their difference.
+
+00:04:13.735 --> 00:04:20.221
+For example, three paired with one gives two turns, and
+that factor averages to zero over the full circle.
+
+00:04:20.381 --> 00:04:29.789
+All packet frequencies are distinct, so only a term
+multiplied by its own conjugate survives, and Parseval
+gives the sum of the squared arrow lengths.
+
+00:04:31.230 --> 00:04:37.054
+In Parseval's sum each term is the weight squared times
+rho to twice the signed frequency.
+
+00:04:37.214 --> 00:04:44.531
+Because the nonnegative weights sum to one, each weight
+lies between zero and one, so its square is at most the
+weight itself.
+
+00:04:44.691 --> 00:04:51.667
+Replacing each squared weight by its original value gives
+an upper bound while leaving those doubled exponents in
+place.
+
+00:04:52.087 --> 00:04:56.738
+Pair the opposite frequencies again, counting the middle
+term just once with weight b.
+
+00:04:56.898 --> 00:05:07.330
+Each pair now contributes its weight times the sum of rho
+to twice k sub j and its reciprocal, and the largest such
+factor occurs at k sub j equal to n.
+
+00:05:07.490 --> 00:05:21.378
+Call half that largest factor B sub n, and the bound for
+the squared norm is a weighted mean of one and B sub n,
+again with weights b and one minus b, so it is at most B
+sub n since B sub n is at least one.
+
+00:05:22.230 --> 00:05:26.561
+The Hardy norm is nonnegative, so take the square root of
+the bound for its square.
+
+00:05:26.721 --> 00:05:31.755
+This gives the square root of half the sum of rho to the
+two n and rho to the minus two n.
+
+00:05:31.915 --> 00:05:36.950
+For the supremum we obtained half the sum of rho to the n
+and rho to the minus n.
+
+00:05:37.370 --> 00:05:45.967
+The supremum estimate came from adding lengths at a single
+angle, while the Hardy estimate came from averaging
+squared magnitudes through a whole turn.
+
+00:05:46.127 --> 00:05:52.656
+In each case the opposite frequencies shared a weight,
+letting the two extreme frequencies control every degree.
+

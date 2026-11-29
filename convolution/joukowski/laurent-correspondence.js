@@ -55,7 +55,7 @@
     return { scale, cx, cy, project: z => ({ x: 160 + (z.re - cx) * scale, y: 83 - (z.im - cy) * scale }) };
   }
 
-  function createTipView(panel, M) {
+  function createTipView(panel, M, map) {
     panel.innerHTML = `
       <h4 tabindex="-1">Zoom in on the tip</h4>
       <div class="lc-view-tabs" role="group" aria-label="Choose the arrow series">
@@ -64,8 +64,8 @@
       </div>
       <p class="lc-packet-note">The close-up follows the selected arrow. The open ring marks its tip.</p>
       <div class="lc-series-intro" hidden>
-        <p>${math(T`\sum_{m=0}^{\infty}s^m P_m(J(z))=(1-2sJ(z)+s^2)^{-1/2}`)}</p>
-        <p>Each arrow adds one Legendre degree. The fourth adds ${math(T`s^3P_3(J(z))`)}. At degree three, multiplying the four-arrow Laurent sum by ${math('s^3')} gives this single displacement.</p>
+        <p>${math(T`\sum_{n=0}^{\infty}s^n P_n(${map}(z))=(1-2s${map}(z)+s^2)^{-1/2}`)}</p>
+        <p>Each arrow adds one Legendre degree. The fourth adds ${math(T`s^3P_3(${map}(z))`)}. At degree three, multiplying the four-arrow Laurent sum by ${math('s^3')} gives this single displacement.</p>
       </div>
       <div class="lc-series-controls" hidden>
         <label>Arrows added <output>40 / 40</output><input type="range" min="1" max="40" value="40" step="1" aria-label="Number of generating-series arrows added"></label>
@@ -176,18 +176,21 @@
     } };
   }
 
-  window.createLaurentCorrespondence = function (root, { M, onSelect, typeset }) {
+  window.createLaurentCorrespondence = function (root, { M, onSelect, typeset, thesisNotation = false }) {
+    const map = thesisNotation ? T`\mathit{Jouk}` : 'J';
+    const indexTag = j => thesisNotation ? `j=${j}` : `v_{${j}}`;
+    const arrowName = j => thesisNotation ? `j=${j}` : `v${subscript(j)}`;
     root.classList.add('laurent-correspondence');
     root.innerHTML = `
       <h3>Match a matrix entry to its arrow</h3>
       <p class="lc-intro">Select a coloured cell, a term in the expansion or an arrow. The same index ${math('j')} follows it through all three views.</p>
       <div class="lc-expansion" role="group" aria-label="Terms of the Laurent expansion"></div>
       <div class="lc-plots">
-        <figure class="lc-card"><figcaption>Coefficient matrix <span>${math(T`A_{q,p}=\alpha_p\alpha_q`)}</span></figcaption>
+        <figure class="lc-card"><figcaption>Coefficient matrix <span>${math(thesisNotation ? T`\alpha_p\alpha_q` : T`A_{q,p}=\alpha_p\alpha_q`)}</span></figcaption>
           <div class="lc-columns">Column p →</div><div class="lc-matrix-scroll"><div class="lc-matrix" role="group" aria-label="Coefficient matrix by row q and column p"></div></div>
           <p class="lc-note" data-matrix-note></p>
         </figure>
-        <figure class="lc-card"><figcaption>Head-to-tail sum <span>${math(T`\operatorname{Re} v,\ \operatorname{Im} v`)}</span></figcaption>
+        <figure class="lc-card"><figcaption>Head-to-tail sum <span>${thesisNotation ? 'Complex plane' : math(T`\operatorname{Re} v,\ \operatorname{Im} v`)}</span></figcaption>
           <svg class="lc-chain" viewBox="0 0 340 222" role="group" aria-label="Select a vector in the complex output plane"></svg>
           <p class="lc-note"><span class="lc-gold-line"></span>Gold joins the origin to the final tip.</p>
         </figure>
@@ -200,7 +203,7 @@
     const expansion = find('.lc-expansion'), matrix = find('.lc-matrix'), chain = find('.lc-chain');
     const detail = find('.lc-detail-math'), selection = find('.lc-selection');
     const direction = find('.lc-direction'), values = find('.lc-values');
-    const tipView = createTipView(find('.lc-tip-view'), M);
+    const tipView = createTipView(find('.lc-tip-view'), M, map);
     const coreMath = [find('.lc-intro'), find('.lc-series-intro'), ...root.querySelectorAll('figcaption')];
     let degree = -1, selectedKey = '', previousGeometry = '', terms = [], points = [];
     let inRoot = false;
@@ -212,9 +215,9 @@
 
     function buildDegree(n) {
       const chips = terms.map(v =>
-        `<button type="button" data-pick="${v.j}" style="--ink:${termColour(v.j)}" aria-label="Select term v ${v.j}, p ${v.p}, q ${v.q}, exponent ${v.k}">
-          <span class="lc-index">${math(`v_{${v.j}}`)}</span>${math(monomial(v, n))}</button>`);
-      writeMath(expansion, `<span class="lc-left">${math(`P_{${n}}(J(z))=`)}</span>${chips.join('<span class="lc-plus" aria-hidden="true">+</span>')}`);
+        `<button type="button" data-pick="${v.j}" style="--ink:${termColour(v.j)}" aria-label="Select term ${arrowName(v.j)}, p ${v.p}, q ${v.q}, exponent ${v.k}">
+          <span class="lc-index">${math(indexTag(v.j))}</span>${math(monomial(v, n))}</button>`);
+      writeMath(expansion, `<span class="lc-left">${math(`P_{${n}}(${map}(z))=`)}</span>${chips.join('<span class="lc-plus" aria-hidden="true">+</span>')}`);
       const cells = ['<span class="lc-axis">q ↑</span>'];
       for (let p = 0; p <= n; p++) cells.push(`<span class="lc-axis">${p}</span>`);
       for (let q = n; q >= 0; q--) {
@@ -223,7 +226,7 @@
           if (p + q === n) {
             const v = terms[q];
             const weight = n <= 5 ? `<span class="lc-cell-weight">${math(weightTex(v.weight, n))}</span>` : '';
-            cells.push(`<button type="button" data-pick="${q}" data-p="${p}" data-q="${q}" style="--ink:${termColour(q)}" aria-label="Select matrix entry row q ${q}, column p ${p}, vector v ${q}">${weight}<span class="lc-cell-index">${math(`v_{${q}}`)}</span></button>`);
+            cells.push(`<button type="button" data-pick="${q}" data-p="${p}" data-q="${q}" style="--ink:${termColour(q)}" aria-label="Select matrix entry row q ${q}, column p ${p}, vector ${arrowName(q)}">${weight}<span class="lc-cell-index">${math(indexTag(q))}</span></button>`);
           } else {
             const off = n <= 3 ? math(weightTex(M.alpha(p) * M.alpha(q), p + q)) : '·';
             cells.push(`<span class="lc-other" aria-hidden="true">${off}</span>`);
@@ -253,7 +256,7 @@
       drawing += `<g data-resultant="true" opacity="${total ? 1 : .84}"><title>Resultant from zero to the full sum</title>${svgArrow(o, tip, gold, total ? 2.7 : 1.6)}</g>`;
       for (const v of terms) {
         const a = pts[v.j], b = pts[v.j + 1], isActive = v.j === j, ink = termColour(v.j);
-        drawing += `<g role="button" tabindex="0" data-pick="${v.j}" aria-pressed="${isActive}" aria-label="Select arrow v ${v.j}, from partial sum ${v.j} to ${v.j + 1}"><title>v${v.j} · (p,q) = (${v.p},${v.q})</title>
+        drawing += `<g role="button" tabindex="0" data-pick="${v.j}" aria-pressed="${isActive}" aria-label="Select arrow ${arrowName(v.j)}, from partial sum ${v.j} to ${v.j + 1}"><title>${arrowName(v.j)} · (p,q) = (${v.p},${v.q})</title>
           <path d="M${a.x},${a.y} L${b.x},${b.y}" stroke="transparent" stroke-width="14" stroke-linecap="round" fill="none" pointer-events="stroke"/>
           <g opacity="${j == null || isActive ? 1 : .82}" pointer-events="none">${svgArrow(a, b, ink, isActive ? 4.1 : 2.9)}</g></g>`;
       }
@@ -264,7 +267,7 @@
         const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
         let labelY = Math.max(22, Math.min(188, my - 18));
         if (Math.abs(labelY - o.y) < 13) labelY += labelY < 110 ? 21 : -21;
-        drawing += `<g pointer-events="none"><path d="M${mx},${my} L279,${labelY} H290" stroke="${ink}" stroke-width="1" stroke-dasharray="3 3" fill="none"/><rect x="290" y="${labelY - 11}" width="34" height="22" rx="6" fill="#23182e" stroke="${ink}"/><text x="307" y="${labelY + 4}" text-anchor="middle" style="fill:${ink}">v${subscript(j)}</text></g>`;
+        drawing += `<g pointer-events="none"><path d="M${mx},${my} L279,${labelY} H290" stroke="${ink}" stroke-width="1" stroke-dasharray="3 3" fill="none"/><rect x="290" y="${labelY - 11}" width="34" height="22" rx="6" fill="#23182e" stroke="${ink}"/><text x="307" y="${labelY + 4}" text-anchor="middle" style="fill:${ink}">${arrowName(j)}</text></g>`;
       }
       drawing += `<circle cx="${o.x}" cy="${o.y}" r="2.7" fill="#fff8ff" pointer-events="none"/>${endpoint(tip, total ? gold : termColour(n))}`;
       chain.innerHTML = drawing;
@@ -288,11 +291,13 @@
         for (const b of root.querySelectorAll('button[data-pick]')) selectState(b, Number(b.dataset.pick) === j);
         const ink = v ? termColour(j) : gold;
         root.style.setProperty('--lc-active', ink);
-        selection.textContent = v ? `Column p = ${v.p}, row q = ${v.q}  ·  Arrow v${subscript(j)}` : total ? 'The gold resultant' : 'The whole diagonal';
+        selection.textContent = v ? `Column p = ${v.p}, row q = ${v.q}  ·  Arrow ${arrowName(j)}` : total ? 'The gold resultant' : 'The whole diagonal';
         const product = v ? `A_{${v.q},${v.p}}=\\alpha_{${v.p}}\\alpha_{${v.q}}=${weightTex(v.weight, n)}` : '';
-        const expression = v ? `v_{${j}}=[s^{${n}}]\\!\\left(A_{${v.q},${v.p}}s^{${n}}z^{${v.k}}\\right)=${monomial(v, n)}` : `P_{${n}}(J(z))=\\sum_{j=0}^{${n}}v_j`;
-        const exponent = v ? `<span>${math(`k=p-q=${v.p}-${v.q}=${v.k}`)}</span>` : '';
-        writeMath(detail, (product ? `<span>${math(product)}</span>` : '') + exponent + `<span>${math(expression)}</span>`);
+        const expression = v ? `v_{${j}}=[s^{${n}}]\\!\\left(A_{${v.q},${v.p}}s^{${n}}z^{${v.k}}\\right)=${monomial(v, n)}` : `P_{${n}}(${map}(z))=\\sum_{j=0}^{${n}}v_j`;
+        const thesisTerm = v ? T`[s^{${n}}]\!\left(\alpha_{${v.p}}\alpha_{${v.q}}s^{${n}}z^{${v.k}}\right)=${monomial(v, n)}` : T`P_{${n}}(${map}(z))=\sum_{j=0}^{${n}}\alpha_{${n},j}z^{${n}-2j}`;
+        const entry = thesisNotation && v ? T`\alpha_{${n},${j}}=\alpha_{${v.q}}\alpha_{${v.p}}=${weightTex(v.weight,n)}` : product;
+        const exponent = v ? `<span>${math(`${thesisNotation ? 'm' : 'k'}=p-q=${v.p}-${v.q}=${v.k}`)}</span>` : '';
+        writeMath(detail, (entry ? `<span>${math(entry)}</span>` : '') + exponent + `<span>${math(thesisNotation ? thesisTerm : expression)}</span>`);
         dirty.push(detail);
         direction.hidden = !v;
       }

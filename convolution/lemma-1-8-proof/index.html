@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Proof of Lemma 1.8 · Kernel frequencies · Convolution Atlas</title>
+<link rel="stylesheet" href="../laurent-film/film.css?v=8818a3353ecf"><link rel="stylesheet" href="../real-line-film/palette.css?v=48a10c65aeaa">
+<script defer src="../laurent-film/player.js?v=1d2bd17afe84"></script></head>
+<body class="film-page rl-film"><main class="film-layout">
+<header class="film-heading"><a href="../joukowski/kernel-structure/index.html">← Lesson 5 · Kernel frequencies</a>
+<h1>Why every second kernel frequency survives</h1><p>Proof of Bandtlow’s Lemma 1.8 · thesis Lemma 3.24</p></header>
+<section class="film-screen" aria-label="Narrated proof"><div class="film-stage">
+<video id="film" width="1280" height="720" playsinline controls preload="none" poster="lemma-1-8-poster.jpg?v=15d0a501a491" aria-label="Narrated proof of the circle structure of the second-kind kernel">
+<source src="lemma-1-8.webm?v=152d610b6713" type='video/webm; codecs="vp9, opus"'><source src="lemma-1-8.mp4?v=8be58c69926d" type="video/mp4">
+<track kind="captions" srclang="en" label="English" default src="lemma-1-8.vtt?v=b543dc90e062"></video>
+<button id="film-cover" class="film-cover" hidden aria-label="Play the proof with narration"><img src="lemma-1-8-poster.jpg?v=15d0a501a491" width="1280" height="720" alt=""><span class="film-cover-action">▶ Play with narration</span></button></div>
+<div class="film-tools"><button id="film-toggle" type="button" aria-controls="film" hidden>Play film</button>
+<span class="film-duration">8:10</span><a href="lemma-1-8.mp4?v=8be58c69926d" download>Download MP4</a><a href="../joukowski/kernel-structure/index.html">Explore the interactive lesson</a></div>
+<p class="film-status" id="film-status" role="status"></p>
+<a class="narrated-film-link" href="../kernel-frequencies-film/index.html">Watch the full narrated lesson</a></section>
+<nav class="film-chapters" aria-label="Proof steps"><h2>Watch by proof step</h2><a class="film-time" href="#t=0.000"><span>1. Which inverse powers occur?</span><small>0:00</small></a>
+<a class="film-time" href="#t=104.000"><span>2. Two unit points supply the denominator</span><small>1:44</small></a>
+<a class="film-time" href="#t=160.000"><span>3. Expand both reciprocals together</span><small>2:40</small></a>
+<a class="film-time" href="#t=209.000"><span>4. Read the coefficient of a single power</span><small>3:29</small></a>
+<a class="film-time" href="#t=247.000"><span>5. Orthogonality removes all low indices</span><small>4:07</small></a>
+<a class="film-time" href="#t=291.000"><span>6. Reflect the integrand across the midpoint</span><small>4:51</small></a>
+<a class="film-time" href="#t=337.000"><span>7. Each coefficient has magnitude at most two</span><small>5:37</small></a>
+<a class="film-time" href="#t=376.000"><span>8. Each cosine contribution has a nonnegative integral</span><small>6:16</small></a>
+<a class="film-time" href="#t=439.000"><span>9. Sum the surviving modes around the ellipse</span><small>7:19</small></a></nav>
+<details class="film-script"><summary>Read the timed transcript</summary><h3>Which inverse powers occur?</h3>
+<p><a class="film-time" href="#t=0.230">0:00</a> Bandtlow&#x27;s Lemma one point eight is thesis Lemma three point twenty four.</p>
+<p><a class="film-time" href="#t=4.721">0:04</a> Fix a nonnegative degree n.</p>
+<p><a class="film-time" href="#t=6.609">0:06</a> Outside the unit circle, compose the second-kind Legendre kernel Q sub n with the Joukowski map.</p>
+<p><a class="film-time" href="#t=13.467">0:13</a> Here t is the angle on the exterior circle.</p>
+<p><a class="film-time" href="#t=16.358">0:16</a> For the drawing we choose a radius of three halves.</p>
+<p><a class="film-time" href="#t=19.338">0:19</a> Its first inverse power has index n plus one.</p>
+<p><a class="film-time" href="#t=22.400">0:22</a> The indices then rise by twos.</p>
+<p><a class="film-time" href="#t=24.522">0:24</a> All coefficients lie between zero and two, and the first is strictly positive.</p>
+<p><a class="film-time" href="#t=29.636">0:29</a> Why is convergence absolute and uniform in the angle?</p>
+<p><a class="film-time" href="#t=33.337">0:33</a> Fix a circle of radius rho greater than one.</p>
+<p><a class="film-time" href="#t=36.185">0:36</a> Watch the cyan arrow turn.</p>
+<p><a class="film-time" href="#t=38.180">0:38</a> Its phase has modulus one, so the angle changes its direction and leaves its length fixed.</p>
+<p><a class="film-time" href="#t=43.801">0:43</a> Each coefficient is at most two, so two times rho to the minus k bounds the length of the k-th wave at every angle.</p>
+<p><a class="film-time" href="#t=51.556">0:51</a> The allowed indices increase by two.</p>
+<p><a class="film-time" href="#t=53.678">0:53</a> The gold bounds therefore shrink by the factor one over rho squared, which is less than one.</p>
+<p><a class="film-time" href="#t=58.894">0:58</a> For our circle of radius three halves, that factor is four ninths.</p>
+<p><a class="film-time" href="#t=63.048">1:03</a> The gold bounds have a finite geometric sum.</p>
+<p><a class="film-time" href="#t=66.002">1:06</a> Even if we add all the lengths, the sum stays finite.</p>
+<p><a class="film-time" href="#t=68.978">1:08</a> That is absolute convergence.</p>
+<p><a class="film-time" href="#t=70.738">1:10</a> Now keep the first L terms and draw a disc around their endpoint.</p>
+<p><a class="film-time" href="#t=74.632">1:14</a> Its radius is the sum of the bounds for all omitted terms, so the disc contains the full sum.</p>
+<p><a class="film-time" href="#t=80.509">1:20</a> Keep a second term, then a third.</p>
+<p><a class="film-time" href="#t=82.589">1:22</a> In the cubic example, the radius falls below seven hundredths.</p>
+<p><a class="film-time" href="#t=86.440">1:26</a> Turn through a full circle and watch the disc travel.</p>
+<p><a class="film-time" href="#t=89.480">1:29</a> Its center moves, but its radius stays fixed.</p>
+<p><a class="film-time" href="#t=92.200">1:32</a> For any required accuracy we can choose one cutoff that works at every angle, because this radius tends to zero as we keep more terms.</p>
+<p><a class="film-time" href="#t=100.936">1:40</a> That is uniform convergence.</p>
+<h3>Two unit points supply the denominator</h3>
+<p><a class="film-time" href="#t=104.230">1:44</a> For a complex point omega outside the interval, Q sub n is half the integral of P sub n of x divided by omega minus x, from minus one to one.</p>
+<p><a class="film-time" href="#t=114.779">1:54</a> For this integral, hold omega fixed and put x equal to cosine t.</p>
+<p><a class="film-time" href="#t=119.270">1:59</a> As t runs from zero to pi, x moves from one to minus one.</p>
+<p><a class="film-time" href="#t=123.526">2:03</a> Reversing the limits absorbs the minus sign in the differential and leaves sine t in the numerator.</p>
+<p><a class="film-time" href="#t=130.069">2:10</a> Now put omega equal to the Joukowski image of z, half of z plus its reciprocal.</p>
+<p><a class="film-time" href="#t=135.967">2:15</a> The two unit points at angles t and minus t have real part cosine t.</p>
+<p><a class="film-time" href="#t=140.991">2:20</a> Subtract each point from z.</p>
+<p><a class="film-time" href="#t=142.816">2:22</a> The product of those two differences, divided by two z, equals omega minus cosine t.</p>
+<p><a class="film-time" href="#t=149.056">2:29</a> Subtract the reciprocals of the two differences and multiply by minus i times z.</p>
+<p><a class="film-time" href="#t=154.485">2:34</a> The result is exactly sine t divided by omega minus cosine t.</p>
+<h3>Expand both reciprocals together</h3>
+<p><a class="film-time" href="#t=160.230">2:40</a> Factor one over z out of each reciprocal.</p>
+<p><a class="film-time" href="#t=163.099">2:43</a> The two geometric ratios are the upper and lower unit points divided by z.</p>
+<p><a class="film-time" href="#t=168.443">2:48</a> With the radius fixed at three halves, both ratios have length two thirds at every angle t.</p>
+<p><a class="film-time" href="#t=174.193">2:54</a> More generally, their common length is one over the modulus of z.</p>
+<p><a class="film-time" href="#t=178.491">2:58</a> It stays uniformly below one whenever the modulus is at least one plus a fixed positive epsilon.</p>
+<p><a class="film-time" href="#t=185.461">3:05</a> Subtract the series term by term.</p>
+<p><a class="film-time" href="#t=187.498">3:07</a> The constant powers in the two geometric sums cancel.</p>
+<p><a class="film-time" href="#t=190.816">3:10</a> At index k, the difference of the two angular exponentials is twice i times sine of k t.</p>
+<p><a class="film-time" href="#t=197.141">3:17</a> Multiplying by minus i times z leaves twice sine of k t times z to the minus k.</p>
+<p><a class="film-time" href="#t=203.616">3:23</a> Summing these waves from k equal to one recovers the angular kernel.</p>
+<h3>Read the coefficient of a single power</h3>
+<p><a class="film-time" href="#t=209.230">3:29</a> The factor of two cancels the half in the defining integral for Q sub n.</p>
+<p><a class="film-time" href="#t=213.955">3:33</a> The wave series converges uniformly over the whole integration interval, and the Legendre polynomial is bounded there.</p>
+<p><a class="film-time" href="#t=221.262">3:41</a> We may therefore integrate one wave at a time.</p>
+<p><a class="film-time" href="#t=224.003">3:44</a> Each inverse power of z is constant with respect to t.</p>
+<p><a class="film-time" href="#t=227.858">3:47</a> Call its real coefficient sigma sub n, k.</p>
+<p><a class="film-time" href="#t=230.663">3:50</a> Multiply P sub n of cosine t by sine of k t.</p>
+<p><a class="film-time" href="#t=234.578">3:54</a> Integrate their product from zero to pi, counting areas below the axis with a minus sign.</p>
+<p><a class="film-time" href="#t=240.306">4:00</a> For each k we obtain one signed area.</p>
+<p><a class="film-time" href="#t=242.749">4:02</a> The question is which of these areas must vanish.</p>
+<h3>Orthogonality removes all low indices</h3>
+<p><a class="film-time" href="#t=247.230">4:07</a> At k equal to zero the sine is identically zero.</p>
+<p><a class="film-time" href="#t=250.739">4:10</a> For k at least one, sine of k t equals sine t times U sub k minus one of cosine t.</p>
+<p><a class="film-time" href="#t=257.235">4:17</a> Here capital U denotes the Chebyshev polynomial of the second kind.</p>
+<p><a class="film-time" href="#t=261.662">4:21</a> Changing back to x gives the integral of P sub n times U sub k minus one on the real interval.</p>
+<p><a class="film-time" href="#t=268.823">4:28</a> The Chebyshev factor has degree k minus one.</p>
+<p><a class="film-time" href="#t=271.906">4:31</a> If k is at most n, this degree is below n, and Legendre orthogonality makes the integral zero.</p>
+<p><a class="film-time" href="#t=278.402">4:38</a> Take n equal to three and k equal to two.</p>
+<p><a class="film-time" href="#t=281.399">4:41</a> The Chebyshev factor is just two x, of degree one.</p>
+<p><a class="film-time" href="#t=284.546">4:44</a> The cubic is orthogonal to this linear polynomial, even though three and two have opposite parity.</p>
+<h3>Reflect the integrand across the midpoint</h3>
+<p><a class="film-time" href="#t=291.230">4:51</a> Pair the angles t and pi minus t on opposite sides of pi over two.</p>
+<p><a class="film-time" href="#t=296.126">4:56</a> Their cosines have opposite signs.</p>
+<p><a class="film-time" href="#t=298.185">4:58</a> The Legendre factor picks up minus one to the power n, while the sine factor picks up minus one to the power k plus one.</p>
+<p><a class="film-time" href="#t=305.321">5:05</a> The reflected integral is over the same interval.</p>
+<p><a class="film-time" href="#t=308.211">5:08</a> Sigma is therefore equal to itself times minus one to the power n plus k plus one.</p>
+<p><a class="film-time" href="#t=314.263">5:14</a> For the cubic, take k equal to five.</p>
+<p><a class="film-time" href="#t=316.621">5:16</a> At pi over six and five pi over six the sine values agree, while the Legendre values have opposite signs.</p>
+<p><a class="film-time" href="#t=324.013">5:24</a> Every reflected pair cancels.</p>
+<p><a class="film-time" href="#t=325.901">5:25</a> For k equal to four, both factors change sign, so paired heights agree.</p>
+<p><a class="film-time" href="#t=330.562">5:30</a> Reflection permits this mode.</p>
+<p><a class="film-time" href="#t=332.365">5:32</a> Its positive size will follow from the cosine expansion.</p>
+<h3>Each coefficient has magnitude at most two</h3>
+<p><a class="film-time" href="#t=337.230">5:37</a> How large can a coefficient be?</p>
+<p><a class="film-time" href="#t=339.417">5:39</a> Take the absolute value of the signed area and bound it by the area under the absolute value of the integrand.</p>
+<p><a class="film-time" href="#t=346.169">5:46</a> The real-line estimate says that P sub n has magnitude at most one between minus one and one.</p>
+<p><a class="film-time" href="#t=352.515">5:52</a> The remaining envelope is the absolute value of sine of k t.</p>
+<p><a class="film-time" href="#t=356.861">5:56</a> Over the interval from zero to pi, the envelope has k half-waves.</p>
+<p><a class="film-time" href="#t=361.095">6:01</a> Each has width pi over k and area two over k.</p>
+<p><a class="film-time" href="#t=364.349">6:04</a> Adding them gives two for every positive integer k.</p>
+<p><a class="film-time" href="#t=367.773">6:07</a> This controls the magnitude.</p>
+<p><a class="film-time" href="#t=369.511">6:09</a> To determine the sign we need to see how each frequency of the polynomial contributes.</p>
+<h3>Each cosine contribution has a nonnegative integral</h3>
+<p><a class="film-time" href="#t=376.230">6:16</a> On the unit circle, pair the positive and negative frequencies in the finite Laurent expansion of the Legendre polynomial.</p>
+<p><a class="film-time" href="#t=384.155">6:24</a> Each pair gives one cosine with a positive weight, twice the product of its two alpha coefficients.</p>
+<p><a class="film-time" href="#t=390.246">6:30</a> For even n the constant has no partner and its weight is counted once.</p>
+<p><a class="film-time" href="#t=394.566">6:34</a> Every resulting cosine frequency m is at most n and has the same parity as n.</p>
+<p><a class="film-time" href="#t=400.255">6:40</a> For k above n, multiply cosine of m t by sine of k t.</p>
+<p><a class="film-time" href="#t=404.810">6:44</a> Product to sum gives half the sum of the sines at k plus m and k minus m.</p>
+<p><a class="film-time" href="#t=409.919">6:49</a> Both indices are positive.</p>
+<p><a class="film-time" href="#t=411.701">6:51</a> For matching parity both integrals vanish.</p>
+<p><a class="film-time" href="#t=414.293">6:54</a> For opposite parity they give, after taking their half sum, two k divided by the difference of the squares of k and m.</p>
+<p><a class="film-time" href="#t=421.621">7:01</a> This is positive, so in particular the first allowed coefficient is positive.</p>
+<p><a class="film-time" href="#t=426.368">7:06</a> For the cubic the cosine weights at three and one are five eighths and three eighths.</p>
+<p><a class="film-time" href="#t=431.029">7:11</a> At k equal to four their contributions are five sevenths and one fifth.</p>
+<p><a class="film-time" href="#t=435.498">7:15</a> Their sum is thirty two over thirty five.</p>
+<h3>Sum the surviving modes around the ellipse</h3>
+<p><a class="film-time" href="#t=439.230">7:19</a> The coefficient integrals are complete.</p>
+<p><a class="film-time" href="#t=441.438">7:21</a> Now let t trace the exterior circle, with z equal to rho times e to the i t and rho fixed above one.</p>
+<p><a class="film-time" href="#t=448.382">7:28</a> Its Joukowski image runs around the ellipse.</p>
+<p><a class="film-time" href="#t=451.358">7:31</a> The surviving indices are n plus one plus twice q, where q starts at zero.</p>
+<p><a class="film-time" href="#t=456.275">7:36</a> Each term has length sigma sub n, k times rho to the minus k.</p>
+<p><a class="film-time" href="#t=460.574">7:40</a> Its direction turns clockwise k times as t makes one full turn.</p>
+<p><a class="film-time" href="#t=465.154">7:45</a> Bound every coefficient by two.</p>
+<p><a class="film-time" href="#t=467.170">7:47</a> The first term of the resulting majorant is two times rho to the power minus the quantity n plus one.</p>
+<p><a class="film-time" href="#t=473.517">7:53</a> Its common ratio is one over rho squared.</p>
+<p><a class="film-time" href="#t=476.216">7:56</a> Divide the first term by one minus that ratio to sum the geometric series.</p>
+<p><a class="film-time" href="#t=481.218">8:01</a> This finite bound is independent of t, so the kernel series converges absolutely and uniformly all around the ellipse.</p></details>
+</main><script>
+const film = document.getElementById('film');
+const steps = Array.from(document.querySelectorAll('.film-chapters a'));
+function markStep() {
+  const active = steps.filter(link => Number(link.hash.slice(3)) <= film.currentTime + 0.001).pop();
+  for (const link of steps) {
+    if (link === active) link.setAttribute('aria-current', 'step');
+    else link.removeAttribute('aria-current');
+  }
+}
+document.querySelector('.film-chapters').addEventListener('click', event => {
+  const link = event.target.closest('a.film-time');
+  if (!link || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  if (location.hash === link.hash) window.dispatchEvent(new Event('hashchange'));
+  film.scrollIntoView({ block: 'center' });
+});
+film.addEventListener('timeupdate', markStep);
+film.addEventListener('seeked', markStep);
+markStep();
+</script></body></html>

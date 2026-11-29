@@ -1,0 +1,32 @@
+#extension-proof .ext-part + .ext-part { border-top:1px solid #664978; margin-top:1.4rem; padding-top:1.2rem; }
+#extension-proof h4 { font-size:1.16rem; margin:.35rem 0; }
+#extension-proof .ext-part > p { max-width:88ch; margin:.55rem 0 .85rem; }
+#extension-proof .ext-row { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.85rem; }
+#extension-proof .ext-chart, #extension-proof .ext-ledger { min-width:0; margin:0; border:1px solid #654773; border-radius:8px; background:#170f22; padding:.9rem; }
+#extension-proof figcaption,#extension-proof h5 { font-size:1rem; line-height:1.4; font-weight:650; margin:0 0 .35rem; }
+#extension-proof .ext-chart > svg { display:block; width:100%; height:auto; max-height:180px; }
+#extension-proof .ext-chart > svg text { font:14px system-ui,sans-serif; }
+#extension-proof .ext-legend { display:flex; flex-wrap:wrap; align-items:baseline; gap:.35rem 1.1rem; font-size:.92rem; }
+#extension-proof .ext-legend b { font-variant-numeric:tabular-nums; }
+#extension-proof dl { margin:0; }
+#extension-proof dl > div { display:flex; justify-content:space-between; align-items:baseline; gap:1rem; border-bottom:1px solid #42314f; padding:.32rem 0; }
+#extension-proof dd { margin:0; white-space:nowrap; font-variant-numeric:tabular-nums; color:#fff; }
+#extension-proof .ext-ledger .math-block, #extension-proof #ext-ratio { margin:.65rem 0 0; font-size:.94rem; }
+#extension-proof .ext-reason { margin:.85rem 0 0; padding:.6rem .75rem; background:#2e2038; border-radius:6px; }
+#extension-proof summary { cursor:pointer; font-weight:650; }
+#extension-proof .ext-controls { display:flex; flex-wrap:wrap; gap:.8rem 1.5rem; margin:.65rem 0 .9rem; }
+#extension-proof .ext-controls label { display:block; flex:1 1 12rem; max-width:26rem; font-weight:650; }
+#extension-proof .ext-controls input { display:block; width:100%; margin:.4rem 0; }
+#extension-proof output { font-variant-numeric:tabular-nums; color:#ffd16e; margin-left:.25rem; }
+#extension-proof .ext-limit { background:#2b1b38; border-inline-start:3px solid #78e6bd; padding:.6rem 1rem; }
+#extension-proof .ext-limit p { margin:.4rem 0 0; }
+#extension-proof #ext-tail { color:#78e6bd; padding-inline-start:.3rem; }
+#extension-proof .ext-cyan { color:#53dff1; }
+#extension-proof .ext-pink { color:#f386ce; }
+#extension-proof .ext-lilac { color:#cdb0eb; }
+#extension-proof .ext-amber { color:#ffd16e; }
+#extension-proof .ext-mint { color:#78e6bd; }
+@media (max-width:740px) {
+  #extension-proof .ext-row { grid-template-columns:minmax(0,1fr); }
+  #extension-proof .ext-controls label { max-width:none; }
+}

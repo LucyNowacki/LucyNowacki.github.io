@@ -70,3 +70,33 @@
 
 /* Seven native lesson cards, laid out in reading order. */
 .thesis-switcher{grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+
+/* Lesson 1 shares the selected degree and term across its six tabs. */
+@media(min-width:1101px){.tabs{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(min-width:761px) and (max-width:1100px){.tabs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.convolution-view #amplitude-controls,.convolution-view .amplitude-note,.convolution-view #display-math{display:none}
+.match-product{margin-bottom:1rem}
+.match-product h3{margin-top:0}
+.match-product>p{max-width:72ch}
+.match-factors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem;margin:1rem 0 .5rem}
+.match-factors>div{border-top:2px solid var(--focus,#74def4);padding:.5rem .6rem;background:var(--panel2,#271932);min-width:0}
+.match-factors>div:nth-child(2){border-color:var(--rose,#f48ac7)}
+.match-factors>div:last-child{border-color:var(--gold,#ffd36f)}
+.match-factors span{color:var(--muted);font-size:.85rem}
+.match-factors .math-block{margin:.35rem 0;min-width:0}
+.match-running{font-variant-numeric:tabular-nums}
+@media(max-width:560px){.match-factors{grid-template-columns:repeat(2,minmax(0,1fr))}.match-factors>div:last-child{grid-column:1/-1}}
+
+/* Coefficient convolution and its Fourier bins share one column per pair. */
+.spectrum-card > h4{margin:16px 0 6px}
+.spectrum-card > p{max-width:82ch;font-size:14px}
+.spectrum-card .spectrum-identity{font-size:clamp(13px,1.5vw,17px);margin-bottom:8px}
+.spectrum-card .spectrum-scroll{max-width:100%;min-width:0;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-color:#9672a9 var(--bg)}
+.spectrum-card .spectrum-scroll #spectrum-plot{max-height:none;width:100%}
+.spectrum-column{fill:#ffd36f;fill-opacity:.09;stroke:#ad8552;stroke-width:1}
+.spectrum-inspection{margin:12px 0;padding:11px 14px;border-left:3px solid var(--gold);background:var(--raised);border-radius:4px}
+#spectrum-height{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.spectrum-inspection strong{color:var(--gold);font-size:13px}
+.spectrum-inspection .math-block{font-size:16px;padding:5px 0}
+.spectrum-card .spectrum-sum-label{margin:13px 0 0;color:var(--muted);font-size:13px}

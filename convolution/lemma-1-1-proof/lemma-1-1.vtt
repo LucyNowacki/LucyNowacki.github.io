@@ -1,0 +1,517 @@
+WEBVTT
+
+00:00:00.230 --> 00:00:01.553
+What are z and s?
+
+00:00:01.713 --> 00:00:04.977
+Pick a point in the complex plane, anywhere except zero.
+
+00:00:05.137 --> 00:00:09.361
+The arrow from the origin to that point represents the
+complex number z.
+
+00:00:09.521 --> 00:00:13.595
+Its length is the radius, rho, and its direction is the
+angle, t.
+
+00:00:13.755 --> 00:00:16.443
+Keep the radius at three halves and turn the arrow.
+
+00:00:16.603 --> 00:00:18.481
+Its tip travels along the circle.
+
+00:00:18.901 --> 00:00:20.693
+Freeze z at the point you chose.
+
+00:00:20.853 --> 00:00:25.504
+Now introduce a second, independent complex variable, s,
+near zero.
+
+00:00:25.664 --> 00:00:26.965
+Look at the powers in order.
+
+00:00:27.125 --> 00:00:33.760
+One marks degree zero, s marks degree one, s squared
+marks degree two, and s cubed marks degree three.
+
+00:00:33.920 --> 00:00:37.994
+Later we will collect everything multiplying just one of
+those powers.
+
+00:00:38.414 --> 00:00:39.374
+Return to z.
+
+00:00:39.534 --> 00:00:43.353
+The Joukowski map takes the midpoint of z and its
+reciprocal.
+
+00:00:43.513 --> 00:00:44.964
+Call that midpoint omega.
+
+00:00:45.124 --> 00:00:47.812
+Choose any nonnegative Legendre degree n.
+
+00:00:47.972 --> 00:00:52.750
+The lemma gives the polynomial at omega as a finite sum
+of powers of z.
+
+00:00:52.910 --> 00:00:54.553
+The index j selects a term.
+
+00:00:54.713 --> 00:01:01.305
+Its coefficient, alpha sub n, j, is the product of alpha
+sub j and alpha sub n minus j.
+
+00:01:02.230 --> 00:01:04.598
+Two circle points give one ellipse point.
+
+00:01:04.758 --> 00:01:06.998
+Let the outer arrow turn anticlockwise.
+
+00:01:07.158 --> 00:01:13.323
+Its reciprocal turns clockwise, since taking the
+reciprocal changes the angle from t to minus t.
+
+00:01:13.483 --> 00:01:16.662
+Its length is two thirds, the reciprocal of three
+halves.
+
+00:01:17.082 --> 00:01:18.874
+Join the tips by a straight segment.
+
+00:01:19.034 --> 00:01:21.573
+Halfway along it, mark the midpoint, omega.
+
+00:01:21.733 --> 00:01:24.975
+As the tips move, the middle point stays halfway between
+them.
+
+00:01:25.135 --> 00:01:28.335
+Its position is half the sum of the two complex numbers.
+
+00:01:28.755 --> 00:01:30.910
+Follow the midpoint around a full turn.
+
+00:01:31.070 --> 00:01:35.017
+Its path is the boundary of the Bernstein ellipse for
+this fixed radius.
+
+00:01:35.177 --> 00:01:38.036
+Evaluate the Legendre polynomial at the midpoint.
+
+00:01:38.196 --> 00:01:42.206
+Each outer circle point now has the value at its ellipse
+image.
+
+00:01:42.366 --> 00:01:46.782
+This composition is what we mean by pulling the
+polynomial back to the circle.
+
+00:01:48.230 --> 00:01:50.427
+Read a polynomial from a power of s.
+
+00:01:50.587 --> 00:01:54.662
+Freeze the outer point z again, so its image omega is
+fixed as well.
+
+00:01:54.822 --> 00:02:01.606
+In the Legendre generating function, the coefficient
+beside s to the n is P n evaluated at omega.
+
+00:02:01.766 --> 00:02:05.499
+At s equal to zero, choose the square root whose value
+is one.
+
+00:02:05.919 --> 00:02:09.674
+Now let s make one small turn around zero, keeping z
+fixed.
+
+00:02:09.834 --> 00:02:12.287
+The arrow for s itself goes around once.
+
+00:02:12.447 --> 00:02:16.757
+The arrow for s cubed winds three times, since cubing
+triples the angle.
+
+00:02:16.917 --> 00:02:21.568
+The number multiplying s cubed, P three at omega, stays
+fixed throughout.
+
+00:02:21.988 --> 00:02:23.140
+Stop the rotation.
+
+00:02:23.300 --> 00:02:28.164
+To extract the coefficient of s cubed, read just the
+factor attached to that power.
+
+00:02:28.324 --> 00:02:33.956
+The result is P three at omega, independent of which
+small value of s we happened to draw.
+
+00:02:34.116 --> 00:02:38.318
+We will calculate that same coefficient by multiplying
+two series.
+
+00:02:39.230 --> 00:02:41.406
+Split the quadratic into two factors.
+
+00:02:41.566 --> 00:02:45.385
+Substitute half the sum of z and its reciprocal for
+omega.
+
+00:02:45.545 --> 00:02:47.401
+Expand the two factors on the right.
+
+00:02:47.561 --> 00:02:52.211
+Their two middle terms add to minus s times the sum of z
+and its reciprocal.
+
+00:02:52.371 --> 00:02:57.193
+Their last terms multiply to s squared, since z times
+its reciprocal is one.
+
+00:02:57.613 --> 00:02:59.853
+Can both factors be expanded at once?
+
+00:03:00.013 --> 00:03:05.111
+Keep the modulus of z at three halves and take the
+modulus of s to be one third.
+
+00:03:05.271 --> 00:03:05.976
+Turn s.
+
+00:03:06.136 --> 00:03:13.112
+The point s times z circles at radius one half, and s
+divided by z circles at radius two ninths.
+
+00:03:13.272 --> 00:03:15.170
+Both stay inside the unit circle.
+
+00:03:15.330 --> 00:03:22.392
+For any nonzero z, taking the modulus of s below both
+the modulus of z and its reciprocal does this.
+
+00:03:22.812 --> 00:03:24.326
+Move s back to zero.
+
+00:03:24.486 --> 00:03:29.158
+Both inputs shrink to zero and both inverse square roots
+take the value one.
+
+00:03:29.318 --> 00:03:34.545
+With that normalization, their product equals the
+original inverse square root near zero.
+
+00:03:34.705 --> 00:03:38.652
+We can now expand each factor with the same binomial
+formula.
+
+00:03:40.230 --> 00:03:42.385
+The inverse square root supplies the weights.
+
+00:03:42.545 --> 00:03:44.358
+Call the input to either factor u.
+
+00:03:44.518 --> 00:03:49.894
+Choose u on a circle of radius one half, safely inside
+the disk of convergence.
+
+00:03:50.054 --> 00:03:55.323
+As u turns, we evaluate the inverse square root of the
+whole quantity, one minus u.
+
+00:03:55.743 --> 00:03:57.535
+Where do the bars get their heights?
+
+00:03:57.695 --> 00:04:02.453
+The exponent minus one half gives the binomial
+coefficients in the thesis.
+
+00:04:02.613 --> 00:04:07.754
+For degree two, the odd factors are one and three, and
+the even factors are two and four.
+
+00:04:07.914 --> 00:04:09.472
+Their ratio gives three eighths.
+
+00:04:09.632 --> 00:04:14.261
+The first four bars have heights one, one half, three
+eighths, and five sixteenths.
+
+00:04:14.681 --> 00:04:17.433
+Now attach the powers of u to those four weights.
+
+00:04:17.593 --> 00:04:21.326
+At radius one half, the first two lengths are one and
+one quarter.
+
+00:04:21.486 --> 00:04:25.604
+The next are three over thirty-two and five over one
+hundred twenty-eight.
+
+00:04:25.764 --> 00:04:26.873
+Give u one turn.
+
+00:04:27.033 --> 00:04:31.662
+The constant stays still, and the next arrows turn once,
+twice, and three times.
+
+00:04:31.822 --> 00:04:36.174
+These are the first four contributions of the infinite
+binomial series.
+
+00:04:37.230 --> 00:04:39.235
+Multiply one term from each factor.
+
+00:04:39.395 --> 00:04:43.918
+Hold s fixed at a small positive value while z turns
+through angle t.
+
+00:04:44.078 --> 00:04:46.361
+Pick p equal to one in the first factor.
+
+00:04:46.521 --> 00:04:47.993
+Its arrow turns through t.
+
+00:04:48.153 --> 00:04:50.115
+Pick q equal to two in the second.
+
+00:04:50.275 --> 00:04:52.195
+Its arrow turns through minus two t.
+
+00:04:52.355 --> 00:04:53.977
+These dials show the directions.
+
+00:04:54.397 --> 00:04:56.189
+Multiply the selected terms.
+
+00:04:56.349 --> 00:04:59.783
+The powers of s add, so one plus two gives degree three.
+
+00:04:59.943 --> 00:05:03.805
+The powers of z subtract, so one minus two gives minus
+one.
+
+00:05:03.965 --> 00:05:07.314
+Add the angles and the product arrow turns through minus
+t.
+
+00:05:07.474 --> 00:05:10.845
+Its weight is one half times three eighths, or three
+sixteenths.
+
+00:05:11.265 --> 00:05:13.846
+Place the product at column p and row q.
+
+00:05:14.006 --> 00:05:21.196
+Every pair of nonnegative indices makes one cell, with
+power p plus q in s and power p minus q in z.
+
+00:05:21.356 --> 00:05:24.748
+The two series converge absolutely for our choice of s.
+
+00:05:24.908 --> 00:05:27.382
+That lets us group their products by total degree.
+
+00:05:28.230 --> 00:05:30.107
+Slide the bars to choose a degree.
+
+00:05:30.267 --> 00:05:31.377
+Start at degree two.
+
+00:05:31.537 --> 00:05:35.569
+Read p increasing across the first row and flip the
+second row.
+
+00:05:35.729 --> 00:05:38.694
+Put its q equals zero bar under p equals two.
+
+00:05:38.854 --> 00:05:42.950
+The overlapping pairs now satisfy q equal to two minus
+p.
+
+00:05:43.370 --> 00:05:45.887
+Slide the reversed row one column to the right.
+
+00:05:46.047 --> 00:05:47.818
+The selected degree is now three.
+
+00:05:47.978 --> 00:05:49.386
+Focus on column two.
+
+00:05:49.546 --> 00:05:52.704
+It lines up with row one, because two plus one is three.
+
+00:05:52.864 --> 00:05:58.901
+The neighbouring cell two, two carries s to the fourth,
+so it contributes when the selected degree is four.
+
+00:05:59.321 --> 00:06:04.185
+For each overlap, multiply the two weights and keep the
+accompanying power of z.
+
+00:06:04.345 --> 00:06:06.052
+Then add the resulting terms.
+
+00:06:06.212 --> 00:06:10.542
+This flip, slide, multiply, and sum is the convolution
+in the proof.
+
+00:06:10.702 --> 00:06:12.750
+The total degree chooses a diagonal.
+
+00:06:12.910 --> 00:06:16.708
+The difference of indices places each product at its
+signed frequency.
+
+00:06:18.230 --> 00:06:19.873
+Four products give degree three.
+
+00:06:20.033 --> 00:06:23.382
+Read the pairs from three, zero down to zero, three.
+
+00:06:23.542 --> 00:06:28.619
+Their weights are five sixteenths, three sixteenths,
+three sixteenths, and five sixteenths.
+
+00:06:28.779 --> 00:06:32.491
+Their powers of z are three, one, minus one, and minus
+three.
+
+00:06:32.651 --> 00:06:35.041
+Each weight belongs to the arrow with that power.
+
+00:06:35.461 --> 00:06:36.869
+Follow the pair one, two.
+
+00:06:37.029 --> 00:06:40.933
+On the circle of radius three halves its arrow has
+length one eighth.
+
+00:06:41.093 --> 00:06:42.544
+It turns clockwise once.
+
+00:06:42.704 --> 00:06:46.522
+As it turns, carry its horizontal coordinate onto the
+wave plot.
+
+00:06:46.682 --> 00:06:52.144
+The height of the wave is the real part of this one
+rotating term, at that same angle t.
+
+00:06:52.564 --> 00:06:54.996
+Bring all four arrows together at their true lengths.
+
+00:06:55.156 --> 00:06:58.910
+Each length is its weight times the radius raised to its
+signed power.
+
+00:06:59.070 --> 00:07:00.478
+Lay the arrows head to tail.
+
+00:07:00.638 --> 00:07:06.846
+As the circle point turns, the endpoint gives the cubic
+polynomial evaluated at the moving ellipse point.
+
+00:07:07.006 --> 00:07:09.268
+The weights stay fixed as the directions change.
+
+00:07:10.230 --> 00:07:12.342
+Read the same diagonal in reverse.
+
+00:07:12.502 --> 00:07:14.593
+First use the indexing from the proof.
+
+00:07:14.753 --> 00:07:18.507
+Call the column j, so p is j and q is n minus j.
+
+00:07:18.667 --> 00:07:22.379
+Subtract the indices and the exponent is two j minus n.
+
+00:07:22.539 --> 00:07:24.267
+Keep the cell one, two in view.
+
+00:07:24.427 --> 00:07:27.393
+Here j is one and the exponent is minus one.
+
+00:07:27.813 --> 00:07:31.290
+Compare the two expressions for the coefficient of s to
+the n.
+
+00:07:31.450 --> 00:07:35.781
+On the generating-function side it is P n at the
+Joukowski image.
+
+00:07:35.941 --> 00:07:38.992
+On the product side it is the sum along our diagonal.
+
+00:07:39.152 --> 00:07:44.677
+Coefficients of the same power agree, which identifies
+the polynomial with this finite sum.
+
+00:07:45.097 --> 00:07:47.209
+Now read the diagonal from the other end.
+
+00:07:47.369 --> 00:07:51.081
+Replace j by n minus j, so the row gives the new j.
+
+00:07:51.241 --> 00:07:56.190
+At that same cell, j is now two, and three minus twice
+two is still minus one.
+
+00:07:56.350 --> 00:07:58.889
+In general the exponent is n minus two j.
+
+00:07:59.049 --> 00:08:01.630
+It runs from n to minus n in steps of two.
+
+00:08:01.790 --> 00:08:07.081
+Each weight is positive, so every exponent of that list
+occurs and has the parity of n.
+
+00:08:08.230 --> 00:08:10.833
+Exchanging preimages reverses the sum.
+
+00:08:10.993 --> 00:08:14.961
+Fix the ellipse point omega and solve the midpoint
+equation for z.
+
+00:08:15.121 --> 00:08:18.043
+It is a quadratic whose two roots have product one.
+
+00:08:18.203 --> 00:08:23.579
+Away from omega equal to plus or minus one, these roots
+are distinct reciprocals.
+
+00:08:23.999 --> 00:08:26.047
+Exchange z and its reciprocal.
+
+00:08:26.207 --> 00:08:30.922
+The arrow for each exponent trades places with the arrow
+for the opposite exponent.
+
+00:08:31.082 --> 00:08:35.711
+Their weights match because the same two factors are
+multiplied in reverse order.
+
+00:08:35.871 --> 00:08:39.754
+The arrows trade roles, and the endpoint of their sum
+stays in place.
+
+00:08:40.174 --> 00:08:42.883
+At omega equal to one the roots meet at one.
+
+00:08:43.043 --> 00:08:46.436
+At omega equal to minus one they meet at minus one.
+
+00:08:46.596 --> 00:08:49.028
+In either case there is one double preimage.
+
+00:08:49.188 --> 00:08:54.158
+The finite formula therefore gives P n at omega for
+either choice of preimage.
+
+00:08:54.318 --> 00:08:59.374
+That proves Bandtlow’s Lemma one point one, Lemma three
+point seventeen in the thesis.
+

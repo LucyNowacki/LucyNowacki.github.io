@@ -1,44 +1,124 @@
 WEBVTT
 
-00:00:00.280 --> 00:00:01.705
-Start with a sine wave.
+00:00:00.230 --> 00:00:05.158
+Lemma one point two gives the real-line bound for the
+Legendre polynomials.
 
-00:00:01.705 --> 00:00:06.170
-Multiply it by the Legendre value, and take k to be a positive integer.
+00:00:05.318 --> 00:00:12.870
+For every degree, including zero, the maximum absolute
+value on the interval from minus one to one is exactly
+one.
 
-00:00:06.500 --> 00:00:08.415
-Sigma is a signed integral.
+00:00:13.030 --> 00:00:16.230
+At the right endpoint, P sub n of one equals one.
 
-00:00:08.415 --> 00:00:13.326
-Integrate P sub n of cosine t times sine of k t, from zero to pi.
+00:00:16.390 --> 00:00:21.339
+To see why the other values stay within this bound, follow
+a point around the unit circle.
 
-00:00:13.656 --> 00:00:16.730
-The Legendre factor has magnitude at most one.
+00:00:22.230 --> 00:00:24.769
+One angle gives the polynomial its input.
 
-00:00:16.730 --> 00:00:20.719
-The product stays between the upper and lower absolute sine envelopes.
+00:00:24.929 --> 00:00:30.155
+As the angle t grows from zero to pi, the point travels
+along the upper semicircle.
 
-00:00:21.049 --> 00:00:23.846
-Positive and negative areas can cancel.
+00:00:30.315 --> 00:00:36.609
+Its reciprocal moves below it, and their midpoint slides
+from one to minus one along the real axis.
 
-00:00:23.846 --> 00:00:28.582
-The magnitude of the signed integral is at most the integral of the absolute product.
+00:00:36.769 --> 00:00:39.819
+This interval is the limiting ellipse at radius one.
 
-00:00:28.912 --> 00:00:30.791
-Look at k equal to three.
+00:00:39.979 --> 00:00:43.137
+The midpoint has coordinate x equal to cosine t.
 
-00:00:30.791 --> 00:00:36.017
-The upper envelope has three lobes, each of width pi over three and area two thirds.
+00:00:43.297 --> 00:00:48.651
+The two graphs show the same height, P two of x, now
+written as P two of cosine t.
 
-00:00:36.347 --> 00:00:37.484
-Count the lobes.
+00:00:50.230 --> 00:00:52.705
+What changes when the frequency changes?
 
-00:00:37.484 --> 00:00:42.706
-For every positive integer k, the k lobes have area two over k each, totaling two.
+00:00:52.865 --> 00:00:56.790
+Hold t at pi over four and watch the height of sine of k
+t.
 
-00:00:43.036 --> 00:00:45.341
-Every coefficient has magnitude at most two.
+00:00:56.950 --> 00:01:00.385
+With k equal to one, the height is half the square root of
+two.
 
-00:00:45.341 --> 00:00:49.202
-This holds for every Legendre degree and every positive integer frequency.
+00:01:00.545 --> 00:01:03.062
+With k equal to two, it rises to one.
+
+00:01:03.222 --> 00:01:07.020
+With k equal to three, it returns to half the square root
+of two.
+
+00:01:07.180 --> 00:01:12.342
+As t runs from zero to pi, the three waves trace one, two,
+and three half waves.
+
+00:01:12.502 --> 00:01:15.382
+The positive integer k counts those half waves.
+
+00:01:16.230 --> 00:01:18.470
+Multiply the two heights at the same angle.
+
+00:01:18.630 --> 00:01:20.699
+Use degree two and frequency two.
+
+00:01:20.859 --> 00:01:25.681
+First take the cosine of t, then feed that number into the
+Legendre polynomial.
+
+00:01:25.841 --> 00:01:29.979
+Read the sine wave at the same angle and multiply the two
+values.
+
+00:01:30.139 --> 00:01:33.702
+At pi over four, one quarter times one gives one quarter.
+
+00:01:33.862 --> 00:01:41.627
+At three pi over four, the polynomial still gives one
+quarter, but the sine is minus one, so the product is
+minus one quarter.
+
+00:01:41.787 --> 00:01:45.862
+Repeating this multiplication at every angle draws the
+product curve.
+
+00:01:47.230 --> 00:01:49.001
+What does the signed area count?
+
+00:01:49.161 --> 00:01:54.003
+From zero to pi, add the area above the axis and subtract
+the area below.
+
+00:01:54.163 --> 00:01:55.891
+This gives the coefficient sigma.
+
+00:01:56.051 --> 00:02:02.451
+At frequency two, reflection about pi over two pairs equal
+areas of opposite sign, giving zero.
+
+00:02:02.611 --> 00:02:07.753
+At frequency three, some area is left over, and sigma
+equals sixteen fifteenths.
+
+00:02:07.913 --> 00:02:16.937
+For any degree and positive integer frequency, the
+triangle inequality bounds the magnitude of sigma by the
+area under the absolute product.
+
+00:02:17.097 --> 00:02:24.308
+The Legendre factor has magnitude at most one, so the
+absolute sine wave lies above or on the absolute product.
+
+00:02:24.468 --> 00:02:26.878
+Its k lobes have area two over k each.
+
+00:02:27.038 --> 00:02:30.857
+Their total area, two, bounds the magnitude of the
+coefficient.
 

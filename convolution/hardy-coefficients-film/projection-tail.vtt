@@ -81,3 +81,69 @@ Their ratio controls the uniform reconstruction error.
 00:01:51.034 --> 00:01:59.540
 If the two radii coincide, the ratio becomes one and this geometric tail argument no longer supplies convergence.
 
+00:02:00.360 --> 00:02:02.455
+Approach two thirds from both sides.
+
+00:02:02.455 --> 00:02:06.551
+Take the same quadratic and scale it down in cyan, or up in pink.
+
+00:02:06.551 --> 00:02:10.563
+At step one, the two degree-two coefficients are one third and one.
+
+00:02:10.563 --> 00:02:15.619
+Each step halves the Hardy distance to the quadratic, and halves each coefficient gap.
+
+00:02:15.619 --> 00:02:18.600
+Watch the bracket close around two thirds.
+
+00:02:18.600 --> 00:02:21.036
+Why do different approximations agree?
+
+00:02:21.036 --> 00:02:26.264
+Choose two sequences of analytic approximants approaching the same Hardy input.
+
+00:02:26.264 --> 00:02:28.888
+Apply the coefficient estimate to their difference.
+
+00:02:28.888 --> 00:02:35.268
+Within one sequence the coefficients are Cauchy, and across the two sequences their difference tends to zero.
+
+00:02:35.268 --> 00:02:38.212
+The common limit therefore defines the coefficient.
+
+00:02:38.212 --> 00:02:44.436
+Uniform convergence on the real interval also recovers its usual Legendre integral.
+
+00:02:44.436 --> 00:02:46.082
+Move the target ellipse.
+
+00:02:46.082 --> 00:02:51.246
+Fix the violet outer ellipse at one point five, and give the input unit Hardy norm.
+
+00:02:51.246 --> 00:02:53.550
+Keep degrees zero through twenty-three.
+
+00:02:53.550 --> 00:02:57.775
+On the smaller gold target the geometric ratio is point seven.
+
+00:02:57.775 --> 00:03:01.083
+Expand the target until the ratio reaches point eight.
+
+00:03:01.083 --> 00:03:08.991
+Summing every omitted degree gives about point zero four two on the first target and one point six four four on the second.
+
+00:03:08.991 --> 00:03:11.747
+What error does the quadratic actually have?
+
+00:03:11.747 --> 00:03:15.695
+Its only nonzero coefficients belong to degrees zero and two.
+
+00:03:15.695 --> 00:03:19.471
+Keeping three terms already gives zero error on either ellipse.
+
+00:03:19.471 --> 00:03:29.541
+For a general input, the outer energy controls each coefficient, inner growth supplies the ratio, and summing the omitted terms gives a uniform error bound.
+
+00:03:29.541 --> 00:03:34.762
+On each fixed smaller ellipse, that bound tends to zero as more terms are kept.
+

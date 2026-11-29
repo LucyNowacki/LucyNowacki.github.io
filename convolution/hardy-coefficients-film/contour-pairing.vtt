@@ -60,3 +60,39 @@ The energy estimate is about zero point nine three one.
 00:01:20.355 --> 00:01:26.408
 Replacing the kernel energy by a formula valid at every degree will give a looser bound.
 
+00:01:27.227 --> 00:01:29.215
+Where does a quarter turn take us?
+
+00:01:29.215 --> 00:01:32.927
+Follow the gold tangent around the first quarter of the ellipse.
+
+00:01:32.927 --> 00:01:39.861
+The cyan tip adds the function times the kernel times that oriented step, with the contour prefactor included.
+
+00:01:39.861 --> 00:01:43.738
+At the top, the sum has a negative imaginary part.
+
+00:01:43.738 --> 00:01:45.086
+Complete the contour.
+
+00:01:45.086 --> 00:01:49.375
+At half a turn the cyan tip reaches one third on the real axis.
+
+00:01:49.375 --> 00:01:52.704
+Follow the second half from the left tip back to the right.
+
+00:01:52.704 --> 00:01:58.543
+The imaginary parts cancel, and the completed sum gives the coefficient, two thirds.
+
+00:01:58.543 --> 00:02:00.232
+Bound the sum as it grows.
+
+00:02:00.232 --> 00:02:07.230
+Over the arc already visited, collect the function energy in cyan and the tangent-weighted kernel energy in pink.
+
+00:02:07.230 --> 00:02:11.903
+Five times the square root of their product bounds the magnitude of the running sum.
+
+00:02:11.903 --> 00:02:17.977
+At a full turn the bound is about zero point nine three one, while the coefficient is two thirds.
+

@@ -65,6 +65,7 @@
         <div class="math-block ll-formula">${display(T`\begin{aligned}G(\omega,s)&=(1-2\omega s+s^2)^{-1/2}\\&=1+\omega s+\underbrace{\tfrac{3\omega^2-1}{2}}_{P_2(\omega)}s^2+\cdots.\end{aligned}`)}</div>
         <p>Take ${tex(T`s^2z^2`)} from the first factor and ${tex(T`sz^{-1}`)} from the second, with their respective coefficients. Their product has ${tex(T`s^3 z`)}. It supplies frequency one to degree three. The highlighted diagonal collects all pairs for the chosen degree.</p>
         <a class="narrated-film-link" href="../laurent-film/extract-one-degree.html"><span aria-hidden="true">▶</span> Watch this step with narration</a>
+        <button type="button" id="ll-open-convolutions">Explore the convolution that builds this diagonal →</button>
         <div class="ll-correspondence-slot" id="ll-match-1"></div>
         <details class="ll-proof"><summary>Why does the exponent give Pascal’s middle entries?</summary>
           <p>Each factor has the form ${tex(T`F(u)=(1-u)^{-1/2}`)}. Its square is the geometric series. If ${tex(T`F(u)=1+au+bu^2+\cdots`)}, squaring and comparing the coefficients of ${tex(T`u`)} and ${tex(T`u^2`)} forces ${tex(T`2a=1`)} and ${tex(T`2b+a^2=1`)}. This gives the first two nonconstant coefficients ${tex(T`a=1/2,\ b=3/8`)} of the binomial series.</p>
@@ -138,7 +139,7 @@
     const matchHost = document.createElement('section');
     matchHost.setAttribute('aria-label', 'Linked matrix, Laurent expansion and arrow sum');
     const correspondence = window.createLaurentCorrespondence(matchHost, {
-      M, typeset, onSelect: j => onChange({ j })
+      M, typeset, thesisNotation:true, onSelect: j => onChange({ j })
     });
     const sharedChain = matchHost.querySelector('.lc-chain');
     sharedChain.id = 'll-vectors-plot';

@@ -71,18 +71,33 @@
     return {mean,peak:(a+0.5)**2,value:t=>(a+0.5*Math.cos(2*t))**2,
       arc:t=>t===tau?mean:(t*mean+a*Math.sin(2*t)/2+Math.sin(4*t)/32)/tau};
   }
-  function hump(t,R,data,colour) {
-    const o=pt(220,109), length=43;
-    const scale=Math.min(125/((R+1/R)/2),58/((R-1/R)/2));
+  const humpOrigin=pt(220,109);
+  function humpScale(R) {
+    return Math.min(145/((R+1/R)/2),55/((R-1/R)/2));
+  }
+  function hump(t,R,data,colour,magnify) {
+    const o=humpOrigin, scale=humpScale(R);
     const foot=u=>polarPoint(o,scale,M.gamma(R,u));
+    const ratio=data.value(t)/data.peak;
+    const gain=magnify && ratio>0 ? Math.max(1,2**Math.floor(Math.log2(.9/ratio))) : 1;
+    const height=48*ratio*gain, span=.50;
+    // The two flanks taper to the boundary. Only the central normal encodes density.
     const ridge=u=>{
-      const v=M.tangent(R,u), f=foot(u), h=length*data.value(u)/data.peak/M.abs(v);
-      return [f[0]+h*v.im,f[1]+h*v.re];
+      const tangent=M.tangent(R,u), f=foot(u);
+      const bump=Math.cos(Math.PI*(u-t)/(2*span))**2;
+      const h=height*bump/M.abs(tangent);
+      return [f[0]+h*tangent.im,f[1]+h*tangent.re];
     };
-    const lo=t-0.49, hi=t+0.49, local=samples(lo,hi,54,ridge);
+    const lo=t-span, hi=t+span, local=samples(lo,hi,64,ridge), base=samples(hi,lo,64,foot);
+    const ribs=[-.48,.48].map(v=>shape([foot(t+span*v),ridge(t+span*v)],colour,1,'none','stroke-opacity=".45"')).join('');
+    const tip=ridge(t), anchor=foot(t);
     id('hump').innerHTML=rim(o,scale,R,ink.outer)+foci(o,scale)+
-      shape([...samples(hi,lo,54,foot),...local], 'none',0,colour,'fill-opacity=".20"')+
-      shape(local,colour,2.4)+shape([foot(t),ridge(t)],colour,2.4)+dot(foot(t),ink.target)+dot(ridge(t),colour,3);
+      shape([...base,...local,base[0]],'none',0,colour,'fill-opacity=".30"')+
+      shape(base,colour,2.2)+ribs+shape(local,colour,2.7)+
+      shape([anchor,tip],colour,1.8)+dot(anchor,ink.target,4.4)+
+      (height>=6?dot(tip,colour,3.5):'')+
+      shape(samples(0,tau,112,foot),'transparent',22,'none','data-rim-hit="" style="cursor:crosshair;touch-action:none"');
+    return gain;
   }
   function profile(target,data,phase,colour,{pair=false,modulus=false}={}) {
     const w=pair||modulus?440:600, h=pair?194:modulus?210:136;
@@ -171,8 +186,9 @@
       if(stage==='pairs'){matrix(current,t);return;}
       map(t,R);
       const input=layer==='input', info=input?inputData(R):kernel, color=input?ink.input:ink.kernel;
-      hump(t,R,info,color);profile(id('profile'),info,t,color);
-      id('hump-values').textContent=(input?'Quadratic f(ω) = ω². At this point |f|² = ':'Tangent-weighted finite kernel. At this point |Qₙ,ₗ Γ′|² = ')+fmt(info.value(t))+'. Tangent speed |Γ′| = '+fmt(M.abs(M.tangent(R,t)))+'.';
+      const gain=hump(t,R,info,color,id('hump-zoom')?.checked);
+      profile(id('profile'),info,t,color);
+      id('hump-values').textContent=(input?'For f(ω) = ω², the hump height reads |f(ω)|² ≈ ':'For the first '+L+' terms, the hump height reads |Qₙ,ₗ(θ) Γ′(θ)|² ≈ ')+fmt(info.value(t))+' at '+Math.round(angle)+'°. '+(gain>1?'Height magnified ×'+fmt(gain)+'. ':'')+'Tangent speed |Γ′| ≈ '+fmt(M.abs(M.tangent(R,t)))+'.';
       id('arc-values').textContent='Collected over 0–'+Math.round(angle)+'° ≈ '+fmt(info.arc(t))+'. Full-turn '+(input?'input mean square':'finite kernel energy qₗ')+' ≈ '+fmt(info.mean)+'.';
     }
     function stop() {cancelAnimationFrame(frame);frame=0;id('play').textContent='Play one turn';id('play').setAttribute('aria-pressed','false');}
@@ -204,6 +220,25 @@
       else if(b.dataset.hetCount){update({N:Number(b.dataset.hetCount)});}
     });
     id('theta').addEventListener('input',()=>{stop();angle=Number(id('theta').value);paint();});
+    id('hump-zoom')?.addEventListener('change',paint);
+    const ellipse=id('hump');
+    function pointOnRim(event) {
+      const matrix=ellipse.getScreenCTM();
+      if(!matrix || !current)return;
+      const at=new DOMPoint(event.clientX,event.clientY).matrixTransform(matrix.inverse());
+      const {R}=current;
+      const x=(at.x-humpOrigin[0])/(R+1/R), y=(humpOrigin[1]-at.y)/(R-1/R);
+      if(Math.hypot(x,y)<1e-6)return;
+      angle=(360+Math.round(Math.atan2(y,x)*180/Math.PI))%360;
+      paint();
+    }
+    ellipse.addEventListener('pointerdown',event=>{
+      if(event.button!==0 || !event.target.hasAttribute('data-rim-hit'))return;
+      stop();ellipse.setPointerCapture(event.pointerId);pointOnRim(event);
+    });
+    ellipse.addEventListener('pointermove',event=>{
+      if(ellipse.hasPointerCapture(event.pointerId))pointOnRim(event);
+    });
     id('play').addEventListener('click',()=>{
       if(frame){stop();return;}
       startAngle=angle>=360?0:angle;startTime=0;id('play').textContent='Pause';id('play').setAttribute('aria-pressed','true');frame=requestAnimationFrame(tick);

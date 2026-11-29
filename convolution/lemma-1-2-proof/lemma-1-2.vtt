@@ -1,0 +1,775 @@
+WEBVTT
+
+00:00:00.230 --> 00:00:02.406
+What does real-line stability mean?
+
+00:00:02.566 --> 00:00:05.254
+Pick a degree n, a whole number starting at zero.
+
+00:00:05.414 --> 00:00:09.489
+P sub n is the standard Legendre polynomial of that
+degree.
+
+00:00:09.649 --> 00:00:13.190
+We use the usual scale, with value one at the right
+endpoint.
+
+00:00:13.350 --> 00:00:15.825
+The thesis calls these modes unnormalised.
+
+00:00:15.985 --> 00:00:17.841
+Here the scale is set at the endpoint.
+
+00:00:18.001 --> 00:00:24.273
+Orthonormal modes use a different scale that makes the
+integral of their square on the interval equal to one.
+
+00:00:24.433 --> 00:00:26.118
+The real number x is the input.
+
+00:00:26.278 --> 00:00:28.774
+On the graph, the height is P sub n of x.
+
+00:00:28.934 --> 00:00:32.369
+Its absolute value is the distance of that height from
+zero.
+
+00:00:32.529 --> 00:00:38.310
+Bandtlow's Lemma one point two, Lemma three point eighteen
+in the thesis, makes an exact claim.
+
+00:00:38.470 --> 00:00:42.630
+Over every x from minus one to one, the greatest such
+distance is one.
+
+00:00:42.790 --> 00:00:47.420
+We will prove both that the graph stays within the two
+lines and that it reaches one of them.
+
+00:00:47.840 --> 00:00:50.592
+Why look at a circle to study this real interval?
+
+00:00:50.752 --> 00:00:54.293
+Mark a complex point z at angle t on the unit circle.
+
+00:00:54.453 --> 00:01:02.432
+The notation e to the i t means that its coordinates are
+cosine t and sine t, with i squared equal to minus one.
+
+00:01:02.592 --> 00:01:06.837
+Its reciprocal is its conjugate, reflected across the real
+axis.
+
+00:01:06.997 --> 00:01:08.149
+Join the two points.
+
+00:01:08.309 --> 00:01:10.784
+Their midpoint is the Joukowski image.
+
+00:01:10.944 --> 00:01:16.917
+Its vertical coordinate vanishes and its horizontal
+coordinate is x, equal to cosine t.
+
+00:01:17.077 --> 00:01:18.869
+Turn from angle zero to pi.
+
+00:01:19.029 --> 00:01:24.128
+The midpoint runs from one to minus one and visits every
+real input in between.
+
+00:01:24.288 --> 00:01:25.653
+Stop at pi over three.
+
+00:01:25.813 --> 00:01:29.802
+The circle angle is sixty degrees, while the real input is
+one half.
+
+00:01:31.230 --> 00:01:33.214
+A circle turn supplies the phases.
+
+00:01:33.374 --> 00:01:40.030
+Lemma one point one expressed a single Legendre polynomial
+as a finite sum of powers of z.
+
+00:01:40.190 --> 00:01:41.897
+Put z on the unit circle.
+
+00:01:42.057 --> 00:01:47.049
+For the index j, running from zero to n, the exponent is n
+minus two j.
+
+00:01:47.209 --> 00:01:48.830
+Call this signed frequency m.
+
+00:01:48.990 --> 00:01:54.131
+The term e to the i m t represents an arrow of length one
+at angle m t.
+
+00:01:54.291 --> 00:01:56.190
+A negative m turns it clockwise.
+
+00:01:56.350 --> 00:01:58.697
+A positive m turns it anticlockwise.
+
+00:01:58.857 --> 00:02:05.108
+Multiply by the real coefficient alpha sub n, j, and its
+length becomes that coefficient.
+
+00:02:05.268 --> 00:02:10.516
+In the thesis this coefficient is alpha sub j times alpha
+sub n minus j.
+
+00:02:10.676 --> 00:02:15.604
+For an index ell, alpha sub ell is two ell choose ell
+divided by four to the ell.
+
+00:02:15.764 --> 00:02:18.729
+Both the numerator and denominator are positive.
+
+00:02:18.889 --> 00:02:20.809
+Every weight is therefore positive.
+
+00:02:21.229 --> 00:02:23.832
+Read the degree-three example from left to right.
+
+00:02:23.992 --> 00:02:29.965
+Frequencies three, one, minus one, and minus three carry
+numerators five, three, three, and five.
+
+00:02:30.125 --> 00:02:31.981
+All their denominators are sixteen.
+
+00:02:32.141 --> 00:02:36.770
+The two frequency-three arrows turn in opposite directions
+with equal weights.
+
+00:02:36.930 --> 00:02:38.637
+Their imaginary parts cancel.
+
+00:02:38.797 --> 00:02:41.890
+Together they give five eighths times cosine of three t.
+
+00:02:42.050 --> 00:02:45.677
+The frequency-one pair gives three eighths times cosine t.
+
+00:02:45.837 --> 00:02:48.290
+Adding these gives P three of cosine t.
+
+00:02:48.450 --> 00:02:52.248
+For an even degree there is also a middle term of
+frequency zero.
+
+00:02:52.408 --> 00:02:53.922
+Its phase is always one.
+
+00:02:54.082 --> 00:02:59.629
+In the quadratic its weight is one quarter, so that
+contribution stays fixed on the real axis.
+
+00:03:01.230 --> 00:03:02.851
+Why do the weights sum to one?
+
+00:03:03.011 --> 00:03:04.569
+Set the angle t to zero.
+
+00:03:04.729 --> 00:03:10.297
+The input z is one, its midpoint is one, and every phase
+points to the same unit point.
+
+00:03:10.457 --> 00:03:13.187
+In the sum, every exponential has become one.
+
+00:03:13.347 --> 00:03:17.187
+The value of the polynomial there is exactly the sum of
+its weights.
+
+00:03:17.347 --> 00:03:21.038
+To identify that sum, we need the value P sub n of one.
+
+00:03:21.198 --> 00:03:26.276
+We can read this endpoint normalization straight from the
+Legendre generating function.
+
+00:03:26.696 --> 00:03:29.170
+Why does the square root become one minus s?
+
+00:03:29.330 --> 00:03:33.874
+Fix the Legendre input x at one, and let s move in the
+open unit disk.
+
+00:03:34.034 --> 00:03:37.213
+In the generating function, substitute one for x.
+
+00:03:37.373 --> 00:03:42.877
+Multiplying one minus s by itself gives one, two copies of
+minus s, and s squared.
+
+00:03:43.037 --> 00:03:45.149
+On the left, turn the pink arrow for s.
+
+00:03:45.309 --> 00:03:47.186
+On the right, subtract it from one.
+
+00:03:47.346 --> 00:03:53.832
+The tip of one minus s stays inside the disk centred at
+one, to the right of the imaginary axis.
+
+00:03:53.992 --> 00:03:57.085
+Its negative lies in the reflected disk on the left.
+
+00:03:57.245 --> 00:04:01.682
+At s equal to zero the two candidates are plus one and
+minus one.
+
+00:04:01.842 --> 00:04:04.488
+The generating function takes value one there.
+
+00:04:04.648 --> 00:04:12.242
+Following the right-hand candidate continuously selects
+one minus s throughout the disk, because the two roots
+never meet there.
+
+00:04:12.662 --> 00:04:15.671
+How does the reciprocal draw a geometric series?
+
+00:04:15.831 --> 00:04:20.183
+Keep x fixed at one and choose s equal to i over two,
+inside the disk.
+
+00:04:20.343 --> 00:04:21.601
+Start with the arrow one.
+
+00:04:21.761 --> 00:04:27.031
+Each multiplication by s turns the next arrow through a
+quarter turn and halves its length.
+
+00:04:27.191 --> 00:04:28.620
+Add the arrows head to tail.
+
+00:04:28.780 --> 00:04:35.095
+Their tips approach four fifths plus two fifths i, the
+value of one over one minus s in this example.
+
+00:04:35.255 --> 00:04:40.609
+For any s of magnitude less than one, multiply the finite
+sum by one minus s.
+
+00:04:40.769 --> 00:04:45.057
+The interior powers cancel in pairs, leaving one minus the
+next power.
+
+00:04:45.217 --> 00:04:48.865
+That last power tends to zero, giving the geometric
+series.
+
+00:04:49.285 --> 00:04:51.931
+Which numbers sit beside the same powers of s?
+
+00:04:52.091 --> 00:04:56.784
+The upper row lists the Legendre generating function at x
+equal to one.
+
+00:04:56.944 --> 00:04:59.483
+The lower row lists the geometric series.
+
+00:04:59.643 --> 00:05:03.333
+Follow the highlighted column from degree zero to degree
+three.
+
+00:05:03.493 --> 00:05:09.168
+In each column the upper coefficient is P of that degree
+at one, and the lower coefficient is one.
+
+00:05:09.328 --> 00:05:14.533
+Equality of the two power series near zero makes the
+coefficients equal at every degree.
+
+00:05:14.693 --> 00:05:18.384
+Return to angle zero, where every Laurent phase equals
+one.
+
+00:05:18.544 --> 00:05:23.366
+Now the endpoint value tells us why the weights fill
+exactly one unit of length.
+
+00:05:24.230 --> 00:05:27.195
+Where do the four cubic weights and directions come from?
+
+00:05:27.355 --> 00:05:31.771
+Set n equal to three in the Laurent expansion from Lemma
+one point one.
+
+00:05:31.931 --> 00:05:39.419
+As j runs from zero through three, subtracting twice j
+from three gives three, one, minus one, minus three.
+
+00:05:39.579 --> 00:05:45.489
+Pair the binomial factors alpha sub j and alpha sub three
+minus j in each column.
+
+00:05:45.649 --> 00:05:50.257
+One times five sixteenths gives five sixteenths in each
+outside column.
+
+00:05:50.417 --> 00:05:54.918
+One half times three eighths gives three sixteenths in
+each inside column.
+
+00:05:55.078 --> 00:05:57.980
+Now turn the angle from zero to pi over three.
+
+00:05:58.140 --> 00:06:02.748
+Each unit arrow has coordinates cosine of m t and sine of
+m t.
+
+00:06:02.908 --> 00:06:09.222
+Their squares add to one, so changing frequency changes
+the direction while the tip stays on the unit circle.
+
+00:06:09.382 --> 00:06:12.156
+Read the real input from the original angle.
+
+00:06:12.316 --> 00:06:13.830
+Its cosine is one half.
+
+00:06:14.250 --> 00:06:15.893
+Where can the weighted mean land?
+
+00:06:16.053 --> 00:06:19.125
+Return to the cubic at t equal to pi over three.
+
+00:06:19.285 --> 00:06:22.208
+Put each unit phase on the circle, before scaling it.
+
+00:06:22.368 --> 00:06:26.485
+The frequencies plus three and minus three both land at
+minus one.
+
+00:06:26.645 --> 00:06:28.842
+Together they carry ten sixteenths of the weight.
+
+00:06:29.002 --> 00:06:31.626
+The other two points are reflections of each other.
+
+00:06:31.786 --> 00:06:35.434
+Each has real part one half and carries weight three
+sixteenths.
+
+00:06:35.594 --> 00:06:38.005
+Watch the three locations form a triangle.
+
+00:06:38.165 --> 00:06:42.922
+A weighted mean with positive weights adding to one lies
+inside that triangle.
+
+00:06:43.082 --> 00:06:45.813
+The whole triangle sits inside the unit disk.
+
+00:06:45.973 --> 00:06:47.637
+The imaginary parts cancel.
+
+00:06:47.797 --> 00:06:53.173
+Horizontally, minus ten sixteenths plus three sixteenths
+gives minus seven sixteenths.
+
+00:06:53.333 --> 00:06:56.213
+This balance point equals P three of one half.
+
+00:06:56.633 --> 00:06:59.855
+How does this triangle give the inequality on the screen?
+
+00:07:00.015 --> 00:07:04.473
+Keep the angle at pi over three and use the same four
+colours as before.
+
+00:07:04.633 --> 00:07:09.881
+Scale each unit direction by its weight and translate the
+resulting arrows head to tail.
+
+00:07:10.041 --> 00:07:16.548
+Their tip lands seven sixteenths to the left of the start,
+at the gold balance point we found in the triangle.
+
+00:07:16.708 --> 00:07:19.545
+Its signed coordinate is minus seven sixteenths.
+
+00:07:19.705 --> 00:07:23.119
+Its distance from the start is positive seven sixteenths.
+
+00:07:23.279 --> 00:07:27.119
+Now straighten a copy of the four arrows without changing
+their lengths.
+
+00:07:27.279 --> 00:07:29.028
+The straightened chain measures one.
+
+00:07:29.188 --> 00:07:32.132
+The gold distance can never exceed that total length.
+
+00:07:32.292 --> 00:07:39.225
+In the general formula each coloured length is its weight
+times the modulus of a phase, and that modulus is one.
+
+00:07:39.385 --> 00:07:42.351
+This is the triangle inequality for the Laurent sum.
+
+00:07:43.230 --> 00:07:44.766
+Where is the bound attained?
+
+00:07:44.926 --> 00:07:47.379
+Follow the cubic on its real graph again.
+
+00:07:47.539 --> 00:07:49.651
+At angle zero all arrows point right.
+
+00:07:49.811 --> 00:07:53.161
+The input is x equal to one and the graph height is one.
+
+00:07:53.321 --> 00:07:56.926
+Here the distance travelled and the distance to the final
+tip agree.
+
+00:07:57.086 --> 00:08:01.673
+The supremum is therefore at least one as well as at most
+one, which proves the lemma.
+
+00:08:01.833 --> 00:08:06.419
+At the other endpoint, angle pi, every frequency has the
+parity of n.
+
+00:08:06.579 --> 00:08:09.075
+For an even degree all arrows point right again.
+
+00:08:09.235 --> 00:08:11.070
+For an odd degree all point left.
+
+00:08:11.230 --> 00:08:19.017
+Consequently P sub n of minus one is the n-th power of
+minus one, with absolute value one in either case.
+
+00:08:19.437 --> 00:08:22.978
+Could a point inside the interval also reach that
+magnitude?
+
+00:08:23.138 --> 00:08:28.258
+For a positive degree every weight is strictly positive,
+and there are at least two arrows.
+
+00:08:28.418 --> 00:08:33.133
+Equality in this triangle inequality requires all their
+directions to agree.
+
+00:08:33.293 --> 00:08:36.536
+Compare the phases at two consecutive indices j.
+
+00:08:36.696 --> 00:08:38.573
+Their exponents differ by minus two.
+
+00:08:38.733 --> 00:08:43.320
+The ratio of the later phase to the earlier one is e to
+the minus two i t.
+
+00:08:43.480 --> 00:08:46.402
+For the arrows to agree, that ratio must be one.
+
+00:08:46.562 --> 00:08:51.789
+Between zero and pi, including the endpoints, this happens
+only at zero and pi.
+
+00:08:51.949 --> 00:08:56.578
+Therefore only the two endpoints attain magnitude one when
+n is positive.
+
+00:08:56.738 --> 00:08:58.424
+Degree zero is the exception.
+
+00:08:58.584 --> 00:09:02.893
+P zero is the constant one, and equality holds across the
+whole interval.
+
+00:09:04.230 --> 00:09:07.003
+What is the first factor in the angular integral?
+
+00:09:07.163 --> 00:09:09.425
+Choose degree two and frequency two.
+
+00:09:09.585 --> 00:09:14.385
+Start on the unit circle and follow the real coordinate x
+equal to cosine t.
+
+00:09:14.545 --> 00:09:20.091
+The height of the green wave is the quadratic Legendre
+polynomial evaluated at that x.
+
+00:09:20.251 --> 00:09:23.110
+The pink wave gives sine of twice the same angle.
+
+00:09:23.270 --> 00:09:27.451
+Multiply the two heights at the moving cursor to get the
+violet product.
+
+00:09:27.611 --> 00:09:30.577
+At t equal to pi over three, x is one half.
+
+00:09:30.737 --> 00:09:35.643
+The green height is minus one eighth and the pink height
+is the square root of three over two.
+
+00:09:35.803 --> 00:09:40.006
+Their product is minus the square root of three over
+sixteen, below zero.
+
+00:09:40.166 --> 00:09:45.179
+At the reflected angle the polynomial height is the same
+and the sine height reverses.
+
+00:09:45.339 --> 00:09:47.494
+These two signed contributions cancel.
+
+00:09:47.914 --> 00:09:50.090
+Why does the angular estimate give two?
+
+00:09:50.250 --> 00:09:52.576
+Let k be a positive integer frequency.
+
+00:09:52.736 --> 00:09:56.384
+The symbol sigma sub n, k names a coefficient of the
+kernel.
+
+00:09:56.544 --> 00:10:02.837
+Multiply P sub n of cosine t by sine of k t and integrate
+from zero to pi.
+
+00:10:02.997 --> 00:10:06.112
+Compare three areas for degree two and frequency two.
+
+00:10:06.272 --> 00:10:08.213
+First integrate the signed product.
+
+00:10:08.373 --> 00:10:11.253
+Opposite lobes cancel and the result is zero.
+
+00:10:11.413 --> 00:10:13.418
+Now fold the negative pieces upward.
+
+00:10:13.578 --> 00:10:17.760
+Splitting the lobes at their zeros and adding their areas
+gives five sixths.
+
+00:10:17.920 --> 00:10:23.189
+Finally replace the magnitude of the polynomial by the
+ceiling of one that we just proved.
+
+00:10:23.349 --> 00:10:27.317
+The remaining envelope is the absolute value of sine of
+two t.
+
+00:10:27.477 --> 00:10:28.650
+Its area is two.
+
+00:10:28.810 --> 00:10:33.440
+In general, taking the magnitude after integration allows
+cancellation.
+
+00:10:33.600 --> 00:10:38.997
+Taking absolute values first gives an upper bound, and the
+sine envelope bounds that in turn.
+
+00:10:39.417 --> 00:10:41.380
+Where does five sixths come from?
+
+00:10:41.540 --> 00:10:48.153
+On the first half of the angular interval, from zero to pi
+over two, set u equal to cosine squared t.
+
+00:10:48.313 --> 00:10:55.801
+As t increases, u falls from one to zero, and the
+magnitude of its differential is sine of two t times d t.
+
+00:10:55.961 --> 00:10:59.246
+The polynomial becomes one half times three u minus one.
+
+00:10:59.406 --> 00:11:03.246
+The other half of the angular interval has the same
+absolute area.
+
+00:11:03.406 --> 00:11:05.369
+Doubling cancels the factor one half.
+
+00:11:05.529 --> 00:11:10.692
+We now need the area under the absolute value of three u
+minus one, from zero to one.
+
+00:11:10.852 --> 00:11:12.345
+Its corner is at one third.
+
+00:11:12.505 --> 00:11:16.430
+The left triangle has base one third and height one,
+giving one sixth.
+
+00:11:16.590 --> 00:11:20.708
+The right triangle has base two thirds and height two,
+giving two thirds.
+
+00:11:20.868 --> 00:11:22.553
+Together these give five sixths.
+
+00:11:22.713 --> 00:11:25.764
+This is the folded product area for this example.
+
+00:11:26.184 --> 00:11:29.235
+Look closely at one lobe of the absolute sine wave.
+
+00:11:29.395 --> 00:11:33.213
+For frequency two there are two lobes, each of width pi
+over two.
+
+00:11:33.373 --> 00:11:37.043
+For frequency three there are three, each of width pi over
+three.
+
+00:11:37.203 --> 00:11:42.429
+In general the interval from zero to pi contains k lobes
+of width pi over k.
+
+00:11:42.589 --> 00:11:46.109
+Across one lobe the sine argument runs through a half
+turn.
+
+00:11:46.269 --> 00:11:50.067
+Changing from t to that argument divides the area by k.
+
+00:11:50.227 --> 00:11:53.469
+A single uncompressed positive sine arch has area two.
+
+00:11:53.629 --> 00:11:56.851
+Each compressed lobe therefore has area two over k.
+
+00:11:57.011 --> 00:12:00.317
+Multiply by k lobes and the total is always two.
+
+00:12:00.477 --> 00:12:04.573
+This is the frequency-independent bound on the magnitude
+of sigma.
+
+00:12:04.993 --> 00:12:07.255
+What does U sub k minus one measure?
+
+00:12:07.415 --> 00:12:16.673
+For angles strictly between zero and pi, divide the
+vertical coordinate of the point at angle k t by the
+vertical coordinate at angle t.
+
+00:12:16.833 --> 00:12:19.457
+The ratio is sine of k t over sine t.
+
+00:12:19.617 --> 00:12:25.804
+It equals the Chebyshev polynomial of the second kind
+evaluated at x equal to cosine t.
+
+00:12:25.964 --> 00:12:27.415
+Take k equal to three.
+
+00:12:27.575 --> 00:12:34.103
+The ratio is four cosine squared t minus one, so the graph
+against x is four x squared minus one.
+
+00:12:34.263 --> 00:12:38.103
+At t equal to pi over three, the triple-angle height is
+zero.
+
+00:12:38.263 --> 00:12:43.319
+At pi over two the two heights are minus one and one, and
+the ratio is minus one.
+
+00:12:43.479 --> 00:12:47.148
+At angle zero the polynomial continues to the value three.
+
+00:12:47.308 --> 00:12:52.770
+More generally, the ratio is a sum of k unit phases with
+exponents spaced by two.
+
+00:12:52.930 --> 00:12:56.684
+Their total length is k, and at x equal to one they all
+align.
+
+00:12:56.844 --> 00:12:58.551
+This explains the supremum k.
+
+00:12:58.971 --> 00:13:01.467
+Why do the two estimates have different numbers?
+
+00:13:01.627 --> 00:13:06.150
+In the integral over x, the change of variable runs from
+one to minus one.
+
+00:13:06.310 --> 00:13:14.715
+Write sine of k t as sine t times the Chebyshev factor,
+replace sine t d t by minus d x, and reverse the limits.
+
+00:13:14.875 --> 00:13:17.712
+The Legendre factor has magnitude at most one.
+
+00:13:17.872 --> 00:13:23.846
+Bounding the Chebyshev factor by its greatest height k
+gives a rectangle of width two and height k.
+
+00:13:24.006 --> 00:13:26.480
+For k equal to three this upper bound is six.
+
+00:13:26.640 --> 00:13:29.904
+Return to the same coefficient in the angle variable.
+
+00:13:30.064 --> 00:13:35.419
+The absolute sine envelope has three lobes of area two
+thirds, so this upper bound is two.
+
+00:13:35.579 --> 00:13:44.134
+For every positive k, width times uniform height gives two
+k on the interval, while integrating the sine envelope
+gives two in the angle.
+
+00:13:44.294 --> 00:13:46.726
+This proves the magnitude bound for sigma.
+
+00:13:46.886 --> 00:13:51.942
+Lemma one point eight supplies its nonnegative sign on the
+allowed frequencies.
+
+00:13:53.230 --> 00:13:55.321
+What changes when the circle grows?
+
+00:13:55.481 --> 00:13:58.297
+Enlarge the radius rho from one to three halves.
+
+00:13:58.457 --> 00:14:02.830
+The reciprocal circle shrinks and the midpoint now traces
+a genuine ellipse.
+
+00:14:02.990 --> 00:14:09.027
+The angle still governs each direction, but frequency m
+acquires the new length factor rho to the m.
+
+00:14:09.187 --> 00:14:12.921
+A positive frequency grows and its negative partner
+shrinks.
+
+00:14:13.081 --> 00:14:17.454
+This is where Lemma one point six starts its estimates for
+basis growth.
+
+00:14:17.614 --> 00:14:20.110
+The angular bound of two has a second use.
+
+00:14:20.270 --> 00:14:23.705
+It controls the kernel coefficients in Lemma one point
+eight.
+
+00:14:23.865 --> 00:14:30.307
+Together with the contour formula of Lemma one point
+seven, that analysis leads to coefficient decay.
+
+00:14:30.467 --> 00:14:36.505
+Lemma one point nine treats bounded analytic input and
+Lemma one point ten treats Hardy input.
+

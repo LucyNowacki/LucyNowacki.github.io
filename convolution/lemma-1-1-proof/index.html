@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Proof of Lemma 1.1 · Laurent expansion · Convolution Atlas</title>
+<link rel="stylesheet" href="../laurent-film/film.css?v=8818a3353ecf"><link rel="stylesheet" href="../real-line-film/palette.css?v=48a10c65aeaa">
+<script defer src="../laurent-film/player.js?v=1d2bd17afe84"></script></head>
+<body class="film-page rl-film"><main class="film-layout">
+<header class="film-heading"><a href="../joukowski/index.html">← Lesson 1 · Laurent expansion</a>
+<h1>How convolution gives the Laurent expansion</h1><p>Proof of Bandtlow’s Lemma 1.1 (thesis Lemma 3.17)</p></header>
+<section class="film-screen" aria-label="Narrated proof"><div class="film-stage">
+<video id="film" width="1280" height="720" playsinline controls preload="none" poster="lemma-1-1-poster.jpg?v=0a6b5c61f4eb" aria-label="Narrated proof of the Laurent expansion">
+<source src="lemma-1-1.webm?v=853e5d10b2e1" type='video/webm; codecs="vp9, opus"'><source src="lemma-1-1.mp4?v=d2d5e1f08971" type="video/mp4">
+<track kind="captions" srclang="en" label="English" default src="lemma-1-1.vtt?v=a81854aeb407"></video>
+<button id="film-cover" class="film-cover" hidden aria-label="Play the proof with narration"><img src="lemma-1-1-poster.jpg?v=0a6b5c61f4eb" width="1280" height="720" alt=""><span class="film-cover-action">▶ Play with narration</span></button></div>
+<div class="film-tools"><button id="film-toggle" type="button" aria-controls="film" hidden>Play film</button>
+<span class="film-duration">9:00</span><a href="lemma-1-1.mp4?v=d2d5e1f08971" download>Download MP4</a><a href="../joukowski/index.html#convolutions">Explore the convolution bars</a></div>
+<p class="film-status" id="film-status" role="status"></p>
+<a class="narrated-film-link" href="../laurent-film/index.html">Watch the full narrated lesson</a></section>
+<nav class="film-chapters" aria-label="Proof steps"><h2>Watch by proof step</h2><a class="film-time" href="#t=0.000"><span>1. What are z and s?</span><small>0:00</small></a>
+<a class="film-time" href="#t=62.000"><span>2. Two circle points give one ellipse point</span><small>1:02</small></a>
+<a class="film-time" href="#t=108.000"><span>3. Read a polynomial from a power of s</span><small>1:48</small></a>
+<a class="film-time" href="#t=159.000"><span>4. Split the quadratic into two factors</span><small>2:39</small></a>
+<a class="film-time" href="#t=220.000"><span>5. The inverse square root supplies the weights</span><small>3:40</small></a>
+<a class="film-time" href="#t=277.000"><span>6. Multiply one term from each factor</span><small>4:37</small></a>
+<a class="film-time" href="#t=328.000"><span>7. Slide the bars to choose a degree</span><small>5:28</small></a>
+<a class="film-time" href="#t=378.000"><span>8. Four products give degree three</span><small>6:18</small></a>
+<a class="film-time" href="#t=430.000"><span>9. Read the same diagonal in reverse</span><small>7:10</small></a>
+<a class="film-time" href="#t=488.000"><span>10. Exchanging preimages reverses the sum</span><small>8:08</small></a></nav>
+<details class="film-script"><summary>Read the timed transcript</summary><h3>What are z and s?</h3>
+<p><a class="film-time" href="#t=0.000">0:00</a> What are z and s? Pick a point in the complex plane, anywhere except zero. The arrow from the origin to that point represents the complex number z. Its length is the radius, rho, and its direction is the angle, t. Keep the radius at three halves and turn the arrow. Its tip travels along the circle.</p>
+<p><a class="film-time" href="#t=18.901">0:19</a> Freeze z at the point you chose. Now introduce a second, independent complex variable, s, near zero. Look at the powers in order. One marks degree zero, s marks degree one, s squared marks degree two, and s cubed marks degree three. Later we will collect everything multiplying just one of those powers.</p>
+<p><a class="film-time" href="#t=38.414">0:38</a> Return to z. The Joukowski map takes the midpoint of z and its reciprocal. Call that midpoint omega. Choose any nonnegative Legendre degree n. The lemma gives the polynomial at omega as a finite sum of powers of z. The index j selects a term. Its coefficient, alpha sub n, j, is the product of alpha sub j and alpha sub n minus j.</p>
+<h3>Two circle points give one ellipse point</h3>
+<p><a class="film-time" href="#t=62.000">1:02</a> Two circle points give one ellipse point. Let the outer arrow turn anticlockwise. Its reciprocal turns clockwise, since taking the reciprocal changes the angle from t to minus t. Its length is two thirds, the reciprocal of three halves.</p>
+<p><a class="film-time" href="#t=77.082">1:17</a> Join the tips by a straight segment. Halfway along it, mark the midpoint, omega. As the tips move, the middle point stays halfway between them. Its position is half the sum of the two complex numbers.</p>
+<p><a class="film-time" href="#t=88.755">1:29</a> Follow the midpoint around a full turn. Its path is the boundary of the Bernstein ellipse for this fixed radius. Evaluate the Legendre polynomial at the midpoint. Each outer circle point now has the value at its ellipse image. This composition is what we mean by pulling the polynomial back to the circle.</p>
+<h3>Read a polynomial from a power of s</h3>
+<p><a class="film-time" href="#t=108.000">1:48</a> Read a polynomial from a power of s. Freeze the outer point z again, so its image omega is fixed as well. In the Legendre generating function, the coefficient beside s to the n is P n evaluated at omega. At s equal to zero, choose the square root whose value is one.</p>
+<p><a class="film-time" href="#t=125.919">2:06</a> Now let s make one small turn around zero, keeping z fixed. The arrow for s itself goes around once. The arrow for s cubed winds three times, since cubing triples the angle. The number multiplying s cubed, P three at omega, stays fixed throughout.</p>
+<p><a class="film-time" href="#t=141.988">2:22</a> Stop the rotation. To extract the coefficient of s cubed, read just the factor attached to that power. The result is P three at omega, independent of which small value of s we happened to draw. We will calculate that same coefficient by multiplying two series.</p>
+<h3>Split the quadratic into two factors</h3>
+<p><a class="film-time" href="#t=159.000">2:39</a> Split the quadratic into two factors. Substitute half the sum of z and its reciprocal for omega. Expand the two factors on the right. Their two middle terms add to minus s times the sum of z and its reciprocal. Their last terms multiply to s squared, since z times its reciprocal is one.</p>
+<p><a class="film-time" href="#t=177.613">2:58</a> Can both factors be expanded at once? Keep the modulus of z at three halves and take the modulus of s to be one third. Turn s. The point s times z circles at radius one half, and s divided by z circles at radius two ninths. Both stay inside the unit circle. For any nonzero z, taking the modulus of s below both the modulus of z and its reciprocal does this.</p>
+<p><a class="film-time" href="#t=202.812">3:23</a> Move s back to zero. Both inputs shrink to zero and both inverse square roots take the value one. With that normalization, their product equals the original inverse square root near zero. We can now expand each factor with the same binomial formula.</p>
+<h3>The inverse square root supplies the weights</h3>
+<p><a class="film-time" href="#t=220.000">3:40</a> The inverse square root supplies the weights. Call the input to either factor u. Choose u on a circle of radius one half, safely inside the disk of convergence. As u turns, we evaluate the inverse square root of the whole quantity, one minus u.</p>
+<p><a class="film-time" href="#t=235.743">3:56</a> Where do the bars get their heights? The exponent minus one half gives the binomial coefficients in the thesis. For degree two, the odd factors are one and three, and the even factors are two and four. Their ratio gives three eighths. The first four bars have heights one, one half, three eighths, and five sixteenths.</p>
+<p><a class="film-time" href="#t=254.681">4:15</a> Now attach the powers of u to those four weights. At radius one half, the first two lengths are one and one quarter. The next are three over thirty-two and five over one hundred twenty-eight. Give u one turn. The constant stays still, and the next arrows turn once, twice, and three times. These are the first four contributions of the infinite binomial series.</p>
+<h3>Multiply one term from each factor</h3>
+<p><a class="film-time" href="#t=277.000">4:37</a> Multiply one term from each factor. Hold s fixed at a small positive value while z turns through angle t. Pick p equal to one in the first factor. Its arrow turns through t. Pick q equal to two in the second. Its arrow turns through minus two t. These dials show the directions.</p>
+<p><a class="film-time" href="#t=294.397">4:54</a> Multiply the selected terms. The powers of s add, so one plus two gives degree three. The powers of z subtract, so one minus two gives minus one. Add the angles and the product arrow turns through minus t. Its weight is one half times three eighths, or three sixteenths.</p>
+<p><a class="film-time" href="#t=311.265">5:11</a> Place the product at column p and row q. Every pair of nonnegative indices makes one cell, with power p plus q in s and power p minus q in z. The two series converge absolutely for our choice of s. That lets us group their products by total degree.</p>
+<h3>Slide the bars to choose a degree</h3>
+<p><a class="film-time" href="#t=328.000">5:28</a> Slide the bars to choose a degree. Start at degree two. Read p increasing across the first row and flip the second row. Put its q equals zero bar under p equals two. The overlapping pairs now satisfy q equal to two minus p.</p>
+<p><a class="film-time" href="#t=343.370">5:43</a> Slide the reversed row one column to the right. The selected degree is now three. Focus on column two. It lines up with row one, because two plus one is three. The neighbouring cell two, two carries s to the fourth, so it contributes when the selected degree is four.</p>
+<p><a class="film-time" href="#t=359.321">5:59</a> For each overlap, multiply the two weights and keep the accompanying power of z. Then add the resulting terms. This flip, slide, multiply, and sum is the convolution in the proof. The total degree chooses a diagonal. The difference of indices places each product at its signed frequency.</p>
+<h3>Four products give degree three</h3>
+<p><a class="film-time" href="#t=378.000">6:18</a> Four products give degree three. Read the pairs from three, zero down to zero, three. Their weights are five sixteenths, three sixteenths, three sixteenths, and five sixteenths. Their powers of z are three, one, minus one, and minus three. Each weight belongs to the arrow with that power.</p>
+<p><a class="film-time" href="#t=395.461">6:35</a> Follow the pair one, two. On the circle of radius three halves its arrow has length one eighth. It turns clockwise once. As it turns, carry its horizontal coordinate onto the wave plot. The height of the wave is the real part of this one rotating term, at that same angle t.</p>
+<p><a class="film-time" href="#t=412.564">6:53</a> Bring all four arrows together at their true lengths. Each length is its weight times the radius raised to its signed power. Lay the arrows head to tail. As the circle point turns, the endpoint gives the cubic polynomial evaluated at the moving ellipse point. The weights stay fixed as the directions change.</p>
+<h3>Read the same diagonal in reverse</h3>
+<p><a class="film-time" href="#t=430.000">7:10</a> Read the same diagonal in reverse. First use the indexing from the proof. Call the column j, so p is j and q is n minus j. Subtract the indices and the exponent is two j minus n. Keep the cell one, two in view. Here j is one and the exponent is minus one.</p>
+<p><a class="film-time" href="#t=447.813">7:28</a> Compare the two expressions for the coefficient of s to the n. On the generating-function side it is P n at the Joukowski image. On the product side it is the sum along our diagonal. Coefficients of the same power agree, which identifies the polynomial with this finite sum.</p>
+<p><a class="film-time" href="#t=465.097">7:45</a> Now read the diagonal from the other end. Replace j by n minus j, so the row gives the new j. At that same cell, j is now two, and three minus twice two is still minus one. In general the exponent is n minus two j. It runs from n to minus n in steps of two. Each weight is positive, so every exponent of that list occurs and has the parity of n.</p>
+<h3>Exchanging preimages reverses the sum</h3>
+<p><a class="film-time" href="#t=488.000">8:08</a> Exchanging preimages reverses the sum. Fix the ellipse point omega and solve the midpoint equation for z. It is a quadratic whose two roots have product one. Away from omega equal to plus or minus one, these roots are distinct reciprocals.</p>
+<p><a class="film-time" href="#t=503.999">8:24</a> Exchange z and its reciprocal. The arrow for each exponent trades places with the arrow for the opposite exponent. Their weights match because the same two factors are multiplied in reverse order. The arrows trade roles, and the endpoint of their sum stays in place.</p>
+<p><a class="film-time" href="#t=520.174">8:40</a> At omega equal to one the roots meet at one. At omega equal to minus one they meet at minus one. In either case there is one double preimage. The finite formula therefore gives P n at omega for either choice of preimage. That proves Bandtlow’s Lemma one point one, Lemma three point seventeen in the thesis.</p></details>
+</main><script>
+const film = document.getElementById('film');
+const steps = Array.from(document.querySelectorAll('.film-chapters a'));
+function markStep() {
+  const active = steps.filter(link => Number(link.hash.slice(3)) <= film.currentTime + 0.001).pop();
+  for (const link of steps) {
+    if (link === active) link.setAttribute('aria-current', 'step');
+    else link.removeAttribute('aria-current');
+  }
+}
+document.querySelector('.film-chapters').addEventListener('click', event => {
+  const link = event.target.closest('a.film-time');
+  if (!link || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  if (location.hash === link.hash) window.dispatchEvent(new Event('hashchange'));
+  film.scrollIntoView({ block: 'center' });
+});
+film.addEventListener('timeupdate', markStep);
+film.addEventListener('seeked', markStep);
+markStep();
+</script></body></html>

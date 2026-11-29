@@ -6,6 +6,197 @@
   cover.hidden = false;
   toggle.hidden = false;
 
+  installControls();
+
+  function installControls() {
+    const trackElement = video.querySelector('track[kind="captions"][srclang="en"]');
+    if (!trackElement?.track) return;
+    const track = trackElement.track;
+    const stage = video.closest('.film-stage');
+    const duration = toggle.parentElement.querySelector('.film-duration');
+    const shell = document.createElement('div');
+    shell.className = 'film-player';
+    stage.before(shell);
+    shell.append(stage);
+
+    // Keep the native text track, including its timing and caption styling.
+    // The transport and the film share a fullscreen element so CC stays within reach.
+    const bar = document.createElement('div');
+    bar.className = 'film-transport';
+    bar.setAttribute('role', 'group');
+    bar.setAttribute('aria-label', 'Film controls');
+    shell.append(bar);
+    function button(text, label, click) {
+      const control = document.createElement('button');
+      control.type = 'button';
+      control.textContent = text;
+      control.setAttribute('aria-controls', video.id);
+      control.setAttribute('aria-label', label);
+      control.addEventListener('click', click);
+      return control;
+    }
+    function slider(label, max, step) {
+      const input = document.createElement('input');
+      input.type = 'range';
+      input.min = '0';
+      input.max = max;
+      input.step = step;
+      input.setAttribute('aria-label', label);
+      input.setAttribute('aria-controls', video.id);
+      return input;
+    }
+
+    const timeline = document.createElement('div');
+    timeline.className = 'film-timeline';
+    const seek = slider('Seek in film', '0', '0.1');
+    seek.disabled = true;
+    const clock = document.createElement('span');
+    const initialDuration = duration?.textContent.trim() || '0:00';
+    duration?.remove();
+    timeline.append(seek, clock);
+    bar.append(timeline, toggle);
+
+    const cc = button('', 'English captions', () => {
+      track.mode = track.mode === 'showing' ? 'disabled' : 'showing';
+      showCaptionState();
+    });
+    cc.className = 'film-cc';
+    const badge = document.createElement('span');
+    badge.className = 'film-cc-badge';
+    badge.textContent = 'CC';
+    badge.setAttribute('aria-hidden', 'true');
+    const captionState = document.createElement('span');
+    cc.append(badge, captionState);
+    function showCaptionState() {
+      const on = track.mode === 'showing';
+      cc.setAttribute('aria-pressed', String(on));
+      captionState.textContent = on ? 'Captions on' : 'Captions off';
+    }
+    track.mode = 'showing';
+    showCaptionState();
+    video.textTracks.addEventListener('change', showCaptionState);
+    bar.append(cc);
+
+    function stamp(seconds) {
+      const whole = Math.max(0, Math.floor(seconds));
+      return Math.floor(whole / 60) + ':' + String(whole % 60).padStart(2, '0');
+    }
+    function showTime() {
+      const known = Number.isFinite(video.duration) && video.duration > 0;
+      const end = known ? stamp(Math.round(video.duration)) : initialDuration;
+      if (known) seek.max = String(video.duration);
+      seek.disabled = !known;
+      seek.value = String(video.currentTime);
+      clock.textContent = stamp(video.currentTime) + ' / ' + end;
+      seek.setAttribute('aria-valuetext', stamp(video.currentTime) + ' of ' + end);
+    }
+    seek.addEventListener('input', () => { video.currentTime = Number(seek.value); });
+    for (const event of ['loadedmetadata', 'durationchange', 'timeupdate', 'seeked']) {
+      video.addEventListener(event, showTime);
+    }
+    showTime();
+
+    const mute = button('Mute', 'Mute audio', () => {
+      if (video.volume === 0) {
+        video.volume = 1;
+        video.muted = false;
+      } else {
+        video.muted = !video.muted;
+      }
+    });
+    const volume = slider('Volume', '1', '0.05');
+    volume.className = 'film-volume';
+    volume.addEventListener('input', () => {
+      video.volume = Number(volume.value);
+      video.muted = false;
+    });
+    function showVolume() {
+      const silent = video.muted || video.volume === 0;
+      mute.textContent = silent ? 'Unmute' : 'Mute';
+      mute.setAttribute('aria-label', silent ? 'Unmute audio' : 'Mute audio');
+      volume.value = String(video.muted ? 0 : video.volume);
+    }
+    video.addEventListener('volumechange', showVolume);
+    showVolume();
+    const speed = document.createElement('select');
+    speed.setAttribute('aria-label', 'Playback speed');
+    speed.setAttribute('aria-controls', video.id);
+    for (const value of [.25, .5, .75, 1, 1.25, 1.5, 1.75, 2]) {
+      speed.add(new Option(value + '×', String(value)));
+    }
+    speed.value = String(video.playbackRate);
+    speed.addEventListener('change', () => { video.playbackRate = Number(speed.value); });
+    video.addEventListener('ratechange', () => { speed.value = String(video.playbackRate); });
+    bar.append(mute, volume, speed);
+
+    if (document.pictureInPictureEnabled && video.requestPictureInPicture && !video.disablePictureInPicture) {
+      const pip = button('Pop out', 'Picture in picture', async () => {
+        try {
+          if (document.pictureInPictureElement === video) await document.exitPictureInPicture();
+          else await video.requestPictureInPicture();
+        } catch { status.textContent = 'Picture in picture is unavailable for this film right now.'; }
+      });
+      pip.disabled = video.readyState < HTMLMediaElement.HAVE_METADATA;
+      video.addEventListener('loadedmetadata', () => { pip.disabled = false; });
+      bar.append(pip);
+    }
+
+    const nativeFullscreen = document.fullscreenEnabled && shell.requestFullscreen;
+    const full = button('Full screen', 'Enter full screen', async () => {
+      if (nativeFullscreen) {
+        try {
+          if (document.fullscreenElement === shell) await document.exitFullscreen();
+          else await shell.requestFullscreen();
+        } catch { status.textContent = 'Full screen is unavailable in this window.'; }
+      } else {
+        shell.classList.toggle('film-expanded');
+        showFullscreen();
+      }
+    });
+    function showFullscreen() {
+      const expanded = document.fullscreenElement === shell || shell.classList.contains('film-expanded');
+      full.textContent = expanded ? 'Exit full screen' : 'Full screen';
+      full.setAttribute('aria-label', expanded ? 'Exit full screen' : 'Enter full screen');
+    }
+    document.addEventListener('fullscreenchange', showFullscreen);
+    shell.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && shell.classList.contains('film-expanded')) {
+        shell.classList.remove('film-expanded');
+        showFullscreen();
+        full.focus();
+      }
+    });
+    bar.append(full);
+    toggle.setAttribute('aria-keyshortcuts', 'Space');
+    toggle.title = 'Play or pause (Space)';
+    seek.setAttribute('aria-keyshortcuts', 'ArrowLeft ArrowRight');
+    seek.title = 'Back 5 seconds (←) or forward 5 seconds (→)';
+
+    document.addEventListener('keydown', event => {
+      const key = event.key;
+      if (key !== ' ' && key !== 'ArrowLeft' && key !== 'ArrowRight') return;
+      if (event.defaultPrevented || event.isComposing || event.altKey ||
+          event.ctrlKey || event.metaKey || event.shiftKey) return;
+      const target = event.target;
+      if (!(target instanceof Element) || target.isContentEditable) return;
+      // Leave the lesson's interactive diagrams, form fields and buttons keyboard-accessible.
+      const control = target.closest('input, select, textarea, button, a[href], summary, [role="slider"], [role="button"]');
+      if (control && control !== seek && control !== cover && control !== toggle &&
+          !control.matches('a[href^="#t="]')) {
+        if (!shell.contains(control) || control.matches('input, select, textarea, [role="slider"]') || key === ' ') return;
+      }
+      event.preventDefault();
+      if (key === ' ') {
+        if (!event.repeat) togglePlayback();
+      } else {
+        seekTo(key === 'ArrowLeft' ? -5 : 5, false, true);
+      }
+    });
+    video.controls = false;
+    video.addEventListener('click', togglePlayback);
+    video.addEventListener('dblclick', () => full.click());
+  }
+
   // The loopback preview serves whole files without Range support. Load just
   // one rendition before playback so seeking works there. Hosted and file
   // pages use the standard source list and native streaming.
@@ -13,6 +204,7 @@
     if (!['127.0.0.1', 'localhost', '[::1]'].includes(location.hostname)) return;
     const source = [...video.querySelectorAll('source')].find(s => video.canPlayType(s.type));
     if (!source) return;
+    const restoreControls = video.controls;
     video.controls = false;
     try {
       const response = await fetch(source.src);
@@ -20,12 +212,13 @@
     } catch {
       // The native source list can still try the alternate format.
     } finally {
-      video.controls = true;
+      video.controls = restoreControls;
     }
   }
   let preparing = true;
   const ready = preparePreview().finally(() => { preparing = false; });
-  let pending = false;
+  let playRequest = 0;
+  let startingPlayback = false;
 
   function refresh() {
     toggle.textContent = video.ended ? 'Replay film' : video.paused ? 'Play film' : 'Pause film';
@@ -33,24 +226,37 @@
   }
 
   async function play() {
-    if (pending) return;
-    pending = true;
+    const request = ++playRequest;
+    startingPlayback = true;
     status.textContent = '';
     try {
       if (preparing) await ready;
+      if (request !== playRequest) return;
       if (video.ended) video.currentTime = 0;
       await video.play();
     } catch (error) {
-      if (error.name !== 'AbortError') {
+      if (request === playRequest && error.name !== 'AbortError') {
         status.textContent = 'Playback could not start. Try Play film again or download the MP4.';
       }
     } finally {
-      pending = false;
+      if (request === playRequest) {
+        startingPlayback = false;
+        refresh();
+      }
+    }
+  }
+  function togglePlayback() {
+    if (video.paused && !startingPlayback) {
+      play();
+    } else {
+      ++playRequest;
+      startingPlayback = false;
+      video.pause();
       refresh();
     }
   }
   cover.addEventListener('click', play);
-  toggle.addEventListener('click', () => video.paused ? play() : video.pause());
+  toggle.addEventListener('click', togglePlayback);
   video.addEventListener('playing', () => { status.textContent = ''; refresh(); });
   video.addEventListener('pause', refresh);
   video.addEventListener('ended', refresh);
@@ -59,7 +265,7 @@
   });
 
   const explorer = document.getElementById('entry-to-arrow');
-  let metadataReady, seekTicket = 0;
+  let metadataReady, seekTicket = 0, pendingSkip = 0;
   function followTimestamp() {
     const match = /^#t=([0-9]+(?:[.][0-9]+)?)$/.exec(location.hash);
     if (match) seekTo(Number(match[1]), false);
@@ -120,8 +326,9 @@
     const i = cues.filter(cue => cue <= t).length - 1;
     map.render({ ...example, j: i >= 1 && i <= 4 ? i - 1 : null, total: i === 5 });
   }
-  async function seekTo(time, withSound) {
+  async function seekTo(time, withSound, relative = false) {
     const ticket = ++seekTicket;
+    pendingSkip = relative ? pendingSkip + time : 0;
     if (withSound) play();
     try {
       await ready;
@@ -137,10 +344,14 @@
         await metadataReady;
       }
       if (ticket !== seekTicket) return;
-      video.currentTime = Math.min(time, video.duration);
+      const target = relative ? video.currentTime + pendingSkip : time;
+      pendingSkip = 0;
+      video.currentTime = Math.max(0, Math.min(target, video.duration));
       refresh();
       if (explorer) syncSelection();
     } catch {
+      if (ticket !== seekTicket) return;
+      pendingSkip = 0;
       status.textContent = 'This passage could not load. Open the downloaded MP4 to watch it.';
     }
   }

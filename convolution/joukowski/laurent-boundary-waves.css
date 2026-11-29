@@ -1,0 +1,39 @@
+.lw-boundary { --lw-cyan:#67e0f1; --lw-rose:#f88cdb; --lw-gold:#ffd16e; min-width:0 }
+.lw-boundary .lw-intro, .lw-boundary .lw-brief, .lw-boundary .lw-caption, .lw-boundary .lw-edge { max-width:80ch }
+.lw-boundary .lw-intro { margin:.35rem 0 .5rem }
+.lw-boundary .lw-identity { margin-bottom:.7rem }
+.lw-boundary .lw-identity, .lw-boundary .lw-equation { max-width:100%; overflow-x:auto; overflow-y:hidden }
+.lw-boundary .lw-equation { border-inline-start:3px solid var(--lw-rose); padding:.55rem .65rem; margin-top:.65rem; background:#21152d }
+.lw-boundary .lw-brief { margin:.45rem 0 .7rem }
+.lw-boundary .lw-buttons, .lw-boundary .lw-tools { display:flex; align-items:center; flex-wrap:wrap; gap:.35rem }
+.lw-boundary .lw-tools { justify-content:space-between; gap:.5rem; margin:.5rem 0 }
+.lw-boundary button { padding:.38rem .65rem; min-height:32px }
+.lw-boundary button[aria-pressed="true"] { border-color:#ed9ce3; background:#512c62; box-shadow:inset 0 -2px #e693dc; color:#fff }
+.lw-boundary button:focus-visible { outline:2px solid var(--lw-cyan); outline-offset:2px }
+.lw-boundary .lw-charts { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.6rem }
+.lw-boundary .lw-pane { min-width:0; margin:0; padding:.6rem .55rem .5rem; border:1px solid #62466f; background:#140e20; border-radius:.4rem }
+.lw-boundary .lw-pane figcaption { color:#fff; font-weight:650; font-size:.9rem }
+.lw-boundary .lw-pane svg { display:block; width:100%; height:auto; max-height:238px; margin:auto; aspect-ratio:300 / 210; overflow:visible }
+.lw-boundary .lw-pane output { display:block; color:#ece1f2; font-variant-numeric:tabular-nums; font-size:.82rem }
+.lw-boundary svg .lw-axes { fill:none; stroke:#6c5a79; stroke-width:.8 }
+.lw-boundary svg .lw-rim { fill:none; stroke:#d6b4f4; stroke-width:1.65 }
+.lw-boundary svg[data-lw-plane="circle"] .lw-rim { stroke:var(--lw-cyan) }
+.lw-boundary svg .lw-ridge { fill:none; stroke:var(--lw-rose); stroke-width:2.3; stroke-linejoin:round }
+.lw-boundary svg .lw-mesh { fill:none; stroke:var(--lw-rose); stroke-opacity:.42; stroke-width:.85 }
+.lw-boundary svg .lw-sweep { fill:none; stroke:#ffe6aa; stroke-width:2.4; stroke-linejoin:round; stroke-linecap:round }
+.lw-boundary svg .lw-stalk { stroke:var(--lw-gold); stroke-width:2.6 }
+.lw-boundary svg .lw-base { fill:#201129; stroke:var(--lw-gold); stroke-width:1.35 }
+.lw-boundary svg .lw-tip { fill:var(--lw-gold); stroke:#21132c; stroke-width:1.1 }
+.lw-boundary .lw-read { display:flex; flex-wrap:wrap; gap:.2rem 1.25rem; margin:.65rem 0 .3rem; align-items:baseline; font-size:.88rem; font-variant-numeric:tabular-nums }
+.lw-boundary .lw-read strong { color:var(--lw-gold) }
+.lw-boundary .lw-caption, .lw-boundary .lw-edge { margin:.35rem 0; font-size:.84rem; color:#decde8 }
+@media(max-width:540px) {
+  .lw-boundary .lw-charts { gap:.3rem }
+  .lw-boundary .lw-pane { padding:.4rem .3rem }
+  .lw-boundary .lw-pane figcaption,.lw-boundary .lw-pane output { font-size:.74rem }
+}
+@media(max-width:355px) { .lw-boundary .lw-charts { grid-template-columns:minmax(0,1fr) } }
+
+.lw-boundary svg .lw-source-dot { display:none; fill:#83f5cc; stroke:#142323; stroke-width:1.4 }
+.lw-boundary svg.lw-is-sweeping .lw-source-dot { display:inline }
+.lw-boundary svg.lw-is-sweeping .lw-sweep { display:none }
