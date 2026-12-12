@@ -1,0 +1,29 @@
+{
+  "name": "Postie App · Debden",
+  "short_name": "Postie",
+  "description": "Follow the Debden delivery round and record your walk on this device.",
+  "id": "./index.html",
+  "start_url": "./index.html#frame-order",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#ffffff",
+  "theme_color": "#103c45",
+  "icons": [
+    {
+      "src": "postie-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "postie-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "marker.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
