@@ -30,3 +30,5 @@
   #extension-proof .ext-row { grid-template-columns:minmax(0,1fr); }
   #extension-proof .ext-controls label { max-width:none; }
 }
+
+#extension-proof #ext-confocal { max-height: 340px; }

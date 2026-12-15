@@ -97,7 +97,7 @@
   text-underline-offset: .22em;
 }
 .factor-flow figcaption a:hover { color: var(--ink); }
-@media(max-width: 820px) {
+@media(max-width: 1060px) {
   .factor-flow-path {
     grid-template-columns: 1fr;
     padding: .9rem 1rem;
@@ -132,7 +132,17 @@
 }
 .factor-map:is(:focus-visible, :hover) .factor-map-name { color: var(--pair); }
 .factorisation-steps > article:target { border-color: var(--pair); scroll-margin-top: 1rem; }
-@media (max-width: 820px) {
+@media (max-width: 1060px) {
   .factor-map { flex-direction: row; justify-content: flex-start; min-height: 35px; }
   .factor-map > i { order: -1; }
+}
+
+.factorisation-intro a.factor-film-link {
+  display:inline-flex; align-items:center; gap:.6em; margin-top:.9rem;
+  padding:.6em 1em; background:#391d49; border:1px solid #f087d5;
+  border-radius:.5rem; text-decoration:none; color:#fff5ff; font-weight:650;
+}
+.factorisation-intro .factor-film-link span {color:#ffabe3}
+.factorisation-intro a.factor-film-link:is(:hover,:focus-visible) {
+  border-color:#68ebfa; background:#533065; color:white;
 }

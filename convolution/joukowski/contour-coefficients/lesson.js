@@ -3,20 +3,21 @@ const root=document.getElementById('lesson-lab'),$=id=>root.querySelector('#cj-'
 const colours=['var(--viz-series-1)','var(--viz-series-2)','var(--viz-series-3)'];
 let state={mode:'coefficient',example:'square',n:2,r:1.6,t:90,x:.35,u:0,e:0,fit:false},cache={},serial=0,queue=Promise.resolve();
 const fmt=x=>Math.abs(x)<1e-10?'0':Number(x.toPrecision(6)).toString(),cf=z=>fmt(z.re)+(Math.abs(z.im)<1e-10?'':(z.im<0?' − ':' + ')+fmt(Math.abs(z.im))+'i');
-const ring=(r,N=180)=>Array.from({length:N+1},(_,i)=>M.polar(r,T*i/N)),ellipse=r=>ring(1).map((_,i)=>M.gamma(r,T*i/180));
-function plane(id,points,includeOrigin=true,realOffset=null){const s=d3.select($(id)),W=$(id).getBoundingClientRect().width,H=280,p={l:64,r:20,t:18,b:48};s.attr('viewBox',`0 0 ${W} ${H}`);s.selectAll('*').remove();
- const all=includeOrigin?points.concat([C(0)]):points,xr=d3.extent(all,d=>d.re),yr=d3.extent(all,d=>d.im),dx=Math.max(1e-10,xr[1]-xr[0]),dy=Math.max(1e-10,yr[1]-yr[0]),scale=Math.min((W-p.l-p.r)/(dx*1.3),(H-p.t-p.b)/(dy*1.3)),cx=(xr[0]+xr[1])/2,cy=(yr[0]+yr[1])/2;
+const ring=(r,N=180)=>Array.from({length:N+1},(_,i)=>M.polar(r,T*i/N));
+function plane(id,points,includeOrigin=true,realOffset=null,drawingScale=1,illustrated=false){const s=d3.select($(id)),W=$(id).getBoundingClientRect().width,p={l:64,r:20,t:18,b:48};s.selectAll('*').remove();
+ const all=includeOrigin?points.concat([C(0)]):points,xr=d3.extent(all,d=>d.re),yr=d3.extent(all,d=>d.im),dx=Math.max(1e-10,xr[1]-xr[0]),dy=Math.max(1e-10,yr[1]-yr[0]),scale=drawingScale*Math.min((W-p.l-p.r)/(dx*1.3),(280-p.t-p.b)/(dy*1.3)),cx=(xr[0]+xr[1])/2,cy=(yr[0]+yr[1])/2;
+ const H=280;s.attr('viewBox',`0 0 ${W} ${H}`).style('height',H+'px');
  const x=v=>(p.l+W-p.r)/2+(v-cx)*scale,y=v=>(p.t+H-p.b)/2-(v-cy)*scale;
  s.append('rect').attr('data-chart-frame','').attr('x',p.l).attr('y',p.t).attr('width',W-p.l-p.r).attr('height',H-p.t-p.b).attr('fill','none').attr('stroke','var(--border)');
  const xd=[cx-(W-p.l-p.r)/(2*scale),cx+(W-p.l-p.r)/(2*scale)],yd=[cy-(H-p.t-p.b)/(2*scale),cy+(H-p.t-p.b)/(2*scale)];
- s.append('g').attr('transform',`translate(0,${H-p.b})`).call(d3.axisBottom(d3.scaleLinear(xd.map(v=>v-(realOffset??0)),[p.l,W-p.r])).ticks(3).tickFormat(d3.format('.3~g')));
+ if(!illustrated){s.append('g').attr('transform',`translate(0,${H-p.b})`).call(d3.axisBottom(d3.scaleLinear(xd.map(v=>v-(realOffset??0)),[p.l,W-p.r])).ticks(3).tickFormat(d3.format('.3~g')));
  s.append('g').attr('transform',`translate(${p.l},0)`).call(d3.axisLeft(d3.scaleLinear(yd,[H-p.b,p.t])).ticks(3).tickFormat(d3.format('.2~g')));
- s.selectAll('.domain,.tick line').attr('stroke','var(--border)');
+ s.selectAll('.domain,.tick line').attr('stroke','var(--border)');}
  if(yd[0]<0&&yd[1]>0)s.append('line').attr('x1',p.l).attr('x2',W-p.r).attr('y1',y(0)).attr('y2',y(0)).attr('stroke','var(--border)');
  if(xd[0]<0&&xd[1]>0)s.append('line').attr('x1',x(0)).attr('x2',x(0)).attr('y1',p.t).attr('y2',H-p.b).attr('stroke','var(--border)');
  s.append('text').attr('class','axis-title').attr('data-axis','x').attr('x',W-p.r).attr('y',H-7).attr('text-anchor','end').text(realOffset===null?'Real part':'Real offset from centre');
  s.append('text').attr('class','axis-title').attr('data-axis','y').attr('x',6).attr('y',12).text('Imaginary part');
- return{path(a,c,width=2){s.append('path').attr('d',d3.line().x(d=>x(d.re)).y(d=>y(d.im))(a)).attr('fill','none').attr('stroke',c).attr('stroke-width',width)},dot(a,c,r=5){s.append('circle').attr('cx',x(a.re)).attr('cy',y(a.im)).attr('r',r).attr('fill',c)},diamond(a){s.append('path').attr('d',`M${x(a.re)},${y(a.im)-7}l7,7 -7,7 -7,-7Z`).attr('fill','none').attr('stroke','var(--foreground)').attr('stroke-width',2)},arrow(a,b,c){this.path([a,b],c,2);const ang=Math.atan2(y(b.im)-y(a.im),x(b.re)-x(a.re)),X=x(b.re),Y=y(b.im);s.append('path').attr('d',`M${X},${Y}L${X-8*Math.cos(ang-.4)},${Y-8*Math.sin(ang-.4)}L${X-8*Math.cos(ang+.4)},${Y-8*Math.sin(ang+.4)}Z`).attr('fill',c)}};
+ return{guide(f){window.ConfocalView.drawFocalGuide(s.node(),{cx:x(0),cy:y(0),focal:f*scale},'#ff7189')},path(a,c,width=2){s.append('path').attr('d',d3.line().x(d=>x(d.re)).y(d=>y(d.im))(a)).attr('fill','none').attr('stroke',c).attr('stroke-width',width)},dot(a,c,r=5){s.append('circle').attr('cx',x(a.re)).attr('cy',y(a.im)).attr('r',r).attr('fill',c)},diamond(a){s.append('path').attr('d',`M${x(a.re)},${y(a.im)-7}l7,7 -7,7 -7,-7Z`).attr('fill','none').attr('stroke','var(--foreground)').attr('stroke-width',2)},arrow(a,b,c){this.path([a,b],c,2);const ang=Math.atan2(y(b.im)-y(a.im),x(b.re)-x(a.re)),X=x(b.re),Y=y(b.im);s.append('path').attr('d',`M${X},${Y}L${X-8*Math.cos(ang-.4)},${Y-8*Math.sin(ang-.4)}L${X-8*Math.cos(ang+.4)},${Y-8*Math.sin(ang+.4)}Z`).attr('fill',c)}};
 }
 function data(){
  const key=[state.mode,state.example,state.n,state.r,state.x,state.u,state.e].join('|');
@@ -47,18 +48,23 @@ function draw(){
  let p=plane('circle',ring(state.r));
  p.path(ring(state.r),'var(--border)',1);p.path(Array.from({length:100},(_,i)=>M.polar(state.r,t*i/99)),colours[0],3);
  p.arrow(C(0),z,colours[0]);p.dot(z,colours[0]);
- const loop=Array.from({length:241},(_,i)=>g.point(T*i/240));
- const end=M.add(w,M.scale(tan,.22)), focused=state.fit&&g.u>0;
- const domain=focused?[C(g.center-1.23*g.A,-1.23*g.B),C(g.center+1.23*g.A,1.23*g.B)]:
-                      [C(-1.23*g.a,-1.23*g.b),C(1.23*g.a,1.23*g.b)];
- p=plane('ellipse',domain,!focused,focused?g.center:null);
- if(!focused && g.u>0)p.path(ellipse(state.r),'var(--border)',1);
- const lo=focused?Math.max(-1,g.center-1.2*g.A):-1,hi=focused?Math.min(1,g.center+1.2*g.A):1;
- if(hi>lo)p.path([C(lo),C(hi)],'#ff7189',2);
- p.path(loop,'#ae89bf',2);
- p.path(Array.from({length:151},(_,i)=>g.point(t*i/150)),'#ffcd77',3);
- p.arrow(w,end,'#ff77bc');p.dot(w,'#ffcd77',4);
- if(state.mode==='value')p.diamond(C(state.x));
+ const settings=window.ConfocalView.create({scale:1}),view=settings.illustrated?settings:window.ConfocalView.create({scale:1,mode:'1'});
+ const appliedScale=settings.illustrated?1:settings.focal;
+ const sketch=window.BoundaryRibbon.picture(g,state.r,view),focusWindow=state.fit && g.u>0;
+ const domain=focusWindow?[C(sketch.center-1.23*sketch.A,-1.23*sketch.B),C(sketch.center+1.23*sketch.A,1.23*sketch.B)]:
+                          [C(-1.23*g.a,-1.23*g.b),C(1.23*g.a,1.23*g.b)];
+ p=plane('ellipse',domain,!focusWindow,focusWindow?sketch.center:null,appliedScale,settings.illustrated);
+ if(!focusWindow && g.u>0)p.path(Array.from({length:181},(_,i)=>C(...view.at(state.r,T*i/180))),'var(--border)',1);
+ if(!focusWindow)p.guide(view.focal);
+ else{
+   const lo=Math.max(-view.focal,sketch.center-1.2*sketch.A),hi=Math.min(view.focal,sketch.center+1.2*sketch.A);
+   if(hi>lo)p.path([C(lo),C(hi)],'#ff7189',2);
+ }
+ p.path(Array.from({length:241},(_,i)=>sketch.point(T*i/240)),'#ae89bf',2);
+ p.path(Array.from({length:151},(_,i)=>sketch.point(t*i/150)),'#ffcd77',3);
+ const here=sketch.point(t);
+ p.arrow(here,M.add(here,M.scale(sketch.tangent(t),.22)),'#ff77bc');p.dot(here,'#ffcd77',4);
+ if(state.mode==='value')p.diamond(C(...view.point(state.x,0)));
  p=plane('sum',d.points.concat([target]));
  p.path(d.points,'var(--border)',1.5);p.path(d.points.slice(0,idx+1).concat([current]),colours[2],2.5);
  p.dot(C(0),'var(--foreground)',3);p.diamond(target);p.dot(current,colours[2]);
@@ -69,7 +75,7 @@ function draw(){
  $('tv').textContent=state.t+'°';$('t').value=state.t;
  $('fit').setAttribute('aria-pressed',String(state.fit));$('fit').hidden=state.mode!=='value'||g.u===0;
  $('fit').textContent=state.fit?'Show entire ellipse':'Fit moving contour';
- $('origin').hidden=!focused; $('origin').textContent=focused?'Horizontal offsets are measured from Re = '+fmt(g.center)+'.':'';
+ $('origin').hidden=!focusWindow; $('origin').textContent=focusWindow?(settings.illustrated?'Zoomed illustration of the moving contour.':'Horizontal offsets are measured from Re = '+fmt(g.center)+'.'):'';
  window.BoundaryRibbon.render(state,d);
  window.BoundaryProofLab?.draw(state);
 }
@@ -143,6 +149,7 @@ function filmExample() {
  stop();Object.assign(state,{mode:'value',example:'square',n:2,r:2,x:.5,u:0,e:0,t:0,fit:false});render();
 }
 $('demo').addEventListener('click',filmExample);
+window.addEventListener('confocal-view-change',draw);
 window.addEventListener('hashchange',()=>{if(['#bc-deformation','#bc-height'].includes(location.hash))filmExample()});
 $('small').addEventListener('click',()=>{stop();state.u=1;state.fit=true;render()});
 $('finish').addEventListener('click',()=>{stop();state.t=360;draw()});

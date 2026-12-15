@@ -138,6 +138,7 @@
     frame = requestAnimationFrame(tick);
   });
   document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
+  window.addEventListener('confocal-view-change',render);
   new ResizeObserver(() => { cancelAnimationFrame(resizeFrame); resizeFrame = requestAnimationFrame(render); }).observe($('rl-content') || document.querySelector('.rl-content'));
   function followStepLink() {
     const target = /^#rl-step-([0-3])$/.exec(location.hash);

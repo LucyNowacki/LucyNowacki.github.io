@@ -1,0 +1,436 @@
+WEBVTT
+
+00:00:00.230 --> 00:00:03.081
+Synthesis from weighted
+Legendre coefficients.
+
+00:00:03.121 --> 00:00:04.696
+In the Distilled thesis,
+
+00:00:04.696 --> 00:00:09.022
+Lemma three point nineteen starts
+with a sequence of complex coefficients.
+
+00:00:09.062 --> 00:00:13.501
+Which sequences can we safely turn
+into a function on an entire ellipse?
+
+00:00:13.791 --> 00:00:15.725
+Choose sigma greater than one.
+
+00:00:15.765 --> 00:00:17.302
+The gold point is zeta,
+
+00:00:17.302 --> 00:00:21.303
+an input on the boundary of the Bernstein
+ellipse with parameter sigma.
+
+00:00:21.343 --> 00:00:25.478
+The polynomial of degree n is
+the standard Legendre polynomial,
+
+00:00:25.478 --> 00:00:28.641
+P sub n, normalized to equal one at one.
+
+00:00:28.931 --> 00:00:33.745
+Multiply each polynomial by its coefficient
+and sum over all degrees.
+
+00:00:33.785 --> 00:00:37.665
+The hypothesis asks that the sum
+of the coefficient magnitudes,
+
+00:00:37.665 --> 00:00:40.540
+weighted by sigma to the n, be finite.
+
+00:00:40.580 --> 00:00:44.912
+We will prove that this one number bounds
+the result in three different norms.
+
+00:00:46.230 --> 00:00:47.971
+Pay for the growth of each mode.
+
+00:00:48.011 --> 00:00:51.343
+The earlier geometric
+growth lemma bounds the size
+
+00:00:51.343 --> 00:00:55.534
+of P sub n throughout the closed
+ellipse by sigma to the n.
+
+00:00:55.574 --> 00:00:57.059
+Multiplying by the magnitude
+
+00:00:57.059 --> 00:01:00.781
+of its coefficient gives
+a ceiling for the entire term.
+
+00:01:01.071 --> 00:01:05.842
+Take sigma equal to three halves and
+choose the coefficient one third to the n.
+
+00:01:05.882 --> 00:01:07.214
+As the point moves,
+
+00:01:07.214 --> 00:01:11.293
+the cyan bars measure the actual
+magnitudes of the first four terms.
+
+00:01:11.333 --> 00:01:15.879
+Their violet ceilings are fixed at one,
+one half, one quarter and one eighth.
+
+00:01:16.169 --> 00:01:19.553
+At the same point, each term
+is also a complex arrow.
+
+00:01:19.593 --> 00:01:23.361
+Keep each length and direction
+and join the arrows head to tail.
+
+00:01:23.401 --> 00:01:26.038
+The displacement is the finite sum at zeta.
+
+00:01:26.078 --> 00:01:28.733
+Its length is at most
+the sum of all four lengths,
+
+00:01:28.733 --> 00:01:31.136
+so adding the four ceilings also bounds it.
+
+00:01:31.845 --> 00:01:33.909
+What does a change of direction cost?
+
+00:01:34.219 --> 00:01:38.053
+Keep just the constant and linear terms.
+Hold the probe at the right tip.
+
+00:01:38.223 --> 00:01:42.406
+Turn the linear coefficient halfway round,
+keeping its length at one third.
+
+00:01:42.576 --> 00:01:45.350
+The second arrow now takes
+us back towards zero.
+
+00:01:45.350 --> 00:01:47.142
+The measured value gets smaller.
+
+00:01:47.312 --> 00:01:49.626
+The weighted sum is still one and a half,
+
+00:01:49.626 --> 00:01:52.135
+because it counts lengths
+before the arrows meet.
+
+00:01:53.230 --> 00:01:55.121
+One tail covers the whole ellipse.
+
+00:01:55.161 --> 00:01:58.502
+Keep the first N degrees,
+from zero to N minus one.
+
+00:01:58.542 --> 00:02:00.390
+The first omitted degree is N.
+
+00:02:00.430 --> 00:02:04.124
+At any point, the difference
+between two partial sums is bounded
+
+00:02:04.124 --> 00:02:08.261
+by the sum of the weighted magnitudes
+of their omitted coefficients.
+
+00:02:08.551 --> 00:02:12.000
+In our example those weights
+form a geometric sequence.
+
+00:02:12.040 --> 00:02:14.585
+Keeping three degrees
+leaves a budget of one
+
+00:02:14.585 --> 00:02:17.024
+quarter for every remaining arrow together.
+
+00:02:17.064 --> 00:02:18.784
+Keeping four leaves one eighth.
+
+00:02:18.824 --> 00:02:22.976
+The gold circle in the output plane is
+centered on the current partial sum.
+
+00:02:23.016 --> 00:02:25.962
+Its radius bounds the distance
+to the infinite sum.
+
+00:02:26.252 --> 00:02:28.825
+Move zeta to a different
+part of the ellipse.
+
+00:02:28.865 --> 00:02:30.375
+The partial sum changes,
+
+00:02:30.375 --> 00:02:34.382
+but for a fixed cutoff the radius
+of this circle stays the same.
+
+00:02:34.422 --> 00:02:37.685
+In general, summability
+lets us choose one cutoff
+
+00:02:37.685 --> 00:02:41.245
+so the remaining budget is
+below any positive tolerance,
+
+00:02:41.245 --> 00:02:44.558
+simultaneously at every
+point of the closed ellipse.
+
+00:02:45.553 --> 00:02:47.539
+Can one cutoff work everywhere?
+
+00:02:47.849 --> 00:02:51.563
+Ask for an error below one tenth,
+anywhere on the closed ellipse.
+
+00:02:51.733 --> 00:02:56.278
+Keeping four terms gives a bound of one
+eighth. That leaves the question open.
+
+00:02:56.448 --> 00:03:01.427
+Keep a fifth term. The whole remaining
+geometric sum is now one sixteenth.
+
+00:03:01.597 --> 00:03:03.540
+Move the probe anywhere you like.
+
+00:03:03.540 --> 00:03:06.696
+Every omitted sum stays
+inside that same allowance.
+
+00:03:08.230 --> 00:03:10.121
+One bound controls three norms.
+
+00:03:10.161 --> 00:03:15.081
+The Weierstrass M test now gives uniform
+convergence on the closed ellipse.
+
+00:03:15.121 --> 00:03:17.459
+Every partial sum is a polynomial.
+
+00:03:17.499 --> 00:03:22.198
+A uniform limit of continuous
+functions is continuous on the closure,
+
+00:03:22.198 --> 00:03:24.909
+and locally uniform
+convergence of holomorphic
+
+00:03:24.909 --> 00:03:28.104
+functions makes the limit
+holomorphic inside.
+
+00:03:28.394 --> 00:03:31.138
+This places the sum
+in the space A of the ellipse.
+
+00:03:31.178 --> 00:03:34.347
+Taking the supremum
+over the closure in the pointwise
+
+00:03:34.347 --> 00:03:37.976
+estimate bounds its A norm
+by the weighted coefficient norm.
+
+00:03:38.016 --> 00:03:40.944
+Taking the supremum
+over the open ellipse gives
+
+00:03:40.944 --> 00:03:44.204
+the same upper bound for
+its bounded analytic norm.
+
+00:03:44.494 --> 00:03:48.732
+For the Hardy norm, move around
+the boundary by the usual circle angle.
+
+00:03:48.772 --> 00:03:53.969
+Square the modulus and take its average
+with respect to angle divided by two pi.
+
+00:03:54.009 --> 00:03:57.158
+Every height lies below
+the squared uniform ceiling.
+
+00:03:57.198 --> 00:03:59.729
+This angular measure has total mass one,
+
+00:03:59.729 --> 00:04:02.396
+so the average lies below the same ceiling.
+
+00:04:02.436 --> 00:04:05.851
+Taking the square root gives
+the required Hardy estimate.
+
+00:04:07.230 --> 00:04:09.377
+Choose the weight for the target ellipse.
+
+00:04:09.417 --> 00:04:13.119
+For a restriction from a larger
+ellipse with parameter capital R
+
+00:04:13.119 --> 00:04:17.451
+to a smaller ellipse with parameter r,
+set sigma equal to r.
+
+00:04:17.491 --> 00:04:22.518
+The coefficient estimate on the larger
+ellipse supplies capital R to the minus n.
+
+00:04:22.558 --> 00:04:25.376
+The mode on the target
+ellipse can cost r to the n.
+
+00:04:25.666 --> 00:04:27.450
+Multiply these two factors.
+
+00:04:27.490 --> 00:04:31.386
+What remains is r divided by capital R,
+to the power n.
+
+00:04:31.426 --> 00:04:35.578
+The ratio is below one because
+the target ellipse is strictly smaller.
+
+00:04:35.618 --> 00:04:39.178
+The factor two n plus one
+from the coefficient
+
+00:04:39.178 --> 00:04:41.807
+estimate accompanies this geometric decay.
+
+00:04:42.097 --> 00:04:45.564
+Synthesis is linear,
+since each partial sum is
+
+00:04:45.564 --> 00:04:48.105
+linear in the coefficients
+and the sums converge.
+
+00:04:48.145 --> 00:04:50.924
+The three norm estimates
+prove that the synthesis
+
+00:04:50.924 --> 00:04:54.281
+operator has norm at most
+one into each target space.
+
+00:04:54.321 --> 00:04:58.654
+The next lemma adds the scalar bounds
+before and after the chosen cutoff.
+
+00:05:00.230 --> 00:05:03.486
+Measure the retained sum and
+the tail on the inner ellipse.
+
+00:05:03.526 --> 00:05:07.076
+In the interactive example,
+the outer radius is two,
+
+00:05:07.076 --> 00:05:11.508
+and the coefficient of degree n
+is two n plus one divided by two
+
+00:05:11.508 --> 00:05:14.974
+to the power n, for degrees
+zero through forty-seven.
+
+00:05:15.014 --> 00:05:16.115
+Keep two modes.
+
+00:05:16.155 --> 00:05:20.073
+The left diagram measures the constant
+and linear terms together.
+
+00:05:20.113 --> 00:05:23.805
+The right diagram measures
+the sum of all the omitted modes.
+
+00:05:24.095 --> 00:05:28.375
+Start with the inner radius at one
+point two and the probe at thirty degrees.
+
+00:05:28.415 --> 00:05:32.866
+Increase the inner radius to one point six
+while keeping the same two modes.
+
+00:05:32.906 --> 00:05:37.378
+Each polynomial is now evaluated
+at a different point on the new rim.
+
+00:05:37.418 --> 00:05:41.336
+Each outward bar reads the squared
+modulus at its own angle.
+
+00:05:41.376 --> 00:05:44.781
+The inward cone reads
+the modulus at the marked point.
+
+00:05:44.821 --> 00:05:47.151
+On the right, the local tail
+
+00:05:47.151 --> 00:05:50.434
+modulus rises from about one
+point two to two point six.
+
+00:05:50.724 --> 00:05:53.702
+Hold both ellipses fixed
+and advance the cutoff.
+
+00:05:53.742 --> 00:05:58.390
+Keeping degree two adds its coefficient
+times the quadratic polynomial
+
+00:05:58.390 --> 00:06:02.566
+to the retained sum and subtracts
+that same function from the tail.
+
+00:06:02.606 --> 00:06:05.436
+Keeping degree three
+transfers the cubic term.
+
+00:06:05.476 --> 00:06:08.198
+Keeping degree four
+transfers the quartic term.
+
+00:06:08.238 --> 00:06:12.870
+The two polynomials still add up
+to the same input function at every point.
+
+00:06:13.160 --> 00:06:15.818
+Read the two instruments
+after the transfer.
+
+00:06:15.858 --> 00:06:20.202
+The Hardy norm is the square root
+of the mean energy over the full turn.
+
+00:06:20.242 --> 00:06:23.456
+The supremum is the largest
+modulus on the rim.
+
+00:06:23.496 --> 00:06:26.602
+Both readings come from the new
+polynomial on each side.
+
+00:06:26.642 --> 00:06:30.389
+Its complex terms add before
+we take a modulus or square it.
+
+00:06:30.429 --> 00:06:32.707
+The scalar bar that
+crossed the cutoff records
+
+00:06:32.707 --> 00:06:35.210
+the allowance for one mode in the proof.
+

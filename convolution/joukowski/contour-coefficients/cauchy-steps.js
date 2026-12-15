@@ -36,7 +36,7 @@
   }
   let step = 'pole', playing = 0, local = true, selectedMode = 'all';
 
-  function chart(id, points, minimumSpan=.05) {
+  function chart(id, points, minimumSpan=.05,illustrated=false) {
     const svg = d3.select(el(id));
     svg.selectAll('*').remove();
     const xmin = Math.min(...points.map(p=>p.re)), xmax = Math.max(...points.map(p=>p.re));
@@ -50,8 +50,8 @@
     const line = d3.line().x(p=>x(p.re)).y(p=>y(p.im));
     const xs = d3.scaleLinear().domain([cx+(48-217)/px,cx+(401-217)/px]).range([48,401]);
     const ys = d3.scaleLinear().domain([cy+(124-215)/px,cy+(124-16)/px]).range([215,16]);
-    svg.append('g').attr('class','cs-axis').attr('transform','translate(0,215)').call(d3.axisBottom(xs).ticks(4).tickFormat(d3.format('.3~g')));
-    svg.append('g').attr('class','cs-axis').attr('transform','translate(48,0)').call(d3.axisLeft(ys).ticks(3).tickFormat(d3.format('.3~g')));
+    if(!illustrated){svg.append('g').attr('class','cs-axis').attr('transform','translate(0,215)').call(d3.axisBottom(xs).ticks(4).tickFormat(d3.format('.3~g')));
+    svg.append('g').attr('class','cs-axis').attr('transform','translate(48,0)').call(d3.axisLeft(ys).ticks(3).tickFormat(d3.format('.3~g')));}
     function label(txt,xx,yy,anchor) {
       svg.append('text').attr('x',xx).attr('y',yy).attr('text-anchor',anchor).attr('fill',paint.axes).text(txt);
     }
@@ -78,7 +78,7 @@
       const sx=dx/len,sy=dy/len,tip=Math.min(11,len*.48),bx=x(b.re)-sx*tip,by=y(b.im)-sy*tip;
       plot.append('path').attr('d','M'+x(b.re)+','+y(b.im)+'L'+(bx-sy*tip*.42)+','+(by+sx*tip*.42)+'L'+(bx+sy*tip*.42)+','+(by-sx*tip*.42)+'Z').attr('fill',color);
     }
-    return {path,marker,arrow};
+    return {path,marker,arrow,interval(focal){window.ConfocalView.drawFocalGuide(plot.node(),{cx:x(0),cy:y(0),focal:focal*px},'#ff7189')}};
   }
 
   function results(items) {
@@ -111,13 +111,16 @@
     el('radius-val').textContent=format(delta);
   }
   function showLoop(g,t) {
-    const left=chart('input',[C(-1.25,-.75),C(1.25,.75)]);
-    left.path(pathSamples(circle.point,0,TAU),paint.circle,1.8,'4 4');
-    left.path(pathSamples(ellipse.point,0,TAU),paint.ellipse,1.8,'7 4');
-    left.path(pathSamples(g.point,0,TAU),paint.ink,2.5);
-    left.path([circle.point(t),ellipse.point(t)],'#f2e4ff',2,'2 5');
-    left.marker(circle.point(t),paint.circle);left.marker(ellipse.point(t),paint.ellipse);
-    left.marker(pole,paint.pole,'ring');left.marker(g.point(t),paint.ink,'ring');
+    const view=window.ConfocalView.create({scale:1}),display=sh=>window.BoundaryRibbon.picture(sh,2,view);
+    const small=display(circle),outer=display(ellipse),current=display(g);
+    const left=chart('input',[C(-1.25,-.75),C(1.25,.75)],.05,view.illustrated || view.focal!==1);
+    left.interval(view.focal);
+    left.path(pathSamples(small.point,0,TAU),paint.circle,1.8,'4 4');
+    left.path(pathSamples(outer.point,0,TAU),paint.ellipse,1.8,'7 4');
+    left.path(pathSamples(current.point,0,TAU),paint.ink,2.5);
+    left.path([small.point(t),outer.point(t)],'#f2e4ff',2,'2 5');
+    left.marker(small.point(t),paint.circle);left.marker(outer.point(t),paint.ellipse);
+    left.marker(C(...view.point(pole.re,pole.im)),paint.pole,'ring');left.marker(current.point(t),paint.ink,'ring');
     const traces = [circle,ellipse,g].map(sh=>pathSamples(v=>partial(sh,v),0,TAU));
     const right=chart('output',traces.flat());
     right.path(traces[0],paint.circle,1.5,'4 4');right.path(traces[1],paint.ellipse,1.5,'7 4');
@@ -146,7 +149,7 @@
       view.arrow(here,tip,color);view.marker(here,color);view.marker(arc.at(-1),paint.ink,'ring');
     }
     titles('Input · the contour tangent','Output · the integral tangent',
-      'Cyan · C′(t)h. The gold arc reaches the actual next contour point.',
+      'Exact physical coordinates. Cyan · C′(t)h. The gold arc reaches the actual next contour point.',
       'Pink · A′(t)h. The gold arc reaches the actual next partial sum. Each plot labels its own complex scale.');
     results([['Input tangent C′(t)',complex(velocity)],['Multiplier F(C)/(2πi)',complex(factor)],
       ['Output tangent A′(t)',complex(rate)],['Tangent step A′(t)h',complex(outputIncrement)],
@@ -193,6 +196,7 @@
     const t=Number(el('angle').value)*Math.PI/180, lambda=Number(el('blend').value);
     el('angle-val').textContent=el('angle').value+'°';
     el('blend-val').textContent=lambda.toFixed(2);
+    el('input').previousElementSibling.hidden=step!=='loop';
     if(step==='pole')showPole(t);
     if(step==='loop')showLoop(shape(lambda),t);
     if(step==='tangent')showTangent(shape(lambda),t);
@@ -210,6 +214,7 @@
     el('modes').hidden=step!=='sum';
     el('h-line').hidden=step!=='tangent';el('zoom').hidden=step!=='tangent';draw();
   }
+  window.addEventListener('confocal-view-change',draw);
   board.querySelectorAll('[data-step]').forEach(btn=>btn.addEventListener('click',()=>setStep(btn.dataset.step)));
   board.querySelectorAll('[data-angle]').forEach(btn=>btn.addEventListener('click',()=>{
     stop();el('angle').value=btn.dataset.angle;draw();

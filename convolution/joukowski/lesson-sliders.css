@@ -1,0 +1,109 @@
+/* Keyboard entry to the same controls without tabbing through the whole lesson. */
+.ls-jump {
+  position: fixed;
+  z-index: 21;
+  top: .5rem;
+  inset-inline-start: .5rem;
+}
+.ls-jump:not(:focus) {
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+/* A single parameter at a time leaves the graph visible on narrow screens. */
+.lesson-slider-dock {
+  position: fixed;
+  z-index: 20;
+  inset-inline-end: max(.75rem, env(safe-area-inset-right));
+  bottom: max(.65rem, env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  max-width: calc(100% - 1.5rem);
+  padding: .25rem .65rem .25rem .3rem;
+  border: 1px solid var(--rim, #91659c);
+  border-radius: .65rem;
+  background: var(--panel, #221331);
+  color: var(--ink, #fff);
+  box-shadow: 0 .2rem .85rem #09050d99;
+  font: 500 .9rem/1.25 system-ui, sans-serif;
+}
+.lesson-slider-dock[hidden], .lesson-slider-dock [hidden] { display: none; }
+.lesson-slider-dock .ls-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .45rem;
+  min-height: 2.75rem;
+  padding: .3rem .7rem;
+  color: var(--ink, #fff);
+  font-weight: 650;
+}
+.lesson-slider-dock .ls-toggle::after {
+  content: '';
+  width: .4rem;
+  height: .4rem;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-.1rem) rotate(45deg);
+}
+.lesson-slider-dock .ls-toggle[aria-expanded="false"]::after {
+  transform: translateY(.1rem) rotate(225deg);
+}
+.lesson-slider-dock:has(.ls-toggle[aria-expanded="false"]) { padding: .12rem; }
+.lesson-slider-dock #ls-controls {
+  display: grid;
+  grid-template-columns: minmax(6rem, 13rem) minmax(7rem, 13rem) auto;
+  align-items: center;
+  gap: .65rem;
+  min-width: 0;
+}
+.lesson-slider-dock #ls-controls[hidden] { display: none; }
+.lesson-slider-dock select, .lesson-slider-dock input[type="range"] {
+  width: 100%;
+  min-width: 0;
+  min-height: 2.75rem;
+  margin: 0;
+}
+.lesson-slider-dock select {
+  text-overflow: ellipsis;
+  padding: .3rem .35rem;
+  font: inherit;
+}
+.lesson-slider-dock output {
+  min-width: 3ch;
+  color: var(--gold, #ffcf70);
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+@media screen {
+  body.has-lesson-sliders { padding-bottom: calc(4.5rem + env(safe-area-inset-bottom)); }
+  html:has(.lesson-slider-dock:not([hidden])) { scroll-padding-bottom: 4.5rem; }
+}
+@media (max-width: 620px) {
+  .lesson-slider-dock {
+    inset-inline: max(.4rem, env(safe-area-inset-left)) max(.4rem, env(safe-area-inset-right));
+    bottom: max(.35rem, env(safe-area-inset-bottom));
+    max-width: none;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0 .45rem;
+    padding: .15rem .5rem;
+  }
+  .lesson-slider-dock #ls-controls { display: contents; }
+  .lesson-slider-dock #ls-controls[hidden] { display: none; }
+  .lesson-slider-dock select { grid-column: 2; grid-row: 1; }
+  .lesson-slider-dock input[type="range"] { grid-column: 2; grid-row: 2; }
+  .lesson-slider-dock output { grid-column: 1; grid-row: 2; max-width: 12ch; text-align: center; }
+  .lesson-slider-dock:has(.ls-toggle[aria-expanded="false"]) {
+    inset-inline-start: auto;
+    display: block;
+  }
+  body.has-lesson-sliders { padding-bottom: calc(6.5rem + env(safe-area-inset-bottom)); }
+  html:has(.lesson-slider-dock:not([hidden])) { scroll-padding-bottom: 6.5rem; }
+}
+@media print { .lesson-slider-dock, .ls-jump { display: none; } }

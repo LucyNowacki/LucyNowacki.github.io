@@ -1,0 +1,595 @@
+WEBVTT
+
+00:00:00.230 --> 00:00:01.929
+Two ways to restrict inward.
+
+00:00:01.969 --> 00:00:05.490
+Lesson Ten began with a Hardy
+norm on the larger ellipse
+
+00:00:05.490 --> 00:00:08.446
+and estimated a supremum
+on the smaller one.
+
+00:00:08.486 --> 00:00:11.251
+Follow the arrow marked
+J infinity this time.
+
+00:00:11.291 --> 00:00:15.562
+We start with a bounded holomorphic
+function on the larger open ellipse,
+
+00:00:15.562 --> 00:00:18.793
+and we measure its Hardy
+norm on the smaller ellipse.
+
+00:00:18.833 --> 00:00:21.385
+The two arrows exchange
+the roles of the norms.
+
+00:00:21.425 --> 00:00:24.904
+Both point inward, so neither
+is the inverse of the other.
+
+00:00:25.194 --> 00:00:27.893
+Capital R and little r label the circles
+
+00:00:27.893 --> 00:00:31.629
+that the Joukowski map sends
+to the two ellipse boundaries.
+
+00:00:31.669 --> 00:00:36.226
+Both parameters exceed one, with little r
+strictly smaller than capital R.
+
+00:00:36.266 --> 00:00:40.269
+The whole closed inner ellipse
+lies inside the open outer ellipse.
+
+00:00:40.309 --> 00:00:41.560
+Pick any point there.
+
+00:00:41.600 --> 00:00:44.520
+The restricted function
+gives exactly the value
+
+00:00:44.520 --> 00:00:47.532
+that the original function
+already had at that point.
+
+00:00:47.822 --> 00:00:52.017
+Take capital R equal to two and
+little r equal to three halves.
+
+00:00:52.057 --> 00:00:54.268
+Let the function return its input, z.
+
+00:00:54.308 --> 00:00:59.036
+Its outer supremum is five quarters,
+the distance from zero to an outer tip.
+
+00:00:59.076 --> 00:01:03.014
+On the inner ellipse the squared
+modulus varies around the boundary.
+
+00:01:03.054 --> 00:01:07.889
+Its average over the circle angle is
+ninety-seven over one hundred forty-four.
+
+00:01:07.929 --> 00:01:11.057
+The square root of that average
+is the inner Hardy norm.
+
+00:01:11.097 --> 00:01:15.814
+How large can this norm be for
+an arbitrary bounded holomorphic input?
+
+00:01:17.230 --> 00:01:18.779
+Why the norm equals one.
+
+00:01:18.819 --> 00:01:23.697
+Write M for the supremum of the modulus
+of f over the open outer ellipse.
+
+00:01:23.737 --> 00:01:27.206
+To find a ceiling for the inner
+energy, choose any angle t.
+
+00:01:27.246 --> 00:01:31.441
+Gamma sub r of t is the corresponding
+point on the inner boundary.
+
+00:01:31.481 --> 00:01:36.635
+It is inside the outer domain, so the
+modulus of f at that point is at most M.
+
+00:01:36.675 --> 00:01:39.430
+Its squared modulus is at most M squared.
+
+00:01:39.720 --> 00:01:41.610
+Let the angle run through a full turn.
+
+00:01:41.650 --> 00:01:43.946
+Every reading obeys the same ceiling.
+
+00:01:43.986 --> 00:01:48.096
+Integrate the squared readings against
+the angle and divide by two pi.
+
+00:01:48.136 --> 00:01:51.690
+The average of the constant
+ceiling is exactly M squared.
+
+00:01:51.730 --> 00:01:55.264
+Taking square roots gives
+an inner Hardy norm at most M.
+
+00:01:55.304 --> 00:01:58.321
+The ratio of the output
+norm to the input norm
+
+00:01:58.321 --> 00:02:01.514
+is therefore at most one
+for every nonzero input.
+
+00:02:01.804 --> 00:02:04.100
+Can any input attain that ratio?
+
+00:02:04.140 --> 00:02:06.094
+Choose the constant function one.
+
+00:02:06.134 --> 00:02:09.689
+Its modulus is one at every
+point of the outer ellipse.
+
+00:02:09.729 --> 00:02:14.521
+Every squared reading on the inner boundary
+is also one, so its Hardy norm is one.
+
+00:02:14.561 --> 00:02:16.473
+This gives the matching lower bound.
+
+00:02:16.513 --> 00:02:19.671
+Distilled Lemma three
+point twenty-four sharpens
+
+00:02:19.671 --> 00:02:23.854
+the full restriction estimate
+to an operator norm of exactly one.
+
+00:02:24.678 --> 00:02:26.698
+How much of the ceiling do we use?
+
+00:02:27.008 --> 00:02:28.386
+For the constant one,
+
+00:02:28.386 --> 00:02:32.066
+a quarter turn contributes exactly
+a quarter of the full energy.
+
+00:02:32.236 --> 00:02:36.119
+Now take four fifths of the variable.
+The outer supremum is still one.
+
+00:02:36.289 --> 00:02:39.534
+On the inner rim every energy
+reading drops below one.
+
+00:02:39.704 --> 00:02:43.042
+The full angular mean is
+about zero point four three.
+
+00:02:43.042 --> 00:02:47.213
+Taking its square root gives a Hardy
+norm near zero point six six.
+
+00:02:48.563 --> 00:02:50.667
+Keep the first N Legendre modes.
+
+00:02:50.707 --> 00:02:54.091
+The restriction keeps every value
+of f on the inner ellipse.
+
+00:02:54.131 --> 00:02:55.660
+The finite projection builds
+
+00:02:55.660 --> 00:02:59.947
+a polynomial from its first N
+real-line Legendre coefficients.
+
+00:02:59.987 --> 00:03:05.181
+Here P sub n is the standard polynomial
+of degree n, and a sub n of f is
+
+00:03:05.181 --> 00:03:09.856
+its coefficient in the expansion
+on the interval from minus one to one.
+
+00:03:09.896 --> 00:03:13.525
+We now need to estimate the norm
+of the polynomial we keep.
+
+00:03:13.815 --> 00:03:19.034
+The uniform coefficient estimate supplies
+a factor of capital R to the minus n.
+
+00:03:19.074 --> 00:03:23.029
+It also supplies two n plus one,
+the outer supremum M,
+
+00:03:23.029 --> 00:03:25.829
+and the constant C infinity of capital R.
+
+00:03:25.869 --> 00:03:29.711
+This constant is the perimeter
+of the outer ellipse divided by pi
+
+00:03:29.711 --> 00:03:33.711
+times the difference between capital R
+and its reciprocal.
+
+00:03:33.751 --> 00:03:38.394
+On the inner ellipse the modulus of P
+sub n is at most little r to the n.
+
+00:03:38.434 --> 00:03:41.810
+The two radius factors
+multiply to q to the n,
+
+00:03:41.810 --> 00:03:44.836
+where q is little r divided by capital R.
+
+00:03:45.126 --> 00:03:46.697
+Take N equal to three.
+
+00:03:46.737 --> 00:03:49.875
+Degrees zero, one and two
+contribute the weights one,
+
+00:03:49.875 --> 00:03:51.891
+three q and five q squared.
+
+00:03:51.931 --> 00:03:54.206
+Degree three is the first one omitted.
+
+00:03:54.246 --> 00:03:57.225
+For any N the retained
+weights sum to S sub N of q.
+
+00:03:57.265 --> 00:04:02.483
+Weighted synthesis bounds the Hardy norm
+by the sum of the individual term bounds.
+
+00:04:02.523 --> 00:04:05.104
+For inputs with outer norm at most one,
+
+00:04:05.104 --> 00:04:09.001
+this gives C infinity
+of capital R times S sub N of q.
+
+00:04:09.041 --> 00:04:13.843
+That is the finite projection bound
+in Distilled Lemma three point twenty-five.
+
+00:04:14.563 --> 00:04:16.048
+Sum the omitted modes.
+
+00:04:16.088 --> 00:04:18.022
+How do we identify the error?
+
+00:04:18.062 --> 00:04:21.237
+Choose an intermediate
+ellipse with circle parameter
+
+00:04:21.237 --> 00:04:24.304
+sigma strictly between little r
+and capital R.
+
+00:04:24.344 --> 00:04:27.771
+The function is holomorphic
+on a neighbourhood of its closure.
+
+00:04:27.811 --> 00:04:30.706
+Neumann’s reconstruction
+theorem then gives a Legendre
+
+00:04:30.706 --> 00:04:35.568
+series converging uniformly to f
+on the closed inner ellipse.
+
+00:04:35.608 --> 00:04:40.517
+Subtracting the retained polynomial
+cancels precisely the first N terms.
+
+00:04:40.807 --> 00:04:44.255
+When N is three, the first
+tail weight is seven q cubed.
+
+00:04:44.295 --> 00:04:48.340
+For general N, add the weights
+from degree N all the way to infinity.
+
+00:04:48.380 --> 00:04:50.783
+Call this scalar sum T sub N of q.
+
+00:04:50.823 --> 00:04:55.701
+The same coefficient and synthesis
+estimates apply to these omitted terms.
+
+00:04:55.741 --> 00:04:59.597
+Multiplying their sum by C infinity
+of capital R bounds the operator
+
+00:04:59.597 --> 00:05:04.148
+norm of the difference between the
+restriction and the projection.
+
+00:05:04.438 --> 00:05:08.910
+The preceding proof in Bandtlow’s paper
+already evaluates this scalar sum.
+
+00:05:08.950 --> 00:05:11.758
+The displayed fraction
+gives its exact value.
+
+00:05:11.798 --> 00:05:15.710
+Its numerator starts with two
+N plus one times q to the N,
+
+00:05:15.710 --> 00:05:19.171
+then subtracts a positive
+correction for N at least one.
+
+00:05:19.211 --> 00:05:23.190
+Bandtlow’s Lemma one point twelve
+drops that correction and bounds
+
+00:05:23.190 --> 00:05:28.206
+the outer perimeter by pi times the sum
+of capital R and its reciprocal.
+
+00:05:28.246 --> 00:05:31.865
+Distilled Lemma three point twenty-six
+retains the correction.
+
+00:05:31.905 --> 00:05:33.518
+The scalar sum is exact.
+
+00:05:33.558 --> 00:05:36.854
+The error of the operator
+satisfies an upper bound,
+
+00:05:36.854 --> 00:05:40.493
+since summing term sizes allows
+for possible cancellation.
+
+00:05:41.178 --> 00:05:43.527
+Must the measured error fall at every step?
+
+00:05:43.837 --> 00:05:46.698
+Try a cubic with just
+the third Chebyshev wave.
+
+00:05:46.698 --> 00:05:49.106
+In Legendre coordinates it has two terms.
+
+00:05:49.276 --> 00:05:53.402
+Keep the constant alone.
+It is zero, so the whole cubic remains.
+
+00:05:53.572 --> 00:05:55.317
+Now keep the linear term too.
+
+00:05:55.317 --> 00:05:59.695
+The remaining Legendre cubic contains
+a first wave as well as the third.
+
+00:05:59.865 --> 00:06:02.666
+These waves are orthogonal
+in the Hardy norm.
+
+00:06:02.666 --> 00:06:07.118
+The extra wave increases the error,
+even as the general bound falls.
+
+00:06:08.230 --> 00:06:09.993
+Why the restriction is compact.
+
+00:06:10.033 --> 00:06:12.179
+Fix the two ellipses and increase N.
+
+00:06:12.219 --> 00:06:14.878
+Their ratio q stays strictly below one.
+
+00:06:14.918 --> 00:06:17.724
+Even N times q to the N tends to zero,
+
+00:06:17.724 --> 00:06:20.457
+so the entire scalar tail tends to zero.
+
+00:06:20.497 --> 00:06:24.073
+The same error ceiling covers
+every input in the unit ball.
+
+00:06:24.113 --> 00:06:26.461
+This gives convergence in operator norm.
+
+00:06:26.751 --> 00:06:30.729
+Every projected output lies
+in the span of the first
+
+00:06:30.729 --> 00:06:33.869
+N Legendre polynomials,
+a finite-dimensional space.
+
+00:06:33.909 --> 00:06:36.525
+Each projection therefore has finite rank.
+
+00:06:36.565 --> 00:06:40.708
+Since these projections converge
+to J infinity in operator norm,
+
+00:06:40.708 --> 00:06:43.330
+the uniform-to-Hardy
+restriction is compact.
+
+00:06:43.620 --> 00:06:46.982
+Follow the output leg
+in the transfer factorisation.
+
+00:06:47.022 --> 00:06:50.539
+The weighted branches have
+already produced a bounded
+
+00:06:50.539 --> 00:06:52.710
+holomorphic response on an outer ellipse.
+
+00:06:52.750 --> 00:06:56.211
+J infinity restricts that
+same response to the ellipse
+
+00:06:56.211 --> 00:06:58.396
+carrying the output Hardy norm.
+
+00:06:58.436 --> 00:07:01.756
+Its sharp norm of one controls
+the full response there.
+
+00:07:01.796 --> 00:07:04.977
+The tail estimate separately
+tells us how accurately
+
+00:07:04.977 --> 00:07:08.560
+a finite Legendre polynomial
+can represent this output,
+
+00:07:08.560 --> 00:07:11.888
+uniformly for outer inputs
+of norm at most one.
+
+00:07:13.230 --> 00:07:16.166
+Move one degree
+into the retained polynomial.
+
+00:07:16.206 --> 00:07:18.353
+Fix the outer ellipse parameter at two.
+
+00:07:18.393 --> 00:07:21.837
+Take the nine Legendre
+coefficients from the interactive,
+
+00:07:21.837 --> 00:07:25.638
+proportional to zero point four
+five raised to the degree.
+
+00:07:25.678 --> 00:07:28.635
+Scale the polynomial
+to have outer supremum one.
+
+00:07:28.675 --> 00:07:31.675
+Both gold cones read
+the same outer modulus.
+
+00:07:31.715 --> 00:07:34.000
+The dashed gold ticks mark its maximum.
+
+00:07:34.290 --> 00:07:36.970
+Keep two modes and
+enlarge the inner ellipse.
+
+00:07:37.010 --> 00:07:40.309
+Move little r from one
+point two to one point six.
+
+00:07:40.349 --> 00:07:43.391
+At thirty degrees the inner
+probe reaches a different point.
+
+00:07:43.431 --> 00:07:46.637
+The left histogram samples
+the retained polynomial
+
+00:07:46.637 --> 00:07:50.314
+and the right histogram
+samples the omitted polynomial.
+
+00:07:50.354 --> 00:07:52.458
+Each bar reads squared modulus.
+
+00:07:52.498 --> 00:07:56.938
+Average over the full turn and take
+a square root to obtain each Hardy norm.
+
+00:07:57.228 --> 00:07:59.140
+Now hold both ellipses fixed.
+
+00:07:59.180 --> 00:08:02.137
+Move degree two from the tail
+to the retained sum.
+
+00:08:02.177 --> 00:08:05.819
+At every inner boundary
+point the left polynomial gains
+
+00:08:05.819 --> 00:08:10.446
+its quadratic term and the right
+polynomial loses exactly that term.
+
+00:08:10.486 --> 00:08:14.894
+The instrument combines the complex
+values before squaring their modulus.
+
+00:08:14.934 --> 00:08:18.136
+That is why the two Hardy norms
+need to be computed again.
+
+00:08:18.426 --> 00:08:19.613
+Keep degree three.
+
+00:08:19.653 --> 00:08:21.010
+Then keep degree four.
+
+00:08:21.050 --> 00:08:23.858
+At each step one coloured
+bar crosses the cutoff.
+
+00:08:23.898 --> 00:08:27.243
+Its height is two n
+plus one times q to the n,
+
+00:08:27.243 --> 00:08:30.077
+where q is little r divided by capital R.
+
+00:08:30.117 --> 00:08:34.610
+The retained scalar sum gains
+precisely what the scalar tail loses.
+
+00:08:34.650 --> 00:08:38.215
+Multiplying those budgets
+by the outer coefficient constant
+
+00:08:38.215 --> 00:08:41.202
+and the source norm gives
+the two upper bounds.
+
+00:08:41.492 --> 00:08:43.340
+Keep all nine example modes.
+
+00:08:43.380 --> 00:08:47.510
+The omitted polynomial now vanishes
+everywhere on the inner ellipse.
+
+00:08:47.550 --> 00:08:51.952
+Its Hardy norm is zero, while
+the infinite scalar tail remains positive
+
+00:08:51.952 --> 00:08:54.305
+and supplies a bound for other inputs.
+
+00:08:54.345 --> 00:08:57.068
+The full restriction has operator norm one.
+
+00:08:57.108 --> 00:09:00.417
+The constant function attains
+it on every inner ellipse.
+

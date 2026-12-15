@@ -18,6 +18,11 @@
       tangent: t => M.C(-A * Math.sin(t), B * Math.cos(t)),
     };
   }
+  function picture(g,r,view){
+    const [outerA,outerB]=view.axes(r),f=view.focal,center=view.point(g.center,0)[0];
+    const A=(1-g.u)*outerA+g.u*f*g.eps,B=(1-g.u)*outerB+g.u*f*g.eps;
+    return {A,B,center,point:t=>M.C(center+A*Math.cos(t),B*Math.sin(t)),tangent:t=>M.C(-A*Math.sin(t),B*Math.cos(t))};
+  }
   function squareModes(g) {
     // H = c + p exp(iθ) + q exp(−iθ). Squaring collects these five angular modes.
     const p = (g.A + g.B) / 2, q = (g.A - g.B) / 2, c = g.center;
@@ -66,15 +71,22 @@
       ? (selectedMode ? Math.abs(coeffs[selector]) : data.functionMax)
       : data.densityMax / tau;
     const unit = 72 / (envelope || 1), aspect = Math.max(g.A, g.B), lateral = 157 / aspect;
+    const drawing=window.ConfocalView.create({scale:1}),sketch=picture(g,state.r,drawing);
     const co = Math.cos(yaw), si = Math.sin(yaw);
     function project(z, h = 0) {
-      const x = z.re - g.center, y = z.im;
+      const x = z.re - sketch.center, y = z.im;
       return [285 + lateral * (co*x - si*y), 165 - lateral*.43*(si*x + co*y) - unit*h];
     }
     const join = (kind, cls, values) => chart.selectAll(kind + '.' + cls).data(values).join(kind).attr('class',cls);
+    const ends=g.u===0?[-1,1].map(sign=>({sign,xy:project(M.C(sign*drawing.focal,0))})):[];
+    join('path','ribbon-interval',ends.length?[ends]:[]).attr('d',pair=>path(pair.map(e=>e.xy)))
+      .attr('stroke','#ff7189').attr('stroke-width',2.5).attr('fill','none');
+    join('circle','ribbon-end',ends).attr('cx',e=>e.xy[0]).attr('cy',e=>e.xy[1]).attr('r',2.6).attr('fill','#ff7189');
+    join('text','ribbon-end-label',ends).attr('x',e=>e.xy[0]).attr('y',e=>e.xy[1]+14)
+      .attr('fill','#ff7189').attr('text-anchor','middle').text(e=>e.sign<0?'−1':'1');
     const points = heights.map((h,i) => {
-      const z = g.point(tau*i/count);
-      return {base:project(z), top:project(z,h), depth:si*(z.re-g.center)+co*z.im};
+      const z = sketch.point(tau*i/count);
+      return {base:project(z), top:project(z,h), depth:si*(z.re-sketch.center)+co*z.im};
     });
     const ordered = points.map((p,i) => ({p, q:points[(i+1)%count], i})).filter(v=>v.i%2===0)
       .sort((a,b)=>b.p.depth-a.p.depth);
@@ -84,8 +96,8 @@
     }).attr('fill',colored).attr('fill-opacity',({i})=>i/count*tau<=t ? .25 : .065)
       .attr('stroke',colored).attr('stroke-opacity',.32).attr('stroke-width',.75);
     const baseLine = points.map(v=>v.base), roof = points.map(v=>v.top);
-    const here = g.point(t), h = height(t,data.density(t)), base = project(here), tip = project(here,h);
-    const tan = g.tangent(t), arrow = project(M.add(here,M.scale(tan,.22)));
+    const here = sketch.point(t), h = height(t,data.density(t)), base = project(here), tip = project(here,h);
+    const tan = sketch.tangent(t), arrow = project(M.add(here,M.scale(tan,.22)));
     join('path','ribbon-line',[
       [baseLine.concat([baseLine[0]]),colors.path,2], [roof.concat([roof[0]]),colored,3.4],
       [[base,tip],colored,2], [[base,arrow],colors.tangent,3],
@@ -135,5 +147,5 @@
     frame=requestAnimationFrame(animate);
   });
   document.addEventListener('visibilitychange',()=>{if(document.hidden)stopWave();});
-  window.BoundaryRibbon={geometry, render};
+  window.BoundaryRibbon={geometry,picture,render};
 })();

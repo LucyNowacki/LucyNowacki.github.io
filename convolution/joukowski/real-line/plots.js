@@ -34,13 +34,13 @@
     };
   }
 
-  function unitPlane(F) {
+  function unitPlane(F, midpoint=false) {
     const cx = F.width / 2, cy = F.height / 2 + 1;
-    const scale = Math.min(F.width - 76, F.height - 74) / 2;
+    const full=Math.min(F.width-76,F.height-74)/2, scale=midpoint?window.ConfocalView.create({scale:full}).focal:full;
     const X = x => cx + scale * x, Y = y => cy - scale * y;
     let axes = line(X(-1.15), cy, X(1.15), cy, `stroke="${C.muted}" stroke-opacity=".7"`);
     axes += line(cx, Y(-1.12), cx, Y(1.12), `stroke="${C.muted}" stroke-opacity=".7"`);
-    axes += text(X(-1), cy + 19, '−1', 'text-anchor="middle"') + text(X(1), cy + 19, '1', 'text-anchor="middle"');
+    if(!midpoint)axes += text(X(-1), cy + 19, '−1', 'text-anchor="middle"') + text(X(1), cy + 19, '1', 'text-anchor="middle"');
     axes += text(cx - 7, cy + 17, '0', 'text-anchor="end"');
     axes += text(X(1.13), cy - 9, 'Re', 'text-anchor="end"') + text(cx + 8, Y(1.06), 'Im');
     return { X, Y, scale, cx, cy, axes };
@@ -63,9 +63,9 @@
     const x = Math.cos(S.t), upper = M.polar(1, S.t), lower = M.polar(1, -S.t);
     const F = frame(svg, 'map', S, 'The unit-circle trace gives the real input x',
       `The reciprocal points exp(it) and exp(-it) lie on the unit circle. Their connecting segment is vertical and its midpoint is x equals cos(t), currently ${fmt(x)}. Both axes use the same unit scale.`);
-    const P = unitPlane(F);
+    const P = unitPlane(F,true);
     let body = `<circle data-role="unit-circle" cx="${P.cx}" cy="${P.cy}" r="${P.scale}" fill="none" stroke="${C.muted}" stroke-width="1.8"/>` + P.axes;
-    body += line(P.X(-1), P.cy, P.X(1), P.cy, `data-role="real-interval" stroke="${C.pair}" stroke-width="3" stroke-opacity=".6"`);
+    body+='<g data-role="real-interval"></g>';
     body += line(P.X(upper.re), P.Y(upper.im), P.X(lower.re), P.Y(lower.im), `data-role="reciprocal-segment" stroke="${C.muted}" stroke-width="2" stroke-dasharray="5 4"`);
     body += line(P.cx, P.cy, P.X(upper.re), P.Y(upper.im), `stroke="${C.positive}" stroke-opacity=".45"`);
     body += dot(P.X(upper.re), P.Y(upper.im), 6, C.positive, 'data-role="outer-point"');
@@ -74,6 +74,7 @@
     body += text(F.width / 2, 17, 'Input geometry: unit circle → real interval', 'text-anchor="middle"');
     body += text(F.width / 2, F.height - 8, `Input x = ${fmt(x)}`, 'text-anchor="middle"');
     F.draw(body);
+    window.ConfocalView.drawFocalGuide(svg.querySelector('[data-role="real-interval"]'),{cx:P.cx,cy:P.cy,focal:P.scale},'#ff7189');
     Object.assign(svg.dataset, { x: String(x), scaleX: String(P.scale), scaleY: String(P.scale), radius: '1' });
     return { x, width: F.width, height: F.height };
   }

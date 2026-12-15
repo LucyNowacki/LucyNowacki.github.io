@@ -4,143 +4,271 @@ WEBVTT
 Straighten the contour contributions.
 
 00:00:02.519 --> 00:00:05.286
-Follow four successive arcs of the inner ellipse.
+Follow four successive
+arcs of the inner ellipse.
 
 00:00:05.286 --> 00:00:10.065
-For each arc integrate the complex density, including its oriented tangent.
+For each arc integrate the complex density,
+including its oriented tangent.
 
-00:00:10.065 --> 00:00:15.506
-The four coloured output arrows are the resulting increments, delta one through delta four.
+00:00:10.065 --> 00:00:13.419
+The four coloured output arrows
+are the resulting increments,
+
+00:00:13.419 --> 00:00:15.506
+delta one through delta four.
 
 00:00:15.506 --> 00:00:16.929
 Join them head to tail.
 
-00:00:16.929 --> 00:00:24.567
-The gold displacement measures the distance from the first tail to the last tip, about zero point zero four nine four two.
+00:00:16.929 --> 00:00:20.296
+The gold displacement measures
+the distance from the first
+
+00:00:20.296 --> 00:00:24.567
+tail to the last tip, about zero
+point zero four nine four two.
 
 00:00:24.567 --> 00:00:27.512
-Now straighten the four arrows, preserving their lengths.
+Now straighten the four arrows,
+preserving their lengths.
 
-00:00:27.512 --> 00:00:34.105
-The violet total is about zero point three one five because the directed arrows had partly cancelled.
+00:00:27.512 --> 00:00:31.001
+The violet total is about
+zero point three one five
 
-00:00:34.105 --> 00:00:40.783
-The mint bar measures the length of the entire curved output path, including the bends within each of the four arcs.
+00:00:31.001 --> 00:00:34.105
+because the directed arrows
+had partly cancelled.
 
-00:00:40.783 --> 00:00:48.307
-On each arc the chord is at most the path length, so adding the four chords gives at most the integral of the absolute density.
+00:00:34.105 --> 00:00:37.908
+The mint bar measures the length
+of the entire curved output path,
 
-00:00:48.307 --> 00:00:50.587
+00:00:37.908 --> 00:00:40.783
+including the bends within
+each of the four arcs.
+
+00:00:40.783 --> 00:00:44.558
+On each arc the chord is at most
+the path length, so adding
+
+00:00:44.558 --> 00:00:48.437
+the four chords gives at most
+the integral of the absolute density.
+
+00:00:48.487 --> 00:00:50.281
+Where did the cancellation go?
+
+00:00:50.591 --> 00:00:53.558
+Group the four arcs into an upper
+half and a lower half.
+
+00:00:53.728 --> 00:00:58.320
+For this real example their two
+contributions are complex conjugates,
+
+00:00:58.320 --> 00:01:01.005
+with equal and opposite vertical steps.
+
+00:01:01.175 --> 00:01:05.507
+Adding the arrows cancels those steps
+and leaves a little under five hundredths.
+
+00:01:05.677 --> 00:01:10.032
+Adding their lengths keeps both steps in
+the estimate and gives more than a tenth.
+
+00:01:10.640 --> 00:01:12.920
 Replace the local heights by ceilings.
 
-00:00:50.587 --> 00:00:56.988
-At each angle, taking the modulus changes the contour density into a product of three real heights.
+00:01:12.920 --> 00:01:16.720
+At each angle, taking
+the modulus changes the contour
 
-00:00:56.988 --> 00:01:01.874
-Violet is the magnitude of the function at the moving point on the inner ellipse.
+00:01:16.720 --> 00:01:19.321
+density into a product
+of three real heights.
 
-00:01:01.874 --> 00:01:06.355
-Its horizontal ceiling is the supremum over the outer ellipse, M rho.
+00:01:19.321 --> 00:01:24.207
+Violet is the magnitude of the function
+at the moving point on the inner ellipse.
 
-00:01:06.355 --> 00:01:10.708
-Pink is the magnitude of the degree two kernel on that same inner contour.
+00:01:24.207 --> 00:01:28.688
+Its horizontal ceiling is the supremum
+over the outer ellipse, M rho.
 
-00:01:10.708 --> 00:01:13.546
-Its ceiling is the maximum around that contour.
+00:01:28.688 --> 00:01:33.041
+Pink is the magnitude of the degree
+two kernel on that same inner contour.
 
-00:01:13.546 --> 00:01:17.493
-Mint is the speed, the distance along the ellipse per unit angle.
+00:01:33.041 --> 00:01:35.879
+Its ceiling is the maximum
+around that contour.
 
-00:01:17.493 --> 00:01:21.974
-Multiply speed by a small angle step to obtain a small arc length.
+00:01:35.879 --> 00:01:39.826
+Mint is the speed, the distance
+along the ellipse per unit angle.
 
-00:01:21.974 --> 00:01:26.796
-Summing those lengths around one turn gives the mint area, the perimeter L sub s.
+00:01:39.826 --> 00:01:44.307
+Multiply speed by a small angle
+step to obtain a small arc length.
 
-00:01:26.796 --> 00:01:33.069
-Take the first two ceilings outside the integral and keep the perimeter, giving the bound below for any degree n.
+00:01:44.307 --> 00:01:49.129
+Summing those lengths around one turn
+gives the mint area, the perimeter L sub s.
 
-00:01:33.069 --> 00:01:36.376
-This is the supremum estimate of Lemma one point nine.
+00:01:49.129 --> 00:01:53.023
+Take the first two ceilings outside
+the integral and keep the perimeter,
 
-00:01:36.376 --> 00:01:43.645
-Lesson seven uses Lemma one point ten, where Cauchy Schwarz instead separates two angular mean squares.
+00:01:53.023 --> 00:01:55.402
+giving the bound below for any degree n.
 
-00:01:43.645 --> 00:01:45.818
+00:01:55.402 --> 00:01:58.709
+This is the supremum estimate
+of Lemma one point nine.
+
+00:01:58.709 --> 00:02:01.622
+Lesson seven uses Lemma one point ten,
+
+00:02:01.622 --> 00:02:05.978
+where Cauchy Schwarz instead
+separates two angular mean squares.
+
+00:02:05.978 --> 00:02:08.151
 Every second frequency survives.
 
-00:01:45.818 --> 00:01:49.979
-Switch from the degree two contour example to the kernel of degree three.
+00:02:08.151 --> 00:02:12.312
+Switch from the degree two contour
+example to the kernel of degree three.
 
-00:01:49.979 --> 00:01:56.017
-Lesson five leaves frequencies four, six, eight, and then every second positive index.
+00:02:12.312 --> 00:02:15.751
+Lesson five leaves
+frequencies four, six, eight,
 
-00:01:56.017 --> 00:02:02.311
-The numbers c four, c six and c eight are the lengths of the first three complex arrows on this contour.
+00:02:15.751 --> 00:02:18.350
+and then every second positive index.
 
-00:02:02.311 --> 00:02:04.167
+00:02:18.350 --> 00:02:21.377
+The numbers c four, c six
+and c eight are the lengths
+
+00:02:21.377 --> 00:02:24.644
+of the first three complex
+arrows on this contour.
+
+00:02:24.644 --> 00:02:26.500
 Each length has two ingredients.
 
-00:02:04.167 --> 00:02:11.805
-Sigma is the coefficient found by integrating the third Legendre polynomial of cosine t against sine of k t.
+00:02:26.500 --> 00:02:30.201
+Sigma is the coefficient
+found by integrating the third
 
-00:02:11.805 --> 00:02:15.796
-At frequency four this integral is thirty-two over thirty-five.
+00:02:30.201 --> 00:02:34.138
+Legendre polynomial of cosine
+t against sine of k t.
 
-00:02:15.796 --> 00:02:24.394
-Multiply it by the circle radius one point five four to the power minus four to get about zero point one six two five five.
+00:02:34.138 --> 00:02:38.129
+At frequency four this integral
+is thirty-two over thirty-five.
 
-00:02:24.394 --> 00:02:28.576
-The identical rule gives the pink and violet lengths for six and eight.
+00:02:38.129 --> 00:02:41.638
+Multiply it by the circle
+radius one point five four
 
-00:02:28.576 --> 00:02:33.547
-The remaining exponential has modulus one and rotates each arrow clockwise.
+00:02:41.638 --> 00:02:46.727
+to the power minus four to get about
+zero point one six two five five.
 
-00:02:33.547 --> 00:02:41.441
-Above each dial the wave shows the real projection of that arrow on the ellipse, enlarged separately so all three waves are visible.
+00:02:46.727 --> 00:02:50.909
+The identical rule gives the pink
+and violet lengths for six and eight.
 
-00:02:41.441 --> 00:02:44.620
-A full turn gives four, six and eight oscillations.
+00:02:50.909 --> 00:02:55.880
+The remaining exponential has modulus
+one and rotates each arrow clockwise.
 
-00:02:44.620 --> 00:02:49.692
-Adding their lengths and all the later lengths bounds the complete kernel at any angle.
+00:02:55.880 --> 00:03:00.052
+Above each dial the wave shows
+the real projection of that arrow
 
-00:02:49.692 --> 00:02:51.780
+00:03:00.052 --> 00:03:03.774
+on the ellipse, enlarged separately
+so all three waves are visible.
+
+00:03:03.774 --> 00:03:06.953
+A full turn gives four,
+six and eight oscillations.
+
+00:03:06.953 --> 00:03:09.331
+Adding their lengths
+and all the later lengths
+
+00:03:09.331 --> 00:03:12.025
+bounds the complete kernel at any angle.
+
+00:03:12.025 --> 00:03:14.113
 Sum the geometric majorant.
 
-00:02:51.780 --> 00:02:55.514
-For degree n, the first surviving frequency is n plus one.
+00:03:14.113 --> 00:03:17.847
+For degree n, the first surviving
+frequency is n plus one.
 
-00:02:55.514 --> 00:02:58.693
-The index q counts steps of two, starting at zero.
+00:03:17.847 --> 00:03:21.026
+The index q counts steps
+of two, starting at zero.
 
-00:02:58.693 --> 00:03:04.049
-Take absolute values of the waves and bound each sigma by two using Lesson five.
+00:03:21.026 --> 00:03:26.382
+Take absolute values of the waves and
+bound each sigma by two using Lesson five.
 
-00:03:04.049 --> 00:03:07.911
-The first three upper bounds are the blue, pink and violet blocks.
+00:03:26.382 --> 00:03:30.244
+The first three upper bounds are
+the blue, pink and violet blocks.
 
-00:03:07.911 --> 00:03:14.013
-Dividing any block by its predecessor cancels the initial power and leaves one over s squared.
+00:03:30.244 --> 00:03:33.134
+Dividing any block
+by its predecessor cancels
 
-00:03:14.013 --> 00:03:18.728
-This number is less than one because the inner circle radius s exceeds one.
+00:03:33.134 --> 00:03:36.346
+the initial power and
+leaves one over s squared.
 
-00:03:18.728 --> 00:03:24.211
-The entire strip has length equal to the first block divided by one minus the ratio.
+00:03:36.346 --> 00:03:41.061
+This number is less than one because
+the inner circle radius s exceeds one.
 
-00:03:24.211 --> 00:03:32.276
-Multiply the numerator and denominator by s to obtain two times s to the minus n over s minus its reciprocal.
+00:03:41.061 --> 00:03:44.044
+The entire strip has
+length equal to the first
 
-00:03:32.276 --> 00:03:36.415
-Put that kernel bound into the pink slot of the coefficient estimate.
+00:03:44.044 --> 00:03:46.544
+block divided by one minus the ratio.
 
-00:03:36.415 --> 00:03:40.363
-Its factor of two cancels the two in the contour normalization.
+00:03:46.544 --> 00:03:49.867
+Multiply the numerator and
+denominator by s to obtain
 
-00:03:40.363 --> 00:03:44.844
-Group the perimeter and the remaining denominator into C infinity of s.
+00:03:49.867 --> 00:03:54.609
+two times s to the minus n
+over s minus its reciprocal.
 
-00:03:44.844 --> 00:03:50.363
-The factor s to the minus n stays visible because it controls decay with degree.
+00:03:54.609 --> 00:03:58.748
+Put that kernel bound into the pink
+slot of the coefficient estimate.
+
+00:03:58.748 --> 00:04:02.696
+Its factor of two cancels the two
+in the contour normalization.
+
+00:04:02.696 --> 00:04:07.177
+Group the perimeter and the remaining
+denominator into C infinity of s.
+
+00:04:07.177 --> 00:04:10.158
+The factor s to the minus n stays visible
+
+00:04:10.158 --> 00:04:12.826
+because it controls decay with degree.
 

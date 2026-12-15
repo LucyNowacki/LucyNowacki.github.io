@@ -1,62 +1,137 @@
 WEBVTT
 
-00:00:00.230 --> 00:00:07.265
-Fix the circle radius. Omega is the point on the boundary of the ellipse where we evaluate the polynomial.
+00:00:00.230 --> 00:00:03.690
+Fix the circle radius.
+Omega is the point on the boundary
 
-00:00:07.545 --> 00:00:15.078
-In the generating function, s is a separate variable. Its exponent tells us which Legendre polynomial to read.
+00:00:03.690 --> 00:00:07.395
+of the ellipse where we
+evaluate the polynomial.
 
-00:00:15.358 --> 00:00:25.286
-Look beside s squared. Its coefficient is P two of omega. Move the point along the ellipse and that value changes, while the power of s stays two.
+00:00:07.545 --> 00:00:11.349
+In the generating function,
+s is a separate variable.
 
-00:00:26.230 --> 00:00:30.338
-The auxiliary variable s keeps track of the Legendre degree.
+00:00:11.349 --> 00:00:15.208
+Its exponent tells us which
+Legendre polynomial to read.
 
-00:00:30.618 --> 00:00:39.313
-Choose s to the power p from the first factor, and s to the power q from the second. Their product is s to the power p plus q.
+00:00:15.358 --> 00:00:19.592
+Look beside s squared.
+Its coefficient is P two of omega.
 
-00:00:39.593 --> 00:00:46.502
-For example, s squared times s gives s cubed, so this pair contributes to degree three.
+00:00:19.592 --> 00:00:23.032
+Move the point along the ellipse
+and that value changes,
 
-00:00:46.782 --> 00:00:52.593
-Its power of z is p minus q. Here, two minus one equals one.
+00:00:23.032 --> 00:00:25.416
+while the power of s stays two.
 
-00:00:53.230 --> 00:00:56.892
-Which products contribute to a single Legendre degree?
+00:00:26.230 --> 00:00:30.468
+The auxiliary variable s keeps
+track of the Legendre degree.
 
-00:00:57.172 --> 00:01:02.118
-Keep only the pairs whose two powers of the series variable add to that degree.
+00:00:30.618 --> 00:00:35.444
+Choose s to the power p from the first
+factor, and s to the power q
 
-00:01:02.700 --> 00:01:04.884
+00:00:35.444 --> 00:00:39.443
+from the second. Their product
+is s to the power p plus q.
+
+00:00:39.593 --> 00:00:43.414
+For example, s squared
+times s gives s cubed,
+
+00:00:43.414 --> 00:00:46.632
+so this pair contributes to degree three.
+
+00:00:46.782 --> 00:00:49.979
+Its power of z is p minus q.
+
+00:00:49.979 --> 00:00:52.723
+Here, two minus one equals one.
+
+00:00:53.230 --> 00:00:57.022
+Which products contribute
+to a single Legendre degree?
+
+00:00:57.172 --> 00:01:02.248
+Keep only the pairs whose two powers
+of the series variable add to that degree.
+
+00:01:02.700 --> 00:01:04.984
 To find P three at that midpoint,
 
-00:01:05.024 --> 00:01:08.356
-take the coefficient of s cubed in the generating function.
+00:01:05.024 --> 00:01:08.486
+take the coefficient of s cubed
+in the generating function.
 
-00:01:08.666 --> 00:01:11.651
-Choose degree p from the first binomial factor
+00:01:08.666 --> 00:01:11.751
+Choose degree p
+from the first binomial factor
 
-00:01:11.791 --> 00:01:13.902
+00:01:11.791 --> 00:01:14.032
 and degree q from the second.
 
-00:01:14.212 --> 00:01:16.973
+00:01:14.212 --> 00:01:17.103
 We need p plus q to equal three.
 
-00:01:17.730 --> 00:01:25.060
-In this product array, p plus q selects the Legendre degree, and p minus q selects the power of z.
+00:01:17.587 --> 00:01:19.440
+Why is frequency two missing?
 
-00:01:25.340 --> 00:01:32.214
-At p equals three and q equals zero, five sixteenths times z cubed gives the blue arrow.
+00:01:19.750 --> 00:01:24.467
+Start at column three, row zero.
+Move one place left and one place up.
 
-00:01:32.494 --> 00:01:38.880
-At p equals two and q equals one, three sixteenths times z gives the mint arrow.
+00:01:24.637 --> 00:01:28.500
+The sum stays three, but the difference
+drops by two at every step.
 
-00:01:39.160 --> 00:01:45.994
-At p equals one and q equals two, three sixteenths times z inverse gives the violet arrow.
+00:01:28.670 --> 00:01:32.830
+To get frequency two, we’d need
+row one half. There’s no such row.
 
-00:01:46.274 --> 00:01:54.776
-At p equals zero and q equals three, five sixteenths times z to the power minus three gives the orchid arrow.
+00:01:33.730 --> 00:01:38.200
+In this product array, p plus q
+selects the Legendre degree,
 
-00:01:55.056 --> 00:02:01.376
-The gold arrow runs from the origin to the final tip and shows their sum, P three at J of z.
+00:01:38.200 --> 00:01:41.190
+and p minus q selects the power of z.
+
+00:01:41.340 --> 00:01:44.412
+At p equals three and q equals zero,
+
+00:01:44.412 --> 00:01:48.344
+five sixteenths times z
+cubed gives the blue arrow.
+
+00:01:48.494 --> 00:01:51.365
+At p equals two and q equals one,
+
+00:01:51.365 --> 00:01:55.010
+three sixteenths times z
+gives the mint arrow.
+
+00:01:55.160 --> 00:01:58.009
+At p equals one and q equals two,
+
+00:01:58.009 --> 00:02:02.124
+three sixteenths times z
+inverse gives the violet arrow.
+
+00:02:02.274 --> 00:02:06.466
+At p equals zero and q
+equals three, five sixteenths
+
+00:02:06.466 --> 00:02:10.906
+times z to the power minus three
+gives the orchid arrow.
+
+00:02:11.056 --> 00:02:14.305
+The gold arrow runs
+from the origin to the final tip
+
+00:02:14.305 --> 00:02:17.506
+and shows their sum, P three at J of z.
 

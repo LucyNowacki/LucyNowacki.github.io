@@ -1,262 +1,415 @@
 WEBVTT
 
-00:00:00.230 --> 00:00:04.710
-Bandtlow's Lemma one point seven is thesis Lemma three
-point twenty two.
+00:00:00.230 --> 00:00:04.830
+Bandtlow's Lemma one point seven is
+thesis Lemma three point twenty two.
 
-00:00:04.870 --> 00:00:11.057
-For rho greater than one, take f holomorphic inside the
-Bernstein ellipse and continuous on its closure.
+00:00:04.870 --> 00:00:07.609
+For rho greater than one,
+take f holomorphic
 
-00:00:11.217 --> 00:00:16.977
-In every nonnegative degree n, the Legendre polynomial P
+00:00:07.609 --> 00:00:11.177
+inside the Bernstein ellipse
+and continuous on its closure.
+
+00:00:11.217 --> 00:00:13.380
+In every nonnegative degree n,
+
+00:00:13.380 --> 00:00:17.107
+the Legendre polynomial P
 sub n equals one at one.
 
-00:00:17.397 --> 00:00:23.797
-The coefficient is n plus one half times the integral of f
-times P sub n from minus one to one.
+00:00:17.397 --> 00:00:20.714
+The coefficient is n plus one
+half times the integral
 
-00:00:23.957 --> 00:00:34.197
-Equivalently, multiply the counterclockwise boundary
-integral of f times the second-kind kernel Q sub n by two
-n plus one over two pi i.
+00:00:20.714 --> 00:00:23.917
+of f times P sub n from minus one to one.
 
-00:00:35.230 --> 00:00:39.859
-Start with one real number x between minus one and one,
-endpoints included.
+00:00:23.957 --> 00:00:28.528
+Equivalently, multiply
+the counterclockwise boundary integral of f
 
-00:00:40.019 --> 00:00:43.027
-The whole interval lies strictly inside the ellipse.
+00:00:28.528 --> 00:00:34.327
+times the second-kind kernel Q sub n
+by two n plus one over two pi i.
 
-00:00:43.187 --> 00:00:45.107
+00:00:35.230 --> 00:00:39.979
+Start with one real number x between
+minus one and one, endpoints included.
+
+00:00:40.019 --> 00:00:43.147
+The whole interval lies
+strictly inside the ellipse.
+
+00:00:43.187 --> 00:00:45.227
 Call the moving boundary point varpi.
 
-00:00:45.267 --> 00:00:55.721
-Cauchy's formula recovers f of x by integrating f of varpi
-divided by varpi minus x, once counterclockwise, then
-dividing by two pi i.
+00:00:45.267 --> 00:00:48.854
+Cauchy's formula recovers
+f of x by integrating
 
-00:00:56.141 --> 00:00:57.805
+00:00:48.854 --> 00:00:51.927
+f of varpi divided by varpi minus x,
+
+00:00:51.927 --> 00:00:55.851
+once counterclockwise,
+then dividing by two pi i.
+
+00:00:56.141 --> 00:00:57.925
 During this circuit x stays still.
 
-00:00:57.965 --> 00:01:02.594
-The difference from x to varpi is a complex number with
-both length and direction.
+00:00:57.965 --> 00:01:02.714
+The difference from x to varpi is a complex
+number with both length and direction.
 
-00:01:02.754 --> 00:01:09.261
-For our example, take f of omega equal to omega squared,
+00:01:02.754 --> 00:01:06.875
+For our example, take f
+of omega equal to omega squared,
+
+00:01:06.875 --> 00:01:09.381
 where omega denotes a complex input.
 
-00:01:09.421 --> 00:01:10.594
+00:01:09.421 --> 00:01:10.714
 Fix x at one half.
 
-00:01:10.754 --> 00:01:13.101
+00:01:10.754 --> 00:01:13.231
 The full circuit must recover one quarter.
 
-00:01:14.230 --> 00:01:15.681
+00:01:14.230 --> 00:01:15.801
 Keep x fixed at one half.
 
-00:01:15.841 --> 00:01:19.915
-Draw a small circle centred there, with its closed disk
-inside the ellipse.
+00:01:15.841 --> 00:01:20.035
+Draw a small circle centred there,
+with its closed disk inside the ellipse.
 
-00:01:20.075 --> 00:01:27.222
-Deform the contour to this circle, keeping every loop
-inside the closed ellipse and winding once
-counterclockwise around x.
+00:01:20.075 --> 00:01:23.607
+Deform the contour to this circle,
+keeping every loop inside
 
-00:01:27.382 --> 00:01:31.755
-No loop crosses x, and the integrand is holomorphic
-between the contours.
+00:01:23.607 --> 00:01:27.342
+the closed ellipse and winding
+once counterclockwise around x.
 
-00:01:31.915 --> 00:01:33.601
+00:01:27.382 --> 00:01:31.875
+No loop crosses x, and the integrand
+is holomorphic between the contours.
+
+00:01:31.915 --> 00:01:33.721
 Their complete integrals agree.
 
-00:01:33.761 --> 00:01:40.459
-If f is only continuous at the boundary, first use an
-inner ellipse and let its radius parameter rise to rho.
+00:01:33.761 --> 00:01:36.321
+If f is only continuous at the boundary,
 
-00:01:40.619 --> 00:01:46.102
-The positions and tangents converge uniformly, and the
-denominator stays away from zero.
+00:01:36.321 --> 00:01:40.579
+first use an inner ellipse and let
+its radius parameter rise to rho.
 
-00:01:46.522 --> 00:01:50.127
-On the circle, write varpi as x plus a rotating radius.
+00:01:40.619 --> 00:01:43.464
+The positions and tangents
+converge uniformly,
 
-00:01:50.287 --> 00:01:58.074
-After division by two pi i, the circle tangent cancels the
-denominator and leaves the angular average of varpi
-squared.
+00:01:43.464 --> 00:01:46.232
+and the denominator stays away from zero.
 
-00:01:58.234 --> 00:01:59.343
+00:01:46.512 --> 00:01:49.167
+How far can the denominator stay from zero?
+
+00:01:49.477 --> 00:01:51.436
+The distances from a boundary
+
+00:01:51.436 --> 00:01:55.474
+point to the two foci add
+to twice the horizontal semiaxis.
+
+00:01:55.644 --> 00:02:00.147
+Detour through any real input on the pink
+segment, and neither path gets shorter.
+
+00:02:00.317 --> 00:02:04.287
+Together the detours cover the segment
+once and the gold link twice.
+
+00:02:04.457 --> 00:02:07.866
+So the gold link is at least
+the semiaxis minus one,
+
+00:02:07.866 --> 00:02:10.688
+a positive gap even at the real endpoints.
+
+00:02:10.858 --> 00:02:14.999
+For radii from three halves to two,
+that gap is at least one twelfth.
+
+00:02:15.855 --> 00:02:19.580
+On the circle, write varpi
+as x plus a rotating radius.
+
+00:02:19.620 --> 00:02:24.454
+After division by two pi i,
+the circle tangent cancels the denominator
+
+00:02:24.454 --> 00:02:27.527
+and leaves the angular
+average of varpi squared.
+
+00:02:27.567 --> 00:02:28.796
 Expand the square.
 
-00:01:59.503 --> 00:02:00.997
+00:02:28.836 --> 00:02:30.450
 The constant is x squared.
 
-00:02:01.157 --> 00:02:05.189
-The other two terms rotate once and twice, so their
-averages vanish.
+00:02:30.490 --> 00:02:34.642
+The other two terms rotate once
+and twice, so their averages vanish.
 
-00:02:05.349 --> 00:02:06.608
+00:02:34.682 --> 00:02:36.061
 We recover one quarter.
 
-00:02:06.768 --> 00:02:10.672
-Return to the common ellipse before combining different
-values of x.
+00:02:36.101 --> 00:02:40.135
+Return to the common ellipse before
+combining different values of x.
 
-00:02:12.230 --> 00:02:14.001
+00:02:41.563 --> 00:02:43.454
 Now let x run along the interval.
 
-00:02:14.161 --> 00:02:19.238
-At each x insert its complete Cauchy integral into the
-real coefficient formula.
+00:02:43.494 --> 00:02:48.691
+At each x insert its complete Cauchy
+integral into the real coefficient formula.
 
-00:02:19.398 --> 00:02:26.395
-Multiply that recovered value by P sub n of x and
-integrate with respect to x from minus one to one.
+00:02:48.731 --> 00:02:51.921
+Multiply that recovered
+value by P sub n of x
 
-00:02:26.555 --> 00:02:30.267
-The factor n plus one half multiplies this whole signed
-sum.
+00:02:51.921 --> 00:02:55.848
+and integrate with respect
+to x from minus one to one.
 
-00:02:30.687 --> 00:02:37.002
-For degree two, P sub two of x equals the quantity three x
-squared minus one, divided by two.
+00:02:55.888 --> 00:02:59.730
+The factor n plus one half
+multiplies this whole signed sum.
 
-00:02:37.162 --> 00:02:41.002
-The weight is negative near zero and positive near both
-ends.
+00:03:00.020 --> 00:03:03.697
+For degree two, P sub two
+of x equals the quantity
 
-00:02:41.162 --> 00:02:49.312
-With f equal to the square, the target coefficient is
-therefore five halves times the integral of x squared
-times P sub two of x.
+00:03:03.697 --> 00:03:06.455
+three x squared minus one, divided by two.
 
-00:02:49.472 --> 00:02:52.480
-We will check its value after the boundary calculation.
+00:03:06.495 --> 00:03:10.455
+The weight is negative near zero
+and positive near both ends.
 
-00:02:54.230 --> 00:03:01.142
-To see both integrations at once, give the boundary its
-own real parameter t, running from zero to two pi.
+00:03:10.495 --> 00:03:14.228
+With f equal to the square,
+the target coefficient is therefore
 
-00:03:01.302 --> 00:03:03.734
+00:03:14.228 --> 00:03:18.765
+five halves times the integral
+of x squared times P sub two of x.
+
+00:03:18.805 --> 00:03:21.943
+We will check its value
+after the boundary calculation.
+
+00:03:23.563 --> 00:03:25.741
+To see both integrations at once,
+
+00:03:25.741 --> 00:03:30.595
+give the boundary its own real parameter t,
+running from zero to two pi.
+
+00:03:30.635 --> 00:03:33.187
 Write its position as Gamma sub rho of t.
 
-00:03:03.894 --> 00:03:09.803
-The differential of varpi is the complex velocity, Gamma
-prime sub rho of t, times d t.
+00:03:33.227 --> 00:03:36.412
+The differential of varpi
+is the complex velocity,
 
-00:03:10.223 --> 00:03:13.189
-At the right tip of the ellipse the velocity points up.
+00:03:36.412 --> 00:03:39.266
+Gamma prime sub rho of t, times d t.
 
-00:03:13.349 --> 00:03:14.821
+00:03:39.556 --> 00:03:42.642
+At the right tip of the ellipse
+the velocity points up.
+
+00:03:42.682 --> 00:03:44.274
 At the top it points left.
 
-00:03:14.981 --> 00:03:19.226
-Its magnitude gives speed, and speed times d t gives
-arclength.
+00:03:44.314 --> 00:03:48.679
+Its magnitude gives speed,
+and speed times d t gives arclength.
 
-00:03:19.386 --> 00:03:26.191
-The contour integral uses the whole velocity, so that
-multiplying by it turns and scales each contribution.
+00:03:48.719 --> 00:03:51.687
+The contour integral
+uses the whole velocity,
 
-00:03:26.351 --> 00:03:29.402
-We can now put x and t on two independent axes.
+00:03:51.687 --> 00:03:55.644
+so that multiplying by it turns
+and scales each contribution.
 
-00:03:31.230 --> 00:03:35.241
-Think of a rectangle with a row for each x and a column
-for each t.
+00:03:55.684 --> 00:03:58.865
+We can now put x and t
+on two independent axes.
 
-00:03:35.401 --> 00:03:42.078
-At each intersection multiply the boundary value of f by
-the Legendre value and the complex velocity.
+00:04:00.563 --> 00:04:04.694
+Think of a rectangle with a row
+for each x and a column for each t.
 
-00:03:42.238 --> 00:03:45.417
-Divide by the difference between the boundary point and x.
+00:04:04.734 --> 00:04:07.971
+At each intersection
+multiply the boundary value
 
-00:03:45.577 --> 00:03:47.603
+00:04:07.971 --> 00:04:11.531
+of f by the Legendre value
+and the complex velocity.
+
+00:04:11.571 --> 00:04:14.870
+Divide by the difference
+between the boundary point and x.
+
+00:04:14.910 --> 00:04:17.066
 Why is summing by columns allowed?
 
-00:03:48.023 --> 00:03:52.077
-The closed interval and the ellipse boundary are disjoint
-compact sets.
+00:04:17.356 --> 00:04:21.530
+The closed interval and the ellipse
+boundary are disjoint compact sets.
 
-00:03:52.237 --> 00:03:57.869
-Their closest distance is positive, so the denominator
-stays uniformly away from zero.
+00:04:21.570 --> 00:04:23.958
+Their closest distance is positive,
 
-00:03:58.029 --> 00:04:03.426
-The integrand is continuous on the compact rectangle and
-hence absolutely integrable.
+00:04:23.958 --> 00:04:27.322
+so the denominator stays
+uniformly away from zero.
 
-00:04:03.586 --> 00:04:09.005
-Fubini's theorem lets us integrate along each row first,
+00:04:27.362 --> 00:04:30.743
+The integrand is continuous
+on the compact rectangle
+
+00:04:30.743 --> 00:04:32.879
+and hence absolutely integrable.
+
+00:04:32.919 --> 00:04:36.531
+Fubini's theorem lets us
+integrate along each row first,
+
+00:04:36.531 --> 00:04:38.458
 or along each column first.
 
-00:04:09.165 --> 00:04:10.381
+00:04:38.498 --> 00:04:39.834
 Choose columns.
 
-00:04:10.541 --> 00:04:14.893
-Hold t fixed and collect every x before moving on around
-the boundary.
+00:04:39.874 --> 00:04:44.356
+Hold t fixed and collect every x
+before moving on around the boundary.
 
-00:04:16.230 --> 00:04:18.235
+00:04:45.095 --> 00:04:47.667
+What changes when we add down the columns?
+
+00:04:47.977 --> 00:04:49.984
+Try four complex contributions,
+
+00:04:49.984 --> 00:04:54.401
+with one row for each real input
+and one column for each angle.
+
+00:04:54.571 --> 00:04:58.946
+Add across first, and the two row
+sums combine to give two plus two i.
+
+00:04:59.116 --> 00:05:01.995
+When we add down,
+the intermediate sums change,
+
+00:05:01.995 --> 00:05:04.707
+but the total lands at the very same point.
+
+00:05:04.877 --> 00:05:06.557
+For the continuous integral,
+
+00:05:06.557 --> 00:05:09.999
+absolute integrability is
+what lets us make this switch.
+
+00:05:11.230 --> 00:05:13.355
 Freeze one boundary point, varpi.
 
-00:04:18.395 --> 00:04:22.043
-Its function value and its tangent are constant down the
-column.
+00:05:13.395 --> 00:05:17.163
+Its function value and its tangent
+are constant down the column.
 
-00:04:22.203 --> 00:04:28.091
-Inside the real integral only P sub n of x divided by
-varpi minus x remains.
+00:05:17.203 --> 00:05:19.298
+Inside the real integral only
 
-00:04:28.251 --> 00:04:31.131
-This is where the mode enters the boundary formula.
+00:05:19.298 --> 00:05:23.211
+P sub n of x divided by varpi
+minus x remains.
 
-00:04:31.551 --> 00:04:44.394
-For any complex omega outside the real interval, define Q
-sub n of omega as half the integral, from minus one to
-one, of P sub n of x divided by the difference omega minus
-x.
+00:05:23.251 --> 00:05:26.261
+This is where the mode
+enters the boundary formula.
 
-00:04:44.554 --> 00:04:49.375
-At omega equal to varpi, our full column is twice Q sub n
-of varpi.
+00:05:26.551 --> 00:05:29.785
+For any complex omega
+outside the real interval,
 
-00:04:49.535 --> 00:04:52.778
-The same kernel works for every admissible function f.
+00:05:29.785 --> 00:05:35.231
+define Q sub n of omega as half
+the integral, from minus one to one,
 
-00:04:54.230 --> 00:05:03.510
-The coefficient normalization, n plus one half, and the
-Cauchy factor, one over two pi i, first give two n plus
-one over four pi i.
+00:05:35.231 --> 00:05:39.514
+of P sub n of x divided by
+the difference omega minus x.
 
-00:05:03.670 --> 00:05:05.889
+00:05:39.554 --> 00:05:44.495
+At omega equal to varpi, our full
+column is twice Q sub n of varpi.
+
+00:05:44.535 --> 00:05:47.908
+The same kernel works for
+every admissible function f.
+
+00:05:49.230 --> 00:05:53.953
+The coefficient normalization,
+n plus one half, and the Cauchy factor,
+
+00:05:53.953 --> 00:05:58.630
+one over two pi i, first give
+two n plus one over four pi i.
+
+00:05:58.670 --> 00:06:01.009
 The column supplies another factor of two.
 
-00:05:06.049 --> 00:05:15.905
-Restoring the contour differential gives two n plus one
-over two pi i, times the boundary integral of f times Q
-sub n, taken counterclockwise.
+00:06:01.049 --> 00:06:05.994
+Restoring the contour differential
+gives two n plus one over two pi i,
 
-00:05:16.325 --> 00:05:17.818
+00:06:05.994 --> 00:06:11.035
+times the boundary integral of f
+times Q sub n, taken counterclockwise.
+
+00:06:11.325 --> 00:06:12.938
 Check the square at degree two.
 
-00:05:17.978 --> 00:05:30.522
-Because P sub zero equals one and P sub two equals the
-quantity three x squared minus one divided by two, x
-squared equals one third of P sub zero plus two thirds of
-P sub two.
+00:06:12.978 --> 00:06:16.138
+Because P sub zero equals one and P sub two
 
-00:05:30.682 --> 00:05:33.071
+00:06:16.138 --> 00:06:20.402
+equals the quantity three x
+squared minus one divided by two,
+
+00:06:20.402 --> 00:06:25.642
+x squared equals one third of P
+sub zero plus two thirds of P sub two.
+
+00:06:25.682 --> 00:06:28.191
 The coefficient is exactly two thirds.
 
-00:05:33.231 --> 00:05:36.111
-The small circle recovered one value, one quarter.
+00:06:28.231 --> 00:06:31.231
+The small circle recovered
+one value, one quarter.
 
-00:05:36.271 --> 00:05:40.538
-Collecting all the weighted real values gives the
-coefficient, two thirds.
+00:06:31.271 --> 00:06:35.668
+Collecting all the weighted real values
+gives the coefficient, two thirds.
 

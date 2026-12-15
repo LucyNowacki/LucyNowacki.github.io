@@ -70,6 +70,9 @@
   function label(svg,p,value,anchor='start',color=colors.axis){
     svg.append('text').attr('x',p[0]).attr('y',p[1]).attr('text-anchor',anchor).attr('fill',color).text(value);
   }
+  get('ellipse').insertAdjacentHTML('beforebegin',
+    '<label>Ellipse view <select data-confocal-size><option value="illustration">Short interval</option><option value="1">True scale</option><option value="2">True scale · half size</option><option value="3">True scale · one-third size</option></select></label>');
+  get('ellipse').setAttribute('aria-label','Front-facing ellipse with signed wave heights, boundary point, tangent and focal interval');
   function drawEllipse(t,entry) {
     const svg=d3.select(get('ellipse'));svg.selectAll('*').remove();
     const {rho,col,phi}=state, term=model.terms[col], type=get('surface').value;
@@ -77,24 +80,29 @@
     const bound=isWave?term.amplitude:type==='total'?model.maxSurface:selectedPath.maxSurface;
     const height=a=>isWave?term.amplitude*Math.cos(phi-term.k*a):field(series,a).re;
     const semiaxis=(rho+1/rho)/2;
-    const project=(z,h=0)=>[199+151*z.re/semiaxis,145-75*z.im/semiaxis-(bound?49*h/bound:0)];
-    const base=a=>project(M.gamma(rho,a)), tip=a=>project(M.gamma(rho,a),height(a));
+    const view=window.ConfocalView.create({scale:151/semiaxis});
+    const [rx,ry]=view.axes(rho), cx=199, cy=Math.max(103,Math.ceil(ry)+65);
+    const chartHeight=2*cy+30;
+    svg.attr('viewBox','0 0 380 '+chartHeight);
+    const base=angle=>{const [x,y]=view.at(rho,angle);return [cx+x,cy-y];};
+    const tip=angle=>{const [x,y]=base(angle);return [x,y-(bound?49*height(angle)/bound:0)];};
     const contour=samples(base), ridge=samples(tip,tau,240);
     const color=isWave?colors.cyan:type==='entry'?colors.pink:colors.mint;
-    svgPath(svg,[[48,145],[350,145]],colors.muted,1);
-    svgPath(svg,[project(M.C(-1)),project(M.C(1))],'#ff7e96',2.5);
-    svgPath(svg,contour,colors.violet,2);
+    svgPath(svg,[[48,cy],[350,cy]],colors.muted,1);
+    svg.append('ellipse').attr('cx',cx).attr('cy',cy).attr('rx',rx).attr('ry',ry)
+      .attr('fill','none').attr('stroke',colors.violet).attr('stroke-width',2);
     svg.append('path').attr('d',linear(ridge.concat([...contour].reverse()))+'Z')
       .attr('fill',color).attr('fill-opacity',.10);
     for(let i=0;i<48;i++)svgPath(svg,[base(i*tau/48),tip(i*tau/48)],color,1);
     svgPath(svg,ridge,color,2.4);
     svgPath(svg,samples(base,t,72),colors.ink,2.5);
-    const w=M.gamma(rho,t),tan=M.tangent(rho,t);
-    arrow(svg,project(w),project(M.add(w,M.scale(tan,.24))),colors.pink);
+    window.ConfocalView.drawFocalGuide(svg.node(),{cx,cy,focal:view.focal},'#ff7189');
+    const point=base(t), [vx,vy]=view.tangent(rho,t);
+    arrow(svg,point,[point[0]+.24*vx,point[1]-.24*vy],colors.pink);
     svgPath(svg,[base(t),tip(t)],color,2.6);dot(svg,base(t),colors.ink,5);dot(svg,tip(t),color,4);
-    svgPath(svg,[[29,145],[29,96]],colors.axis,1);
-    label(svg,[10,84],fmt(bound));label(svg,[14,150],'0');
-    label(svg,[199,242],'Re ω  ·  red segment [−1,1]','middle');
+    svgPath(svg,[[29,cy],[29,cy-49]],colors.axis,1);
+    label(svg,[10,cy-61],fmt(bound));label(svg,[14,cy+5],'0');
+    label(svg,[cx,chartHeight-12],'Re ω  ·  red segment [−1,1]','middle');
     get('wave-ctrl').hidden=!isWave;get('wave-math').hidden=!isWave;
     get('phase').textContent='φ = '+Math.round(phi*180/Math.PI)%360+'°';
     get('geometry-note').textContent=isWave?
@@ -289,6 +297,7 @@
     stop();stopWave();Object.assign(state,{rho:1.5,L:3,theta:30,phi:0});get('surface').value='wave';
     get('trace-view').value='sum';get('cell-view').value='mean';setKind('contour');
   });
+  window.addEventListener('confocal-view-change',draw);
   document.addEventListener('visibilitychange',()=>{if(document.hidden){stop();stopWave();}});
   rebuild();
 })();

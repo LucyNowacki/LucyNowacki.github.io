@@ -1,17 +1,38 @@
 WEBVTT
 
-00:00:00.230 --> 00:00:03.701
-Why does swapping the two preimages preserve the answer?
+00:00:00.230 --> 00:00:03.831
+Why does swapping the two
+preimages preserve the answer?
 
-00:00:03.981 --> 00:00:06.913
-The powers reverse, and the paired weights match.
+00:00:03.981 --> 00:00:07.043
+The powers reverse,
+and the paired weights match.
 
-00:00:07.700 --> 00:00:10.742
+00:00:07.520 --> 00:00:09.384
+Does each term keep its value?
+
+00:00:09.694 --> 00:00:12.038
+Take the two middle terms of the cubic.
+
+00:00:12.038 --> 00:00:15.369
+At three halves, they contribute
+nine and four thirty-seconds.
+
+00:00:15.539 --> 00:00:19.505
+Use the reciprocal instead.
+The long and short pieces trade places.
+
+00:00:19.675 --> 00:00:23.386
+Count them again. The pair still
+contributes thirteen thirty-seconds.
+
+00:00:24.367 --> 00:00:27.539
 Finally, swap z and its reciprocal.
 
-00:00:11.052 --> 00:00:13.606
+00:00:27.719 --> 00:00:30.403
 The four terms trade places in pairs.
 
-00:00:13.916 --> 00:00:18.386
-The midpoint stays put, and the arrows still add up to the same value.
+00:00:30.583 --> 00:00:35.183
+The midpoint stays put, and the arrows
+still add up to the same value.
 

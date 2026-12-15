@@ -3,11 +3,16 @@ WEBVTT
 00:00:00.260 --> 00:00:02.470
 What changes when the circle grows?
 
-00:00:02.470 --> 00:00:08.315
-On the real interval, the usual Legendre polynomials stayed within one in absolute value.
+00:00:02.470 --> 00:00:03.946
+On the real interval,
 
-00:00:08.315 --> 00:00:11.131
-Keep the polynomial and move the circle outward.
+00:00:03.946 --> 00:00:08.315
+the usual Legendre polynomials
+stayed within one in absolute value.
+
+00:00:08.315 --> 00:00:11.261
+Keep the polynomial and
+move the circle outward.
 
 00:00:11.431 --> 00:00:13.300
 Begin with a point on a circle.
@@ -18,45 +23,76 @@ Its radius is rho and its angle is theta.
 00:00:16.286 --> 00:00:17.608
 Fix rho at two.
 
-00:00:17.608 --> 00:00:20.744
-As theta changes, z travels around the circle.
+00:00:17.608 --> 00:00:20.874
+As theta changes,
+z travels around the circle.
 
 00:00:21.044 --> 00:00:23.276
 The reciprocal runs the other way.
 
 00:00:23.276 --> 00:00:27.009
-Its radius is one half, and its angle is minus theta.
+Its radius is one half,
+and its angle is minus theta.
 
-00:00:27.009 --> 00:00:29.803
-Join the two moving points and mark their midpoint.
+00:00:27.009 --> 00:00:29.933
+Join the two moving points
+and mark their midpoint.
 
 00:00:30.103 --> 00:00:31.930
 The midpoint traces an ellipse.
 
 00:00:31.930 --> 00:00:35.172
-The Joukowski map sends z to this midpoint, omega.
+The Joukowski map sends z
+to this midpoint, omega.
 
-00:00:35.172 --> 00:00:38.372
-Here on the ellipse is where we evaluate the polynomial.
+00:00:35.172 --> 00:00:38.502
+Here on the ellipse is where
+we evaluate the polynomial.
 
 00:00:38.672 --> 00:00:40.349
 Read the two semiaxes.
 
 00:00:40.349 --> 00:00:44.721
-At angle zero, the midpoint is five quarters to the right of the origin.
+At angle zero, the midpoint is five
+quarters to the right of the origin.
 
 00:00:44.721 --> 00:00:49.499
-After a quarter turn, the two points lie on opposite sides of the real axis.
+After a quarter turn, the two points
+lie on opposite sides of the real axis.
 
-00:00:49.499 --> 00:00:51.675
+00:00:49.499 --> 00:00:51.805
 Their midpoint is three quarters above it.
 
-00:00:51.975 --> 00:00:54.292
+00:00:52.053 --> 00:00:54.750
+What stays fixed as we
+travel round the ellipse?
+
+00:00:55.060 --> 00:00:58.639
+Draw a line from each end of the red
+segment to the moving point.
+
+00:00:58.639 --> 00:01:00.524
+At the top the two lengths agree.
+
+00:01:00.694 --> 00:01:04.401
+Keep moving. One length gains
+exactly what the other loses.
+
+00:01:04.571 --> 00:01:07.381
+At this radius their sum
+is always two and a half.
+
+00:01:07.381 --> 00:01:09.563
+That is the full width of this ellipse.
+
+00:01:10.308 --> 00:01:12.625
 The interval is the limiting picture.
 
-00:00:54.292 --> 00:00:59.049
-At radius one the vertical semiaxis vanishes, leaving the real interval.
+00:01:12.625 --> 00:01:17.382
+At radius one the vertical semiaxis
+vanishes, leaving the real interval.
 
-00:00:59.049 --> 00:01:02.313
-Increase rho beyond one and the ellipse opens up again.
+00:01:17.382 --> 00:01:20.776
+Increase rho beyond one and
+the ellipse opens up again.
 

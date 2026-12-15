@@ -37,8 +37,11 @@
   function point(svg,x,y,color) {
     svg.append('circle').attr('cx',x).attr('cy',y).attr('r',4.8).attr('fill',color).attr('stroke','#23182f');
   }
+  host.querySelector('#pb-ellipse').insertAdjacentHTML('beforebegin',
+    '<label>Ellipse view <select data-confocal-size><option value="illustration">Short interval</option><option value="1">True scale</option><option value="2">True scale · half size</option><option value="3">True scale · one-third size</option></select></label>');
+
   function plane(selector,a,b,p,tangent,isEllipse) {
-    const svg=plot(selector,360,222), cx=180, cy=110, scale=89/state.rho;
+    const svg=plot(selector,360,222), cx=180, cy=110, full=89/state.rho, geom=window.ConfocalView.create({scale:full}),scale=isEllipse || geom.illustrated?full:geom.focal;
     if (!isEllipse) {
       const radii = [scale/state.rho,scale,scale*state.rho];
       for (const [i,color] of [[0,'#f9ad86'],[1,cyan]]) {
@@ -56,19 +59,24 @@
     }
     segment(svg,12,cy,348,cy,grid); segment(svg,cx,9,cx,212,grid);
     pen(svg,346,cy-7,'Re','end'); pen(svg,cx+6,16,'Im');
-    svg.append('ellipse').attr('cx',cx).attr('cy',cy).attr('rx',a*scale).attr('ry',b*scale)
+    const view=isEllipse && geom;
+    const [rx,ry]=view?view.axes(state.rho):[a*scale,b*scale];
+    svg.append('ellipse').attr('cx',cx).attr('cy',cy).attr('rx',rx).attr('ry',ry)
       .attr('stroke',isEllipse?violet:cyan).attr('stroke-width',2.5).attr('fill','none');
     if (isEllipse) {
-      segment(svg,cx-scale,cy,cx+scale,cy,'#ff7889',3);
-      const top = cy-scale*b, right = cx+scale*a, guide=cy-6;
+      const f=view.focal;
+      window.ConfocalView.drawFocalGuide(svg.node(),{cx,cy,focal:f},'#ff7189');
+      const top = cy-ry, right = cx+rx, guide=cy-6;
       segment(svg,cx,guide,right,guide,violet,2);segment(svg,right,guide-3,right,cy,violet);
       segment(svg,cx,cy,cx,top,green,2.5);
       pen(svg,cx+(right-cx)*.68,guide-5,'aρ','middle');
       pen(svg,cx-5,top-5,'bρ','end');
-      pen(svg,cx-scale,cy+18,'−1','middle');pen(svg,cx+scale,cy+18,'1','middle');
+
     }
-    const x=cx+scale*p.re, y=cy-scale*p.im;
-    tip(svg,x,y,.45*scale*tangent.re,-.45*scale*tangent.im,gold);point(svg,x,y,green);
+    const angleOnCircle=angle(state.theta);
+    const [dx,dy]=view?view.at(state.rho,angleOnCircle):[scale*p.re,scale*p.im];
+    const [vx,vy]=view?view.tangent(state.rho,angleOnCircle):[scale*tangent.re,scale*tangent.im];
+    tip(svg,cx+dx,cy-dy,.45*vx,-.45*vy,gold);point(svg,cx+dx,cy-dy,green);
   }
   function wave(terms, theta, a) {
     const L=terms.length;
@@ -137,6 +145,7 @@
     out('#pb-tilde','Kernel times Jacobian ≈ '+complex(m.mul(q,j)));
     wave(m.qTerms(n,rho,L),t,(rho**2+rho**-2)/4);
   }
+  window.addEventListener('confocal-view-change',draw);
   root.addEventListener('kernel:update', e=>{ state=e.detail; draw(); });
   for (const b of host.querySelectorAll('[data-pb-angle]')) b.addEventListener('click',()=>{
     root.dispatchEvent(new CustomEvent('kernel:set',{detail:{theta:Number(b.dataset.pbAngle)}}));

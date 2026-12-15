@@ -1,15 +1,23 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-ellipse-illustration>
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Factorisation and embeddings · Convolution Atlas</title>
-<meta name="description" content="Follow a function through two Hardy embeddings and a transfer response, with moving Hardy humps, supremum lighthouses and inverse-branch point maps on nested Bernstein ellipses.">
-<link rel="stylesheet" href="../joukowski.css?v=56d6031a8be3"><link rel="stylesheet" href="style.css?v=d690c2abf78e">
-<link rel="stylesheet" href="intro.css?v=e1d0680f1f7a">
-<link rel="stylesheet" href="../hardy-embeddings/chapter.css?v=37295e81b75b">
+<meta name="description" content="Follow a function through two Hardy embeddings and a transfer response, with moving Hardy energy humps, supremum cones and inverse-branch point maps on nested Bernstein ellipses.">
+<link rel="stylesheet" href="../joukowski.css?v=56d6031a8be3"><link rel="stylesheet" href="style.css?v=8bbd5c0c896e">
+<link rel="stylesheet" href="intro.css?v=0279fda839f9">
+<link rel="stylesheet" href="../hardy-embeddings/chapter.css?v=deb6b4f7541f">
 <script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'none'},startup:{typeset:false},options:{enableMenu:false}};</script>
+<script defer src="../confocal-view.js?v=111adca21a74"></script>
 <script defer src="../../vendor/tex-svg.js?v=d4295dc33744"></script>
-<script defer src="../lesson-navigation.js?v=bb9ff39db220"></script><script defer src="lesson.js?v=067b18c5b7f2"></script>
+<script defer src="../lesson-navigation.js?v=bb9ff39db220"></script>
+<link rel="stylesheet" href="../lesson-sliders.css?v=433f7594c388"><script defer src="../lesson-sliders.js?v=1ca6bbc5eb78"></script>
+<script defer src="../hardy-embeddings/spacing.js?v=c6e6879a249c"></script>
+<link rel="stylesheet" href="../hardy-embeddings/factorisation-radii.css?v=09a65c5194a4">
+<script defer src="../hardy-embeddings/math.js?v=d7670104bd91"></script>
+<script defer src="../hardy-embeddings/factorisation-radii.js?v=a5db816799d3"></script>
+<script defer src="../hardy-embeddings/mapping-art.js?v=495b2ef5a1a3"></script>
+<script defer src="lesson.js?v=855687f652cc"></script>
 <link rel="stylesheet" href="../home-palette.css?v=7aed544b8fa9">
 </head>
 <body class="factorisation-page">
@@ -20,18 +28,19 @@
 <p class="eyebrow">08 · Factorisation and embeddings</p>
 <h1>One function, three operations, the same Hardy space</h1>
 <p class="factor-lead">Restrict \(f\) to the inner ellipse. Its values at the inverse-branch images enter a weighted sum that defines the outer response \(h\). Back on \(E_r\), the input \(f\) and output \(h|_{E_r}\) share a Hardy space and can have different values.</p>
+<a class="factor-film-link" href="../../factorisation-film/index.html?v=c7092cbbc754"><span aria-hidden="true">▶</span> Watch the narrated lesson · 7:03</a>
 <figure class="factor-flow" aria-label="Four stages of the fixed-space factorisation">
 <div class="factor-flow-path" role="group" aria-label="Input, restriction, transfer and return">
   <div class="factor-space factor-input"><span>Hardy input</span><strong>\(f\in X\)</strong></div>
-  <a class="factor-map" href="#restrict-input" aria-label="Restrict input — operator explanation"><span class="factor-map-name">Restrict input</span><span>\(\mathcal J_2^{r\to s}\)</span><i aria-hidden="true"></i></a>
-  <div class="factor-space factor-inner"><span>Restricted input</span><strong>\(g\in H^\infty(E_s)\)</strong></div>
+  <a class="factor-map" href="#restrict-input" aria-label="Restrict input — operator explanation"><span class="factor-map-name">Restrict input</span><span>\(\mathcal J_2^{r\to r_\tau(\rho)}\)</span><i aria-hidden="true"></i></a>
+  <div class="factor-space factor-inner"><span>Restricted input</span><strong>\(g\in H^\infty(E_{r_\tau(\rho)})\)</strong></div>
   <a class="factor-map" href="#form-response" aria-label="Sum branches — operator explanation"><span class="factor-map-name">Sum branches</span><span>\(\widetilde{\mathcal L}_{\rho,\tau}\)</span><i aria-hidden="true"></i></a>
   <div class="factor-space factor-outer"><span>Outer response</span><strong>\(h\in A(E_\rho)\)</strong></div>
   <a class="factor-map" href="#restrict-output" aria-label="Restrict output — operator explanation"><span class="factor-map-name">Restrict output</span><span>\(\mathcal J_\infty^{\rho\to r}\)</span><i aria-hidden="true"></i></a>
   <div class="factor-space factor-output"><span>Hardy output</span><strong>\(h|_{E_r}\in X\)</strong></div>
 </div>
 <figcaption>
-  <span>\(X=H^2(E_r)\)<span class="factor-divider" aria-hidden="true"></span>\(1&lt;s=r_\tau(\rho)&lt;r&lt;\rho\)</span>
+  <span>\(X=H^2(E_r)\)<span class="factor-divider" aria-hidden="true"></span>\(1&lt;r_\tau(\rho)&lt;r&lt;\rho\)</span>
   <a href="#lesson-lab">Explore the nested ellipses <span aria-hidden="true">↓</span></a>
 </figcaption>
 </figure>
@@ -45,36 +54,85 @@
 <details class="hardy-prerequisites"><summary>Lessons 1–8 · Laurent expansion to factorisation</summary><div><a href="../index.html">1 · Laurent expansion</a><a href="../real-line/index.html">2 · Real-line stability</a><a href="../ellipse-growth/index.html">3 · Geometric growth</a><a href="../contour-coefficients/index.html">4 · Boundary coefficients</a><a href="../kernel-structure/index.html">5 · Kernel frequencies</a><a href="../hinf-coefficients/index.html">6 · Bounded analytic coefficients</a><a href="../hardy-coefficients/index.html">7 · Hardy coefficients and tails</a><a href="index.html" aria-current="page">8 · Factorisation and embeddings</a></div></details></nav>
 <noscript><p>Enable JavaScript to move the probes and render the formulas. The explanations below remain readable.</p></noscript>
 <section class="factorisation-lab" id="lesson-lab" aria-label="Interactive factorisation on three nested ellipses">
-<p class="experiment-note math-static">Illustrative two-branch model: \(\tau_\pm(\omega)=(\omega\pm1)/2\), with weights \(1/2\). Move the input ring or use the controls to follow all four measurements together.</p>
+<p class="experiment-note math-static">The model uses two affine branches \(\tau_\pm(\omega)=(\omega\pm1)/2\), with weights \(1/2\). Turn the input probe to see which two inner values produce each outer response.</p>
 <div id="hardy-moving-landscape">
-  <h2>Hardy humps and supremum lighthouses</h2>
-  <div class="hm-flow"><span class="math">\(f\xrightarrow{\mathcal J_2}g\)</span><span class="math">\(\xrightarrow{\widetilde{\mathcal L}}h\)</span><span class="math">\(\xrightarrow{\mathcal J_\infty}h|_{E_r}\)</span></div>
+  <h2>Hardy energy humps and supremum cones</h2>
+  <div class="hm-flow"><span class="math">\(f\xrightarrow{\mathcal J_2}g\)</span><span class="math">\(\xrightarrow{\widetilde{\mathcal L}}h\)</span><span class="math">\(\xrightarrow{\mathcal J_\infty}\mathcal L f=h|_{E_r}\)</span></div>
+  <p class="text-small hm-note"><strong>Start</strong> marks \(f\) at the cyan hump. Follow the three dashed arrows to <strong>End</strong> at the violet hump for \(\mathcal L f\). Both humps lie on \(\partial E_r\).</p>
   <div class="viz-controls">
-    <label class="form-label" for="hm-angle">Input point angle · <output id="hm-angle-out" class="tabular-nums">135°</output>
+    <label class="form-label" for="hm-angle">Probe angle · <output id="hm-angle-out" class="tabular-nums">135°</output>
       <input class="form-range" id="hm-angle" type="range" min="0" max="360" step="1" value="135">
     </label>
     <label class="form-label" for="hm-degree">Degree n · <output id="hm-degree-out" class="tabular-nums">2</output>
       <input class="form-range" id="hm-degree" type="range" min="0" max="6" step="1" value="2">
     </label>
-    <label class="form-label" for="hm-amplitude">Input amplitude A · <output id="hm-amplitude-out" class="tabular-nums">1</output>
-      <input class="form-range" id="hm-amplitude" type="range" min="0" max="2" step="0.05" value="1">
+    <label class="form-label" for="hm-amplitude">Input amplitude A · <output id="hm-amplitude-out" class="tabular-nums">1.5</output>
+      <input class="form-range" id="hm-amplitude" type="range" min="0" max="2" step="0.05" value="1.5">
     </label>
     <div class="hm-motion"><button class="btn" type="button" id="hm-play" aria-pressed="false">Move once around</button><button class="btn" type="button" id="hm-arrange">Arrange as in sketch</button></div>
   </div>
-  <label class="form-check"><input class="form-check-input" id="hm-vary" type="checkbox" checked><span class="form-check-label">Vary input amplitude with position</span></label>
+  <label class="form-check"><input class="form-check-input" id="hm-vary" type="checkbox"><span class="form-check-label">Vary input amplitude with position</span></label>
   <div class="text-small hm-note" id="hm-family-status"></div>
   <div class="hm-legend text-small">
-    <span><i style="--c:var(--viz-series-2)"></i><span class="math">\(E_s,\ s=r_\tau(\rho)\)</span></span>
-    <span><i style="--c:var(--viz-series-1)"></i><span class="math">\(E_r\)</span> · both Hardy averages</span>
-    <span><i style="--c:var(--viz-series-3)"></i><span class="math">\(E_\rho\)</span></span>
+    <span><i style="--c:var(--viz-series-2)"></i><span class="math">\(E_{r_\tau(\rho)}\)</span> · inner</span>
+    <span><i style="--c:var(--viz-series-1)"></i><span class="math">\(E_r\)</span> · middle, both Hardy averages</span>
+    <span><i style="--c:var(--viz-series-3)"></i><span class="math">\(E_\rho\)</span> · outer</span>
   </div>
   <div class="hm-meter-labels" aria-label="Colours and shapes of the four moving measurements">
-    <div style="--c:var(--viz-series-1)"><svg class="hm-symbol" viewBox="0 0 48 28" aria-hidden="true"><path d="M2 24H46M4 24C18 24 13 3 24 3S30 24 44 24"/></svg><span class="math">\(f\)</span><span>Input Hardy hump</span></div>
-    <div style="--c:var(--viz-series-5)"><svg class="hm-symbol" viewBox="0 0 48 28" aria-hidden="true"><path d="M2 24H46M4 24C18 24 13 3 24 3S30 24 44 24"/></svg><span class="math">\(h|_{E_r}\)</span><span>Output Hardy hump</span></div>
-    <div style="--c:var(--viz-series-2)"><svg class="hm-symbol" viewBox="0 0 48 28" aria-hidden="true"><path d="M2 4H46M17 26L22 4H26L31 26ZM24 4L5 13M24 4L43 13"/><circle cx="24" cy="4" r="3"/></svg><span class="math">\(g\)</span><span>Inner lighthouse</span></div>
-    <div style="--c:var(--viz-series-3)"><svg class="hm-symbol" viewBox="0 0 48 28" aria-hidden="true"><path d="M2 4H46M17 26L22 4H26L31 26ZM24 4L5 13M24 4L43 13"/><circle cx="24" cy="4" r="3"/></svg><span class="math">\(h\)</span><span>Outer lighthouse</span></div>
+    <div style="--c:var(--viz-series-1)"><svg class="hm-symbol" viewBox="0 0 48 28" aria-hidden="true"><path d="M2 25H46 M5 25v-2h5v2m0 0v-6h5v6m0 0V12h5v13m0 0V5h6v20m0 0V12h5v13m0 0v-6h5v6m0 0v-2h5v2"/></svg><span class="math">\(f\)</span><span>Input Hardy hump</span></div>
+    <div style="--c:var(--viz-series-5)"><svg class="hm-symbol" viewBox="0 0 48 28" aria-hidden="true"><path d="M2 25H46 M5 25v-2h5v2m0 0v-6h5v6m0 0V12h5v13m0 0V5h6v20m0 0V12h5v13m0 0v-6h5v6m0 0v-2h5v2"/></svg><span class="math">\(h|_{E_r}\)</span><span>Output Hardy hump</span></div>
+    <div style="--c:var(--viz-series-2)"><svg class="hm-symbol" viewBox="0 0 48 28" aria-hidden="true"><path d="M2 6H46M24 6L20.5 25H27.5ZM20 2L28 10M28 2L20 10"/></svg><span class="math">\(g\)</span><span>Inner cone</span></div>
+    <div style="--c:var(--viz-series-3)"><svg class="hm-symbol" viewBox="0 0 48 28" aria-hidden="true"><path d="M2 6H46M24 6L20.5 25H27.5ZM20 2L28 10M28 2L20 10"/></svg><span class="math">\(h\)</span><span>Outer cone</span></div>
   </div>
+<fieldset class="factor-radii" id="ellipse-radii"><legend>Mapping radii</legend>
+<div class="radius-fields">
+<label for="hm-radius-s" data-key="s"><span class="math">Inner \(E_{r_\tau(\rho)}\)</span><output for="hm-radius-s">1</output>
+<input type="range" id="hm-radius-s" data-ellipse-control="s" aria-label="Inner ellipse radius" aria-describedby="hm-radius-s-limits" step="any" min="1" max="2.998" value="1">
+<small id="hm-radius-s-limits" data-range-for="s"></small></label>
+<label for="hm-radius-r" data-key="r"><span class="math">Middle \(E_r\)</span><output for="hm-radius-r">1</output>
+<input type="range" id="hm-radius-r" data-ellipse-control="r" aria-label="Middle ellipse radius" aria-describedby="hm-radius-r-limits" step="any" min="1" max="2.999" value="1">
+<small id="hm-radius-r-limits" data-range-for="r"></small></label>
+<label for="hm-radius-rho" data-key="rho"><span class="math">Outer \(E_\rho\)</span><output for="hm-radius-rho">1</output>
+<input type="range" id="hm-radius-rho" data-ellipse-control="rho" aria-label="Outer ellipse radius" aria-describedby="hm-radius-rho-limits" step="any" min="1" max="3" value="1">
+<small id="hm-radius-rho-limits" data-range-for="rho"></small></label>
+</div><div class="radius-help"><p>Lift any slider from 1 to open the three ellipses. Move it back to 1 to collapse the inner ellipse onto the red interval. The other radii move when needed to keep the ellipses nested and both branch images inside.</p>
+<button type="button" data-reset-radii>Load worked example</button></div>
+<p data-radius-status role="status">All three radii are 1. The inner boundary is the focal segment [−1, 1].</p>
+<details><summary>How do the radii stay compatible?</summary>
+<p class="math">For \(\rho&gt;1\), write \(a_\rho=(\rho+\rho^{-1})/2\). The rightmost outer point maps under \(\tau_+\) to \((a_\rho+1)/2\), and the leftmost point maps under \(\tau_-\) to its negative. A confocal ellipse through these two vertices encloses both branch images. For the selected outer radius its parameter is approximately <span data-image-threshold>1</span>. The inner radius stays above this threshold while \(r_\tau(\rho)&lt;r&lt;\rho\).</p>
+<p class="math">At radius 1 the horizontal semiaxis equals 1 and the vertical semiaxis is zero. The trace \(\Gamma_1(t)=\cos t\) covers \([-1,1]\). This limiting segment has empty interior, so strict containment resumes only when the radii rise above 1.</p>
+</details></fieldset>
+  <label class="form-check">Ellipse view <select data-confocal-size><option value="illustration" selected>Short interval</option><option value="1">True scale</option><option value="2">True scale · half size</option><option value="3">True scale · one-third size</option></select></label>
+  <label class="diagram-scale" for="hm-drawing-scale">Drawing scale <output id="hm-drawing-scale-out" for="hm-drawing-scale">85%</output>
+    <input id="hm-drawing-scale" type="range" min="65" max="100" step="1" value="85"></label>
   <div id="hm-scene"></div>
+  <p class="text-small hm-note" data-open-branch-caption>Over one turn of the outer point, the cyan dot and rose diamond each trace a closed loop strictly inside the mint ellipse.</p>
+  <p id="hm-confocal-caption" class="text-small hm-note"></p>
+  <p id="hm-scale" class="text-small hm-note">The red endpoints mark the images of −1 and 1. True scale shows the Euclidean foci.</p>
+<figure class="factor-energy math-static" data-input-arc>
+<figcaption><strong>Input energy around \(\partial E_r\)</strong></figcaption>
+<div class="arc-body">
+<div><p>The cyan bars mark a 28° arc. The graph unwraps the full boundary and shades that arc under \(|f(\Gamma_r(t))|^2\).</p>
+<dl><div><dt>Arc contribution <small data-arc-range></small></dt><dd data-arc-contribution></dd></div>
+<div><dt>Full-turn mean <small>0°–360°</small></dt><dd data-turn-mean></dd></div></dl></div>
+<svg viewBox="0 0 410 102" role="img" aria-label="Squared input modulus against boundary angle. The fill follows the moving arc and the dot marks its centre."></svg></div>
+<details><summary>What changes as the hump moves?</summary>
+<p>Each bar samples the squared modulus at the midpoint of its angular bin. The centre bar shows the probe reading. The side bars taper towards the edges to mark the selected arc. The shaded area on the flat graph, divided by \(2\pi\), gives the arc’s contribution. With \(f\) and \(r\) fixed that contribution can change as the arc moves. The full turn always gives \(\displaystyle\|f\|_{H^2(E_r)}^2=\frac{1}{2\pi}\int_0^{2\pi}|f(\Gamma_r(t))|^2\,dt\).</p>
+<p>Changing \(r\) changes the boundary sampled by \(\Gamma_r(t)\). The angular range and the measure \(dt/(2\pi)\) stay the same.</p></details>
+</figure>
+  <section class="hm-core" aria-labelledby="hm-core-heading">
+    <div class="hm-core-copy">
+      <h3 id="hm-core-heading">Build the outer response at the gold point</h3>
+      <div class="math">\(h(\omega)=\tfrac12g(\tau_-(\omega))+\tfrac12g(\tau_+(\omega))\)</div>
+      <dl class="hm-vector-values">
+        <div><dt class="math">\(\tfrac12g(\tau_-(\omega))\)</dt><dd id="hm-minus-value"></dd></div>
+        <div><dt class="math">\(\tfrac12g(\tau_+(\omega))\)</dt><dd id="hm-plus-value"></dd></div>
+        <div><dt class="math">\(h(\omega)\)</dt><dd id="hm-sum-value"></dd></div>
+      </dl>
+      <p>The gold tip gives the complex sum. Its distance from zero supplies the outer cone reading.</p>
+    </div>
+    <svg id="hm-vector-plane" viewBox="0 0 250 180" role="img" aria-label="Head-to-tail addition of the two weighted branch values"></svg>
+  </section>
   <div class="hm-map-labels" aria-label="Operator and inverse-branch arrow labels">
     <p>Dashed arrows · operators on whole functions</p>
     <div class="hm-map-row">
@@ -88,11 +146,10 @@
       <span><i class="hm-branch-key hm-diamond-key"></i><span class="math">\(\omega\mapsto\tau_+(\omega)\)</span></span>
     </div>
   </div>
-  <div class="hm-flow"><span class="math">\(\omega\mapsto\tau_\pm(\omega)=\frac{\omega\pm1}{2}\)</span><span class="math">\(\tau_\pm(\omega)\in E_s\)</span></div>
-  <div class="text-small">Schematic spacing; not to scale. One common transformation preserves which ellipse contains each point.</div>
-  <div class="text-small">Hump height: local energy · inward lighthouse length: local modulus · dashed guide: full mean or maximum.</div>
-  <div class="text-small text-muted hm-note">Drag the input ring or move the angle slider. The enlarged meters use a compressed scale.</div>
-  <p class="text-small hm-note">Each lighthouse shines at its boundary evaluation point. Its inward stem is a magnitude gauge, not a profile of the function through the ellipse.</p>
+  <div class="hm-flow"><span class="math">\(\omega\mapsto\tau_\pm(\omega)=\frac{\omega\pm1}{2}\)</span><span class="math">\(\tau_\pm(\omega)\in E_{r_\tau(\rho)}\)</span></div>
+  <div class="text-small">The hump height at the probe gives the local squared modulus. Cone depth gives the local modulus. The dashed tick marks the full angular mean or sampled maximum.</div>
+  <div class="text-small text-muted hm-note">Drag the input ring or move the angle slider. Cone depths use a compressed modulus scale.</div>
+  <p class="text-small hm-note">The neon × marks the boundary point where the modulus is evaluated. Each cone extends inward. The rose cone fits between the outer and middle rims, and the mint cone fits inside the innermost rim. Read their numerical magnitudes in the table.</p>
   <table class="table table-sm hm-readings">
     <thead><tr><th>Measurement</th><th class="text-end">At moving point</th><th class="text-end">Whole boundary</th></tr></thead>
     <tbody>
@@ -105,24 +162,24 @@
   <div id="hm-status" class="text-small hm-note"></div>
   <div id="hm-announcement" class="sr-only" aria-live="polite"></div>
   <details>
-    <summary>What the humps, lighthouses and motion measure</summary>
+    <summary>What the humps, cones and motion measure</summary>
     <div class="math hm-note">\(E_f=\frac1{2\pi}\int_0^{2\pi}|f(\Gamma_r(t))|^2\,dt\)</div>
     <div class="math hm-note">\(E_h=\frac1{2\pi}\int_0^{2\pi}|h(\Gamma_r(t))|^2\,dt\)</div>
     <div class="math hm-note">\(\|f\|_{H^2(E_r)}=\sqrt{E_f},\quad\|h\|_{H^2(E_r)}=\sqrt{E_h}\)</div>
-    <div class="math hm-note">\(M_s=\max_t|g(\Gamma_s(t))|,\quad g=f|_{E_s}\)</div>
-    <div class="math hm-note">\(M_\rho=\max_t|h(\Gamma_\rho(t))|\)</div>
-    <div class="text-small hm-note">The humps are schematic bell-shaped meters, not Gaussian boundary profiles. Solid heights show local energy; dashed caps show whole-boundary mean energy. The Hardy measure is dt/(2π), not arclength. Lighthouses show local modulus with a dashed maximum guide; their positions need not maximize the function.</div>
+    <div class="math hm-note">\(\|g\|_{H^\infty(E_{r_\tau(\rho)})}=\max_t|g(\Gamma_{r_\tau(\rho)}(t))|,\quad g=f|_{E_{r_\tau(\rho)}}\)</div>
+    <div class="math hm-note">\(\|h\|_{A(E_\rho)}=\max_t|h(\Gamma_\rho(t))|\)</div>
+    <div class="text-small hm-note">The height directly above the probe gives the squared modulus at that angle. The hump tapers to the ellipse on either side. Its divisions sit at equal steps in angle. Each rises perpendicular to the ellipse at its own base. The dashed Hardy tick gives the mean of the squared modulus over a full turn, with weight \(dt/(2\pi)\). The dashed supremum tick marks the sampled boundary maximum.</div>
     <div class="math hm-note">\(\Gamma_R(t)=\tfrac12(Re^{it}+R^{-1}e^{-it})\)</div>
     <div class="math hm-note">\(\xi_f=\Gamma_r(\theta),\quad\xi_h=\Gamma_r(\theta-\pi/2)\)</div>
-    <div class="math hm-note">\(\eta=\Gamma_s(\theta-7\pi/36),\quad\omega=\Gamma_\rho(\theta-\pi/4)\)</div>
-    <div class="text-small hm-note">At θ = 135°, the input hump sits upper-left, the output hump upper-right, and both lighthouses near the top, as in the sketch. Fixed angular offsets keep them moving together. They are linked probes, not the movement of one point through the operator. A value at a single input point does not determine the whole response.</div>
-    <div class="text-small hm-note">The solid arrows start at the outer lighthouse's light ω and end at the two actual branch images inside E_s. These points generally differ from the inner lighthouse's probe η. The dashed core arrow maps the whole function g to h.</div>
+    <div class="math hm-note">Inner probe \(\Gamma_{r_\tau(\rho)}(\theta-7\pi/36)\), outer probe \(\omega=\Gamma_\rho(\theta-\pi/4)\)</div>
+    <div class="text-small hm-note">At θ = 135°, the input hump sits upper-left, the output hump upper-right, and both cones near the top, as in the sketch. Fixed angular offsets keep them moving together. They are linked probes, not the movement of one point through the operator. A value at a single input point does not determine the whole response.</div>
+    <div class="text-small hm-note">The solid arrows start at the rose cross marking the point \(\omega\) and end at the two branch images. Both images belong to \(E_{r_\tau(\rho)}\) when the strict containment condition holds. These points generally differ from the inner cone's probe on the inner boundary. The dashed core arrow maps the whole function g to h.</div>
     <div class="math hm-note">\(f_\alpha(w)=A_{\rm eff}(\alpha)P_n(w)\)</div>
     <div class="math hm-note">\(A_{\rm eff}(\alpha)=A[1+0.35\cos(2\alpha)]\)</div>
     <div class="text-small hm-note">With the position option enabled, α is the selected input angle and is held fixed throughout each boundary integral or maximum. This illustrative family changes the entire input function. Disabling it restores A Pₙ and fixed full norms.</div>
     <div class="math hm-note">\(h(w)=\tfrac12 f\!\left(\tfrac{w-1}{2}\right)+\tfrac12 f\!\left(\tfrac{w+1}{2}\right)\)</div>
-    <div class="text-small hm-note">Illustrative affine branches. Radii: r = 1.85, ρ = 2, s ≈ 1.70327. Numerical readouts use 4,096 angles; maxima are sampled. For these polynomials the boundary maximum equals the supremum over the ellipse.</div>
-    <div class="text-small hm-note">Each meter uses a fixed, compressed scale for the chosen degree: height = H(1 − exp(−value/reference)), with its A = 1 boundary peak as reference. Energies scale by A_eff² and moduli by A_eff. Moving a probe alone leaves the full norms fixed. For the drawing, confocal radius coordinates are expanded monotonically, followed by one common vertical compression. The same transformation places every branch image and the red interval. Numerical evaluations use the actual Γ_R.</div>
+    <div class="text-small hm-note">The reset selects the radii used in the film. The inner radius can reach 1 to display the real-line limit. Boundary readings use 4,096 angles to estimate the mean and maximum. For these polynomials the boundary maximum equals the supremum over the ellipse.</div>
+    <div class="text-small hm-note">Bar heights and cone depths use a fixed, compressed scale. A dashed tick uses the same scale as its probe. When two boundaries get close, the cone uses the space available between them. The numerical energy readings scale with the square of the amplitude, and the moduli scale with the amplitude itself. For a fixed function, moving the probe preserves its whole-boundary norm. Short interval view compresses the picture near [−1, 1]. Each contour keeps its aspect ratio. Branch points and interval endpoints follow the same display map. True scale shows the geometry in which the norms and distances are evaluated.</div>
   </details>
 
 </div>
@@ -131,29 +188,31 @@
 <h2 id="mechanism-heading">What each operator does</h2>
 <div class="factorisation-steps">
 <article class="card" id="restrict-input" tabindex="-1"><p class="eyebrow">01 · RESTRICT THE INPUT</p><h3>Keep the function, narrow its domain</h3>
-<div class="math-block">\[g=\mathcal J_2f=f|_{E_s}.\]</div>
-<p>The strict gap between \(E_s\) and \(E_r\) lets Hardy control on the larger ellipse bound every value on the smaller one.</p>
-<details><summary>Intuitive/geometric explanation</summary><p>Imagine looking at the same analytic function through a smaller window. No point is transported and no new function values are invented. The input hump records angular mean-square size on \(E_r\); the inner lighthouse measures the modulus of its restriction on \(E_s\).</p></details>
+<div class="math-block">\[g=\mathcal J_2f=f|_{E_{r_\tau(\rho)}}.\]</div>
+<p>The Hardy-to-uniform mechanism of Bandtlow’s Lemma 1.11 is used here with ratio \(q_{\rm gap}=r_\tau(\rho)/r\). The strict gap between \(E_{r_\tau(\rho)}\) and \(E_r\) lets Hardy control on the larger ellipse bound every value on the smaller one.</p>
+<p><a href="../hardy-to-uniform/index.html#mapping-journey">Track both kinds of maps in Lesson 10</a></p>
+<details><summary>Intuitive/geometric explanation</summary><p>Imagine looking at the same analytic function through a smaller window. No point is transported and no new function values are invented. The input hump reads the squared modulus on \(\partial E_r\). The inner cone measures the modulus of the restriction on \(\partial E_{r_\tau(\rho)}\).</p></details>
 </article>
 <article class="card" id="form-response" tabindex="-1"><p class="eyebrow">02 · FORM THE RESPONSE</p><h3>Look inward to compute an outer value</h3>
 <div class="math-block">\[h(\omega)=\sum_b\phi_b(\omega)g(\tau_b(\omega)).\]</div>
-<p>Choose an outer point \(\omega\). Its inverse-branch images lie inside \(E_s\), where \(g\) is available. Add the weighted complex values there to obtain \(h(\omega)\).</p>
-<details><summary>Intuitive/geometric explanation</summary><p>The solid arrows answer “where do we evaluate?” They point inward. The dashed middle arrow answers “which function do we construct?” It produces the response on the outer ellipse. Add the complex contributions before taking a magnitude.</p><div class="math-block">\[h(\omega)=\tfrac12g(\tau_-(\omega))+\tfrac12g(\tau_+(\omega)).\]</div><p>The separate inner lighthouse is a moving probe on the boundary of \(E_s\); it is generally different from both branch-image points.</p></details>
+<p>For open ellipses, choose an outer point \(\omega\). Both inverse-branch images lie strictly inside \(E_{r_\tau(\rho)}\), where \(g\) is available. Add the weighted complex values there to obtain \(h(\omega)\).</p>
+<details><summary>Intuitive/geometric explanation</summary><p>The solid arrows answer “where do we evaluate?” They point inward. The dashed middle arrow answers “which function do we construct?” It produces the response on the outer ellipse. Add the complex contributions before taking a magnitude.</p><div class="math-block">\[h(\omega)=\tfrac12g(\tau_-(\omega))+\tfrac12g(\tau_+(\omega)).\]</div><p>The inner cone probes the boundary of \(E_{r_\tau(\rho)}\). The two branch-image points lie strictly inside it.</p></details>
 </article>
 <article class="card" id="restrict-output" tabindex="-1"><p class="eyebrow">03 · RESTRICT THE OUTPUT</p><h3>Return to the original measuring space</h3>
 <div class="math-block">\[\mathcal Lf=\mathcal J_\infty h=h|_{E_r}.\]</div>
-<p>The new response is now considered on the middle ellipse. Its second Hardy hump uses the same angular measure as the input hump.</p>
-<details><summary>Intuitive/geometric explanation</summary><p>The two Hardy humps stand on the same ellipse but measure different functions: \(f\) and \(\mathcal Lf\). Restriction does not carry an outer point's value inward. The output value is evaluated anew at the middle-ellipse probe.</p></details>
+<p>The output restriction uses the direction of Bandtlow’s Lemma 1.12, with \(q_{\rm out}=r/\rho\). The Distilled chapter gives its sharp norm of one. The output Hardy hump uses the same angular measure on \(E_r\) as the input hump.</p>
+<details><summary>Intuitive/geometric explanation</summary><p>The two Hardy energy humps stand on the same ellipse but measure different functions: \(f\) and \(\mathcal Lf\). Restriction does not carry an outer point's value inward. The output value is evaluated anew at the middle-ellipse probe.</p></details>
 </article>
 </div>
 <details class="card factorisation-notes"><summary>General mechanism, example and numerical meaning</summary>
-<p>For the general mechanism, assume finitely many branches \(\tau_b\) and weights \(\phi_b\), holomorphic near \(\overline{E_\rho}\), with \(\tau_b(\overline{E_\rho})\subset E_s\). Here \(A(E_\rho)=\operatorname{Hol}(E_\rho)\cap C(\overline{E_\rho})\). These conditions make the middle operation a bounded map into \(A(E_\rho)\).</p>
+<p>For the general mechanism, assume finitely many branches \(\tau_b\) and weights \(\phi_b\), holomorphic near \(\overline{E_\rho}\), with \(\tau_b(\overline{E_\rho})\subset E_{r_\tau(\rho)}\). Here \(A(E_\rho)=\operatorname{Hol}(E_\rho)\cap C(\overline{E_\rho})\). These conditions make the middle operation a bounded map into \(A(E_\rho)\).</p>
 <p>The diagram uses the affine example above and the unnormalised Legendre polynomial input \(AP_n\). It illustrates the fixed-space factorisation and the two Hardy embeddings studied after the coefficient bounds. Both embeddings are restrictions; they are not inverses of one another.</p>
-<p>The two humps use \(d t/(2\pi)\), not arclength. Their values are energies; take square roots to obtain Hardy norms. Supremum measurements take a maximum, with no integration. The displayed averages and maxima use 4,096 angular samples, evaluated in floating-point arithmetic without a certified error enclosure.</p>
-<p>Enlarged gaps and compressed meter heights make the construction readable. The common drawing transformation preserves ellipse membership; numerical values use the actual Bernstein ellipses. The red segment represents \([-1,1]\).</p>
+<p>The two humps use the angular measure \(dt/(2\pi)\). Their values are energies; take square roots to obtain Hardy norms. Supremum measurements take a maximum, with no integration. The displayed averages and maxima use 4,096 angular samples, evaluated in floating-point arithmetic without a certified error enclosure.</p>
+<p>The ellipses share their centre and the foci at \(-1\) and \(1\). Open “Measure the ellipse spacing” to compare the gaps at the horizontal and vertical tips.</p>
 <p>With position-dependent amplitude disabled, moving the probes leaves whole-boundary measurements fixed. Enabling it changes the entire input function with the selected angle; that angle is held fixed inside each full-boundary calculation.</p>
 </details>
 </section>
+<p><a href="../weighted-synthesis/index.html#proof-films">Watch the two proofs behind weighted synthesis and projection tails in Lesson 9 →</a></p>
 <footer><a href="../hardy-coefficients/index.html">← 7 · Hardy coefficients and tails</a><a href="../weighted-synthesis/index.html">9 · Weighted synthesis and tails →</a></footer>
 </main>
 </body>

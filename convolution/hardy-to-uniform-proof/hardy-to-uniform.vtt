@@ -1,0 +1,1066 @@
+WEBVTT
+
+00:00:00.230 --> 00:00:01.929
+One function on two ellipses.
+
+00:00:01.969 --> 00:00:06.081
+Bandtlow’s Lemma one point eleven
+asks how much a function can grow
+
+00:00:06.081 --> 00:00:10.558
+on the smaller ellipse if we know
+its Hardy norm on the larger one.
+
+00:00:10.598 --> 00:00:14.106
+Capital R and little r are
+the radii of two circles
+
+00:00:14.106 --> 00:00:18.099
+before the Joukowski map turns
+them into ellipse boundaries.
+
+00:00:18.139 --> 00:00:21.758
+Both radii exceed one,
+and little r is strictly smaller.
+
+00:00:21.798 --> 00:00:26.590
+The outer ellipse is E sub capital R,
+and the inner ellipse is E sub little r.
+
+00:00:26.630 --> 00:00:28.713
+Each E denotes the open interior.
+
+00:00:28.753 --> 00:00:32.019
+The boundary symbol in front
+of E denotes its outline.
+
+00:00:32.309 --> 00:00:35.650
+The violet hump marks Hardy
+energy on the outer ellipse.
+
+00:00:35.690 --> 00:00:38.365
+For this example the function
+returns its input,
+
+00:00:38.365 --> 00:00:41.143
+omega, and the outer radius is two.
+
+00:00:41.183 --> 00:00:45.101
+At the probe, the hump rises
+to the squared modulus of omega.
+
+00:00:45.141 --> 00:00:47.791
+Each division stands
+perpendicular to the ellipse
+
+00:00:47.791 --> 00:00:50.978
+at its own sample point and
+turns with that point.
+
+00:00:51.018 --> 00:00:55.853
+Averaging the squared modulus over one
+full turn gives seventeen sixteenths.
+
+00:00:55.893 --> 00:00:58.338
+Take the square root to get the Hardy norm.
+
+00:00:58.378 --> 00:01:03.394
+For a general Hardy function the boundary
+values are understood as its Hardy trace.
+
+00:01:03.684 --> 00:01:05.809
+Follow the arrow marked J two.
+
+00:01:05.849 --> 00:01:09.233
+Its input is the whole function
+f on the larger ellipse.
+
+00:01:09.273 --> 00:01:12.230
+Its output is f restricted
+to the smaller ellipse.
+
+00:01:12.270 --> 00:01:17.084
+At any point of that smaller ellipse both
+functions give exactly the same value.
+
+00:01:17.124 --> 00:01:20.053
+The two moving boundary
+probes use the same angle
+
+00:01:20.053 --> 00:01:23.483
+but sample different points,
+so their readings can differ.
+
+00:01:23.773 --> 00:01:27.548
+The neon cross marks the sampled
+point on the inner ellipse,
+
+00:01:27.548 --> 00:01:29.973
+and the gold cone shows its modulus.
+
+00:01:30.013 --> 00:01:31.797
+Set little r to three halves.
+
+00:01:31.837 --> 00:01:35.221
+At the interior point one half,
+its reading is one half.
+
+00:01:35.261 --> 00:01:39.328
+At the top of the boundary, the distance
+from the origin is five twelfths.
+
+00:01:39.368 --> 00:01:43.541
+The light reaches thirteen twelfths
+at the right tip and again at the left tip.
+
+00:01:43.581 --> 00:01:46.398
+These are the two farthest
+points from the origin,
+
+00:01:46.398 --> 00:01:48.852
+so both give the maximum for this function.
+
+00:01:49.137 --> 00:01:51.549
+Can an inner value beat the outer average?
+
+00:01:51.859 --> 00:01:53.415
+For the identity function,
+
+00:01:53.415 --> 00:01:56.896
+the outer root mean square is
+about one point zero three.
+
+00:01:57.066 --> 00:02:00.225
+Slide the inner probe from the top
+towards the right tip.
+
+00:02:00.395 --> 00:02:04.600
+Just before the tip, the local length
+overtakes the outer root mean square.
+
+00:02:04.770 --> 00:02:06.670
+The tip reaches thirteen twelfths.
+
+00:02:06.670 --> 00:02:10.488
+A bound with constant one would
+already fail for this simple input.
+
+00:02:11.475 --> 00:02:14.561
+Why can we search the boundary
+for a general function?
+
+00:02:14.601 --> 00:02:19.222
+Imagine its modulus reached
+its largest value at an interior point.
+
+00:02:19.262 --> 00:02:21.382
+On a small circle about that point,
+
+00:02:21.382 --> 00:02:25.526
+the average of the complex function
+values equals the value at the center.
+
+00:02:25.566 --> 00:02:28.052
+For the average to reach
+the largest length,
+
+00:02:28.052 --> 00:02:31.446
+all the values around that circle
+must agree with the center.
+
+00:02:31.486 --> 00:02:36.449
+A holomorphic function with those values is
+constant throughout the connected ellipse.
+
+00:02:36.489 --> 00:02:39.136
+This is the maximum modulus principle.
+
+00:02:39.426 --> 00:02:43.312
+The strict gap places the closed
+inner ellipse inside the region
+
+00:02:43.312 --> 00:02:44.986
+where f is holomorphic.
+
+00:02:45.026 --> 00:02:48.474
+Consequently f is continuous
+up to the inner boundary.
+
+00:02:48.514 --> 00:02:51.216
+Approach a brightest boundary
+point from the inside.
+
+00:02:51.256 --> 00:02:53.732
+The readings tend to the boundary maximum,
+
+00:02:53.732 --> 00:02:56.901
+so it equals the supremum
+on the open inner ellipse.
+
+00:02:56.941 --> 00:03:00.719
+For a constant function the light
+has the same reading everywhere.
+
+00:03:01.009 --> 00:03:05.865
+Read the transfer factorisation from right
+to left in this picture from Lesson Eight.
+
+00:03:05.905 --> 00:03:08.502
+The three dashed arrows restrict the input,
+
+00:03:08.502 --> 00:03:12.041
+sum the weighted branch values,
+then restrict the response.
+
+00:03:12.081 --> 00:03:16.404
+The two solid arrows tell a single
+outer point where to sample the input.
+
+00:03:16.444 --> 00:03:19.980
+Start labels the input function
+f at the cyan Hardy hump,
+
+00:03:19.980 --> 00:03:23.753
+and End labels the output,
+L f, at the violet hump.
+
+00:03:23.793 --> 00:03:27.678
+Both functions belong to the same
+Hardy space on the middle ellipse.
+
+00:03:27.968 --> 00:03:30.818
+Begin with the cyan Hardy
+hump on the middle ellipse.
+
+00:03:30.858 --> 00:03:34.861
+Here f is three halves
+times the second Legendre polynomial.
+
+00:03:34.901 --> 00:03:40.312
+Its value at omega is nine omega squared
+minus three, all divided by four.
+
+00:03:40.352 --> 00:03:43.053
+The height at the probe
+is the squared modulus.
+
+00:03:43.093 --> 00:03:45.779
+The divisions follow equally spaced angles,
+
+00:03:45.779 --> 00:03:49.293
+and each one rises at a right
+angle to the ellipse there.
+
+00:03:49.333 --> 00:03:52.141
+Around the full boundary,
+average the original squared
+
+00:03:52.141 --> 00:03:56.728
+moduli with equal weight in the angle
+to get the squared Hardy norm.
+
+00:03:56.768 --> 00:03:59.853
+Follow the dashed arrow marked
+J two to the mint light.
+
+00:03:59.893 --> 00:04:04.152
+This restriction takes the input
+function f and calls its restriction g.
+
+00:04:04.192 --> 00:04:06.773
+At each point inside the innermost ellipse,
+
+00:04:06.773 --> 00:04:09.880
+g has exactly the value
+that f already had there.
+
+00:04:09.920 --> 00:04:11.926
+The mint light reads modulus,
+
+00:04:11.926 --> 00:04:15.106
+and its brightest boundary
+reading gives the supremum.
+
+00:04:15.396 --> 00:04:18.652
+The next dashed arrow carries
+g to the outer response h.
+
+00:04:18.692 --> 00:04:21.863
+How does the transfer
+operator find one value of h?
+
+00:04:21.903 --> 00:04:25.393
+Choose omega at the neon cross
+on top of the rose ellipse.
+
+00:04:25.433 --> 00:04:27.431
+Here omega is three quarters i.
+
+00:04:27.471 --> 00:04:32.379
+The two solid arrows leave omega to find
+the two arguments at which to read g.
+
+00:04:32.669 --> 00:04:35.328
+Follow the solid arrow marked tau minus.
+
+00:04:35.368 --> 00:04:38.453
+Subtract one from omega,
+then divide by two.
+
+00:04:38.493 --> 00:04:42.142
+The cyan dot lands at minus one
+half plus three eighths i,
+
+00:04:42.142 --> 00:04:44.096
+strictly inside the mint ellipse.
+
+00:04:44.136 --> 00:04:45.738
+Read g at that dot.
+
+00:04:46.028 --> 00:04:49.220
+Return to the same outer
+point and follow tau plus.
+
+00:04:49.260 --> 00:04:51.962
+Add one to omega, then divide by two.
+
+00:04:52.002 --> 00:04:55.223
+The diamond lands at one
+half plus three eighths i,
+
+00:04:55.223 --> 00:04:57.327
+also inside the innermost ellipse.
+
+00:04:57.367 --> 00:05:00.174
+The dot and diamond carry their own labels,
+
+00:05:00.174 --> 00:05:03.247
+tau minus of omega and tau plus of omega.
+
+00:05:03.287 --> 00:05:06.838
+At this top position the two
+points are mirror images across
+
+00:05:06.838 --> 00:05:11.940
+the imaginary axis, so their distances
+to the two foci have the same sum.
+
+00:05:11.980 --> 00:05:14.191
+The thin dotted ellipse
+passes through both.
+
+00:05:14.231 --> 00:05:17.710
+Reading g at the two points
+gives two complex numbers.
+
+00:05:18.000 --> 00:05:21.192
+Now add the two readings
+in the complex value plane.
+
+00:05:21.232 --> 00:05:24.531
+In this affine example,
+each branch has weight one half.
+
+00:05:24.571 --> 00:05:27.038
+The cyan arrow is half the first reading.
+
+00:05:27.078 --> 00:05:30.078
+From its tip, draw the pink
+arrow for half the second.
+
+00:05:30.118 --> 00:05:31.902
+The imaginary parts cancel.
+
+00:05:31.942 --> 00:05:36.926
+The gold endpoint is minus one hundred
+twenty-nine over two hundred fifty-six.
+
+00:05:36.966 --> 00:05:40.253
+That is the value of h
+at our original outer point.
+
+00:05:40.543 --> 00:05:42.732
+Move the outer point along its ellipse.
+
+00:05:42.772 --> 00:05:44.834
+Both inner points stay at the same height.
+
+00:05:44.874 --> 00:05:47.310
+As their distances to the foci change,
+
+00:05:47.310 --> 00:05:51.074
+the shared dotted ellipse disappears
+and returns at the bottom.
+
+00:05:51.114 --> 00:05:53.751
+The two readings still
+combine at every angle.
+
+00:05:53.791 --> 00:05:57.581
+This is how the transfer operator
+builds the whole response h.
+
+00:05:57.621 --> 00:06:02.316
+The rose light at each outer point reads
+the modulus of its own response.
+
+00:06:02.606 --> 00:06:05.563
+Follow the last dashed arrow, J infinity.
+
+00:06:05.603 --> 00:06:09.862
+It restricts the whole response h from
+the outer ellipse to the middle ellipse.
+
+00:06:09.902 --> 00:06:14.502
+To see what restriction preserves,
+choose zero, a point in both domains.
+
+00:06:14.542 --> 00:06:17.841
+The branch images there are
+minus one half and one half.
+
+00:06:17.881 --> 00:06:20.646
+Both input readings are
+minus three sixteenths.
+
+00:06:20.686 --> 00:06:24.561
+The restricted response at zero
+is still minus three sixteenths.
+
+00:06:24.601 --> 00:06:27.384
+The label End marks
+the whole output function,
+
+00:06:27.384 --> 00:06:30.811
+L f, at the violet Hardy
+hump on the middle ellipse.
+
+00:06:31.101 --> 00:06:32.970
+Return to the first dashed arrow.
+
+00:06:33.010 --> 00:06:36.927
+The middle ellipse supplies the outer
+Hardy space for this restriction.
+
+00:06:36.967 --> 00:06:39.882
+The innermost ellipse
+supplies its supremum space.
+
+00:06:39.922 --> 00:06:44.351
+Their two circle parameters give
+the ratio in Lemma one point eleven.
+
+00:06:44.391 --> 00:06:49.364
+In the notation of this proof, that
+ratio is little r divided by capital R.
+
+00:06:50.563 --> 00:06:52.944
+Where does the radius ratio come from?
+
+00:06:52.984 --> 00:06:54.107
+Fix a degree n.
+
+00:06:54.147 --> 00:06:59.393
+Its coefficient, a sub n of f,
+measures the contribution of the standard
+
+00:06:59.393 --> 00:07:03.782
+Legendre polynomial P sub n
+in the expansion on the real interval.
+
+00:07:03.822 --> 00:07:08.742
+The outer Hardy coefficient estimate
+gives the factor capital R to the minus n.
+
+00:07:08.782 --> 00:07:12.533
+The other factors are two n
+plus one, the source norm,
+
+00:07:12.533 --> 00:07:15.802
+and the constant C two,
+evaluated at capital R.
+
+00:07:16.092 --> 00:07:18.730
+Now follow that same degree
+on the inner ellipse.
+
+00:07:18.770 --> 00:07:21.261
+The Joukowski formula
+expresses the polynomial
+
+00:07:21.261 --> 00:07:25.887
+along this boundary as a finite
+sum of rotating terms.
+
+00:07:25.927 --> 00:07:29.922
+Its size at every point is at most
+the average of little r to the n
+
+00:07:29.922 --> 00:07:31.765
+and little r to the minus n.
+
+00:07:31.805 --> 00:07:35.497
+For this proof we use the simpler
+ceiling, little r to the n.
+
+00:07:35.787 --> 00:07:38.656
+Multiply the coefficient
+bound from the outer
+
+00:07:38.656 --> 00:07:41.689
+ellipse by the polynomial
+bound from the inner ellipse.
+
+00:07:41.729 --> 00:07:44.942
+The coefficient and polynomial
+have the same index n.
+
+00:07:44.982 --> 00:07:48.092
+That is why the two radius
+factors combine to give
+
+00:07:48.092 --> 00:07:51.225
+little r divided by capital R,
+all to the n.
+
+00:07:51.265 --> 00:07:54.094
+Call little r divided by capital R, q.
+
+00:07:54.134 --> 00:07:58.211
+Then the radial product is q to the n,
+and q is smaller than one.
+
+00:07:59.563 --> 00:08:00.942
+Move the inner ellipse.
+
+00:08:00.982 --> 00:08:05.539
+First hold the outer radius at two and
+choose an inner radius of three halves.
+
+00:08:05.579 --> 00:08:09.219
+At degree four the outer
+radial factor is one sixteenth.
+
+00:08:09.259 --> 00:08:12.195
+The inner radial factor
+is eighty-one sixteenths.
+
+00:08:12.235 --> 00:08:15.504
+Their product is eighty-one
+over two hundred and fifty-six,
+
+00:08:15.504 --> 00:08:17.762
+or three quarters to the fourth power.
+
+00:08:18.052 --> 00:08:20.370
+How far apart are the two boundaries?
+
+00:08:20.410 --> 00:08:22.352
+Draw them with the same foci,
+
+00:08:22.352 --> 00:08:26.354
+minus one and one, and use one
+length scale in both directions.
+
+00:08:26.394 --> 00:08:30.717
+At the right tips, five quarters
+minus thirteen twelfths leaves one sixth.
+
+00:08:30.757 --> 00:08:33.353
+To see why this is the shortest separation,
+
+00:08:33.353 --> 00:08:36.039
+join a point on each ellipse to both foci.
+
+00:08:36.079 --> 00:08:39.727
+The sum of the two focal
+distances increases from twice
+
+00:08:39.727 --> 00:08:43.709
+the inner horizontal semiaxis
+to twice the outer one.
+
+00:08:43.749 --> 00:08:47.833
+Each focal distance can change
+by at most the length of the joining
+
+00:08:47.833 --> 00:08:50.973
+segment, so every crossing
+is at least one sixth long.
+
+00:08:51.013 --> 00:08:55.037
+At the tops, three quarters
+minus five twelfths leaves one third.
+
+00:08:55.077 --> 00:08:59.015
+On the original circles,
+the difference of the radii is one half.
+
+00:08:59.055 --> 00:09:03.559
+In the proof it is their ratio, three
+quarters, that is raised to the degree.
+
+00:09:03.849 --> 00:09:06.315
+Keep the outer ellipse
+and degree four fixed.
+
+00:09:06.355 --> 00:09:09.377
+Move the inner radius from three
+halves to nine fifths.
+
+00:09:09.417 --> 00:09:12.523
+Its boundary now sits closer
+to the outer boundary.
+
+00:09:12.563 --> 00:09:15.143
+The outer coefficient estimate stays fixed,
+
+00:09:15.143 --> 00:09:17.633
+but the inner growth allowance increases.
+
+00:09:17.673 --> 00:09:21.143
+Their radial product is now
+nine tenths to the fourth power,
+
+00:09:21.143 --> 00:09:23.776
+a little more than twice
+the previous product.
+
+00:09:24.066 --> 00:09:26.917
+Watch what happens as the degree increases.
+
+00:09:26.957 --> 00:09:30.824
+Each step multiplies the first
+radial sequence by three quarters,
+
+00:09:30.824 --> 00:09:32.858
+and the second by nine tenths.
+
+00:09:32.898 --> 00:09:35.002
+The narrower gap gives slower decay.
+
+00:09:35.042 --> 00:09:37.082
+These heights show just the powers of q.
+
+00:09:37.122 --> 00:09:39.963
+We restore the degree
+factor, two n plus one,
+
+00:09:39.963 --> 00:09:42.372
+when we estimate a whole Legendre term.
+
+00:09:43.563 --> 00:09:44.814
+Sum every degree.
+
+00:09:44.854 --> 00:09:48.809
+Neumann’s reconstruction theorem
+identifies the Legendre series
+
+00:09:48.809 --> 00:09:52.782
+with the holomorphic representative
+of f on the inner ellipse.
+
+00:09:52.822 --> 00:09:55.916
+At the gold probe,
+the endpoint of the complete
+
+00:09:55.916 --> 00:09:58.339
+sum is the value
+of the restricted function.
+
+00:09:58.379 --> 00:10:01.218
+The cone there measures
+the length of that resultant.
+
+00:10:01.508 --> 00:10:04.935
+At one point of the inner ellipse,
+draw the terms head to tail.
+
+00:10:04.975 --> 00:10:07.975
+Their resultant can be shorter
+than the sum of their lengths.
+
+00:10:08.015 --> 00:10:11.954
+Each length has the same degree
+bound at every point of the ellipse.
+
+00:10:11.994 --> 00:10:15.983
+Weighted synthesis, proved
+in the preceding lesson, therefore lets
+
+00:10:15.983 --> 00:10:19.868
+us sum those bounds and take
+the supremum over the inner ellipse.
+
+00:10:20.158 --> 00:10:22.966
+Distilled Lemma three
+point twenty-one follows.
+
+00:10:23.006 --> 00:10:26.774
+Sum two n plus one times q
+to the n over all degrees.
+
+00:10:26.814 --> 00:10:29.073
+To evaluate the exact scalar sum,
+
+00:10:29.073 --> 00:10:33.313
+take one plus q, then divide
+by the square of one minus q.
+
+00:10:33.353 --> 00:10:38.593
+Multiply by C two of capital R to bound
+the norm of the restriction operator.
+
+00:10:38.633 --> 00:10:40.311
+The expression on the screen
+
+00:10:40.311 --> 00:10:43.925
+writes this same ceiling directly
+in terms of the two radii.
+
+00:10:44.887 --> 00:10:47.294
+What does one bound for every input mean?
+
+00:10:47.604 --> 00:10:49.169
+Start with the constant one.
+
+00:10:49.169 --> 00:10:52.468
+Mix in a linear function
+scaled to have Hardy norm one.
+
+00:10:52.638 --> 00:10:55.137
+The constant and linear
+terms are orthogonal.
+
+00:10:55.137 --> 00:10:57.542
+Keep their weights on this quarter circle.
+
+00:10:57.712 --> 00:11:02.514
+Every mixture has the same outer Hardy
+norm, yet the inner peak moves up and down.
+
+00:11:02.684 --> 00:11:05.555
+The estimate has to cover
+every one of these peaks,
+
+00:11:05.555 --> 00:11:07.635
+and every other input of norm one.
+
+00:11:09.230 --> 00:11:10.438
+Keep N terms.
+
+00:11:10.478 --> 00:11:15.270
+The calligraphic P with subscript N
+is the real-line Legendre projection.
+
+00:11:15.310 --> 00:11:20.486
+Follow its arrow from the input f to the
+retained polynomial on the inner ellipse.
+
+00:11:20.526 --> 00:11:24.914
+The output uses the very same
+coefficients as the full reconstruction,
+
+00:11:24.914 --> 00:11:26.833
+through degree N minus one.
+
+00:11:26.873 --> 00:11:31.760
+For example, when N is four, degrees zero,
+one, two and three are retained.
+
+00:11:32.050 --> 00:11:36.330
+Distilled Lemma three point twenty-two
+bounds the retained polynomial.
+
+00:11:36.370 --> 00:11:38.367
+Join just its first N vectors.
+
+00:11:38.407 --> 00:11:41.834
+The inner cone now shows the length
+of their sum at the probe.
+
+00:11:41.874 --> 00:11:45.216
+Adding their length bounds
+stops at degree N minus one.
+
+00:11:45.256 --> 00:11:48.170
+The finite scalar sum is S sub N of q.
+
+00:11:48.210 --> 00:11:52.832
+Take the supremum over all inputs
+whose outer Hardy norm is at most one.
+
+00:11:52.872 --> 00:11:55.919
+This bounds the operator
+norm of the projection
+
+00:11:55.919 --> 00:11:59.018
+by C two of capital R times the finite sum.
+
+00:11:59.308 --> 00:12:01.156
+The first omitted degree is N.
+
+00:12:01.196 --> 00:12:04.494
+Keep one more term, moving
+the cutoff from four to five.
+
+00:12:04.534 --> 00:12:07.193
+The degree-four term joins the polynomial.
+
+00:12:07.233 --> 00:12:09.784
+Nine times three quarters
+to the fourth moves
+
+00:12:09.784 --> 00:12:11.982
+from the tail sum to the retained sum.
+
+00:12:12.022 --> 00:12:14.724
+This is the transfer
+between the scalar bounds.
+
+00:12:14.764 --> 00:12:18.060
+The actual polynomial changes
+by its degree-four vector,
+
+00:12:18.060 --> 00:12:20.270
+with its own length and direction.
+
+00:12:20.887 --> 00:12:22.510
+What can one more term do?
+
+00:12:22.820 --> 00:12:27.663
+Take one minus the variable. The constant
+alone reads one at both inner tips.
+
+00:12:27.833 --> 00:12:30.487
+At the right tip,
+subtract thirteen twelfths.
+
+00:12:30.487 --> 00:12:32.996
+The result is just one twelfth from zero.
+
+00:12:33.166 --> 00:12:36.020
+At the left tip we
+subtract a negative number.
+
+00:12:36.020 --> 00:12:38.478
+The length rises to twenty-five twelfths.
+
+00:12:38.648 --> 00:12:43.343
+The very same term reduces one local
+reading and increases the other.
+
+00:12:44.563 --> 00:12:47.350
+Approximate the restriction
+in operator norm.
+
+00:12:47.390 --> 00:12:50.219
+Follow the difference
+of the two operator arrows.
+
+00:12:50.259 --> 00:12:54.966
+At the same inner point, subtract the
+projected value from the restricted value.
+
+00:12:55.006 --> 00:12:57.942
+The cone now measures
+the size of this local error.
+
+00:12:57.982 --> 00:13:01.387
+The difference contains exactly
+the terms starting at degree N.
+
+00:13:01.427 --> 00:13:03.680
+Sum their bounds from N to infinity.
+
+00:13:03.720 --> 00:13:06.618
+The exact scalar tail, T sub N of q,
+
+00:13:06.618 --> 00:13:09.942
+is q to the N times the two
+terms in parentheses.
+
+00:13:09.982 --> 00:13:14.126
+The same tail bounds every input
+with Hardy norm at most one,
+
+00:13:14.126 --> 00:13:17.045
+after multiplication by C two of capital R.
+
+00:13:17.335 --> 00:13:19.759
+Bandtlow’s proof computes this scalar tail.
+
+00:13:19.799 --> 00:13:24.783
+For N at least one, the estimate stated in
+the preprint drops a negative correction.
+
+00:13:24.823 --> 00:13:26.309
+Here the thesis keeps it.
+
+00:13:26.349 --> 00:13:29.333
+The difference between the two
+scalar ceilings is positive
+
+00:13:29.333 --> 00:13:31.077
+and is shown on the screen.
+
+00:13:31.117 --> 00:13:35.663
+Both are upper bounds for the operator
+error once we include the common factor.
+
+00:13:35.953 --> 00:13:38.718
+Hold the two ellipses fixed
+and let N increase.
+
+00:13:38.758 --> 00:13:43.593
+Since q is strictly below one,
+even N times q to the N tends to zero.
+
+00:13:43.633 --> 00:13:45.404
+Each retained projection takes
+
+00:13:45.404 --> 00:13:49.150
+values in a finite-dimensional
+space of polynomials.
+
+00:13:49.190 --> 00:13:53.726
+These finite-rank operators converge
+to the restriction in operator norm.
+
+00:13:53.766 --> 00:13:55.977
+The restriction is therefore compact.
+
+00:13:56.017 --> 00:13:59.027
+This completes Distilled Lemma
+three point twenty-three.
+
+00:14:00.563 --> 00:14:02.518
+Move one mode on the inner ellipse.
+
+00:14:02.558 --> 00:14:04.342
+Fix the outer radius at two.
+
+00:14:04.382 --> 00:14:07.446
+Take the nine Legendre
+terms from the interactive.
+
+00:14:07.486 --> 00:14:12.534
+Their coefficients are proportional to
+successive powers of zero point four five.
+
+00:14:12.574 --> 00:14:15.873
+Scale them together so that
+the outer Hardy norm is one.
+
+00:14:15.913 --> 00:14:20.043
+The violet bars sample squared
+modulus in equal angle bins.
+
+00:14:20.083 --> 00:14:22.133
+Their mean over the full turn is one.
+
+00:14:22.423 --> 00:14:25.253
+Move the inner rim while
+holding the function fixed.
+
+00:14:25.293 --> 00:14:29.231
+Increase the inner radius from one
+and a quarter to one point six.
+
+00:14:29.271 --> 00:14:33.487
+The ratio r over R rises
+from five eighths to four fifths.
+
+00:14:33.527 --> 00:14:38.191
+The outer histogram stays fixed because
+its function and its ellipse stay fixed.
+
+00:14:38.231 --> 00:14:40.165
+Watch the two inner cone readings.
+
+00:14:40.205 --> 00:14:41.613
+The retained polynomial
+
+00:14:41.613 --> 00:14:45.711
+and its residual both see new
+values on the moving boundary.
+
+00:14:46.001 --> 00:14:47.251
+Keep the quadratic.
+
+00:14:47.291 --> 00:14:50.419
+With two terms retained,
+degree two starts the tail.
+
+00:14:50.459 --> 00:14:52.030
+Raise the cutoff to three.
+
+00:14:52.070 --> 00:14:55.321
+The quadratic vector joins
+the retained polynomial
+
+00:14:55.321 --> 00:14:58.825
+and leaves the residual
+at exactly the same inner point.
+
+00:14:58.865 --> 00:15:01.118
+Watch the measured cone depths change.
+
+00:15:01.158 --> 00:15:05.234
+In the scalar estimate the amount
+transferred is five times four fifths
+
+00:15:05.234 --> 00:15:09.501
+squared, which is three point two,
+before the common Hardy factor.
+
+00:15:09.791 --> 00:15:10.914
+Keep the cubic.
+
+00:15:10.954 --> 00:15:12.887
+Raise the cutoff from three to four.
+
+00:15:12.927 --> 00:15:15.266
+Now degree three crosses the divider.
+
+00:15:15.306 --> 00:15:18.349
+Its scalar weight is seven
+times four fifths cubed.
+
+00:15:18.389 --> 00:15:22.157
+The two polynomial values still
+add to the same full value.
+
+00:15:22.197 --> 00:15:25.368
+The positive scalar weights
+describe the proof's budget.
+
+00:15:25.408 --> 00:15:29.911
+The cone depths measure the moduli
+of actual sums of complex vectors.
+
+00:15:30.201 --> 00:15:31.878
+Scale the input amplitude.
+
+00:15:31.918 --> 00:15:34.406
+Hold both radii and the cutoff fixed.
+
+00:15:34.446 --> 00:15:37.361
+Increase the amplitude
+from one to one and a half.
+
+00:15:37.401 --> 00:15:41.020
+The magnitude on the inner
+ellipse grows by that same factor.
+
+00:15:41.060 --> 00:15:44.913
+Each outer energy sample grows
+by its square, two and a quarter.
+
+00:15:44.953 --> 00:15:47.600
+Taking the square root
+of the full angular mean
+
+00:15:47.600 --> 00:15:50.267
+gives the new Hardy norm, one and a half.
+

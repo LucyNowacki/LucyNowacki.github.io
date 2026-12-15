@@ -71,7 +71,7 @@
         <div class="bc-proof-slice-key"><span>Real part</span><span id="bc-proof-im-key">Imaginary part</span><span>Selected point</span></div>
         <div class="bc-proof-probe-value">
           <span id="bc-slice-value"></span>
-          <svg class="bc-proof-mini" viewBox="0 0 138 66" role="img" aria-label="The selected x and omega on the interval and ellipse"></svg>
+          <label>Ellipse view <select data-confocal-size><option value="illustration">Short interval</option><option value="1">True scale</option><option value="2">True scale · half size</option><option value="3">True scale · one-third size</option></select></label><svg class="bc-proof-mini" viewBox="0 0 138 66" role="img" aria-label="The selected x and omega on the interval and ellipse"></svg>
         </div>
         ${stages.map((s, i) => `
           <div class="bc-proof-result" data-bc-proof-result="${i}" ${i ? 'hidden' : ''}>
@@ -240,13 +240,17 @@
   }
 
   function drawMini(point) {
-    const p = value => [69 + 28 * value.re, 33 - 28 * value.im];
-    const outline = d3.line()(Array.from({ length: 90 }, (_, j) => p(gamma(state.r, TAU * j / 89))));
-    mini.selectAll('path').data([outline, d3.line()([p(C(-1)), p(C(1))])]).join('path')
+    const view=window.ConfocalView.create({scale:28}),height=Math.max(66,Math.ceil(2*view.axes(state.r)[1]+12));
+    mini.attr('viewBox',`0 ${33-height/2} 138 ${height}`);
+    const p=value=>{const [dx,dy]=view.point(value.re,value.im);return [69+dx,33-dy]};
+    const outline=d3.line()(Array.from({length:181},(_,j)=>{const [dx,dy]=view.at(state.r,TAU*j/180);return [69+dx,33-dy]}));
+    mini.selectAll('*').remove();
+    window.ConfocalView.drawFocalGuide(mini.node(),{cx:69,cy:33,focal:view.focal},'#ff7189');
+    mini.selectAll(':scope > path').data([outline]).join('path')
       .attr('d', d => d).attr('fill', 'none').attr('stroke', (_, index) => index ? '#ff7888' : '#ad89d5').attr('stroke-width', 1.5);
-    mini.selectAll('circle').data([p(C(state.x)), p(point.omega)]).join('circle')
-      .attr('cx', d => d[0]).attr('cy', d => d[1]).attr('r', 3.5)
-      .attr('fill', (_, index) => index ? ink.amber : '#ff7888');
+    mini.selectAll(':scope > circle').data([p(C(state.x)),p(point.omega)]).join('circle')
+      .attr('cx', d => d[0]).attr('cy', d => d[1]).attr('r', (_,i)=>i<2?3.5:1.8)
+      .attr('fill', (_, index) => index===1 ? ink.amber : '#ff7888');
   }
 
   function drawSlice() {

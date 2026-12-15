@@ -1,19 +1,26 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-ellipse-illustration>
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Transfer geometry and tails · Convolution Atlas</title>
 <meta name="description" content="Follow the two Hardy restrictions through an affine transfer example and compare the input gap and output decay ratios without confusing them with a full operator-error bound.">
 <link rel="stylesheet" href="../joukowski.css?v=56d6031a8be3"><link rel="stylesheet" href="../hardy-embeddings/style.css?v=7c1918bd1ec1">
-<link rel="stylesheet" href="gap-explorer.css?v=2e4f9e9d20f7">
-<link rel="stylesheet" href="../hardy-embeddings/chapter.css?v=37295e81b75b">
+<link rel="stylesheet" href="operator-proof.css?v=2773d91bbf32">
+<link rel="stylesheet" href="gap-explorer.css?v=f69587d28b38">
+<link rel="stylesheet" href="../hardy-embeddings/chapter.css?v=deb6b4f7541f">
 <script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'none'},startup:{typeset:false},options:{enableMenu:false}};</script>
+<script defer src="../confocal-view.js?v=111adca21a74"></script>
 <script defer src="../../vendor/tex-svg.js?v=d4295dc33744"></script>
 <script defer src="../lesson-navigation.js?v=bb9ff39db220"></script>
-<script defer src="../hardy-embeddings/math.js?v=1237b8bf1726"></script>
-<script defer src="../hardy-embeddings/plots.js?v=da161f155f1c"></script>
-<script defer src="../hardy-embeddings/lesson.js?v=5523d9bbfcf2"></script>
-<script defer src="gap-explorer.js?v=2ef17c78d408"></script>
+<link rel="stylesheet" href="../lesson-sliders.css?v=433f7594c388"><script defer src="../lesson-sliders.js?v=1ca6bbc5eb78"></script>
+
+<script defer src="../hardy-embeddings/math.js?v=d7670104bd91"></script>
+<script defer src="../hardy-embeddings/mapping-art.js?v=495b2ef5a1a3"></script>
+<script defer src="../hardy-embeddings/plots.js?v=cc40c3737b77"></script>
+<script defer src="../hardy-embeddings/spacing.js?v=c6e6879a249c"></script>
+<script defer src="operator-proof.js?v=301ff0a15dcc"></script>
+<script defer src="../hardy-embeddings/lesson.js?v=6a3bfe3b14a6"></script>
+<script defer src="gap-explorer.js?v=6e3b91945ec9"></script>
 <link rel="stylesheet" href="../home-palette.css?v=7aed544b8fa9">
 </head>
 <body class="hardy-page">
@@ -22,9 +29,10 @@
 <main class="hardy-main">
 <header class="hardy-intro math-static">
 <p class="eyebrow">12 · TRANSFER GEOMETRY AND TAILS</p>
-<h1>Generic consequences carried into the operator framework</h1>
+<h1>Two gaps in the transfer operator</h1>
 <p>The transfer operator samples the input on a smaller branch-image ellipse, builds its response on a larger ellipse, and returns to the original Hardy space. Each strict gap supplies a geometric decay ratio.</p>
-<p>Write \(s=r_\tau(\rho)\) and \(X=H^2(E_r)\), with \(1&lt;s&lt;r&lt;\rho\). The larger of \(s/r\) and \(r/\rho\) gives the slower geometric factor.</p>
+<p>The Hardy space is \(X=H^2(E_r)\). The branch images lie in \(E_{r_\tau(\rho)}\), strictly inside this Hardy ellipse. The response extends to the outer ellipse \(E_\rho\). Their parameters satisfy \(1&lt;r_\tau(\rho)&lt;r&lt;\rho\).</p>
+<div class="tail-hero-links"><a id="proof-film" href="../../transfer-tails-proof/index.html?v=0b9bda75a4f4">▶ Watch the narrated proof · Two gaps and operator tails</a><a id="cutoff-film" href="../../transfer-tails-proof/index.html?v=0b9bda75a4f4#t=432.667">Watch one degree move across the cutoff · 7:12</a><a href="#operator-tail">Explore the Galerkin bound ↓</a></div>
 </header>
 <nav class="thesis-switcher hardy-chapter-nav" data-lesson-navigation data-lesson="transfer-tails" aria-label="Switch thesis lesson">
 <div class="hardy-chapter-heading"><h2>Two Hardy embeddings and Legendre projection tails</h2><span>Lessons 9–12</span></div>
@@ -35,6 +43,105 @@
 <details class="hardy-prerequisites"><summary>Lessons 1–8 · Laurent expansion to factorisation</summary><div><a href="../index.html">1 · Laurent expansion</a><a href="../real-line/index.html">2 · Real-line stability</a><a href="../ellipse-growth/index.html">3 · Geometric growth</a><a href="../contour-coefficients/index.html">4 · Boundary coefficients</a><a href="../kernel-structure/index.html">5 · Kernel frequencies</a><a href="../hinf-coefficients/index.html">6 · Bounded analytic coefficients</a><a href="../hardy-coefficients/index.html">7 · Hardy coefficients and tails</a><a href="../factorisation/index.html">8 · Factorisation and embeddings</a></div></details></nav>
 <p class="hardy-experiment-link" hidden><a href="#gap-explorer">Explore the two decay ratios ↓</a></p>
 <noscript><p>Enable JavaScript to explore the controls and render the formulas. The explanations below remain available.</p></noscript>
+<section id="operator-tail" class="tail-workshop math-static" aria-labelledby="tail-title">
+<header><h2 id="tail-title">Which part of the input escapes the projection?</h2>
+<p>Keep the first \(N\) polynomial degrees in \(X=H^2(E_r)\). The Hardy orthogonal projector \(\mathcal P_N^X\) separates a unit input into its resolved part \(f_r=\mathcal P_N^X f\) and the omitted part \(f_u=(I-\mathcal P_N^X)f\). Follow each part around the same three ellipses.</p></header>
+<div class="tail-tabs" role="group" aria-label="Choose a part of the proof">
+<button type="button" data-tail-tab="input" aria-pressed="true">1 · Omitted input</button>
+<button type="button" data-tail-tab="output" aria-pressed="false">2 · Escaping output</button>
+<button type="button" data-tail-tab="combine" aria-pressed="false">3 · Combine the bounds</button></div>
+<div class="tail-grid">
+<div class="tail-canvas">
+<ul class="tail-rims" aria-label="Ellipse colours"><li>Inner \(E_{r_\tau(\rho)}\)</li><li>Hardy \(E_r\)</li><li>Outer \(E_\rho\)</li></ul>
+<svg id="tail-scene" role="img" aria-label="Three ellipses and the selected function restriction"></svg>
+<label class="tail-scale">Ellipse view <select data-confocal-size><option value="illustration" selected>Short interval</option><option value="1">True scale</option><option value="2">True scale · half size</option><option value="3">True scale · one-third size</option></select></label>
+<p class="tail-meter-note">For the five-mode input below, the cyan bars sample \(|f_u|^2\) on \(E_r\) and the mint cone measures \(|f_u|\) on the innermost ellipse. The pink cone and violet bars follow the resolved response \(\mathcal L f_r\) from \(E_\rho\) back to \(E_r\). Each bar samples its own angular bin. Dashed guides give the whole-rim mean energy or maximum modulus.</p>
+</div>
+<div class="tail-rail">
+<article data-tail-copy="input"><h3>Start with the omitted input</h3>
+<p>On the middle ellipse \(E_r\), \(f_u\) contains only Hardy–Chebyshev modes of degree \(m\ge N\). Lesson 10 restricts the function to the inner ellipse. Each normalized packet has a size controlled by a factor \((r_\tau(\rho)/r)^m\). Every branch samples inside that ellipse.</p>
+<div class="math-block">\[\mathcal Lf_u,\qquad q_{\rm gap}=\frac{r_\tau(\rho)}{r}.\]</div></article>
+<article data-tail-copy="output" hidden><h3>Follow the response of the resolved input</h3>
+<p>The transfer core forms \(h=\widetilde{\mathcal L}_{\rho,\tau}\,\mathcal J_2^{r\to r_\tau(\rho)} f_r\) on \(E_\rho\). Its Legendre coefficients bring \(\rho^{-n}\). The Hardy size of mode \(P_n\) on \(E_r\) costs at most \(r^n\). Lesson 11 sums the omitted degrees. Best approximation by \(\mathcal P_N^X\) makes this a bound for the escaping output.</p>
+<div class="math-block">\[(I-\mathcal P_N^X)\mathcal L f_r,\qquad q_{\rm out}=\frac r\rho.\]</div></article>
+<article data-tail-copy="combine" hidden><h3>Add the two possible errors</h3>
+<p>Project the input, apply the transfer operator, then project its output. Subtracting that finite map from the full transfer leaves two vectors.</p>
+<div class="math-block">\[\begin{aligned}
+(\mathcal L-\mathcal P_N^X\mathcal L\mathcal P_N^X)f
+&=(I-\mathcal P_N^X)\mathcal L f_r\\[-2pt]
+&\quad+\mathcal L f_u.
+\end{aligned}\]</div>
+<p>The triangle inequality adds their lengths. The input components are orthogonal in \(X\), so for unit input \(\|f_r\|_X^2+\|f_u\|_X^2=1\). Scalar Cauchy–Schwarz combines the two bounds.</p></article>
+<div class="tail-actions"><button type="button" id="tail-example">Use the film’s ellipses</button><button type="button" id="tail-balance">Balance both gaps</button></div>
+<div class="tail-controls"><label>Inner \(r_\tau(\rho)\)<output for="tail-slider-image"></output><input type="range" data-tail-control="image" id="tail-slider-image" aria-label="Inner ellipse parameter"></label>
+<label>Middle \(r\)<output for="tail-slider-hardy"></output><input type="range" data-tail-control="hardy" id="tail-slider-hardy" aria-label="Middle ellipse parameter"></label>
+<label>Outer \(\rho\)<output for="tail-slider-rho"></output><input type="range" data-tail-control="rho" id="tail-slider-rho" aria-label="Outer ellipse parameter"></label>
+<label>Degrees kept \(N\)<output for="tail-slider-N"></output><input type="range" data-tail-control="N" id="tail-slider-N" aria-label="Degrees kept"></label>
+<label>Probe angle<output for="tail-slider-angle"></output><input type="range" data-tail-control="angle" id="tail-slider-angle" aria-label="Probe angle"></label>
+<label>Input amplitude \(A\)<output for="tail-slider-amplitude"></output><input type="range" data-tail-control="amplitude" id="tail-slider-amplitude" aria-label="Input amplitude"></label></div>
+</div></div>
+<p id="tail-status" role="status"></p>
+<section class="worked-cut" aria-labelledby="tail-cut-heading">
+<h3 id="tail-cut-heading">Move one degree from the tail to the retained sum</h3>
+<p>Set \(f=A\sum_{m=0}^{4}2^{-m}T_m\), where \(T_m(\cos t)=\cos(mt)\). Distinct Chebyshev degrees have disjoint pairs of circle frequencies, so these five modes are orthogonal on \(E_r\) in \(X=H^2(E_r)\). Keeping degree \(N\) takes the cutoff to \(N+1\).</p>
+<div class="tail-actions"><button type="button" id="tail-cut-start">Start with two retained modes</button><button type="button" id="tail-cut-previous">Return a degree to the tail</button><button type="button" id="tail-cut-next">Keep the next degree</button></div>
+<ol class="cut-modes" aria-label="Degrees in the five-term polynomial">
+<li data-cut-mode="0"><span>\(T_0\)</span><small></small></li>
+<li data-cut-mode="1"><span>\(T_1/2\)</span><small></small></li>
+<li data-cut-mode="2"><span>\(T_2/4\)</span><small></small></li>
+<li data-cut-mode="3"><span>\(T_3/8\)</span><small></small></li>
+<li data-cut-mode="4"><span>\(T_4/16\)</span><small></small></li>
+</ol>
+<p id="tail-cut-caption" role="status"></p>
+<div class="cut-readings">
+<span>Retained input \(\|f_r\|_X\)<output data-cut-reading="resolved"></output></span>
+<span>Omitted input \(\|f_u\|_X\)<output data-cut-reading="omitted"></output></span>
+<span>Inner cone · local \(|f_u|\)<output data-cut-reading="inner"></output></span>
+<span>Outer cone · local \(|\mathcal L f_r|\)<output data-cut-reading="outer"></output></span>
+<span>Example error \(\|\mathcal L f_u\|_X\)<output data-cut-reading="error"></output></span>
+<span>Error per unit example input<output data-cut-reading="relative"></output></span>
+</div>
+<p>The two affine branches preserve polynomial degree. The entire resolved response stays in \(V_N\), so this example's escaping output is zero. Its remaining error is the transfer of \(f_u\). Proposition 4.29 below bounds the error for every unit input.</p>
+</section>
+<div class="tail-theorem"><h3>The single-space Galerkin bound</h3>
+<div class="math-block">\[\beta_N^{X,\mathrm{tail}}
+:=\|\mathcal L-\mathcal P_N^X\mathcal L\mathcal P_N^X\|_{X\to X}
+\le\sqrt{(\mathcal B_{N,\mathrm{out}}^X)^2+(\mathcal B_{N,\mathrm{in}}^X)^2}.\]</div>
+<p>Definition 4.28 supplies \(\mathcal B_{N,\mathrm{out}}^X=C_{N,\mathrm{resp}}^X\mathsf Z_{N,\mathrm{tail}}^{\mathrm{out}}\) and \(\mathcal B_{N,\mathrm{in}}^X=\mathfrak K_N^{X,\mathrm{br}}\). Proposition 4.29 combines them. The values below illustrate conservative analytic ceilings for these factors using the two affine branches with weights \(1/2\).</p>
+<section class="tail-split" id="tail-split" aria-labelledby="tail-split-heading" hidden>
+<h3 id="tail-split-heading">How much unit input goes each way?</h3>
+<p>Each point on the quarter-circle has \(\|f_r\|_X^2+\|f_u\|_X^2=1\). Its horizontal coordinate multiplies the output ceiling, and its vertical coordinate multiplies the input ceiling. The largest weighted sum is the root-sum-square ceiling.</p>
+<div class="split-grid"><svg viewBox="0 0 186 158" class="split-svg" role="img" aria-label="Unit input split on a quarter-circle">
+<path d="M28 13 V124 H142 M28 20 A104 104 0 0 1 132 124" fill="none" stroke="currentColor"/>
+<text x="9" y="15">1</text><text x="129" y="141">1</text><text x="16" y="140">0</text>
+<path data-split-max fill="none" stroke="var(--hardy-image)" stroke-dasharray="3 3"/>
+<path data-split-proj fill="none" stroke="var(--hardy-response)" stroke-dasharray="2 3"/>
+<path data-split-radius fill="none" stroke="var(--hardy-input)" stroke-width="2"/>
+<circle data-split-point r="4.7" fill="var(--hardy-input)"/><circle data-split-best r="4" fill="none" stroke="var(--hardy-image)" stroke-width="1.6"/>
+</svg>
+<div class="split-settings"><label for="tail-split-angle">Move the unit input from resolved to omitted</label>
+<input type="range" id="tail-split-angle" min="0" max="90" step="any" value="45" aria-label="Unit input split from fully resolved to fully omitted">
+<div class="split-coordinates"><span>Horizontal \(\|f_r\|_X\) <output data-split="resolved"></output></span><span>Vertical \(\|f_u\|_X\) <output data-split="omitted"></output></span></div>
+<button type="button" id="tail-split-align">Show the maximizing split</button>
+</div></div>
+<div class="split-compare"><span>Weighted sum for this input</span><progress data-split-progress max="1" value="0" aria-label="Fraction of the combined ceiling"></progress><output data-split="weighted"></output>
+<span>Maximum over all splits</span><progress max="1" value="1" aria-label="Maximum over unit inputs"></progress><output data-split="maximum"></output></div>
+<p class="split-note">The gold direction is proportional to the two analytic ceilings. Alignment gives equality in scalar Cauchy–Schwarz. The Galerkin error of an actual function can be smaller.</p>
+</section>
+<div class="tail-values">
+<div><span>Omitted input ceiling</span><strong data-tail-number="input">—</strong><small>\(q_{\rm gap}^N\) <output data-tail-number="inputPower">—</output></small></div>
+<div><span>Escaping output ceiling</span><strong data-tail-number="output">—</strong><small>\(q_{\rm out}^N\) <output data-tail-number="outputPower">—</output></small></div>
+<div><span>Combined upper bound</span><strong data-tail-number="total">—</strong><small>Root of the sum of squares</small></div></div>
+<p>For this affine example, the transfer of a polynomial of degree below \(N\) still has degree below \(N\). Its actual escaping output is zero. The displayed output ceiling illustrates the estimate that also applies when a transfer creates higher degrees.</p>
+<details><summary>Calculate the two ceilings</summary>
+<p>Write \(s=r_\tau(\rho)\). For this example the sum of the suprema of the two branch weights is one. On the omitted Hardy packets, summing squared evaluations gives</p>
+<div class="math-block">\[\mathcal B_{N,\mathrm{in}}^X\le (1+s^{-2N})\frac{q_{\rm gap}^{N}}{\sqrt{1-q_{\rm gap}^{2}}}.\]</div>
+<p>The first \(N\) Hardy packets give a finite bound for the response of a resolved unit input. The constant packet contributes the initial one.</p>
+<div class="math-block">\[C_{N,\mathrm{resp}}^X\le\left(1+\sum_{m=1}^{N-1}\frac{(s^m+s^{-m})^2}{r^{2m}+r^{-2m}}\right)^{1/2}.\]</div>
+<p>Multiply that ceiling by the generic Lesson 11 output tail, using the elementary perimeter bound for \(C_\infty(\rho)\). The sharper coefficient comparison in Definition 4.28 can reduce this factor.</p>
+<div class="math-block">\[\mathsf Z_{N,\mathrm{tail}}^{\mathrm{out}}\le \frac{\rho+\rho^{-1}}{\rho-\rho^{-1}}\,\mathsf T_N(q_{\rm out}),\qquad
+\mathsf T_N(q)=\sum_{n=N}^\infty(2n+1)q^n.\]</div></details>
+</div></section>
 <section id="hardy-app" class="hardy-lab" data-kind="transfer" aria-label="Interactive transfer factorisation and radius gaps">
 <div class="hardy-stages" role="group" aria-label="Choose a transfer step">
 <button type="button" data-stage="0" aria-pressed="true">1 · Locate the branch images</button>
@@ -51,34 +158,64 @@
 <section id="gap-explorer" class="gap-explorer math-static" aria-labelledby="gap-explorer-title" hidden>
 <header>
 <h3 id="gap-explorer-title">Where do the two ratios balance?</h3>
-<p>Drag across the plot or use the Hardy ellipse slider. The circles track the current radius. The diamond marks the balance. Shaded edges show the slider limits.</p>
+<p>Select a restriction to follow its two ellipses. Drag the vertical line or use the Hardy ellipse slider to move the middle boundary. The mint diamond marks the balance.</p>
 </header>
 <div class="gap-explorer-key">
-<span><i class="gap-input"></i>Input \(q_{\rm gap}=s/r\)</span>
-<span><i class="gap-output"></i>Output \(q_{\rm out}=r/\rho\)</span>
+<button type="button" data-gap-leg="input" aria-pressed="true"><i class="gap-input" aria-hidden="true"></i>Input restriction</button>
+<button type="button" data-gap-leg="output" aria-pressed="false"><i class="gap-output" aria-hidden="true"></i>Output restriction</button>
 <span><i class="gap-maximum"></i>Larger ratio \(q_\ast\)</span>
+</div>
+<div class="gap-route"><div class="gap-leg-detail" data-gap-detail="input">
+<h4>From the Hardy input to the branch images</h4>
+<div class="math-block">\[H^2(E_r)\xrightarrow{\mathcal J_2^{r\to r_\tau(\rho)}}H^\infty(E_{r_\tau(\rho)})\]</div>
+<p>Lesson 10 uses the restriction from Bandtlow’s Lemma 1.11. The cyan source restricts to the gold target. Moving the Hardy boundary outward enlarges the gap to the fixed branch images. The input ratio falls.</p>
+<div class="gap-division">\(q_{\rm gap}=\dfrac{r_\tau(\rho)}{r}\)<output data-gap-division="input"></output></div>
+</div>
+<div class="gap-leg-detail" data-gap-detail="output" hidden>
+<h4>From the outer response back to the Hardy output</h4>
+<div class="math-block">\[A(E_\rho)\xrightarrow{\mathcal J_\infty^{\rho\to r}}H^2(E_r)\]</div>
+<p>The response is continuous on the closed outer ellipse. Lesson 11 uses the restriction from Bandtlow’s Lemma 1.12. The pink source restricts to the mint target. Moving the Hardy boundary outward narrows this gap. The output ratio rises.</p>
+<div class="gap-division">\(q_{\rm out}=\dfrac{r}{\rho}\)<output data-gap-division="output"></output></div>
+</div>
+<div><label>Ellipse view <select data-confocal-size><option value="illustration" selected>Short interval</option><option value="1">True scale</option><option value="2">True scale · half size</option><option value="3">True scale · one-third size</option></select></label>
+<svg class="gap-ellipses" viewBox="0 -42 256 236" role="img" aria-labelledby="gap-ellipse-title">
+<title id="gap-ellipse-title">Source and target ellipses with the red interval joining the marked points −1 and 1.</title>
+<g transform="translate(128 76)">
+<ellipse data-gap-ellipse="outer" fill="none"/>
+<ellipse data-gap-ellipse="hardy" fill="none"/>
+<ellipse data-gap-ellipse="image" fill="none"/>
+<g data-gap-foci></g>
+</g></svg></div>
 </div>
 <svg class="gap-explorer-plot" role="img" aria-labelledby="gap-plot-title gap-plot-description">
 <title id="gap-plot-title">Input and output ratios across the Hardy radius</title>
-<desc id="gap-plot-description">The input ratio falls as the radius increases. The output ratio rises. Their maximum is smallest where they cross. The shaded edges mark the limits of the slider.</desc>
+<desc id="gap-plot-description">The input ratio falls as the radius increases. The output ratio rises. Their maximum is smallest where they cross. A circle marks the input value, a square marks the output, and a diamond marks the crossing. The shaded edges mark the limits for moving the middle radius with the outer and inner radii fixed.</desc>
 <g data-gap-plot></g>
 </svg>
 <div class="gap-explorer-readings" aria-live="polite" aria-atomic="true">
 <div><span>Current radius</span> <output data-gap-current></output></div>
 <div><span>Balanced radius</span> <output data-gap-balanced></output></div>
-<div><span>Current geometric factor</span> <output data-gap-factor></output></div>
-<div><span>Balanced geometric factor</span> <output data-gap-balanced-factor></output></div>
+<div><span>Current \(q_\ast^N\)</span> <output data-gap-factor></output></div>
+<div><span>Balanced \(q_\ast^N\)</span> <output data-gap-balanced-factor></output></div>
 </div>
-<p>For fixed \(s,\rho\), the product \(q_{\rm gap}q_{\rm out}=s/\rho\) stays fixed. The larger ratio is smallest when the two coincide at \(r=\sqrt{s\rho}\). The values here compare the geometric factors \(q_\ast^N\). The full error estimate also depends on the operator and the approximation.</p>
+<p>For fixed \(r_\tau(\rho)\) and \(\rho\), multiplying the ratios cancels \(r\). Their product stays equal to \(r_\tau(\rho)/\rho\). At \(r=\sqrt{\rho\,r_\tau(\rho)}\) the ratios coincide and their maximum is smallest. The full operator error also involves approximation prefactors.</p>
+<div class="gap-regime" aria-live="polite">
+<h4>Which operator rate follows here?</h4>
+<p data-gap-strict>Under the later single-space convergence theorem’s hypotheses, every \(q_\ast&lt;q_0&lt;1\) gives the operator-norm rate \(O(q_0^N)\).</p>
+<p data-gap-regime="input">Here \(q_{\rm gap}&gt;q_{\rm out}\). The input packet estimate and this strict gap also give the endpoint \(O(q_\ast^N)\).</p>
+<p data-gap-regime="output" hidden>Here \(q_{\rm out}&gt;q_{\rm gap}\). The output ratio controls \(q_\ast\). The theorem gives the rates above for \(q_0&gt;q_\ast\).</p>
+<p data-gap-regime="segment" hidden>At radius 1 both ratios equal 1, so there is no strict gap from which to deduce decay.</p>
+<p data-gap-regime="balanced" hidden>Here \(q_{\rm gap}=q_{\rm out}\). Balancing minimizes the larger ratio. The endpoint argument requires the strict inequality \(q_{\rm gap}&gt;q_{\rm out}\).</p>
+</div>
 </section>
 <p id="hardy-live" class="sr-only" aria-live="polite" aria-atomic="true"></p>
 </section>
 <section class="hardy-explanation math-static" aria-label="Understanding the transfer geometry">
-<p class="try-this"><strong>What to try.</strong> Move the evaluation point on the outer ellipse and follow both inverse-branch images. Then drag the middle radius across the gap plot. Try both sides of the diamond, then increase the exponent to see how the difference between the geometric factors grows in relative size.</p>
+<p class="try-this"><strong>What to try.</strong> Lift any radius from 1 or load the worked example, then move the evaluation point on the outer ellipse. Each inverse image follows its own thin closed path inside the branch-image ellipse. Then drag the middle radius across the gap plot. Try both sides of the diamond, then increase the exponent to see how the difference between the geometric factors grows in relative size.</p>
 <p class="dependency"><strong>Earlier ingredients.</strong> The <a href="../factorisation/index.html">factorisation overview</a> separates operators on whole functions from inverse-branch maps on points. <a href="../hardy-to-uniform/index.html">Hardy to uniform</a> controls the input restriction, and <a href="../uniform-to-hardy/index.html">uniform to Hardy</a> controls the output restriction.</p>
 <details>
 <summary>Intuitive/geometric explanation</summary>
-<p>The containment \(\tau_b(\overline{E_\rho})\subset E_s\) places every branch evaluation where the restricted input is uniformly controlled. The illustrative branches are \(\tau_\pm(z)=(z\pm1)/2\), with weights \(1/2\). Their response is</p>
+<p>The containment \(\tau_b(\overline{E_\rho})\subset E_{r_\tau(\rho)}\) places every branch evaluation where the restricted input is uniformly controlled. The illustrative branches are \(\tau_\pm(z)=(z\pm1)/2\), with weights \(1/2\). Their response is</p>
 <div class="math-block">\[h(z)=\tfrac12f(\tau_-(z))+\tfrac12f(\tau_+(z)).\]</div>
 <p>The point maps move \(z\) inward to two sampling points. The transfer operator combines the sampled values into the new function \(h\) on the outer ellipse. Restricting \(h\) back to \(E_r\) gives the output in the same space \(X\).</p>
 <p>The two humps show local input and output energies. Lighthouses show local moduli, with the corresponding global norm readings kept separate. Their inward stems are magnitude gauges. They do not trace the function through the ellipse.</p>
@@ -87,18 +224,18 @@
 <summary>Why the estimate follows</summary>
 <p>For holomorphic branches and weights on a neighbourhood of \(\overline{E_\rho}\), together with the stated containment, the three steps are</p>
 <div class="hardy-chain">
-<div class="math-block">\[X\xrightarrow{\mathcal J_2^{r\to s}}H^\infty(E_s),\]</div>
-<div class="math-block">\[H^\infty(E_s)\xrightarrow{\widetilde{\mathcal L}_{\rho,\tau}}A(E_\rho),\]</div>
+<div class="math-block">\[X\xrightarrow{\mathcal J_2^{r\to r_\tau(\rho)}}H^\infty(E_{r_\tau(\rho)}),\]</div>
+<div class="math-block">\[H^\infty(E_{r_\tau(\rho)})\xrightarrow{\widetilde{\mathcal L}_{\rho,\tau}}A(E_\rho),\]</div>
 <div class="math-block">\[A(E_\rho)\xrightarrow{\mathcal J_\infty^{\rho\to r}}X.\]</div>
 </div>
-<p>The generic Hardy-to-uniform bound supplies \(C_2(r)\mathsf S_\infty(s/r)\) on the input leg. The sum of the outer suprema of the branch weights bounds the middle map, and the output restriction has norm one. These bounds establish a bounded factorisation before approximation is introduced.</p>
-<div class="math-block">\[\begin{aligned}q_{\rm gap}&=s/r,\\q_{\rm out}&=r/\rho,\\q_\ast&=\max\{q_{\rm gap},q_{\rm out}\}.\end{aligned}\]</div>
-<p>The plotted powers \(q_{\rm gap}^N\) and \(q_{\rm out}^N\) display geometric factors. A full operator-error estimate also contains constants, approximation prefactors, coordinate geometry, and collocation terms. Equalizing the ratios at \(r=\sqrt{s\rho}\), for fixed admissible \(s,\rho\), balances these factors alone.</p>
+<p>The generic Hardy-to-uniform bound supplies \(C_2(r)\mathsf S_\infty(\frac{r_\tau(\rho)}{r})\) on the input leg. The sum of the outer suprema of the branch weights bounds the middle map, and the output restriction has norm one. These bounds establish a bounded factorisation before approximation is introduced.</p>
+<div class="math-block">\[\begin{aligned}q_{\rm gap}&=\frac{r_\tau(\rho)}{r},\\q_{\rm out}&=\frac{r}{\rho},\\q_\ast&=\max\{q_{\rm gap},q_{\rm out}\}.\end{aligned}\]</div>
+<p>The plotted powers \(q_{\rm gap}^N\) and \(q_{\rm out}^N\) display geometric factors. A full operator-error estimate also contains constants, approximation prefactors, coordinate geometry, and collocation terms. Equalizing the ratios at \(r=\sqrt{\rho\,r_\tau(\rho)}\), for fixed admissible \(r_\tau(\rho)\) and \(\rho\), balances these factors alone.</p>
 </details>
 <details>
 <summary>Connection to the thesis</summary>
 <p>This follows “Generic consequences carried into the operator framework,” the final subsection of “Two Hardy embeddings and Legendre projection tails.” It passes the restriction and coefficient ingredients to the single-space chapter.</p>
-<p>The preparatory input starts in \(H^2(E_\eta)\), giving \(q_{\rm in}=s/\eta\). The single-space theorem controls every \(f\in X=H^2(E_r)\), which need not extend to \(E_\eta\). Its input ratio is therefore \(q_{\rm gap}=s/r\). This change of source space does not identify \(\eta\) with \(r\).</p>
+<p>The preparatory input starts in \(H^2(E_\eta)\), giving \(q_{\rm in}=\frac{r_\tau(\rho)}{\eta}\). The single-space theorem controls every \(f\in X=H^2(E_r)\), which need not extend to \(E_\eta\). Its input ratio is therefore \(q_{\rm gap}=\frac{r_\tau(\rho)}{r}\). This change of source space does not identify \(\eta\) with \(r\).</p>
 <p>The single-space input remainder uses \(I-\mathcal P_N^X\), with \(\mathcal P_N^X\) the Hardy orthogonal projector. The later Chebyshev-packet estimate handles this projector. The earlier real-line truncation \(\mathcal P_N\) cannot simply be substituted into that argument.</p>
 <p>Under the later factorisation and collocation hypotheses, including the subexponential prefactor condition, the convergence result gives \(O(q_0^N)\) for every \(q_\ast&lt;q_0&lt;1\). The endpoint \(O(q_\ast^N)\) follows in the additional regime \(q_{\rm gap}&gt;q_{\rm out}\), using the packet input bound and the strict separation of the two rates. The endpoint is not asserted generally, and neither statement proves optimality.</p>
 </details>

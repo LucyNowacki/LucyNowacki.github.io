@@ -44,10 +44,10 @@
       <section class="ll-step card" id="ll-step-0" aria-labelledby="ll-heading-0">
         <h3 id="ll-heading-0">1. Two circle points, one ellipse point</h3>
         <p>Move the angle: the segment joining the outer point to its reciprocal has a midpoint on the ellipse. That midpoint is the input at which the Legendre polynomial is evaluated.</p>
-        <a class="narrated-film-link" href="../laurent-film/circle-to-ellipse.html"><span aria-hidden="true">▶</span> Watch this step with narration</a>
+        <a class="narrated-film-link" href="../laurent-film/circle-to-ellipse.html?v=d5ab2b212cc9"><span aria-hidden="true">▶</span> Watch this step with narration</a>
         <div class="ll-two">
           <figure class="ll-figure"><svg id="ll-circle-plot" role="img" aria-labelledby="ll-circle-title"></svg><figcaption>${tex(T`z=\varrho e^{it},\qquad z^{-1}=\varrho^{-1}e^{-it}`)}</figcaption></figure>
-          <figure class="ll-figure"><svg id="ll-ellipse-plot" role="img" aria-labelledby="ll-ellipse-title"></svg><figcaption>${tex(T`\omega=\mathit{Jouk}(z)=\mathit{Jouk}(z^{-1})=\tfrac12(z+z^{-1})`)}</figcaption></figure>
+          <figure class="ll-figure"><label>Ellipse view <select data-confocal-size><option value="illustration">Short interval</option><option value="1">True scale</option><option value="2">True scale · half size</option><option value="3">True scale · one-third size</option></select></label><svg id="ll-ellipse-plot" role="img" aria-labelledby="ll-ellipse-title"></svg><figcaption>${tex(T`\omega=\mathit{Jouk}(z)=\mathit{Jouk}(z^{-1})=\tfrac12(z+z^{-1})`)}</figcaption></figure>
         </div>
         <p>For the cubic term ${tex(T`\tfrac{5}{16}z^3`)}, the Laurent coefficient is ${tex(T`5/16`)}. On a circle of fixed radius the same term is ${tex(T`\underbrace{\tfrac{5}{16}\varrho^3}_{\text{Fourier coefficient}}\,\underbrace{e^{3it}}_{\text{Fourier mode}}`)}. Its arrow makes three turns as the circle point makes one.</p>
         <div class="legend"><span class="positive-key">Outer point</span><span class="negative-key">Reciprocal point</span><span class="selected-key">Their midpoint / ellipse input</span></div>
@@ -55,7 +55,7 @@
         <p class="hint" id="ll-map-note"></p>
         <details class="ll-proof"><summary>Why the circle becomes this ellipse</summary>
           <div class="math-block">${display(T`\mathit{Jouk}(\varrho e^{it})=\frac{\varrho+\varrho^{-1}}2\cos t+i\frac{\varrho-\varrho^{-1}}2\sin t`)}</div>
-          <p>Both axes use the same scale. For ${tex(T`\varrho>1`)}, the two coefficients above are the semiaxes of the Bernstein ellipse. At ${tex(T`\varrho=1`)}, the image is the limiting segment ${tex(T`[-1,1]`)}. The identity ${tex(T`\mathit{Jouk}(z)=\mathit{Jouk}(z^{-1})`)} holds for every ${tex(T`z\ne0`)}. At ${tex(T`\omega=\pm1`)}, the two preimages coincide.</p>
+          <p>In True scale the real and imaginary axes use the same scale. For ${tex(T`\varrho>1`)}, the two coefficients above are the semiaxes of the Bernstein ellipse. At ${tex(T`\varrho=1`)}, the image is the limiting segment ${tex(T`[-1,1]`)}. The identity ${tex(T`\mathit{Jouk}(z)=\mathit{Jouk}(z^{-1})`)} holds for every ${tex(T`z\ne0`)}. At ${tex(T`\omega=\pm1`)}, the two preimages coincide.</p>
         </details>
       </section>
 
@@ -64,7 +64,7 @@
         <p>Fix a point ${tex(T`\omega=\mathit{Jouk}(z)`)} on the ellipse boundary. In the generating function, ${tex(T`s`)} is an independent variable. Its exponent picks the Legendre degree. The coefficient beside ${tex(T`s^2`)} is ${tex(T`P_2(\omega)`)}. Moving the boundary point changes that value while the exponent stays two.</p>
         <div class="math-block ll-formula">${display(T`\begin{aligned}G(\omega,s)&=(1-2\omega s+s^2)^{-1/2}\\&=1+\omega s+\underbrace{\tfrac{3\omega^2-1}{2}}_{P_2(\omega)}s^2+\cdots.\end{aligned}`)}</div>
         <p>Take ${tex(T`s^2z^2`)} from the first factor and ${tex(T`sz^{-1}`)} from the second, with their respective coefficients. Their product has ${tex(T`s^3 z`)}. It supplies frequency one to degree three. The highlighted diagonal collects all pairs for the chosen degree.</p>
-        <a class="narrated-film-link" href="../laurent-film/extract-one-degree.html"><span aria-hidden="true">▶</span> Watch this step with narration</a>
+        <a class="narrated-film-link" href="../laurent-film/extract-one-degree.html?v=786c5020ae93"><span aria-hidden="true">▶</span> Watch this step with narration</a>
         <button type="button" id="ll-open-convolutions">Explore the convolution that builds this diagonal →</button>
         <div class="ll-correspondence-slot" id="ll-match-1"></div>
         <details class="ll-proof"><summary>Why does the exponent give Pascal’s middle entries?</summary>
@@ -93,7 +93,7 @@
       <section class="ll-step card" id="ll-step-2" aria-labelledby="ll-heading-2" hidden>
         <h3 id="ll-heading-2">3. One polynomial becomes a finite packet</h3>
         <p>The same entry determines both the coefficient and the power of the selected term. Change the radius to vary its length, or rotate the angle to turn its arrow.</p>
-        <a class="narrated-film-link" href="../laurent-film/finite-packet.html"><span aria-hidden="true">▶</span> Watch this step with narration</a>
+        <a class="narrated-film-link" href="../laurent-film/finite-packet.html?v=ba834f4873a7"><span aria-hidden="true">▶</span> Watch this step with narration</a>
         <div class="ll-correspondence-slot" id="ll-match-2"></div>
         <details class="ll-proof"><summary>Inspect the weights and check the sum</summary>
         <figure class="ll-figure"><svg id="ll-weights-plot" role="img" aria-labelledby="ll-weights-title"></svg><figcaption id="ll-support-note"></figcaption></figure>
@@ -116,7 +116,7 @@
       <section class="ll-step card" id="ll-step-3" aria-labelledby="ll-heading-3" hidden>
         <h3 id="ll-heading-3">4. Swap the preimage and reverse the packet</h3>
         <p>The same index can have a different radial contribution at the other preimage. The partner index supplies exactly the missing contribution, leaving the complete sum unchanged.</p>
-        <a class="narrated-film-link" href="../laurent-film/swap-preimages.html"><span aria-hidden="true">▶</span> Watch this step with narration</a>
+        <a class="narrated-film-link" href="../laurent-film/swap-preimages.html?v=62cc21a63b17"><span aria-hidden="true">▶</span> Watch this step with narration</a>
         <div class="ll-toolbar"><button type="button" id="ll-swap" aria-pressed="false">Use reciprocal preimage</button><span class="ll-status" id="ll-active-preimage" aria-live="polite"></span></div>
         <figure class="ll-figure"><svg id="ll-reciprocal-plot" role="img" aria-labelledby="ll-reciprocal-title"></svg><figcaption>Two magnitudes at each bookkeeping index; a gold outline marks the inspected term.</figcaption></figure>
         <div class="legend"><span class="positive-key">At the outer preimage</span><span class="negative-key">At its reciprocal</span></div>
@@ -182,7 +182,8 @@
     function mapping(S) {
       const width = Math.min(widthOf('ll-circle-plot'), widthOf('ll-ellipse-plot'));
       const height = Math.max(245, Math.min(330, width));
-      const P = plane(width, height, S.r * 1.14);
+      const full=plane(width,height,S.r*1.14),cc=window.ConfocalView,view=cc.create({scale:full.scale});
+      const P=view.illustrated?full:plane(width,height,S.r*1.14*(full.scale/view.focal));
       const z = M.polar(S.r, S.t), inverse = M.polar(1 / S.r, -S.t), w = M.joukowski(S.r, S.t);
       let circle = P.base;
       circle += `<circle cx="${P.X(0)}" cy="${P.Y(0)}" r="${S.r * P.scale}" fill="none" stroke="var(--positive)" stroke-width="2"/>`;
@@ -195,13 +196,15 @@
       circle += text(width / 2, 16, 'Circle variable z', 'text-anchor="middle" class="plot-label"');
       circle += text(width / 2, height - 7, `Radii ${fmt(S.r, 4)} and ${fmt(1 / S.r, 4)}`, 'text-anchor="middle"');
       setSVG('ll-circle-plot', width, height, `Two reciprocal points on circles of radii ${S.r} and ${1 / S.r}; their midpoint is Jouk(z).`, circle);
-      let ellipse = P.base;
-      if (S.r === 1) ellipse += line(P.X(-1), P.Y(0), P.X(1), P.Y(0), 'stroke="var(--degree)" stroke-width="4"');
-      else ellipse += `<ellipse cx="${P.X(0)}" cy="${P.Y(0)}" rx="${(S.r + 1 / S.r) * P.scale / 2}" ry="${(S.r - 1 / S.r) * P.scale / 2}" fill="none" stroke="var(--degree)" stroke-width="2"/>`;
-      ellipse += dot(P.X(w.re), P.Y(w.im), 6, 'var(--gold)');
+      const [major,minor]=view.axes(S.r), [dx,dy]=view.at(S.r,S.t), cx=P.X(0),cy=P.Y(0);
+      let ellipse = line(20,cy,width-15,cy,'class="axis"') + line(cx,height-28,cx,26,'class="axis"');
+      ellipse+='<g data-interval-host></g>';
+      if(minor>0) ellipse+=`<ellipse cx="${cx}" cy="${cy}" rx="${major}" ry="${minor}" fill="none" stroke="var(--degree)" stroke-width="2"/>`;
+      ellipse+=dot(cx+dx,cy-dy,6,'var(--gold)');
       ellipse += text(width / 2, 16, 'Ellipse input ω', 'text-anchor="middle" class="plot-label"');
-      ellipse += text(width / 2, height - 7, 'Same coordinate scale in both planes', 'text-anchor="middle"');
-      setSVG('ll-ellipse-plot', width, height, `The common image is ${complex(w)} on the ellipse. Both planes use equal coordinate scales.`, ellipse);
+      ellipse += text(width / 2, height - 7, view.illustrated?'Short interval · exact midpoint at left':'Same coordinate scale in both planes', 'text-anchor="middle"');
+      setSVG('ll-ellipse-plot', width, height, `The common image is ${complex(w)} on the ellipse. The marked interval represents −1 to 1.`, ellipse);
+      cc.drawFocalGuide($('ll-ellipse-plot').querySelector('[data-interval-host]'),{cx,cy,focal:view.focal},'#ff7189');
       $('ll-map-value').textContent = `z = ${complex(z)} · reciprocal = ${complex(inverse)} · ω = ${complex(w)}`;
       $('ll-map-note').textContent = S.r === 1
         ? 'Radius one is the degenerate boundary case: the ellipse collapses to the segment [−1, 1].'

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-ellipse-illustration>
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bounded analytic coefficient decay · Joukowski–Legendre</title>
@@ -7,7 +7,9 @@
 <link rel="stylesheet" href="../joukowski.css?v=56d6031a8be3"><link rel="stylesheet" href="../math-window.css?v=2bca698ac08e"><link rel="stylesheet" href="../coefficient-lessons.css?v=cff5ff89777e"><link rel="stylesheet" href="style.css?v=67c50e476008">
 <script defer src="../../mathjax-config.js?v=fb5c0f9a8785"></script><script defer src="../../vendor/tex-svg.js?v=d4295dc33744"></script>
 <script defer src="../../vendor/d3.min.js?v=f2094bbf6141"></script><script defer src="../coefficient-math.js?v=ede7bfda9876"></script>
-<script defer src="../math-window.js?v=31277e048601"></script><script defer src="../lesson-navigation.js?v=bb9ff39db220"></script><script defer src="../coefficient-lessons.js?v=ad2d0604d318"></script><script defer src="lesson.js?v=8da84091a4d5"></script>
+<script defer src="../math-window.js?v=31277e048601"></script><script defer src="../lesson-navigation.js?v=bb9ff39db220"></script>
+<link rel="stylesheet" href="../lesson-sliders.css?v=433f7594c388"><script defer src="../lesson-sliders.js?v=1ca6bbc5eb78"></script>
+<script defer src="../confocal-view.js?v=111adca21a74"></script><script defer src="../coefficient-lessons.js?v=ad2d0604d318"></script><script defer src="lesson.js?v=3d41c65a0ce9"></script>
 <link rel="stylesheet" href="../home-palette.css?v=7aed544b8fa9">
 </head>
 <body class="coefficient-page">
@@ -19,7 +21,7 @@
   <h1>Analyticity forces coefficient decay</h1>
   <p class="math-static">On each inner contour \(\partial E_s\) with \(1&lt;s&lt;\rho\), the second-kind kernel decays geometrically with degree. The contour formula transfers that decay to the Legendre coefficient, using the size of the function on the outer analytic domain \(E_\rho\).</p>
   <div class="math-static coefficient-theorem">\[|a_n(f)|\le(2n+1)C_\infty(\varrho)\,\|f\|_{H^\infty(E_\varrho)}\,\varrho^{-n}.\]</div>
-  <a class="hi-watch" href="../../bounded-analytic-film/index.html">▶ Watch the narrated lesson</a>
+  <a class="hi-watch" href="../../bounded-analytic-film/index.html?v=e0dfc70671ff">▶ Watch the narrated lesson</a>
 </header>
 <nav class="thesis-switcher" data-lesson-navigation data-lesson="hinf-coefficients" aria-label="Switch thesis lesson"><a href="../index.html"><span>1 · Laurent expansion</span><small>How the finite packet is formed</small></a><a href="../real-line/index.html"><span>2 · Real-line stability</span><small>The neutral radius-one case</small></a><a href="../ellipse-growth/index.html"><span>3 · Geometric growth</span><small>Radial weights on an ellipse</small></a><a href="../contour-coefficients/index.html"><span>4 · Boundary coefficients</span><small>Recover a coefficient from a circuit</small></a><a href="../kernel-structure/index.html"><span>5 · Kernel frequencies</span><small>The surviving parity ladder</small></a><a href="index.html" aria-current="page"><span>6 · Bounded analytic coefficients</span><small>Viewing this lesson</small></a><a href="../hardy-coefficients/index.html"><span>7 · Hardy coefficients and tails</span><small>From angular energy to truncation</small></a><a href="../factorisation/index.html"><span>8 · Factorisation and embeddings</span><small>Follow the function through three operations</small></a><a href="../weighted-synthesis/index.html"><span>9 · Weighted synthesis and tails</span><small>Split the coefficient budget</small></a><a href="../hardy-to-uniform/index.html"><span>10 · Hardy to uniform</span><small>From angular energy to a pointwise ceiling</small></a><a href="../uniform-to-hardy/index.html"><span>11 · Uniform to Hardy</span><small>From a ceiling to angular energy</small></a><a href="../transfer-tails/index.html"><span>12 · Two gaps and operator tails</span><small>Balance the input and output restrictions</small></a></nav>
 <noscript><p>The proof below remains readable without the controls. Enable JavaScript to explore the figures and render the formulas.</p></noscript>
@@ -36,7 +38,7 @@
   <button type="button" id="hi-film-example">Use the film’s degree-ten example</button>
   <div class="hi-math" id="hi-function"></div>
   <div class="hi-panels">
-    <section><div class="hi-card-heading"><h3>Nested ellipses · input plane</h3><button type="button" data-explain="inner-contours">Intuitive/geometric explanation</button></div><svg id="hi-geometry" class="hi-plot" role="img" aria-label="Inner contour inside the analytic outer ellipse and the fixed outside pole"></svg></section>
+    <section><div class="hi-card-heading"><h3>Nested ellipses · input plane</h3><button type="button" data-explain="inner-contours">Intuitive/geometric explanation</button></div><label>Ellipse view <select data-confocal-size><option value="illustration">Short interval</option><option value="1">True scale</option><option value="2">True scale · half size</option><option value="3">True scale · one-third size</option></select></label><svg id="hi-geometry" class="hi-plot" role="img" aria-label="Inner contour inside the analytic outer ellipse and the fixed outside pole"></svg></section>
     <section><div class="hi-card-heading"><h3>Same coefficients · different bounds</h3><button type="button" data-explain="decay-envelope">Intuitive/geometric explanation</button></div><div class="hi-legend" id="hi-legend"></div><svg id="hi-decay" class="hi-plot" role="img" aria-label="Legendre coefficients and inner and limiting coefficient envelopes on a logarithmic scale"></svg></section>
   </div>
   <div class="hi-math" id="hi-bound"></div>
@@ -53,9 +55,9 @@
 <section class="lesson-proof math-static" aria-labelledby="hi-proof-heading">
   <h2 id="hi-proof-heading">The proof in three steps</h2>
   <div class="coefficient-proof-grid">
-    <article class="card" id="hi-inner-proof"><h3>1 · Start strictly inside</h3><p>Choose \(1&lt;s&lt;\varrho\). The function is continuous on the smaller closed ellipse, so the contour formula applies there. Its real-line coefficient is still the same \(a_n(f)\).</p><div class="math-block">\[\|f\|_{A(E_s)}\le M_\varrho:=\|f\|_{H^\infty(E_\varrho)}.\]</div><a class="hi-chapter" href="../../bounded-analytic-film/contour-coefficient.html">Watch this proof step</a></article>
-    <article class="card" id="hi-absolute-proof"><h3>2 · Add absolute contributions</h3><p>The triangle inequality replaces the complex differential by arclength. Bound the function by \(M_\varrho\) and the kernel by its geometric tail.</p><div class="math-block">\[|a_n(f)|\le\frac{2n+1}{2\pi}|\partial E_s|M_\varrho\sup_{\partial E_s}|Q_n|.\]</div><div class="math-block">\[\sup_{\partial E_s}|Q_n|\le\frac{2s^{-n}}{s-s^{-1}}.\]</div><a class="hi-chapter" href="../../bounded-analytic-film/absolute-contributions.html">Watch this proof step</a></article>
-    <article class="card" id="hi-limit-proof"><h3>3 · Approach the outer radius</h3><p>Let \(s\uparrow\varrho\). The perimeter and the explicit kernel bound depend continuously on the radius. A continuous trace of a general bounded holomorphic function on the outer boundary is not required.</p><div class="math-block">\[C_\infty(\varrho)=\frac{|\partial E_\varrho|}{\pi(\varrho-\varrho^{-1})}.\]</div><a class="hi-chapter" href="../../bounded-analytic-film/outer-limit.html">Watch this proof step</a></article>
+    <article class="card" id="hi-inner-proof"><h3>1 · Start strictly inside</h3><p>Choose \(1&lt;s&lt;\varrho\). The function is continuous on the smaller closed ellipse, so the contour formula applies there. Its real-line coefficient is still the same \(a_n(f)\).</p><div class="math-block">\[\|f\|_{A(E_s)}\le M_\varrho:=\|f\|_{H^\infty(E_\varrho)}.\]</div><a class="hi-chapter" href="../../bounded-analytic-film/contour-coefficient.html?v=39dc6ba33d0d">Watch this proof step</a></article>
+    <article class="card" id="hi-absolute-proof"><h3>2 · Add absolute contributions</h3><p>The triangle inequality replaces the complex differential by arclength. Bound the function by \(M_\varrho\) and the kernel by its geometric tail.</p><div class="math-block">\[|a_n(f)|\le\frac{2n+1}{2\pi}|\partial E_s|M_\varrho\sup_{\partial E_s}|Q_n|.\]</div><div class="math-block">\[\sup_{\partial E_s}|Q_n|\le\frac{2s^{-n}}{s-s^{-1}}.\]</div><a class="hi-chapter" href="../../bounded-analytic-film/absolute-contributions.html?v=dff6852dae5b">Watch this proof step</a></article>
+    <article class="card" id="hi-limit-proof"><h3>3 · Approach the outer radius</h3><p>Let \(s\uparrow\varrho\). The perimeter and the explicit kernel bound depend continuously on the radius. A continuous trace of a general bounded holomorphic function on the outer boundary is not required.</p><div class="math-block">\[C_\infty(\varrho)=\frac{|\partial E_\varrho|}{\pi(\varrho-\varrho^{-1})}.\]</div><a class="hi-chapter" href="../../bounded-analytic-film/outer-limit.html?v=f000412bbc2f">Watch this proof step</a></article>
   </div>
 </section>
 <section class="lesson-proof math-static" id="hi-prerequisites" aria-labelledby="hi-lemma-heading">
@@ -70,7 +72,7 @@
   </ol>
   <div id="hi-reconstruction">
     <h3>Which ellipse supplies each power?</h3>
-    <p>Choose the violet ellipse \(E_\rho\) on which \(f\) is bounded and analytic. Choose a smaller gold ellipse \(E_r\) on which to approximate it. The radii belong to the circles <em>before</em> the Joukowski map. The two image ellipses have foci at \(-1\) and \(1\).</p>
+    <p>Choose the violet ellipse \(E_\rho\) on which \(f\) is bounded and analytic. Choose a smaller gold ellipse \(E_r\) on which to approximate it. The radii belong to the circles <em>before</em> the Joukowski map. In True scale, the two image ellipses have foci at \(-1\) and \(1\).</p>
     <div class="hi-radius-factors">
       <div><a href="../ellipse-growth/index.html">Gold · Lesson 3 · Bandtlow’s Lemma 1.6(a)</a>
         <p>Evaluating the basis on a larger target allows higher modes to be larger.</p>
@@ -82,19 +84,17 @@
     <p>Multiply the estimates. The degree-\(n\) term carries \(r^n\rho^{-n}=(r/\rho)^n\). For each fixed \(1&lt;r&lt;\rho\), the entire omitted tail tends to zero <strong>as \(N\) increases</strong>.</p>
     <div class="math-block">\[\sup_{E_r}|f-S_N|\leq K_\rho\sum_{n=N}^\infty(2n+1)(r/\rho)^n \xrightarrow[N\to\infty]{}0,\qquad S_N=\sum_{n=0}^{N-1}a_n(f)P_n.\]</div>
     <h4>How many terms guarantee the same accuracy?</h4>
-    <p>The film fixes the violet outer ellipse \(E_{2.15}\), where \(f(\omega)=1/(2.5-\omega)\) is bounded and analytic. The cyan curve bounds the error everywhere in \(E_{1.29}\), and the pink curve bounds it everywhere in \(E_{1.935}\). Both target boundaries lie strictly inside \(E_{2.15}\), so continuity extends each estimate to its target boundary. Here the gold rim selects one target at a time. Fix both domains and increase \(N\) to compare the bound with the tolerance \(0.01\). <a href="../../bounded-analytic-film/pullback-convergence.html#t=419.525">Hear which ellipse each curve describes.</a></p>
+    <p>The film fixes the violet outer ellipse \(E_{2.15}\), where \(f(\omega)=1/(2.5-\omega)\) is bounded and analytic. The cyan curve bounds the error everywhere in \(E_{1.29}\), and the pink curve bounds it everywhere in \(E_{1.935}\). Both target boundaries lie strictly inside \(E_{2.15}\), so continuity extends each estimate to its target boundary. Here the gold rim selects one target at a time. Fix both domains and increase \(N\) to compare the bound with the tolerance \(0.01\). <a href="../../bounded-analytic-film/pullback-convergence.html?v=a51001496ecb#t=471.192">Hear which ellipse each curve describes.</a></p>
     <div class="hi-radius-plots">
       <figure><figcaption>Analytic domain and error domain</figcaption>
         <div class="hi-domain-key">
           <span>Outer analytic domain <var>E</var><sub id="hi-domain-source-label">2.15</sub></span>
           <span>Error measured on <var>E</var><sub id="hi-domain-target-label">1.29</sub></span>
         </div>
-        <svg id="hi-target-plot" viewBox="0 0 420 235" role="img" aria-label="Gold reconstruction ellipse and violet ellipse of analyticity">
+        <label>Ellipse view <select data-confocal-size><option value="illustration">Short interval</option><option value="1">True scale</option><option value="2">True scale · half size</option><option value="3">True scale · one-third size</option></select></label><svg id="hi-target-plot" viewBox="0 0 420 235" role="img" aria-label="Gold reconstruction ellipse and violet ellipse of analyticity">
           <ellipse id="hi-domain-outer" cx="210" cy="115" fill="none" stroke="#d79dff" stroke-width="3"/>
           <ellipse id="hi-domain-inner" cx="210" cy="115" fill="none" stroke="#ffca62" stroke-width="3" stroke-dasharray="9 3"/>
-          <path d="M 94 115 H 326" fill="none" stroke="#ff6b7e" stroke-width="2"/>
-          <circle cx="94" cy="115" r="3" fill="#ff6b7e"/><circle cx="326" cy="115" r="3" fill="#ff6b7e"/>
-          <text x="94" y="137" text-anchor="middle">−1</text><text x="326" y="137" text-anchor="middle">1</text>
+          <g id="hi-domain-foci"></g>
         </svg></figure>
       <figure><figcaption>Uniform-error bound on <var>E</var><sub id="hi-tail-target-label">1.29</sub> · log scale</figcaption>
         <svg id="hi-target-tail" viewBox="0 0 420 235" role="img" aria-label="Tail bound against the number of terms kept, with the tolerance marked"></svg>
@@ -114,7 +114,7 @@
       <p>At the film’s outer radius \(2.15\), this gives \(K_*\approx 1.30162\). The count is the first \(N\) for which this upper bound falls below \(0.01\). The actual error may be smaller. For this rational function every finite partial sum has positive uniform error. The infinite series equals \(f\) on each smaller ellipse.</p>
     </details>
   </div>
-  <a class="hi-chapter" href="../../bounded-analytic-film/pullback-convergence.html#t=267.035">Watch how the two radii enter the proof</a>
+  <a class="hi-chapter" href="../../bounded-analytic-film/pullback-convergence.html?v=a51001496ecb#t=293.368">Watch how the two radii enter the proof</a>
 </section>
 <details class="coefficient-source card math-static"><summary>Source, normalization and numerical meaning</summary>
   <p>This lesson follows <strong>Subsection <bdi data-thesis-ref="legEDMD:subsec-Hinf-coefficient-bound">3.2.6</bdi> — \(H^\infty\) coefficient bounds from the second-kind kernel</strong> and <strong>Lemma <bdi data-thesis-ref="legEDMD:lem-1-9">3.25</bdi></strong>, in thesis Section <bdi data-thesis-ref="legEDMD:sec-legendre-coefficient-bounds">3.2</bdi>. Bandtlow’s original result is EDMD–Legendre Lemma 1.9.</p>

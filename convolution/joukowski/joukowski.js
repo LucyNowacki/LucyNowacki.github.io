@@ -162,12 +162,16 @@
     const sc=72/S.r,z=M.polar(S.r,S.t),w=M.joukowski(S.r,S.t),cx1=150,cx2=480,cy=129;
     let out='';
     for(const cx of [cx1,cx2])out+=line(cx-95,cy,cx+95,cy,'class="axis"')+line(cx,cy+85,cx,cy-85,'class="axis"');
-    out+=`<circle cx="${cx1}" cy="${cy}" r="72" fill="none" stroke="${C.positive}" stroke-width="2"/>`;
-    out+=S.r===1?line(cx2-sc,cy,cx2+sc,cy,`stroke="${C.degree}" stroke-width="4" data-limiting-segment="true"`):`<ellipse cx="${cx2}" cy="${cy}" rx="${(S.r+1/S.r)*sc/2}" ry="${(S.r-1/S.r)*sc/2}" fill="none" stroke="${C.degree}" stroke-width="2"/>`;
-    out+=line(cx1,cy,cx1+z.re*sc,cy-z.im*sc,`stroke="${C.positive}"`)+dot(cx1+z.re*sc,cy-z.im*sc,5,C.gold)+dot(cx2+w.re*sc,cy-w.im*sc,5,C.gold);
+    const sourceScale=window.ConfocalView.mode==='illustration'?sc:window.ConfocalView.create({scale:sc}).focal;
+    out+=`<circle cx="${cx1}" cy="${cy}" r="${S.r*sourceScale}" fill="none" stroke="${C.positive}" stroke-width="2"/>`;
+    const view=window.ConfocalView.create({scale:sc}),[major,minor]=view.axes(S.r),[dx,dy]=view.at(S.r,S.t);
+    out+='<g data-interval-host></g>';
+    out+=S.r===1?'':`<ellipse cx="${cx2}" cy="${cy}" rx="${major}" ry="${minor}" fill="none" stroke="${C.degree}" stroke-width="2"/>`;
+    out+=line(cx1,cy,cx1+z.re*sourceScale,cy-z.im*sourceScale,`stroke="${C.positive}"`)+dot(cx1+z.re*sourceScale,cy-z.im*sourceScale,5,C.gold)+dot(cx2+dx,cy-dy,5,C.gold);
     out+=text(cx1,24,'z-plane','text-anchor="middle" class="plot-label"')+text(cx2,24,'ω-plane','text-anchor="middle" class="plot-label"')+text(315,131,'→','text-anchor="middle" style="font-size:30px;fill:#c2e995"');
-    out+=text(cx1,235,`Radius ${fmt(S.r)}`,'text-anchor="middle"')+text(cx2,235,`Semiaxes ${fmt((S.r+1/S.r)/2)}, ${fmt((S.r-1/S.r)/2)}`,'text-anchor="middle"');
+    out+=text(cx1,235,`Radius ${fmt(S.r)}`,'text-anchor="middle"')+text(cx2,235,`True semiaxes ${fmt((S.r+1/S.r)/2)}, ${fmt((S.r-1/S.r)/2)}`,'text-anchor="middle"');
     $('mapping-plot').innerHTML=out;
+    window.ConfocalView.drawFocalGuide($('mapping-plot').querySelector('[data-interval-host]'),{cx:cx2,cy,focal:view.focal},'#ff7189');
     $('mapping-value').textContent=`z = ${complex(z)};   ω = ${complex(w)}`;
   }
   function renderSeries() {
@@ -444,6 +448,7 @@
     for(const name of tabs)$('tab-'+name).addEventListener('click',()=>setTab(name));
     document.querySelector('.tabs').addEventListener('keydown',e=>{let i=tabs.indexOf(S.tab);if(e.key==='ArrowRight')i=(i+1)%tabs.length;else if(e.key==='ArrowLeft')i=(i+tabs.length-1)%tabs.length;else if(e.key==='Home')i=0;else if(e.key==='End')i=tabs.length-1;else return;e.preventDefault();setTab(tabs[i]);$('tab-'+tabs[i]).focus();});
     $('play').addEventListener('click',togglePlay);$('together-play').addEventListener('click',togglePlay);
+    window.addEventListener('confocal-view-change',()=>render(false));
     $('together-angle').addEventListener('input',e=>{pause();S.t=Number(e.target.value)*Math.PI/180;$('angle').value=e.target.value;render(false);});
     $('series-origin').addEventListener('change',e=>{S.seriesOrigin=e.target.checked;S.seriesZoom=1;$('series-zoom').value=1;renderSeries();});
     $('series-fit').addEventListener('click',()=>{S.seriesZoom=1;S.seriesOrigin=false;$('series-zoom').value=1;$('series-origin').checked=false;renderSeries();});

@@ -20,6 +20,7 @@
     </div>
     <div class="kw-card">
       <h3>Carry one boundary point into the weights</h3>
+      <label>Ellipse view <select data-confocal-size><option value="illustration">Short interval</option><option value="1">True scale</option><option value="2">True scale · half size</option><option value="3">True scale · one-third size</option></select></label>
       <div class="kw-grid">
         <svg class="kw-plot" data-jac-map role="img" aria-label="The active outer circle maps to the ellipse, with matching boundary points and tangents"></svg>
         <div><label for="jac-physical-angle">Move the boundary point <output data-jac-angle-out></output></label>
@@ -217,7 +218,8 @@
 
   function drawLocator() {
     const svg=host.querySelector('[data-jac-map]'), width=360, scale=68/state.rho;
-    const rho=state.rho, phi=radians(), z=math.polar(rho,phi), w=math.joukowski(z), derivative=math.joukowskiPrime(z);
+    const view=window.ConfocalView.create({scale}),sourceUnit=view.illustrated?scale:view.focal;
+    const rho=state.rho, phi=radians(), z=math.polar(rho,phi), derivative=math.joukowskiPrime(z);
     const tan=math.tangent(rho,phi);
     prepare(svg,width,180,'The boundary points have the same angular parameter. Gold arrows follow their local tangents.');
     const cy=89, left=83, right=275;
@@ -225,20 +227,22 @@
     for(const cx of [left,right]) {
       line(cx-75,cy,cx+75,cy,grid,1);line(cx,cy-72,cx,cy+72,grid,1);
     }
-    mark(svg,'circle',{cx:left,cy,r:68,fill:'#34515e',stroke:blue,'stroke-width':2.2});
-    mark(svg,'circle',{cx:left,cy,r:scale,fill:'#251d32',stroke:grid,'stroke-dasharray':'3 3'});
-    mark(svg,'circle',{cx:left,cy,r:scale/rho,fill:'none',stroke:grid,'stroke-dasharray':'5 3'});
-    mark(svg,'ellipse',{cx:right,cy,rx:scale*(rho+1/rho)/2,ry:scale*(rho-1/rho)/2,
+    mark(svg,'circle',{cx:left,cy,r:rho*sourceUnit,fill:'#34515e',stroke:blue,'stroke-width':2.2});
+    mark(svg,'circle',{cx:left,cy,r:sourceUnit,fill:'#251d32',stroke:grid,'stroke-dasharray':'3 3'});
+    mark(svg,'circle',{cx:left,cy,r:sourceUnit/rho,fill:'none',stroke:grid,'stroke-dasharray':'5 3'});
+    const [rx,ry]=view.axes(rho);
+    mark(svg,'ellipse',{cx:right,cy,rx,ry,
       stroke:'#d6a9f7','stroke-width':2.3,fill:'none'});
-    line(right-scale,cy,right+scale,cy,'#ff718a',2.3);
-    function vector(cx,v,t,color) {
-      const x=cx+v.re*scale,y=cy-v.im*scale,dx=.35*t.re*scale,dy=-.35*t.im*scale;
+    window.ConfocalView.drawFocalGuide(svg,{cx:right,cy,focal:view.focal},'#ff7189');
+    function vector(cx,[px,py],[vx,vy],color) {
+      const x=cx+px,y=cy-py,dx=.35*vx,dy=-.35*vy;
       const h=Math.min(6,Math.hypot(dx,dy)*.55),ux=dx/Math.hypot(dx,dy),uy=dy/Math.hypot(dx,dy);
       line(x,y,x+dx,y+dy,gold,2.6);
       mark(svg,'polygon',{points:[[x+dx,y+dy],[x+dx-h*ux-h*.45*uy,y+dy-h*uy+h*.45*ux],[x+dx-h*ux+h*.45*uy,y+dy-h*uy-h*.45*ux]].map(a=>a.join(',')).join(' '),fill:gold});
       mark(svg,'circle',{cx:x,cy:y,r:4.3,fill:color,stroke:panel});
     }
-    vector(left,z,math.C(-z.im,z.re),blue);vector(right,w,tan,'#d6a9f7');
+    vector(left,[z.re*sourceUnit,z.im*sourceUnit],[-z.im*sourceUnit,z.re*sourceUnit],blue);
+    vector(right,view.at(rho,phi),view.tangent(rho,phi),'#d6a9f7');
     label(svg,left,174,'Input circle','middle');label(svg,right,174,'Image ellipse','middle');label(svg,181,91,'J →','middle');
     host.querySelector('[data-jac-live-derivative]').textContent='J′(z) ≈ '+complex(derivative)+'   ·   W(θ) ≈ '+number(math.abs2(tan));
     host.querySelector('[data-jac-map-shift]').hidden=mode!=='shift';
@@ -423,6 +427,7 @@
   function send(partial) {
     root.dispatchEvent(new CustomEvent('kernel:set', { detail: partial }));
   }
+  window.addEventListener('confocal-view-change',render);
   root.addEventListener('kernel:update', event => {
     const next = event.detail;
     state = next;

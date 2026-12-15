@@ -1,106 +1,139 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Proof of Lemma 1.7 · Boundary coefficients · Convolution Atlas</title>
-<link rel="stylesheet" href="../laurent-film/film.css?v=8818a3353ecf"><link rel="stylesheet" href="../real-line-film/palette.css?v=48a10c65aeaa">
-<script defer src="../laurent-film/player.js?v=1d2bd17afe84"></script></head>
+<link rel="stylesheet" href="../laurent-film/film.css?v=ba78f09b78db"><link rel="stylesheet" href="../real-line-film/palette.css?v=48a10c65aeaa">
+<script defer src="../laurent-film/player.js?v=6351849fe34d"></script></head>
 <body class="film-page rl-film"><main class="film-layout">
-<header class="film-heading"><a href="../joukowski/contour-coefficients/index.html">← Lesson 4 · Boundary coefficients</a>
+<header class="film-heading"><a href="../joukowski/contour-coefficients/index.html">← Lesson 4 · Boundary coefficients</a><a class="film-guide-link" href="../film-guide.html#lesson-4">All 12 lessons</a>
 <h1>The coefficient contour formula</h1><p>Proof of Bandtlow’s Lemma 1.7 · thesis Lemma 3.22</p></header>
 <section class="film-screen" aria-label="Narrated proof"><div class="film-stage">
-<video id="film" width="1280" height="720" playsinline controls preload="none" poster="lemma-1-7-poster.jpg?v=d57cb595010f" aria-label="Narrated proof of the Legendre coefficient contour formula">
-<source src="lemma-1-7.webm?v=f19b29721aa7" type='video/webm; codecs="vp9, opus"'><source src="lemma-1-7.mp4?v=97c81fb14b0e" type="video/mp4">
-<track kind="captions" srclang="en" label="English" default src="lemma-1-7.vtt?v=e4d7a47fcb56"></video>
-<button id="film-cover" class="film-cover" hidden aria-label="Play the proof with narration"><img src="lemma-1-7-poster.jpg?v=d57cb595010f" width="1280" height="720" alt=""><span class="film-cover-action">▶ Play with narration</span></button></div>
+<video id="film" width="1280" height="720" playsinline controls preload="none" poster="lemma-1-7-poster.jpg?v=48dfdba20e89" aria-label="Narrated proof of the Legendre coefficient contour formula">
+<source src="lemma-1-7.webm?v=989c3837a97b" type='video/webm; codecs="vp9, opus"'><source src="lemma-1-7.mp4?v=6de47daaae65" type="video/mp4">
+<track kind="captions" srclang="en" label="English" default src="lemma-1-7.vtt?v=11555d0cad41"></video>
+<button id="film-cover" class="film-cover" hidden aria-label="Play the proof with narration"><img src="lemma-1-7-poster.jpg?v=48dfdba20e89" width="1280" height="720" alt=""><span class="film-cover-action">▶ Play with narration</span></button></div>
 <div class="film-tools"><button id="film-toggle" type="button" aria-controls="film" hidden>Play film</button>
-<span class="film-duration">5:42</span><a href="lemma-1-7.mp4?v=97c81fb14b0e" download>Download MP4</a><a href="../joukowski/contour-coefficients/index.html">Explore the interactive lesson</a></div>
+<span class="film-duration">6:37</span><a href="lemma-1-7.mp4?v=6de47daaae65" download>Download MP4</a><a href="../joukowski/contour-coefficients/index.html">Explore the interactive lesson</a></div>
 <p class="film-status" id="film-status" role="status"></p>
-<a class="narrated-film-link" href="../boundary-coefficients-film/index.html">Watch the full narrated lesson</a></section>
+<nav class="film-examples" aria-label="Illustrated questions"><h2>Worked examples</h2><div><a class="film-time" href="#t=106.292" data-until="135.625"><span>How far can the denominator stay from zero?</span><small>1:46</small></a>
+<a class="film-time" href="#t=284.875" data-until="310.542"><span>What changes when we add down the columns?</span><small>4:44</small></a></div></nav>
+<a class="narrated-film-link" href="../boundary-coefficients-film/index.html?v=b3c93401e2d4">Watch the full narrated lesson</a></section>
 <nav class="film-chapters" aria-label="Proof steps"><h2>Watch by proof step</h2><a class="film-time" href="#t=0.000"><span>1. One coefficient, two integrals</span><small>0:00</small></a>
 <a class="film-time" href="#t=35.000"><span>2. Recover a value at one fixed point</span><small>0:35</small></a>
 <a class="film-time" href="#t=74.000"><span>3. A small circle gives the same value</span><small>1:14</small></a>
-<a class="film-time" href="#t=132.000"><span>4. Give each recovered value its Legendre weight</span><small>2:12</small></a>
-<a class="film-time" href="#t=174.000"><span>5. The boundary differential carries direction</span><small>2:54</small></a>
-<a class="film-time" href="#t=211.000"><span>6. Exchange rows and columns</span><small>3:31</small></a>
-<a class="film-time" href="#t=256.000"><span>7. A column produces twice the second-kind kernel</span><small>4:16</small></a>
-<a class="film-time" href="#t=294.000"><span>8. Recover the coefficient and check the square</span><small>4:54</small></a></nav>
-<details class="film-script"><summary>Read the timed transcript</summary><h3>One coefficient, two integrals</h3>
-<p><a class="film-time" href="#t=0.230">0:00</a> Bandtlow&#x27;s Lemma one point seven is thesis Lemma three point twenty two.</p>
-<p><a class="film-time" href="#t=4.870">0:04</a> For rho greater than one, take f holomorphic inside the Bernstein ellipse and continuous on its closure.</p>
-<p><a class="film-time" href="#t=11.217">0:11</a> In every nonnegative degree n, the Legendre polynomial P sub n equals one at one.</p>
-<p><a class="film-time" href="#t=17.397">0:17</a> The coefficient is n plus one half times the integral of f times P sub n from minus one to one.</p>
-<p><a class="film-time" href="#t=23.957">0:23</a> Equivalently, multiply the counterclockwise boundary integral of f times the second-kind kernel Q sub n by two n plus one over two pi i.</p>
-<h3>Recover a value at one fixed point</h3>
-<p><a class="film-time" href="#t=35.230">0:35</a> Start with one real number x between minus one and one, endpoints included.</p>
-<p><a class="film-time" href="#t=40.019">0:40</a> The whole interval lies strictly inside the ellipse.</p>
-<p><a class="film-time" href="#t=43.187">0:43</a> Call the moving boundary point varpi.</p>
-<p><a class="film-time" href="#t=45.267">0:45</a> Cauchy&#x27;s formula recovers f of x by integrating f of varpi divided by varpi minus x, once counterclockwise, then dividing by two pi i.</p>
-<p><a class="film-time" href="#t=56.141">0:56</a> During this circuit x stays still.</p>
-<p><a class="film-time" href="#t=57.965">0:57</a> The difference from x to varpi is a complex number with both length and direction.</p>
-<p><a class="film-time" href="#t=62.754">1:02</a> For our example, take f of omega equal to omega squared, where omega denotes a complex input.</p>
-<p><a class="film-time" href="#t=69.421">1:09</a> Fix x at one half.</p>
-<p><a class="film-time" href="#t=70.754">1:10</a> The full circuit must recover one quarter.</p>
-<h3>A small circle gives the same value</h3>
-<p><a class="film-time" href="#t=74.230">1:14</a> Keep x fixed at one half.</p>
-<p><a class="film-time" href="#t=75.841">1:15</a> Draw a small circle centred there, with its closed disk inside the ellipse.</p>
-<p><a class="film-time" href="#t=80.075">1:20</a> Deform the contour to this circle, keeping every loop inside the closed ellipse and winding once counterclockwise around x.</p>
-<p><a class="film-time" href="#t=87.382">1:27</a> No loop crosses x, and the integrand is holomorphic between the contours.</p>
-<p><a class="film-time" href="#t=91.915">1:31</a> Their complete integrals agree.</p>
-<p><a class="film-time" href="#t=93.761">1:33</a> If f is only continuous at the boundary, first use an inner ellipse and let its radius parameter rise to rho.</p>
-<p><a class="film-time" href="#t=100.619">1:40</a> The positions and tangents converge uniformly, and the denominator stays away from zero.</p>
-<p><a class="film-time" href="#t=106.522">1:46</a> On the circle, write varpi as x plus a rotating radius.</p>
-<p><a class="film-time" href="#t=110.287">1:50</a> After division by two pi i, the circle tangent cancels the denominator and leaves the angular average of varpi squared.</p>
-<p><a class="film-time" href="#t=118.234">1:58</a> Expand the square.</p>
-<p><a class="film-time" href="#t=119.503">1:59</a> The constant is x squared.</p>
-<p><a class="film-time" href="#t=121.157">2:01</a> The other two terms rotate once and twice, so their averages vanish.</p>
-<p><a class="film-time" href="#t=125.349">2:05</a> We recover one quarter.</p>
-<p><a class="film-time" href="#t=126.768">2:06</a> Return to the common ellipse before combining different values of x.</p>
-<h3>Give each recovered value its Legendre weight</h3>
-<p><a class="film-time" href="#t=132.230">2:12</a> Now let x run along the interval.</p>
-<p><a class="film-time" href="#t=134.161">2:14</a> At each x insert its complete Cauchy integral into the real coefficient formula.</p>
-<p><a class="film-time" href="#t=139.398">2:19</a> Multiply that recovered value by P sub n of x and integrate with respect to x from minus one to one.</p>
-<p><a class="film-time" href="#t=146.555">2:26</a> The factor n plus one half multiplies this whole signed sum.</p>
-<p><a class="film-time" href="#t=150.687">2:30</a> For degree two, P sub two of x equals the quantity three x squared minus one, divided by two.</p>
-<p><a class="film-time" href="#t=157.162">2:37</a> The weight is negative near zero and positive near both ends.</p>
-<p><a class="film-time" href="#t=161.162">2:41</a> With f equal to the square, the target coefficient is therefore five halves times the integral of x squared times P sub two of x.</p>
-<p><a class="film-time" href="#t=169.472">2:49</a> We will check its value after the boundary calculation.</p>
-<h3>The boundary differential carries direction</h3>
-<p><a class="film-time" href="#t=174.230">2:54</a> To see both integrations at once, give the boundary its own real parameter t, running from zero to two pi.</p>
-<p><a class="film-time" href="#t=181.302">3:01</a> Write its position as Gamma sub rho of t.</p>
-<p><a class="film-time" href="#t=183.894">3:03</a> The differential of varpi is the complex velocity, Gamma prime sub rho of t, times d t.</p>
-<p><a class="film-time" href="#t=190.223">3:10</a> At the right tip of the ellipse the velocity points up.</p>
-<p><a class="film-time" href="#t=193.349">3:13</a> At the top it points left.</p>
-<p><a class="film-time" href="#t=194.981">3:14</a> Its magnitude gives speed, and speed times d t gives arclength.</p>
-<p><a class="film-time" href="#t=199.386">3:19</a> The contour integral uses the whole velocity, so that multiplying by it turns and scales each contribution.</p>
-<p><a class="film-time" href="#t=206.351">3:26</a> We can now put x and t on two independent axes.</p>
-<h3>Exchange rows and columns</h3>
-<p><a class="film-time" href="#t=211.230">3:31</a> Think of a rectangle with a row for each x and a column for each t.</p>
-<p><a class="film-time" href="#t=215.401">3:35</a> At each intersection multiply the boundary value of f by the Legendre value and the complex velocity.</p>
-<p><a class="film-time" href="#t=222.238">3:42</a> Divide by the difference between the boundary point and x.</p>
-<p><a class="film-time" href="#t=225.577">3:45</a> Why is summing by columns allowed?</p>
-<p><a class="film-time" href="#t=228.023">3:48</a> The closed interval and the ellipse boundary are disjoint compact sets.</p>
-<p><a class="film-time" href="#t=232.237">3:52</a> Their closest distance is positive, so the denominator stays uniformly away from zero.</p>
-<p><a class="film-time" href="#t=238.029">3:58</a> The integrand is continuous on the compact rectangle and hence absolutely integrable.</p>
-<p><a class="film-time" href="#t=243.586">4:03</a> Fubini&#x27;s theorem lets us integrate along each row first, or along each column first.</p>
-<p><a class="film-time" href="#t=249.165">4:09</a> Choose columns.</p>
-<p><a class="film-time" href="#t=250.541">4:10</a> Hold t fixed and collect every x before moving on around the boundary.</p>
-<h3>A column produces twice the second-kind kernel</h3>
-<p><a class="film-time" href="#t=256.230">4:16</a> Freeze one boundary point, varpi.</p>
-<p><a class="film-time" href="#t=258.395">4:18</a> Its function value and its tangent are constant down the column.</p>
-<p><a class="film-time" href="#t=262.203">4:22</a> Inside the real integral only P sub n of x divided by varpi minus x remains.</p>
-<p><a class="film-time" href="#t=268.251">4:28</a> This is where the mode enters the boundary formula.</p>
-<p><a class="film-time" href="#t=271.551">4:31</a> For any complex omega outside the real interval, define Q sub n of omega as half the integral, from minus one to one, of P sub n of x divided by the difference omega minus x.</p>
-<p><a class="film-time" href="#t=284.554">4:44</a> At omega equal to varpi, our full column is twice Q sub n of varpi.</p>
-<p><a class="film-time" href="#t=289.535">4:49</a> The same kernel works for every admissible function f.</p>
-<h3>Recover the coefficient and check the square</h3>
-<p><a class="film-time" href="#t=294.230">4:54</a> The coefficient normalization, n plus one half, and the Cauchy factor, one over two pi i, first give two n plus one over four pi i.</p>
-<p><a class="film-time" href="#t=303.670">5:03</a> The column supplies another factor of two.</p>
-<p><a class="film-time" href="#t=306.049">5:06</a> Restoring the contour differential gives two n plus one over two pi i, times the boundary integral of f times Q sub n, taken counterclockwise.</p>
-<p><a class="film-time" href="#t=316.325">5:16</a> Check the square at degree two.</p>
-<p><a class="film-time" href="#t=317.978">5:17</a> Because P sub zero equals one and P sub two equals the quantity three x squared minus one divided by two, x squared equals one third of P sub zero plus two thirds of P sub two.</p>
-<p><a class="film-time" href="#t=330.682">5:30</a> The coefficient is exactly two thirds.</p>
-<p><a class="film-time" href="#t=333.231">5:33</a> The small circle recovered one value, one quarter.</p>
-<p><a class="film-time" href="#t=336.271">5:36</a> Collecting all the weighted real values gives the coefficient, two thirds.</p></details>
-</main><script>
+<a class="film-time" href="#t=161.333"><span>4. Give each recovered value its Legendre weight</span><small>2:41</small></a>
+<a class="film-time" href="#t=203.333"><span>5. The boundary differential carries direction</span><small>3:23</small></a>
+<a class="film-time" href="#t=240.333"><span>6. Exchange rows and columns</span><small>4:00</small></a>
+<a class="film-time" href="#t=311.000"><span>7. A column produces twice the second-kind kernel</span><small>5:11</small></a>
+<a class="film-time" href="#t=349.000"><span>8. Recover the coefficient and check the square</span><small>5:49</small></a></nav>
+<details class="film-script"><summary>Read or search the timed transcript</summary>
+<div class="transcript-search" hidden><label>Find a passage <input type="search" autocomplete="off" placeholder="Search the narration"></label><span role="status"></span></div>
+<section class="transcript-passage"><h3>One coefficient, two integrals</h3>
+<p data-until="4.710"><a class="film-time" href="#t=0.230" aria-label="Jump to 0:00, Bandtlow&#x27;s Lemma one point seven is thesis Lemma three point twenty two.">0:00</a> Bandtlow&#x27;s Lemma one point seven is thesis Lemma three point twenty two.</p>
+<p data-until="11.057"><a class="film-time" href="#t=4.870" aria-label="Jump to 0:04, For rho greater than one, take f holomorphic inside the Bernstein ellipse and continuous on its closure.">0:04</a> For rho greater than one, take f holomorphic inside the Bernstein ellipse and continuous on its closure.</p>
+<p data-until="16.977"><a class="film-time" href="#t=11.217" aria-label="Jump to 0:11, In every nonnegative degree n, the Legendre polynomial P sub n equals one at one.">0:11</a> In every nonnegative degree n, the Legendre polynomial P sub n equals one at one.</p>
+<p data-until="23.797"><a class="film-time" href="#t=17.397" aria-label="Jump to 0:17, The coefficient is n plus one half times the integral of f times P sub n from minus one to one.">0:17</a> The coefficient is n plus one half times the integral of f times P sub n from minus one to one.</p>
+<p data-until="34.197"><a class="film-time" href="#t=23.957" aria-label="Jump to 0:23, Equivalently, multiply the counterclockwise boundary integral of f times the second-kind kernel Q sub n by two n plus one over two pi i.">0:23</a> Equivalently, multiply the counterclockwise boundary integral of f times the second-kind kernel Q sub n by two n plus one over two pi i.</p>
+</section>
+<section class="transcript-passage"><h3>Recover a value at one fixed point</h3>
+<p data-until="39.859"><a class="film-time" href="#t=35.230" aria-label="Jump to 0:35, Start with one real number x between minus one and one, endpoints included.">0:35</a> Start with one real number x between minus one and one, endpoints included.</p>
+<p data-until="43.027"><a class="film-time" href="#t=40.019" aria-label="Jump to 0:40, The whole interval lies strictly inside the ellipse.">0:40</a> The whole interval lies strictly inside the ellipse.</p>
+<p data-until="45.107"><a class="film-time" href="#t=43.187" aria-label="Jump to 0:43, Call the moving boundary point varpi.">0:43</a> Call the moving boundary point varpi.</p>
+<p data-until="55.721"><a class="film-time" href="#t=45.267" aria-label="Jump to 0:45, Cauchy&#x27;s formula recovers f of x by integrating f of varpi divided by varpi minus x, once counterclockwise, then dividing by two pi i.">0:45</a> Cauchy&#x27;s formula recovers f of x by integrating f of varpi divided by varpi minus x, once counterclockwise, then dividing by two pi i.</p>
+<p data-until="57.805"><a class="film-time" href="#t=56.141" aria-label="Jump to 0:56, During this circuit x stays still.">0:56</a> During this circuit x stays still.</p>
+<p data-until="62.594"><a class="film-time" href="#t=57.965" aria-label="Jump to 0:57, The difference from x to varpi is a complex number with both length and direction.">0:57</a> The difference from x to varpi is a complex number with both length and direction.</p>
+<p data-until="69.261"><a class="film-time" href="#t=62.754" aria-label="Jump to 1:02, For our example, take f of omega equal to omega squared, where omega denotes a complex input.">1:02</a> For our example, take f of omega equal to omega squared, where omega denotes a complex input.</p>
+<p data-until="70.594"><a class="film-time" href="#t=69.421" aria-label="Jump to 1:09, Fix x at one half.">1:09</a> Fix x at one half.</p>
+<p data-until="73.101"><a class="film-time" href="#t=70.754" aria-label="Jump to 1:10, The full circuit must recover one quarter.">1:10</a> The full circuit must recover one quarter.</p>
+</section>
+<section class="transcript-passage"><h3>A small circle gives the same value</h3>
+<p data-until="75.681"><a class="film-time" href="#t=74.230" aria-label="Jump to 1:14, Keep x fixed at one half.">1:14</a> Keep x fixed at one half.</p>
+<p data-until="79.915"><a class="film-time" href="#t=75.841" aria-label="Jump to 1:15, Draw a small circle centred there, with its closed disk inside the ellipse.">1:15</a> Draw a small circle centred there, with its closed disk inside the ellipse.</p>
+<p data-until="87.222"><a class="film-time" href="#t=80.075" aria-label="Jump to 1:20, Deform the contour to this circle, keeping every loop inside the closed ellipse and winding once counterclockwise around x.">1:20</a> Deform the contour to this circle, keeping every loop inside the closed ellipse and winding once counterclockwise around x.</p>
+<p data-until="91.755"><a class="film-time" href="#t=87.382" aria-label="Jump to 1:27, No loop crosses x, and the integrand is holomorphic between the contours.">1:27</a> No loop crosses x, and the integrand is holomorphic between the contours.</p>
+<p data-until="93.601"><a class="film-time" href="#t=91.915" aria-label="Jump to 1:31, Their complete integrals agree.">1:31</a> Their complete integrals agree.</p>
+<p data-until="100.459"><a class="film-time" href="#t=93.761" aria-label="Jump to 1:33, If f is only continuous at the boundary, first use an inner ellipse and let its radius parameter rise to rho.">1:33</a> If f is only continuous at the boundary, first use an inner ellipse and let its radius parameter rise to rho.</p>
+<p data-until="106.102"><a class="film-time" href="#t=100.619" aria-label="Jump to 1:40, The positions and tangents converge uniformly, and the denominator stays away from zero.">1:40</a> The positions and tangents converge uniformly, and the denominator stays away from zero.</p>
+</section>
+<section class="transcript-passage"><h3>How far can the denominator stay from zero?</h3>
+<p data-until="109.037"><a class="film-time" href="#t=106.512" aria-label="Jump to 1:46, How far can the denominator stay from zero?">1:46</a> How far can the denominator stay from zero?</p>
+<p data-until="115.344"><a class="film-time" href="#t=109.477" aria-label="Jump to 1:49, The distances from a boundary point to the two foci add to twice the horizontal semiaxis.">1:49</a> The distances from a boundary point to the two foci add to twice the horizontal semiaxis.</p>
+<p data-until="120.017"><a class="film-time" href="#t=115.644" aria-label="Jump to 1:55, Detour through any real input on the pink segment, and neither path gets shorter.">1:55</a> Detour through any real input on the pink segment, and neither path gets shorter.</p>
+<p data-until="124.157"><a class="film-time" href="#t=120.317" aria-label="Jump to 2:00, Together the detours cover the segment once and the gold link twice.">2:00</a> Together the detours cover the segment once and the gold link twice.</p>
+<p data-until="130.558"><a class="film-time" href="#t=124.457" aria-label="Jump to 2:04, So the gold link is at least the semiaxis minus one, a positive gap even at the real endpoints.">2:04</a> So the gold link is at least the semiaxis minus one, a positive gap even at the real endpoints.</p>
+<p data-until="134.869"><a class="film-time" href="#t=130.858" aria-label="Jump to 2:10, For radii from three halves to two, that gap is at least one twelfth.">2:10</a> For radii from three halves to two, that gap is at least one twelfth.</p>
+</section>
+<section class="transcript-passage"><h3>A rotating radius about x</h3>
+<p data-until="139.460"><a class="film-time" href="#t=135.855" aria-label="Jump to 2:15, On the circle, write varpi as x plus a rotating radius.">2:15</a> On the circle, write varpi as x plus a rotating radius.</p>
+<p data-until="147.407"><a class="film-time" href="#t=139.620" aria-label="Jump to 2:19, After division by two pi i, the circle tangent cancels the denominator and leaves the angular average of varpi squared.">2:19</a> After division by two pi i, the circle tangent cancels the denominator and leaves the angular average of varpi squared.</p>
+<p data-until="148.676"><a class="film-time" href="#t=147.567" aria-label="Jump to 2:27, Expand the square.">2:27</a> Expand the square.</p>
+<p data-until="150.330"><a class="film-time" href="#t=148.836" aria-label="Jump to 2:28, The constant is x squared.">2:28</a> The constant is x squared.</p>
+<p data-until="154.522"><a class="film-time" href="#t=150.490" aria-label="Jump to 2:30, The other two terms rotate once and twice, so their averages vanish.">2:30</a> The other two terms rotate once and twice, so their averages vanish.</p>
+<p data-until="155.941"><a class="film-time" href="#t=154.682" aria-label="Jump to 2:34, We recover one quarter.">2:34</a> We recover one quarter.</p>
+<p data-until="160.005"><a class="film-time" href="#t=156.101" aria-label="Jump to 2:36, Return to the common ellipse before combining different values of x.">2:36</a> Return to the common ellipse before combining different values of x.</p>
+</section>
+<section class="transcript-passage"><h3>Give each recovered value its Legendre weight</h3>
+<p data-until="163.334"><a class="film-time" href="#t=161.563" aria-label="Jump to 2:41, Now let x run along the interval.">2:41</a> Now let x run along the interval.</p>
+<p data-until="168.571"><a class="film-time" href="#t=163.494" aria-label="Jump to 2:43, At each x insert its complete Cauchy integral into the real coefficient formula.">2:43</a> At each x insert its complete Cauchy integral into the real coefficient formula.</p>
+<p data-until="175.728"><a class="film-time" href="#t=168.731" aria-label="Jump to 2:48, Multiply that recovered value by P sub n of x and integrate with respect to x from minus one to one.">2:48</a> Multiply that recovered value by P sub n of x and integrate with respect to x from minus one to one.</p>
+<p data-until="179.600"><a class="film-time" href="#t=175.888" aria-label="Jump to 2:55, The factor n plus one half multiplies this whole signed sum.">2:55</a> The factor n plus one half multiplies this whole signed sum.</p>
+<p data-until="186.335"><a class="film-time" href="#t=180.020" aria-label="Jump to 3:00, For degree two, P sub two of x equals the quantity three x squared minus one, divided by two.">3:00</a> For degree two, P sub two of x equals the quantity three x squared minus one, divided by two.</p>
+<p data-until="190.335"><a class="film-time" href="#t=186.495" aria-label="Jump to 3:06, The weight is negative near zero and positive near both ends.">3:06</a> The weight is negative near zero and positive near both ends.</p>
+<p data-until="198.645"><a class="film-time" href="#t=190.495" aria-label="Jump to 3:10, With f equal to the square, the target coefficient is therefore five halves times the integral of x squared times P sub two of x.">3:10</a> With f equal to the square, the target coefficient is therefore five halves times the integral of x squared times P sub two of x.</p>
+<p data-until="201.813"><a class="film-time" href="#t=198.805" aria-label="Jump to 3:18, We will check its value after the boundary calculation.">3:18</a> We will check its value after the boundary calculation.</p>
+</section>
+<section class="transcript-passage"><h3>The boundary differential carries direction</h3>
+<p data-until="210.475"><a class="film-time" href="#t=203.563" aria-label="Jump to 3:23, To see both integrations at once, give the boundary its own real parameter t, running from zero to two pi.">3:23</a> To see both integrations at once, give the boundary its own real parameter t, running from zero to two pi.</p>
+<p data-until="213.067"><a class="film-time" href="#t=210.635" aria-label="Jump to 3:30, Write its position as Gamma sub rho of t.">3:30</a> Write its position as Gamma sub rho of t.</p>
+<p data-until="219.136"><a class="film-time" href="#t=213.227" aria-label="Jump to 3:33, The differential of varpi is the complex velocity, Gamma prime sub rho of t, times d t.">3:33</a> The differential of varpi is the complex velocity, Gamma prime sub rho of t, times d t.</p>
+<p data-until="222.522"><a class="film-time" href="#t=219.556" aria-label="Jump to 3:39, At the right tip of the ellipse the velocity points up.">3:39</a> At the right tip of the ellipse the velocity points up.</p>
+<p data-until="224.154"><a class="film-time" href="#t=222.682" aria-label="Jump to 3:42, At the top it points left.">3:42</a> At the top it points left.</p>
+<p data-until="228.559"><a class="film-time" href="#t=224.314" aria-label="Jump to 3:44, Its magnitude gives speed, and speed times d t gives arclength.">3:44</a> Its magnitude gives speed, and speed times d t gives arclength.</p>
+<p data-until="235.524"><a class="film-time" href="#t=228.719" aria-label="Jump to 3:48, The contour integral uses the whole velocity, so that multiplying by it turns and scales each contribution.">3:48</a> The contour integral uses the whole velocity, so that multiplying by it turns and scales each contribution.</p>
+<p data-until="238.735"><a class="film-time" href="#t=235.684" aria-label="Jump to 3:55, We can now put x and t on two independent axes.">3:55</a> We can now put x and t on two independent axes.</p>
+</section>
+<section class="transcript-passage"><h3>Exchange rows and columns</h3>
+<p data-until="244.574"><a class="film-time" href="#t=240.563" aria-label="Jump to 4:00, Think of a rectangle with a row for each x and a column for each t.">4:00</a> Think of a rectangle with a row for each x and a column for each t.</p>
+<p data-until="251.411"><a class="film-time" href="#t=244.734" aria-label="Jump to 4:04, At each intersection multiply the boundary value of f by the Legendre value and the complex velocity.">4:04</a> At each intersection multiply the boundary value of f by the Legendre value and the complex velocity.</p>
+<p data-until="254.750"><a class="film-time" href="#t=251.571" aria-label="Jump to 4:11, Divide by the difference between the boundary point and x.">4:11</a> Divide by the difference between the boundary point and x.</p>
+<p data-until="256.936"><a class="film-time" href="#t=254.910" aria-label="Jump to 4:14, Why is summing by columns allowed?">4:14</a> Why is summing by columns allowed?</p>
+<p data-until="261.410"><a class="film-time" href="#t=257.356" aria-label="Jump to 4:17, The closed interval and the ellipse boundary are disjoint compact sets.">4:17</a> The closed interval and the ellipse boundary are disjoint compact sets.</p>
+<p data-until="267.202"><a class="film-time" href="#t=261.570" aria-label="Jump to 4:21, Their closest distance is positive, so the denominator stays uniformly away from zero.">4:21</a> Their closest distance is positive, so the denominator stays uniformly away from zero.</p>
+<p data-until="272.759"><a class="film-time" href="#t=267.362" aria-label="Jump to 4:27, The integrand is continuous on the compact rectangle and hence absolutely integrable.">4:27</a> The integrand is continuous on the compact rectangle and hence absolutely integrable.</p>
+<p data-until="278.338"><a class="film-time" href="#t=272.919" aria-label="Jump to 4:32, Fubini&#x27;s theorem lets us integrate along each row first, or along each column first.">4:32</a> Fubini&#x27;s theorem lets us integrate along each row first, or along each column first.</p>
+<p data-until="279.714"><a class="film-time" href="#t=278.498" aria-label="Jump to 4:38, Choose columns.">4:38</a> Choose columns.</p>
+<p data-until="284.226"><a class="film-time" href="#t=279.874" aria-label="Jump to 4:39, Hold t fixed and collect every x before moving on around the boundary.">4:39</a> Hold t fixed and collect every x before moving on around the boundary.</p>
+</section>
+<section class="transcript-passage"><h3>What changes when we add down the columns?</h3>
+<p data-until="287.537"><a class="film-time" href="#t=285.095" aria-label="Jump to 4:45, What changes when we add down the columns?">4:45</a> What changes when we add down the columns?</p>
+<p data-until="294.271"><a class="film-time" href="#t=287.977" aria-label="Jump to 4:47, Try four complex contributions, with one row for each real input and one column for each angle.">4:47</a> Try four complex contributions, with one row for each real input and one column for each angle.</p>
+<p data-until="298.816"><a class="film-time" href="#t=294.571" aria-label="Jump to 4:54, Add across first, and the two row sums combine to give two plus two i.">4:54</a> Add across first, and the two row sums combine to give two plus two i.</p>
+<p data-until="304.577"><a class="film-time" href="#t=299.116" aria-label="Jump to 4:59, When we add down, the intermediate sums change, but the total lands at the very same point.">4:59</a> When we add down, the intermediate sums change, but the total lands at the very same point.</p>
+<p data-until="309.869"><a class="film-time" href="#t=304.877" aria-label="Jump to 5:04, For the continuous integral, absolute integrability is what lets us make this switch.">5:04</a> For the continuous integral, absolute integrability is what lets us make this switch.</p>
+</section>
+<section class="transcript-passage"><h3>A column produces twice the second-kind kernel</h3>
+<p data-until="313.235"><a class="film-time" href="#t=311.230" aria-label="Jump to 5:11, Freeze one boundary point, varpi.">5:11</a> Freeze one boundary point, varpi.</p>
+<p data-until="317.043"><a class="film-time" href="#t=313.395" aria-label="Jump to 5:13, Its function value and its tangent are constant down the column.">5:13</a> Its function value and its tangent are constant down the column.</p>
+<p data-until="323.091"><a class="film-time" href="#t=317.203" aria-label="Jump to 5:17, Inside the real integral only P sub n of x divided by varpi minus x remains.">5:17</a> Inside the real integral only P sub n of x divided by varpi minus x remains.</p>
+<p data-until="326.131"><a class="film-time" href="#t=323.251" aria-label="Jump to 5:23, This is where the mode enters the boundary formula.">5:23</a> This is where the mode enters the boundary formula.</p>
+<p data-until="339.394"><a class="film-time" href="#t=326.551" aria-label="Jump to 5:26, For any complex omega outside the real interval, define Q sub n of omega as half the integral, from minus one to one, of P sub n of x divided by the difference omega minus x.">5:26</a> For any complex omega outside the real interval, define Q sub n of omega as half the integral, from minus one to one, of P sub n of x divided by the difference omega minus x.</p>
+<p data-until="344.375"><a class="film-time" href="#t=339.554" aria-label="Jump to 5:39, At omega equal to varpi, our full column is twice Q sub n of varpi.">5:39</a> At omega equal to varpi, our full column is twice Q sub n of varpi.</p>
+<p data-until="347.778"><a class="film-time" href="#t=344.535" aria-label="Jump to 5:44, The same kernel works for every admissible function f.">5:44</a> The same kernel works for every admissible function f.</p>
+</section>
+<section class="transcript-passage"><h3>Recover the coefficient and check the square</h3>
+<p data-until="358.510"><a class="film-time" href="#t=349.230" aria-label="Jump to 5:49, The coefficient normalization, n plus one half, and the Cauchy factor, one over two pi i, first give two n plus one over four pi i.">5:49</a> The coefficient normalization, n plus one half, and the Cauchy factor, one over two pi i, first give two n plus one over four pi i.</p>
+<p data-until="360.889"><a class="film-time" href="#t=358.670" aria-label="Jump to 5:58, The column supplies another factor of two.">5:58</a> The column supplies another factor of two.</p>
+<p data-until="370.905"><a class="film-time" href="#t=361.049" aria-label="Jump to 6:01, Restoring the contour differential gives two n plus one over two pi i, times the boundary integral of f times Q sub n, taken counterclockwise.">6:01</a> Restoring the contour differential gives two n plus one over two pi i, times the boundary integral of f times Q sub n, taken counterclockwise.</p>
+<p data-until="372.818"><a class="film-time" href="#t=371.325" aria-label="Jump to 6:11, Check the square at degree two.">6:11</a> Check the square at degree two.</p>
+<p data-until="385.522"><a class="film-time" href="#t=372.978" aria-label="Jump to 6:12, Because P sub zero equals one and P sub two equals the quantity three x squared minus one divided by two, x squared equals one third of P sub zero plus two thirds of P sub two.">6:12</a> Because P sub zero equals one and P sub two equals the quantity three x squared minus one divided by two, x squared equals one third of P sub zero plus two thirds of P sub two.</p>
+<p data-until="388.071"><a class="film-time" href="#t=385.682" aria-label="Jump to 6:25, The coefficient is exactly two thirds.">6:25</a> The coefficient is exactly two thirds.</p>
+<p data-until="391.111"><a class="film-time" href="#t=388.231" aria-label="Jump to 6:28, The small circle recovered one value, one quarter.">6:28</a> The small circle recovered one value, one quarter.</p>
+<p data-until="395.538"><a class="film-time" href="#t=391.271" aria-label="Jump to 6:31, Collecting all the weighted real values gives the coefficient, two thirds.">6:31</a> Collecting all the weighted real values gives the coefficient, two thirds.</p>
+</section></details>
+<nav class="film-route" aria-label="Related films"><a href="../boundary-coefficients-film/index.html?v=b3c93401e2d4">Full lesson</a>
+<a href="../geometric-growth-film/index.html?v=e2feebb7303a">← 3 · Geometric growth</a>
+<a href="../kernel-frequencies-film/index.html?v=fba69e84d200">5 · Kernel frequencies →</a></nav>
+</main>
+<script type="application/json" id="film-index">{"chapters":[[0.0,"One coefficient, two integrals"],[35.0,"Recover a value at one fixed point"],[74.0,"A small circle gives the same value"],[106.29166666666667,"How far can the denominator stay from zero?"],[135.625,"A rotating radius about x"],[161.33333333333334,"Give each recovered value its Legendre weight"],[203.33333333333334,"The boundary differential carries direction"],[240.33333333333334,"Exchange rows and columns"],[284.875,"What changes when we add down the columns?"],[311.0,"A column produces twice the second-kind kernel"],[349.0,"Recover the coefficient and check the square"]],"lines":[[0.23,4.83,"Bandtlow's Lemma one point seven is thesis Lemma three point twenty two."],[4.87,7.609,"For rho greater than one, take f holomorphic"],[7.609,11.177,"inside the Bernstein ellipse and continuous on its closure."],[11.217,13.38,"In every nonnegative degree n,"],[13.38,17.107,"the Legendre polynomial P sub n equals one at one."],[17.397,20.714,"The coefficient is n plus one half times the integral"],[20.714,23.917,"of f times P sub n from minus one to one."],[23.957,28.528,"Equivalently, multiply the counterclockwise boundary integral of f"],[28.528,34.327,"times the second-kind kernel Q sub n by two n plus one over two pi i."],[35.23,39.979,"Start with one real number x between minus one and one, endpoints included."],[40.019,43.147,"The whole interval lies strictly inside the ellipse."],[43.187,45.227,"Call the moving boundary point varpi."],[45.267,48.854,"Cauchy's formula recovers f of x by integrating"],[48.854,51.927,"f of varpi divided by varpi minus x,"],[51.927,55.851,"once counterclockwise, then dividing by two pi i."],[56.141,57.925,"During this circuit x stays still."],[57.965,62.714,"The difference from x to varpi is a complex number with both length and direction."],[62.754,66.875,"For our example, take f of omega equal to omega squared,"],[66.875,69.381,"where omega denotes a complex input."],[69.421,70.714,"Fix x at one half."],[70.754,73.231,"The full circuit must recover one quarter."],[74.23,75.801,"Keep x fixed at one half."],[75.841,80.035,"Draw a small circle centred there, with its closed disk inside the ellipse."],[80.075,83.607,"Deform the contour to this circle, keeping every loop inside"],[83.607,87.342,"the closed ellipse and winding once counterclockwise around x."],[87.382,91.875,"No loop crosses x, and the integrand is holomorphic between the contours."],[91.915,93.721,"Their complete integrals agree."],[93.761,96.321,"If f is only continuous at the boundary,"],[96.321,100.579,"first use an inner ellipse and let its radius parameter rise to rho."],[100.619,103.464,"The positions and tangents converge uniformly,"],[103.464,106.232,"and the denominator stays away from zero."],[106.512,109.167,"How far can the denominator stay from zero?"],[109.477,111.436,"The distances from a boundary"],[111.436,115.474,"point to the two foci add to twice the horizontal semiaxis."],[115.644,120.147,"Detour through any real input on the pink segment, and neither path gets shorter."],[120.317,124.287,"Together the detours cover the segment once and the gold link twice."],[124.457,127.866,"So the gold link is at least the semiaxis minus one,"],[127.866,130.688,"a positive gap even at the real endpoints."],[130.858,134.999,"For radii from three halves to two, that gap is at least one twelfth."],[135.855,139.58,"On the circle, write varpi as x plus a rotating radius."],[139.62,144.454,"After division by two pi i, the circle tangent cancels the denominator"],[144.454,147.527,"and leaves the angular average of varpi squared."],[147.567,148.796,"Expand the square."],[148.836,150.45,"The constant is x squared."],[150.49,154.642,"The other two terms rotate once and twice, so their averages vanish."],[154.682,156.061,"We recover one quarter."],[156.101,160.135,"Return to the common ellipse before combining different values of x."],[161.563,163.454,"Now let x run along the interval."],[163.494,168.691,"At each x insert its complete Cauchy integral into the real coefficient formula."],[168.731,171.921,"Multiply that recovered value by P sub n of x"],[171.921,175.848,"and integrate with respect to x from minus one to one."],[175.888,179.73,"The factor n plus one half multiplies this whole signed sum."],[180.02,183.697,"For degree two, P sub two of x equals the quantity"],[183.697,186.455,"three x squared minus one, divided by two."],[186.495,190.455,"The weight is negative near zero and positive near both ends."],[190.495,194.228,"With f equal to the square, the target coefficient is therefore"],[194.228,198.765,"five halves times the integral of x squared times P sub two of x."],[198.805,201.943,"We will check its value after the boundary calculation."],[203.563,205.741,"To see both integrations at once,"],[205.741,210.595,"give the boundary its own real parameter t, running from zero to two pi."],[210.635,213.187,"Write its position as Gamma sub rho of t."],[213.227,216.412,"The differential of varpi is the complex velocity,"],[216.412,219.266,"Gamma prime sub rho of t, times d t."],[219.556,222.642,"At the right tip of the ellipse the velocity points up."],[222.682,224.274,"At the top it points left."],[224.314,228.679,"Its magnitude gives speed, and speed times d t gives arclength."],[228.719,231.687,"The contour integral uses the whole velocity,"],[231.687,235.644,"so that multiplying by it turns and scales each contribution."],[235.684,238.865,"We can now put x and t on two independent axes."],[240.563,244.694,"Think of a rectangle with a row for each x and a column for each t."],[244.734,247.971,"At each intersection multiply the boundary value"],[247.971,251.531,"of f by the Legendre value and the complex velocity."],[251.571,254.87,"Divide by the difference between the boundary point and x."],[254.91,257.066,"Why is summing by columns allowed?"],[257.356,261.53,"The closed interval and the ellipse boundary are disjoint compact sets."],[261.57,263.958,"Their closest distance is positive,"],[263.958,267.322,"so the denominator stays uniformly away from zero."],[267.362,270.743,"The integrand is continuous on the compact rectangle"],[270.743,272.879,"and hence absolutely integrable."],[272.919,276.531,"Fubini's theorem lets us integrate along each row first,"],[276.531,278.458,"or along each column first."],[278.498,279.834,"Choose columns."],[279.874,284.356,"Hold t fixed and collect every x before moving on around the boundary."],[285.095,287.667,"What changes when we add down the columns?"],[287.977,289.984,"Try four complex contributions,"],[289.984,294.401,"with one row for each real input and one column for each angle."],[294.571,298.946,"Add across first, and the two row sums combine to give two plus two i."],[299.116,301.995,"When we add down, the intermediate sums change,"],[301.995,304.707,"but the total lands at the very same point."],[304.877,306.557,"For the continuous integral,"],[306.557,309.999,"absolute integrability is what lets us make this switch."],[311.23,313.355,"Freeze one boundary point, varpi."],[313.395,317.163,"Its function value and its tangent are constant down the column."],[317.203,319.298,"Inside the real integral only"],[319.298,323.211,"P sub n of x divided by varpi minus x remains."],[323.251,326.261,"This is where the mode enters the boundary formula."],[326.551,329.785,"For any complex omega outside the real interval,"],[329.785,335.231,"define Q sub n of omega as half the integral, from minus one to one,"],[335.231,339.514,"of P sub n of x divided by the difference omega minus x."],[339.554,344.495,"At omega equal to varpi, our full column is twice Q sub n of varpi."],[344.535,347.908,"The same kernel works for every admissible function f."],[349.23,353.953,"The coefficient normalization, n plus one half, and the Cauchy factor,"],[353.953,358.63,"one over two pi i, first give two n plus one over four pi i."],[358.67,361.009,"The column supplies another factor of two."],[361.049,365.994,"Restoring the contour differential gives two n plus one over two pi i,"],[365.994,371.035,"times the boundary integral of f times Q sub n, taken counterclockwise."],[371.325,372.938,"Check the square at degree two."],[372.978,376.138,"Because P sub zero equals one and P sub two"],[376.138,380.402,"equals the quantity three x squared minus one divided by two,"],[380.402,385.642,"x squared equals one third of P sub zero plus two thirds of P sub two."],[385.682,388.191,"The coefficient is exactly two thirds."],[388.231,391.231,"The small circle recovered one value, one quarter."],[391.271,395.668,"Collecting all the weighted real values gives the coefficient, two thirds."]]}</script><script>
 const film = document.getElementById('film');
 const steps = Array.from(document.querySelectorAll('.film-chapters a'));
 function markStep() {

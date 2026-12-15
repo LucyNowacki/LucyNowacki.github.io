@@ -84,37 +84,30 @@
   function drawEllipse(width, localFull, localPair, t, isMean, fullScale, pairScale) {
     const a=(state.rho+1/state.rho)/2, b=(state.rho-1/state.rho)/2;
     const margin=Math.max(31,Math.min(52,width*.12)), room=margin-7;
-    const height=Math.max(158,Math.min(290,(width-2*margin)*b/a + 2*margin));
+    const originalHeight=Math.max(158,Math.min(290,(width-2*margin)*b/a + 2*margin));
+    const span=Math.min(width/2-margin,(originalHeight/2-margin)*a/b);
+    const view=window.ConfocalView.create({scale:span/a});
+    const [rx,ry]=view.axes(state.rho);
+    const height=Math.max(originalHeight,2*(ry+margin)), cx=width/2,cy=height/2;
     const svg=canvas('[data-hump-ellipse]',width,height);
-    const rx=Math.min(width/2-margin,(height/2-margin)*a/b);
-    const ry=rx*b/a, cx=width/2,cy=height/2;
     const boundary=angle=>[cx+rx*Math.cos(angle),cy-ry*Math.sin(angle)];
     const normal=angle=>{
       const x=Math.cos(angle)/rx, y=-Math.sin(angle)/ry, length=Math.hypot(x,y);
       return [x/length,y/length];
     };
-    const shifted=(angle,d)=>{
-      const p=boundary(angle), u=normal(angle);
-      return [p[0]+d*u[0],p[1]+d*u[1]];
-    };
     line(svg,cx-rx-12,cy,cx+rx+12,cy,grid,{'stroke-dasharray':'2 5'});
     line(svg,cx,cy-ry-10,cx,cy+ry+10,grid,{'stroke-dasharray':'2 5'});
     el(svg,'ellipse',{cx,cy,rx,ry,stroke:lilac,'stroke-width':2,fill:'none'});
-    line(svg,cx-rx/a,cy,cx+rx/a,cy,'#fa7f91',{'stroke-width':2});
+    window.ConfocalView.drawFocalGuide(svg,{cx,cy,focal:view.focal},'#ff7189');
     // Each Gaussian is a local glyph. Its centre height encodes the reading;
     // the angular trace below carries the actual unwindowed integrand.
     function hump(value,peak,spread,color,opacity) {
-      const d=room*value/peak;
-      const arcWidth=Math.min(.65,spread/Math.hypot(rx*Math.sin(t),ry*Math.cos(t)));
-      const base=[], ridge=[];
-      for(let i=0;i<=42;i++) {
-        const s=i/21-1, angle=t+arcWidth*s;
-        const shape=(Math.exp(-4*s*s)-Math.exp(-4))/(1-Math.exp(-4));
-        base.push(boundary(angle));ridge.push(shifted(angle,d*shape));
-      }
-      path(svg,[...base,...ridge.slice().reverse()],{fill:color,'fill-opacity':opacity},true);
-      path(svg,ridge,{stroke:color,'stroke-width':2.6});
-      const tip=shifted(t,d);
+      const d=peak?room*value/peak:0;
+      const arcWidth=Math.min(.95,spread/Math.hypot(rx*Math.sin(t),ry*Math.cos(t)));
+      const bars=window.ConfocalView.hardyBars({angle:t,halfAngle:arcWidth,peak:d,pointAt:boundary,normalAt:normal,count:17});
+      bars.forEach((bar,index)=>path(svg,bar.points,{fill:color,'fill-opacity':index===8?.94:opacity+.24,
+        stroke:color,'stroke-width':.55,'data-hardy-bin':index,'data-bin-height':bar.height},true));
+      const tip=bars[8].points[4];
       el(svg,'circle',{cx:tip[0],cy:tip[1],r:2.4,fill:color});
     }
     hump(isMean?full.b[0]:localFull,fullScale,36,cyan,.26);
@@ -199,6 +192,7 @@
     host=node;onTheta=setAngle;state=null;commonScale=false;lastPacket='';lastPair='';
     host.innerHTML=String.raw`
       <h4 style="margin:.25rem 0">Energy on the Bernstein ellipse</h4>
+      <label>Ellipse view <select data-confocal-size><option value="illustration">Short interval</option><option value="1">True scale</option><option value="2">True scale · half size</option><option value="3">True scale · one-third size</option></select></label>
       <strong data-hump-heading style="font-size:.93rem"></strong>
       <div style="display:flex;flex-wrap:wrap;gap:.3rem .9rem;font-size:.88rem;margin:.4rem 0">
         <span style="color:#69dae7">● Full packet ≈ <b data-hump-full-now></b></span>
@@ -207,7 +201,7 @@
       <svg data-hump-ellipse role="slider" tabindex="0" aria-label="Ellipse probe angle" aria-valuemin="0" aria-valuemax="360" style="width:100%;display:block;touch-action:none;cursor:crosshair"></svg>
       <p class="kw-disc-note" data-hump-mean-caption></p>
       <svg data-hump-trace role="img" aria-label="Full and selected angular densities, with full-turn means dashed" style="width:100%;display:block;touch-action:none;cursor:crosshair"></svg>
-      <p class="kw-disc-note">Solid curves give the actual angular profiles. Dashed lines mark their means. Shading accumulates from 0° to the probe. Only the peak height of each ellipse hump encodes its value.</p>
+      <p class="kw-disc-note">Solid curves give the actual angular profiles. Dashed lines mark their means. Shading accumulates from 0° to the probe. Only the central bar in each group encodes the selected value. Its neighbours taper in a Gaussian shape along local normals, so the two samples can be seen on the ellipse.</p>
       <div class="kw-controls" aria-label="Choose vertical scales" role="group">
         <button type="button" data-hump-scale="fit">Fit each series</button><button type="button" data-hump-scale="common">Common scale</button>
       </div><output class="kw-disc-note" data-hump-scales></output>
@@ -243,6 +237,7 @@
     for(const btn of host.querySelectorAll('[data-hump-scale]')) btn.addEventListener('click',()=>{
       commonScale=btn.dataset.humpScale==='common';render();
     });
+    window.addEventListener('confocal-view-change',render);
     let lastWidth=0;
     observer=new ResizeObserver(()=>{
       if(host.clientWidth!==lastWidth){lastWidth=host.clientWidth;render();}

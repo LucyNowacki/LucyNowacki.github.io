@@ -1,839 +1,1047 @@
 WEBVTT
 
-00:00:00.230 --> 00:00:01.553
+00:00:00.230 --> 00:00:01.673
 What are z and s?
 
-00:00:01.713 --> 00:00:04.294
+00:00:01.713 --> 00:00:04.414
 Start with z, a point in the complex plane.
 
-00:00:04.454 --> 00:00:06.310
+00:00:04.454 --> 00:00:06.430
 Draw an arrow to it from the origin.
 
-00:00:06.470 --> 00:00:08.795
+00:00:06.470 --> 00:00:08.915
 Its length is rho, and its angle is t.
 
-00:00:08.955 --> 00:00:11.366
-Keep the length at three halves and increase t.
+00:00:08.955 --> 00:00:11.486
+Keep the length at three
+halves and increase t.
 
-00:00:11.526 --> 00:00:12.870
+00:00:11.526 --> 00:00:12.990
 The tip traces a circle.
 
-00:00:13.030 --> 00:00:15.206
+00:00:13.030 --> 00:00:15.326
 The lemma works for every nonzero z.
 
-00:00:15.366 --> 00:00:18.289
-This circle gives us one example we can follow.
+00:00:15.366 --> 00:00:18.419
+This circle gives us one
+example we can follow.
 
-00:00:18.709 --> 00:00:21.589
-Freeze z and introduce s in a separate plane.
+00:00:18.709 --> 00:00:21.709
+Freeze z and introduce
+s in a separate plane.
 
-00:00:21.749 --> 00:00:25.653
-It is an independent complex variable, taken close to
-zero.
+00:00:21.749 --> 00:00:25.773
+It is an independent complex
+variable, taken close to zero.
 
-00:00:25.813 --> 00:00:27.242
+00:00:25.813 --> 00:00:27.362
 Look at its powers in order.
 
-00:00:27.402 --> 00:00:34.037
-One marks degree zero, s marks degree one, s squared marks
-degree two, and s cubed marks degree three.
+00:00:27.402 --> 00:00:30.339
+One marks degree zero, s marks degree one,
 
-00:00:34.197 --> 00:00:39.040
-Collecting what multiplies a chosen power will give us one
-Legendre polynomial.
+00:00:30.339 --> 00:00:34.157
+s squared marks degree two,
+and s cubed marks degree three.
 
-00:00:39.460 --> 00:00:42.980
-Return to z and mark its reciprocal on the smaller circle.
+00:00:34.197 --> 00:00:39.170
+Collecting what multiplies a chosen
+power will give us one Legendre polynomial.
 
-00:00:43.140 --> 00:00:46.574
-Its radius is two thirds and its angle is minus t.
+00:00:39.460 --> 00:00:43.100
+Return to z and mark its reciprocal
+on the smaller circle.
 
-00:00:46.734 --> 00:00:47.886
+00:00:43.140 --> 00:00:46.694
+Its radius is two thirds
+and its angle is minus t.
+
+00:00:46.734 --> 00:00:48.006
 Join the two points.
 
-00:00:48.046 --> 00:00:51.780
-Their midpoint, omega, is the Joukowski image of z.
+00:00:48.046 --> 00:00:51.900
+Their midpoint, omega,
+is the Joukowski image of z.
 
-00:00:51.940 --> 00:00:54.414
+00:00:51.940 --> 00:00:54.534
 As z turns, omega traces an ellipse.
 
-00:00:54.574 --> 00:00:59.268
-Evaluating the polynomial at that moving image pulls its
-value back to the circle.
+00:00:54.574 --> 00:00:59.388
+Evaluating the polynomial at that moving
+image pulls its value back to the circle.
 
-00:00:59.428 --> 00:01:05.657
-Lemma three point seventeen in the thesis gives that value
-as a finite sum of rotating terms.
+00:00:59.428 --> 00:01:02.530
+Lemma three point seventeen
+in the thesis gives
 
-00:01:05.817 --> 00:01:08.121
+00:01:02.530 --> 00:01:05.777
+that value as a finite
+sum of rotating terms.
+
+00:01:05.817 --> 00:01:08.251
 It is Bandtlow's Lemma one point one.
 
-00:01:09.230 --> 00:01:11.406
-Where do the two lists of weights come from?
+00:01:09.230 --> 00:01:11.526
+Where do the two lists
+of weights come from?
 
-00:01:11.566 --> 00:01:14.915
-In the Legendre generating function, look under the square
-root.
+00:01:11.566 --> 00:01:15.035
+In the Legendre generating function,
+look under the square root.
 
-00:01:15.075 --> 00:01:17.038
+00:01:15.075 --> 00:01:17.158
 Substitute the midpoint for omega.
 
-00:01:17.198 --> 00:01:23.705
-The quadratic factors as one minus s times z, multiplied
-by one minus s divided by z.
+00:01:17.198 --> 00:01:20.730
+The quadratic factors
+as one minus s times z,
 
-00:01:23.865 --> 00:01:27.833
-Take both inverse square roots to equal one at s equal to
-zero.
+00:01:20.730 --> 00:01:23.825
+multiplied by one minus s divided by z.
 
-00:01:27.993 --> 00:01:33.006
-Choose the modulus of s below both the modulus of z and
-its reciprocal.
+00:01:23.865 --> 00:01:27.953
+Take both inverse square roots
+to equal one at s equal to zero.
 
-00:01:33.166 --> 00:01:35.321
+00:01:27.993 --> 00:01:33.126
+Choose the modulus of s below both
+the modulus of z and its reciprocal.
+
+00:01:33.166 --> 00:01:35.451
 Then both series converge absolutely.
 
-00:01:35.741 --> 00:01:41.842
-The two factors have the same exponent, minus one half, so
-both use the same binomial weights.
+00:01:35.753 --> 00:01:38.321
+How small does the second
+circle need to be?
 
-00:01:42.002 --> 00:01:43.495
+00:01:38.631 --> 00:01:40.879
+Keep the outer radius at three halves.
+
+00:01:40.879 --> 00:01:43.965
+Try three quarters for
+the radius of the small circle.
+
+00:01:43.965 --> 00:01:46.009
+One product already passes one.
+
+00:01:46.179 --> 00:01:50.701
+Shrink the small circle to a third.
+Now both bars end before the white line.
+
+00:01:50.871 --> 00:01:53.409
+The two lengths are one
+half and two ninths.
+
+00:01:53.409 --> 00:01:55.586
+Both binomial expansions work at once.
+
+00:01:56.408 --> 00:02:00.114
+The two factors have the same
+exponent, minus one half,
+
+00:02:00.114 --> 00:02:02.629
+so both use the same binomial weights.
+
+00:02:02.669 --> 00:02:04.282
 Read the first bars.
 
-00:01:43.655 --> 00:01:46.642
-Alpha zero is one and alpha one is one half.
+00:02:04.322 --> 00:02:07.429
+Alpha zero is one and
+alpha one is one half.
 
-00:01:46.802 --> 00:01:50.002
-For alpha two, multiply one half by three quarters.
+00:02:07.469 --> 00:02:10.789
+For alpha two, multiply
+one half by three quarters.
 
-00:01:50.162 --> 00:01:51.314
+00:02:10.829 --> 00:02:12.101
 That gives three eighths.
 
-00:01:51.474 --> 00:01:53.287
+00:02:12.141 --> 00:02:14.074
 Alpha three is five sixteenths.
 
-00:01:53.447 --> 00:01:55.816
+00:02:14.114 --> 00:02:16.613
 Each list continues beyond the bars shown.
 
-00:01:56.236 --> 00:01:59.734
-Pick degree one from the first list and degree two from
-the second.
+00:02:16.903 --> 00:02:20.521
+Pick degree one from the first list
+and degree two from the second.
 
-00:01:59.894 --> 00:02:03.350
-The indices are p equal to one and q equal to two.
+00:02:20.561 --> 00:02:24.137
+The indices are p equal
+to one and q equal to two.
 
-00:02:03.510 --> 00:02:05.814
-Multiply the weights to get three sixteenths.
+00:02:24.177 --> 00:02:26.601
+Multiply the weights
+to get three sixteenths.
 
-00:02:05.974 --> 00:02:07.596
+00:02:26.641 --> 00:02:28.383
 The powers of s add to three.
 
-00:02:07.756 --> 00:02:11.361
-The powers of z add to one minus two, which is minus one.
+00:02:28.423 --> 00:02:32.148
+The powers of z add to one
+minus two, which is minus one.
 
-00:02:11.521 --> 00:02:16.513
-This one product is three sixteenths times s cubed times
-the reciprocal of z.
+00:02:32.188 --> 00:02:37.310
+This one product is three sixteenths
+times s cubed times the reciprocal of z.
 
-00:02:16.933 --> 00:02:18.853
+00:02:37.600 --> 00:02:39.640
 First, watch the two inputs move.
 
-00:02:19.013 --> 00:02:21.872
+00:02:39.680 --> 00:02:42.659
 Fix s at one third, a positive real number.
 
-00:02:22.032 --> 00:02:26.042
-Turn z once anticlockwise on the circle of radius three
-halves.
+00:02:42.699 --> 00:02:46.829
+Turn z once anticlockwise
+on the circle of radius three halves.
 
-00:02:26.202 --> 00:02:28.805
+00:02:46.869 --> 00:02:49.592
 Multiplying by s scales that moving point.
 
-00:02:28.965 --> 00:02:33.701
-The first input, s times z, turns anticlockwise at radius
-one half.
+00:02:49.632 --> 00:02:54.488
+The first input, s times z, turns
+anticlockwise at radius one half.
 
-00:02:33.861 --> 00:02:38.768
-The second input, s divided by z, turns clockwise at
-radius two ninths.
+00:02:54.528 --> 00:02:59.555
+The second input, s divided by z,
+turns clockwise at radius two ninths.
 
-00:02:38.928 --> 00:02:41.082
+00:02:59.595 --> 00:03:01.869
 Both paths lie inside the unit disk.
 
-00:02:41.242 --> 00:02:42.970
+00:03:01.909 --> 00:03:03.757
 Read both dots together.
 
-00:02:43.130 --> 00:02:45.050
+00:03:03.797 --> 00:03:05.847
 Their angles are t and minus t.
 
-00:02:45.470 --> 00:02:49.929
-Now follow the value of each inverse square root in its
-own complex plane.
+00:03:06.137 --> 00:03:10.716
+Now follow the value of each inverse
+square root in its own complex plane.
 
-00:02:50.089 --> 00:02:53.502
-Each branch starts at the value one when its input is
-zero.
+00:03:10.756 --> 00:03:14.289
+Each branch starts at the value
+one when its input is zero.
 
-00:02:53.662 --> 00:02:56.500
-The dots now mark the outputs of those two functions.
+00:03:14.329 --> 00:03:17.287
+The dots now mark the outputs
+of those two functions.
 
-00:02:56.660 --> 00:03:01.417
-For any single angle, take the arrow to the first output
-and the arrow to the second.
+00:03:17.327 --> 00:03:22.204
+For any single angle, take the arrow to the
+first output and the arrow to the second.
 
-00:03:01.577 --> 00:03:03.881
-Multiply their lengths and add their angles.
+00:03:22.244 --> 00:03:24.668
+Multiply their lengths
+and add their angles.
 
-00:03:04.041 --> 00:03:08.863
-The resulting arrow ends at the generating function in the
-third output plane.
+00:03:24.708 --> 00:03:29.650
+The resulting arrow ends at the generating
+function in the third output plane.
 
-00:03:09.023 --> 00:03:12.095
-As t varies, its tip draws the path of the product.
+00:03:29.690 --> 00:03:32.882
+As t varies, its tip draws
+the path of the product.
 
-00:03:12.255 --> 00:03:16.927
-This path records the values of the whole generating
-function at our fixed s.
+00:03:32.922 --> 00:03:37.724
+This path records the values of the whole
+generating function at our fixed s.
 
-00:03:17.347 --> 00:03:20.845
-To isolate one polynomial, switch which variable moves.
+00:03:38.014 --> 00:03:41.632
+To isolate one polynomial,
+switch which variable moves.
 
-00:03:21.005 --> 00:03:23.544
+00:03:41.672 --> 00:03:44.331
 Freeze z at three halves on the real axis.
 
-00:03:23.704 --> 00:03:25.709
+00:03:44.371 --> 00:03:46.496
 Its ellipse image is thirteen twelfths.
 
-00:03:25.869 --> 00:03:31.011
-Let s go around its own small circle of radius one third,
-and call its angle phi.
+00:03:46.536 --> 00:03:51.798
+Let s go around its own small circle of
+radius one third, and call its angle phi.
 
-00:03:31.171 --> 00:03:35.117
-At this fixed ellipse point, each power of s turns at its
-own speed.
+00:03:51.838 --> 00:03:55.904
+At this fixed ellipse point,
+each power of s turns at its own speed.
 
-00:03:35.277 --> 00:03:37.261
+00:03:55.944 --> 00:03:58.048
 The degree-two term goes around twice.
 
-00:03:37.421 --> 00:03:40.280
-Turn every contribution backwards through two phi.
+00:03:58.088 --> 00:04:01.067
+Turn every contribution
+backwards through two phi.
 
-00:03:40.440 --> 00:03:42.296
+00:04:01.107 --> 00:04:03.083
 The degree-two term now stands still.
 
-00:03:42.456 --> 00:03:47.171
-Every other degree makes a nonzero whole number of turns,
-so its mean is zero.
+00:04:03.123 --> 00:04:07.958
+Every other degree makes a nonzero whole
+number of turns, so its mean is zero.
 
-00:03:47.331 --> 00:03:51.533
-The stationary term still carries the radius squared,
-which is one ninth.
+00:04:07.998 --> 00:04:12.320
+The stationary term still carries
+the radius squared, which is one ninth.
 
-00:03:51.693 --> 00:03:56.899
-Divide by that factor, or multiply by nine, to recover its
-original size.
+00:04:12.360 --> 00:04:17.696
+Divide by that factor, or multiply by nine,
+to recover its original size.
 
-00:03:57.059 --> 00:04:00.216
-Follow the moving sample while the integral accumulates.
+00:04:17.887 --> 00:04:20.107
+Why multiply the average by nine?
 
-00:04:00.376 --> 00:04:05.304
-Dividing by two pi gives equal angular weight over one
-complete revolution.
+00:04:20.417 --> 00:04:25.091
+Follow the phases of the first three
+positive degrees after we turn them back.
 
-00:04:05.464 --> 00:04:11.651
-At the finish the average is P two of thirteen twelfths,
-exactly one hundred twenty-one over ninety-six.
+00:04:25.261 --> 00:04:28.936
+The neighbours spin in opposite
+directions and average to zero.
 
-00:04:11.811 --> 00:04:13.155
+00:04:28.936 --> 00:04:30.595
+The quadratic stands still.
+
+00:04:30.765 --> 00:04:33.394
+Its radius factor is
+still one third squared.
+
+00:04:33.394 --> 00:04:36.034
+Multiplying by nine undoes that factor.
+
+00:04:36.726 --> 00:04:40.003
+Follow the moving sample
+while the integral accumulates.
+
+00:04:40.043 --> 00:04:45.091
+Dividing by two pi gives equal angular
+weight over one complete revolution.
+
+00:04:45.131 --> 00:04:48.686
+At the finish the average is
+P two of thirteen twelfths,
+
+00:04:48.686 --> 00:04:51.438
+exactly one hundred
+twenty-one over ninety-six.
+
+00:04:51.478 --> 00:04:52.942
 Now let t vary again.
 
-00:04:13.315 --> 00:04:19.438
-The ellipse point moves, and the extracted value traces
-this chosen polynomial along the ellipse boundary.
+00:04:52.982 --> 00:04:55.848
+The ellipse point moves,
+and the extracted value
 
-00:04:21.230 --> 00:04:23.086
+00:04:55.848 --> 00:04:59.235
+traces this chosen polynomial
+along the ellipse boundary.
+
+00:05:00.897 --> 00:05:02.873
 Flip and slide to choose a degree.
 
-00:04:23.246 --> 00:04:26.211
-Read p across the top row, starting at zero.
+00:05:02.913 --> 00:05:05.998
+Read p across the top row,
+starting at zero.
 
-00:04:26.371 --> 00:04:28.974
+00:05:06.038 --> 00:05:08.761
 Underneath, reverse the list indexed by q.
 
-00:04:29.134 --> 00:04:32.206
+00:05:08.801 --> 00:05:11.993
 Put q equal to zero below p equal to one.
 
-00:04:32.366 --> 00:04:36.718
-This asks for degree one, because the overlapping indices
-must add to one.
+00:05:12.033 --> 00:05:16.505
+This asks for degree one, because
+the overlapping indices must add to one.
 
-00:04:36.878 --> 00:04:38.222
+00:05:16.545 --> 00:05:18.009
 Follow column one.
 
-00:04:38.382 --> 00:04:40.430
+00:05:18.049 --> 00:05:20.217
 Its partner is q equal to zero.
 
-00:04:40.590 --> 00:04:44.750
-Their product is one half, and the exponent p minus q is
-plus one.
+00:05:20.257 --> 00:05:24.537
+Their product is one half,
+and the exponent p minus q is plus one.
 
-00:04:44.910 --> 00:04:46.958
+00:05:24.577 --> 00:05:26.745
 The other overlap gives minus one.
 
-00:04:47.118 --> 00:04:49.017
+00:05:26.785 --> 00:05:28.814
 Both frequencies appear in the output.
 
-00:04:49.437 --> 00:04:51.826
-Slide the reversed row one place to the right.
+00:05:29.104 --> 00:05:31.613
+Slide the reversed row
+one place to the right.
 
-00:04:51.986 --> 00:04:53.629
+00:05:31.653 --> 00:05:33.416
 We are now collecting s squared.
 
-00:04:53.789 --> 00:04:56.114
+00:05:33.456 --> 00:05:35.901
 Keep the first finger on p equal to one.
 
-00:04:56.274 --> 00:05:02.717
-The second finger now lands on q equal to one, so the
-weight is one half times one half, or one quarter.
+00:05:35.941 --> 00:05:38.844
+The second finger now
+lands on q equal to one,
 
-00:05:02.877 --> 00:05:05.714
-The exponent is one minus one, which is zero.
+00:05:38.844 --> 00:05:42.504
+so the weight is one half
+times one half, or one quarter.
 
-00:05:05.874 --> 00:05:07.154
+00:05:42.544 --> 00:05:45.501
+The exponent is one minus one,
+which is zero.
+
+00:05:45.541 --> 00:05:46.941
 See where the bar lands.
 
-00:05:07.314 --> 00:05:09.192
+00:05:46.981 --> 00:05:48.979
 It is the constant term in degree two.
 
-00:05:09.352 --> 00:05:13.256
-Its neighbours in the output are frequencies minus two and
-plus two.
+00:05:49.019 --> 00:05:53.053
+Its neighbours in the output are
+frequencies minus two and plus two.
 
-00:05:13.676 --> 00:05:15.446
+00:05:53.343 --> 00:05:55.233
 Slide right again to degree three.
 
-00:05:15.606 --> 00:05:18.806
-At the same column, p is still one but q is now two.
+00:05:55.273 --> 00:05:58.593
+At the same column,
+p is still one but q is now two.
 
-00:05:18.966 --> 00:05:22.572
-The product is three sixteenths and its exponent is minus
-one.
+00:05:58.633 --> 00:06:02.359
+The product is three sixteenths
+and its exponent is minus one.
 
-00:05:22.732 --> 00:05:24.886
+00:06:02.399 --> 00:06:04.673
 Which cells disappeared from this degree?
 
-00:05:25.046 --> 00:05:27.265
+00:06:04.713 --> 00:06:07.052
 The cell one, one has total degree two.
 
-00:05:27.425 --> 00:05:29.793
+00:06:07.092 --> 00:06:09.580
 The cell two, two has total degree four.
 
-00:05:29.953 --> 00:05:31.660
+00:06:09.620 --> 00:06:11.447
 Neither contributes to s cubed.
 
-00:05:31.820 --> 00:05:33.761
+00:06:11.487 --> 00:06:13.548
 Read across a single diagonal.
 
-00:05:33.921 --> 00:05:40.428
-Moving one column right raises p by one and lowers q by
-one, so the frequency jumps by two.
+00:06:13.588 --> 00:06:17.977
+Moving one column right raises
+p by one and lowers q by one,
 
-00:05:40.588 --> 00:05:42.807
+00:06:17.977 --> 00:06:20.215
+so the frequency jumps by two.
+
+00:06:20.255 --> 00:06:22.594
 Follow the four filled output bars.
 
-00:05:42.967 --> 00:05:47.212
-Their frequencies are minus three, minus one, plus one,
-and plus three.
+00:06:22.634 --> 00:06:26.999
+Their frequencies are minus three,
+minus one, plus one, and plus three.
 
-00:05:47.372 --> 00:05:52.364
-The hollow positions at minus two, zero, and plus two have
+00:06:27.039 --> 00:06:28.939
+The hollow positions at minus two,
+
+00:06:28.939 --> 00:06:32.161
+zero, and plus two have
 weight zero in the cubic.
 
-00:05:52.784 --> 00:05:55.195
-One more slide to the right selects degree four.
+00:06:32.451 --> 00:06:34.982
+One more slide to the right
+selects degree four.
 
-00:05:55.355 --> 00:05:58.491
-At column one, the new partner is q equal to three.
+00:06:35.022 --> 00:06:38.278
+At column one, the new
+partner is q equal to three.
 
-00:05:58.651 --> 00:06:02.597
-Multiply one half by five sixteenths to get five
-thirty-seconds.
+00:06:38.318 --> 00:06:42.384
+Multiply one half by five sixteenths
+to get five thirty-seconds.
 
-00:06:02.757 --> 00:06:05.552
-The exponent is one minus three, or minus two.
+00:06:42.424 --> 00:06:45.339
+The exponent is one
+minus three, or minus two.
 
-00:06:05.712 --> 00:06:07.227
+00:06:45.379 --> 00:06:47.014
 Now watch the cell two, two.
 
-00:06:07.387 --> 00:06:11.717
-Both indices add to four, so this previously excluded cell
-contributes.
+00:06:47.054 --> 00:06:51.504
+Both indices add to four, so
+this previously excluded cell contributes.
 
-00:06:11.877 --> 00:06:16.549
-Three eighths times three eighths gives nine
-sixty-fourths, at frequency zero.
+00:06:51.544 --> 00:06:56.336
+Three eighths times three eighths gives
+nine sixty-fourths, at frequency zero.
 
-00:06:16.709 --> 00:06:23.323
-The degree-four output has five filled bars, at minus
-four, minus two, zero, plus two, and plus four.
+00:06:56.376 --> 00:06:58.994
+The degree-four output
+has five filled bars,
 
-00:06:23.743 --> 00:06:25.748
+00:06:58.994 --> 00:07:03.120
+at minus four, minus two,
+zero, plus two, and plus four.
+
+00:07:03.410 --> 00:07:05.535
 Slide back one place to degree three.
 
-00:06:25.908 --> 00:06:28.959
-At column one the partner returns from three to two.
+00:07:05.575 --> 00:07:08.746
+At column one the partner
+returns from three to two.
 
-00:06:29.119 --> 00:06:32.233
-The minus-two term gives way to the minus-one term.
+00:07:08.786 --> 00:07:12.020
+The minus-two term gives
+way to the minus-one term.
 
-00:06:32.393 --> 00:06:35.359
-The constant from cell two, two leaves with degree four.
+00:07:12.060 --> 00:07:15.146
+The constant from cell two,
+two leaves with degree four.
 
-00:06:35.519 --> 00:06:37.567
-The same weights have been paired differently.
+00:07:15.186 --> 00:07:17.354
+The same weights have
+been paired differently.
 
-00:06:37.727 --> 00:06:40.756
-Does the value of the whole polynomial also change?
+00:07:17.394 --> 00:07:20.543
+Does the value of the whole
+polynomial also change?
 
-00:06:40.916 --> 00:06:44.458
-Hold the circle point fixed at three halves on the real
-axis.
+00:07:20.583 --> 00:07:24.245
+Hold the circle point fixed
+at three halves on the real axis.
 
-00:06:44.618 --> 00:06:46.922
-Its ellipse image stays at thirteen twelfths.
+00:07:24.285 --> 00:07:26.709
+Its ellipse image stays
+at thirteen twelfths.
 
-00:06:47.082 --> 00:06:49.023
+00:07:26.749 --> 00:07:28.810
 The degree-four value is nearly two.
 
-00:06:49.183 --> 00:06:53.727
-The degree-three value at that very same point is about
-one point five five.
+00:07:28.850 --> 00:07:33.524
+The degree-three value at that very
+same point is about one point five five.
 
-00:06:54.147 --> 00:06:56.856
-Now keep degree three and move only the angle.
+00:07:33.814 --> 00:07:36.643
+Now keep degree three
+and move only the angle.
 
-00:06:57.016 --> 00:06:58.254
+00:07:36.683 --> 00:07:38.041
 Look first at the bars.
 
-00:06:58.414 --> 00:07:03.747
-The degree fixes which coefficients pair up, so the four
-frequencies and their weights stay in place.
+00:07:38.081 --> 00:07:40.446
+The degree fixes which
+coefficients pair up,
 
-00:07:03.907 --> 00:07:05.635
+00:07:40.446 --> 00:07:43.534
+so the four frequencies and
+their weights stay in place.
+
+00:07:43.574 --> 00:07:45.422
 Look next at the selected arrow.
 
-00:07:05.795 --> 00:07:10.574
-With radius three halves it keeps its length of one eighth
-but rotates clockwise.
+00:07:45.462 --> 00:07:50.361
+With radius three halves it keeps its
+length of one eighth but rotates clockwise.
 
-00:07:10.734 --> 00:07:13.443
-The other arrows turn at their own signed frequencies.
+00:07:50.401 --> 00:07:53.230
+The other arrows turn at their
+own signed frequencies.
 
-00:07:13.603 --> 00:07:16.867
-Their moving endpoint gives the cubic at the new ellipse
-point.
+00:07:53.270 --> 00:07:56.654
+Their moving endpoint gives
+the cubic at the new ellipse point.
 
-00:07:17.027 --> 00:07:20.440
-Sliding the degree chooses a new convolution coefficient.
+00:07:56.694 --> 00:08:00.227
+Sliding the degree chooses
+a new convolution coefficient.
 
-00:07:20.600 --> 00:07:23.011
+00:08:00.267 --> 00:08:02.808
 Turning the angle evaluates the chosen one.
 
-00:07:24.230 --> 00:07:26.427
+00:08:03.897 --> 00:08:06.214
 Which product reaches which frequency?
 
-00:07:26.587 --> 00:07:28.486
+00:08:06.254 --> 00:08:08.273
 Look down the degree-three diagonal.
 
-00:07:28.646 --> 00:07:31.718
-Read the pairs from three, zero to zero, three.
+00:08:08.313 --> 00:08:11.505
+Read the pairs from three,
+zero to zero, three.
 
-00:07:31.878 --> 00:07:35.483
-The numerators of their weights are five, three, three,
-and five.
+00:08:11.545 --> 00:08:15.270
+The numerators of their weights
+are five, three, three, and five.
 
-00:07:35.643 --> 00:07:37.563
+00:08:15.310 --> 00:08:17.350
 All four denominators are sixteen.
 
-00:07:37.723 --> 00:07:42.886
-Place them at their respective powers of z, three, one,
-minus one, and minus three.
+00:08:17.390 --> 00:08:20.587
+Place them at their
+respective powers of z, three,
 
-00:07:43.046 --> 00:07:45.329
-Every other pair has a different total degree.
+00:08:20.587 --> 00:08:22.673
+one, minus one, and minus three.
 
-00:07:45.489 --> 00:07:51.483
-Within the cubic there is no term at frequency zero or at
-either even frequency between the bars.
+00:08:22.713 --> 00:08:25.116
+Every other pair has
+a different total degree.
 
-00:07:51.903 --> 00:07:54.378
-Select the square at column one and row two.
+00:08:25.156 --> 00:08:28.252
+Within the cubic there
+is no term at frequency
 
-00:07:54.538 --> 00:07:58.122
-Its product is one half times three eighths, or three
-sixteenths.
+00:08:28.252 --> 00:08:31.280
+zero or at either even
+frequency between the bars.
 
-00:07:58.282 --> 00:08:03.082
-In the final thesis formula, j is the second index, so
-here j is two.
+00:08:31.570 --> 00:08:34.165
+Select the square
+at column one and row two.
 
-00:08:03.242 --> 00:08:07.701
-The exponent n minus two j is three minus four, which is
-minus one.
+00:08:34.205 --> 00:08:37.909
+Its product is one half times three
+eighths, or three sixteenths.
 
-00:08:07.861 --> 00:08:12.640
-The highlighted bar therefore stands for three sixteenths
-times z to the minus one.
+00:08:37.949 --> 00:08:42.869
+In the final thesis formula,
+j is the second index, so here j is two.
 
-00:08:13.060 --> 00:08:15.684
-Compare the partner at column two and row one.
+00:08:42.909 --> 00:08:47.488
+The exponent n minus two j is three
+minus four, which is minus one.
 
-00:08:15.844 --> 00:08:18.404
+00:08:47.528 --> 00:08:52.437
+The highlighted bar therefore stands for
+three sixteenths times z to the minus one.
+
+00:08:52.727 --> 00:08:55.471
+Compare the partner
+at column two and row one.
+
+00:08:55.511 --> 00:08:58.191
 The same weights multiply in reverse order.
 
-00:08:18.564 --> 00:08:22.852
-Its bar also has height three sixteenths, but its exponent
-is plus one.
+00:08:58.231 --> 00:09:02.639
+Its bar also has height three sixteenths,
+but its exponent is plus one.
 
-00:08:23.012 --> 00:08:26.788
-To obtain the arrow lengths on this circle, include the
-radial power.
+00:09:02.679 --> 00:09:06.575
+To obtain the arrow lengths on this circle,
+include the radial power.
 
-00:08:26.948 --> 00:08:31.044
-Divide by three halves for the negative frequency and you
-get one eighth.
+00:09:06.615 --> 00:09:10.831
+Divide by three halves for the negative
+frequency and you get one eighth.
 
-00:08:31.204 --> 00:08:36.174
-Multiply by three halves for the positive frequency and
-you get nine thirty-seconds.
+00:09:10.871 --> 00:09:15.971
+Multiply by three halves for the positive
+frequency and you get nine thirty-seconds.
 
-00:08:37.230 --> 00:08:39.150
+00:09:16.897 --> 00:09:18.937
 How does one term become a wave?
 
-00:08:39.310 --> 00:08:41.379
+00:09:18.977 --> 00:09:21.166
 Follow the arrow of length one eighth.
 
-00:08:41.539 --> 00:08:45.529
-Its angle is minus t, so it turns clockwise as t
-increases.
+00:09:21.206 --> 00:09:25.316
+Its angle is minus t, so it
+turns clockwise as t increases.
 
-00:08:45.689 --> 00:08:51.513
-Its horizontal coordinate is the real part and its
-vertical coordinate is the imaginary part.
+00:09:25.356 --> 00:09:28.029
+Its horizontal coordinate is the real part
 
-00:08:51.673 --> 00:08:54.211
-At a quarter turn the arrow points straight down.
+00:09:28.029 --> 00:09:31.300
+and its vertical coordinate
+is the imaginary part.
 
-00:08:54.371 --> 00:08:58.809
-Its real part is zero and its imaginary part is minus one
-eighth.
+00:09:31.340 --> 00:09:33.998
+At a quarter turn the arrow
+points straight down.
 
-00:08:59.229 --> 00:09:03.133
-Watch that real coordinate become a signed height above
-the circle.
+00:09:34.038 --> 00:09:38.606
+Its real part is zero and
+its imaginary part is minus one eighth.
 
-00:09:03.293 --> 00:09:04.936
+00:09:38.896 --> 00:09:42.920
+Watch that real coordinate become
+a signed height above the circle.
+
+00:09:42.960 --> 00:09:44.723
 The unlifted rim marks zero.
 
-00:09:05.096 --> 00:09:08.317
-At the matching point on the ellipse, draw the very same
-height.
+00:09:44.763 --> 00:09:48.104
+At the matching point on the ellipse,
+draw the very same height.
 
-00:09:08.477 --> 00:09:11.890
-Above the rim means positive and below it means negative.
+00:09:48.144 --> 00:09:51.677
+Above the rim means positive
+and below it means negative.
 
-00:09:12.050 --> 00:09:13.949
+00:09:51.717 --> 00:09:53.736
 Follow the two markers through a turn.
 
-00:09:14.109 --> 00:09:17.885
-They sample one wave at the same angle through the
-Joukowski map.
+00:09:53.776 --> 00:09:57.672
+They sample one wave at the same
+angle through the Joukowski map.
 
-00:09:18.045 --> 00:09:19.837
+00:09:57.712 --> 00:09:59.624
 The height gives a function value.
 
-00:09:19.997 --> 00:09:21.832
+00:09:59.664 --> 00:10:01.629
 The underlying ellipse stays fixed.
 
-00:09:22.252 --> 00:09:25.921
-Bring back the plus-one partner, whose length is nine
-thirty-seconds.
+00:10:01.919 --> 00:10:05.708
+Bring back the plus-one partner,
+whose length is nine thirty-seconds.
 
-00:09:26.081 --> 00:09:27.873
+00:10:05.748 --> 00:10:07.660
 Its arrow turns anticlockwise.
 
-00:09:28.033 --> 00:09:29.889
+00:10:07.700 --> 00:10:09.676
 Add the two real heights at each angle.
 
-00:09:30.049 --> 00:09:33.121
-At angle zero their sum is thirteen thirty-seconds.
+00:10:09.716 --> 00:10:12.908
+At angle zero their sum is
+thirteen thirty-seconds.
 
-00:09:33.281 --> 00:09:38.422
-A quarter turn later both real heights are zero, although
-the arrows still have their full lengths.
+00:10:12.948 --> 00:10:15.588
+A quarter turn later both
+real heights are zero,
 
-00:09:38.582 --> 00:09:41.057
-This combined wave describes just this pair.
+00:10:15.588 --> 00:10:18.219
+although the arrows still
+have their full lengths.
 
-00:09:41.217 --> 00:09:43.329
+00:10:18.420 --> 00:10:21.271
+Do two zero real parts
+mean the pair vanishes?
+
+00:10:21.581 --> 00:10:25.466
+At a quarter turn, the mint arrow
+points nine thirty-seconds straight up.
+
+00:10:25.636 --> 00:10:30.073
+Slide the violet arrow to its tip. That
+brings us down only four thirty-seconds.
+
+00:10:30.243 --> 00:10:32.801
+We finish five thirty-seconds
+above the origin.
+
+00:10:32.801 --> 00:10:35.150
+The real part misses that entire height.
+
+00:10:35.915 --> 00:10:38.510
+This combined wave
+describes just this pair.
+
+00:10:38.550 --> 00:10:40.792
 Two more frequencies belong to the cubic.
 
-00:09:43.749 --> 00:09:45.733
+00:10:41.082 --> 00:10:43.186
 What does the whole quadratic draw?
 
-00:09:45.893 --> 00:09:49.797
-Keep rho at three halves and move the circle point z
-through one turn.
+00:10:43.226 --> 00:10:47.250
+Keep rho at three halves and move
+the circle point z through one turn.
 
-00:09:49.957 --> 00:09:52.624
+00:10:47.290 --> 00:10:50.077
 Its midpoint omega moves along the ellipse.
 
-00:09:52.784 --> 00:09:55.002
+00:10:50.117 --> 00:10:52.455
 Now evaluate P two at omega.
 
-00:09:55.162 --> 00:10:01.968
-In the output plane the tip follows this polynomial value,
-with both a real and an imaginary coordinate.
+00:10:52.495 --> 00:10:56.448
+In the output plane the tip
+follows this polynomial value,
 
-00:10:02.128 --> 00:10:05.968
-The quadratic uses frequencies plus two, zero, and minus
-two.
+00:10:56.448 --> 00:10:59.421
+with both a real and
+an imaginary coordinate.
 
-00:10:06.128 --> 00:10:09.669
-The constant term, one quarter, shifts the real wave
-upward.
+00:10:59.461 --> 00:11:03.421
+The quadratic uses frequencies
+plus two, zero, and minus two.
 
-00:10:09.829 --> 00:10:14.693
-Read the real and imaginary traces at the same angle as
-the marked input.
+00:11:03.461 --> 00:11:07.122
+The constant term, one quarter,
+shifts the real wave upward.
 
-00:10:14.853 --> 00:10:22.064
-At t equal to zero, the ellipse point is thirteen twelfths
-and its quadratic value is about one point two six.
+00:11:07.162 --> 00:11:12.146
+Read the real and imaginary traces
+at the same angle as the marked input.
 
-00:10:22.484 --> 00:10:24.831
-Change the degree to three on that same ellipse.
+00:11:12.186 --> 00:11:16.075
+At t equal to zero, the ellipse
+point is thirteen twelfths
 
-00:10:24.991 --> 00:10:30.388
-The cubic combines four frequencies, plus three, plus one,
-minus one, and minus three.
+00:11:16.075 --> 00:11:19.527
+and its quadratic value is
+about one point two six.
 
-00:10:30.548 --> 00:10:33.876
-The displayed wave now includes all four contributions.
+00:11:19.817 --> 00:11:22.284
+Change the degree to three
+on that same ellipse.
 
-00:10:34.036 --> 00:10:38.580
-Start at angle zero, where its real value is about one
-point five five.
+00:11:22.324 --> 00:11:25.249
+The cubic combines four
+frequencies, plus three,
 
-00:10:38.740 --> 00:10:40.041
+00:11:25.249 --> 00:11:27.841
+plus one, minus one, and minus three.
+
+00:11:27.881 --> 00:11:31.329
+The displayed wave now includes
+all four contributions.
+
+00:11:31.369 --> 00:11:36.033
+Start at angle zero, where its real
+value is about one point five five.
+
+00:11:36.073 --> 00:11:37.494
 Advance a quarter turn.
 
-00:10:40.201 --> 00:10:42.655
+00:11:37.534 --> 00:11:40.108
 The ellipse point is now purely imaginary.
 
-00:10:42.815 --> 00:10:47.529
-The quadratic there is real and negative, while the cubic
-is purely imaginary.
+00:11:40.148 --> 00:11:44.982
+The quadratic there is real and negative,
+while the cubic is purely imaginary.
 
-00:10:47.689 --> 00:10:52.255
-The cubic's real height is zero, yet its output tip is
-away from the origin.
+00:11:45.022 --> 00:11:49.708
+The cubic's real height is zero,
+yet its output tip is away from the origin.
 
-00:10:52.415 --> 00:10:57.087
-One angle links the input point, the two wave readings,
-and the complex value.
+00:11:49.748 --> 00:11:54.550
+One angle links the input point, the two
+wave readings, and the complex value.
 
-00:10:58.230 --> 00:11:00.470
+00:11:55.563 --> 00:11:57.923
 Add the arrows to recover the polynomial.
 
-00:11:00.630 --> 00:11:02.785
+00:11:57.963 --> 00:12:00.238
 Match each of the four terms to its arrow.
 
-00:11:02.945 --> 00:11:07.425
-The two outer weights are five sixteenths and the two
-inner weights are three sixteenths.
+00:12:00.278 --> 00:12:02.396
+The two outer weights are five sixteenths
 
-00:11:07.585 --> 00:11:10.891
-Their true boundary lengths include the powers of the
-radius.
+00:12:02.396 --> 00:12:04.878
+and the two inner weights
+are three sixteenths.
 
-00:11:11.051 --> 00:11:14.123
-Read them from frequency three down to minus three.
+00:12:04.918 --> 00:12:08.344
+Their true boundary lengths
+include the powers of the radius.
 
-00:11:14.283 --> 00:11:18.102
-The first is one hundred thirty-five over one hundred
-twenty-eight.
+00:12:08.384 --> 00:12:11.576
+Read them from frequency
+three down to minus three.
 
-00:11:18.262 --> 00:11:21.035
-The middle two are nine thirty-seconds and one eighth.
+00:12:11.616 --> 00:12:15.555
+The first is one hundred thirty-five
+over one hundred twenty-eight.
 
-00:11:21.195 --> 00:11:23.051
+00:12:15.595 --> 00:12:18.488
+The middle two are nine
+thirty-seconds and one eighth.
+
+00:12:18.528 --> 00:12:20.514
 The last is five over fifty-four.
 
-00:11:23.471 --> 00:11:25.221
+00:12:20.804 --> 00:12:22.674
 Place the four arrows head to tail.
 
-00:11:25.381 --> 00:11:26.853
+00:12:22.714 --> 00:12:24.306
 Stop after two additions.
 
-00:11:27.013 --> 00:11:28.549
+00:12:24.346 --> 00:12:26.002
 That tip gives a partial sum.
 
-00:11:28.709 --> 00:11:29.882
+00:12:26.042 --> 00:12:27.335
 Add the remaining two.
 
-00:11:30.042 --> 00:11:33.690
-The last tip gives the entire cubic evaluated at omega.
+00:12:27.375 --> 00:12:31.143
+The last tip gives the entire
+cubic evaluated at omega.
 
-00:11:33.850 --> 00:11:36.773
-Turn t while keeping the degree and radius fixed.
+00:12:31.183 --> 00:12:34.226
+Turn t while keeping
+the degree and radius fixed.
 
-00:11:36.933 --> 00:11:40.240
-The intermediate tips move, and so does the final value.
+00:12:34.266 --> 00:12:37.693
+The intermediate tips move,
+and so does the final value.
 
-00:11:40.400 --> 00:11:42.853
+00:12:37.733 --> 00:12:40.306
 At angle zero all four arrows point right.
 
-00:11:43.013 --> 00:11:46.512
-At a quarter turn their sum lies on the imaginary axis.
+00:12:40.346 --> 00:12:43.975
+At a quarter turn their sum
+lies on the imaginary axis.
 
-00:11:46.932 --> 00:11:48.894
+00:12:44.265 --> 00:12:46.347
 Exchange z with its reciprocal.
 
-00:11:49.054 --> 00:11:52.297
-Each term trades places with its opposite-frequency
-partner.
+00:12:46.387 --> 00:12:49.750
+Each term trades places
+with its opposite-frequency partner.
 
-00:11:52.457 --> 00:11:55.657
-Their weights match, so the sum still ends at the same
-point.
+00:12:49.790 --> 00:12:53.110
+Their weights match, so the sum
+still ends at the same point.
 
-00:11:55.817 --> 00:11:58.228
+00:12:53.150 --> 00:12:55.681
 Omega is the midpoint of the same pair.
 
-00:11:58.388 --> 00:12:04.852
-For a general degree n the positive weights fill every
-power from n down to minus n in steps of two.
+00:12:55.721 --> 00:12:58.560
+For a general degree n
+the positive weights fill
 
-00:12:05.012 --> 00:12:07.230
+00:12:58.560 --> 00:13:02.305
+every power from n down
+to minus n in steps of two.
+
+00:13:02.345 --> 00:13:04.683
 That gives exactly n plus one terms.
 
-00:12:07.390 --> 00:12:10.740
-For an even degree the zero-frequency term stays still.
+00:13:04.723 --> 00:13:08.203
+For an even degree
+the zero-frequency term stays still.
 
-00:12:11.160 --> 00:12:13.954
-Bring the circle radius down from three halves to one.
+00:13:08.493 --> 00:13:11.407
+Bring the circle radius down
+from three halves to one.
 
-00:12:14.114 --> 00:12:15.842
+00:13:11.447 --> 00:13:13.295
 Hold t fixed during the change.
 
-00:12:16.002 --> 00:12:20.162
-Watch the ellipse in the input plane flatten towards the
-real interval.
+00:13:13.335 --> 00:13:17.615
+Watch the ellipse in the input plane
+flatten towards the real interval.
 
-00:12:20.322 --> 00:12:24.269
-On the other plane, the marked tip gives P three at that
-changing input.
+00:13:17.655 --> 00:13:21.722
+On the other plane, the marked tip
+gives P three at that changing input.
 
-00:12:24.429 --> 00:12:26.136
+00:13:21.762 --> 00:13:23.589
 Its complex value moves too.
 
-00:12:26.296 --> 00:12:30.669
-At radius one the circle point and its reciprocal are
-conjugates.
+00:13:23.629 --> 00:13:28.122
+At radius one the circle point and
+its reciprocal are conjugates.
 
-00:12:30.829 --> 00:12:32.130
+00:13:28.162 --> 00:13:29.583
 Their midpoint is real.
 
-00:12:32.290 --> 00:12:35.064
+00:13:29.623 --> 00:13:32.527
 Its coordinate is x equal to cosine t.
 
-00:12:35.484 --> 00:12:40.262
-At radius one, look at the arrows with frequencies plus
-three and minus three.
+00:13:32.817 --> 00:13:37.715
+At radius one, look at the arrows with
+frequencies plus three and minus three.
 
-00:12:40.422 --> 00:12:42.982
-They now have equal lengths and opposite angles.
+00:13:37.755 --> 00:13:40.435
+They now have equal lengths
+and opposite angles.
 
-00:12:43.142 --> 00:12:44.892
+00:13:40.475 --> 00:13:42.345
 Their vertical components cancel.
 
-00:12:45.052 --> 00:12:49.596
-Their horizontal components add to five eighths times
-cosine of three t.
+00:13:42.385 --> 00:13:47.049
+Their horizontal components add to five
+eighths times cosine of three t.
 
-00:12:49.756 --> 00:12:54.876
-The plus-one and minus-one arrows do the same, giving
-three eighths times cosine t.
+00:13:47.089 --> 00:13:49.951
+The plus-one and minus-one
+arrows do the same,
 
-00:12:55.036 --> 00:12:57.190
+00:13:49.951 --> 00:13:52.329
+giving three eighths times cosine t.
+
+00:13:52.369 --> 00:13:54.643
 Add these two real waves at the same t.
 
-00:12:57.350 --> 00:13:02.833
-Their sum is P three of cosine t, and its imaginary part
-is zero throughout the turn.
+00:13:54.683 --> 00:13:57.070
+Their sum is P three of cosine t,
 
-00:13:03.253 --> 00:13:05.664
-Now draw the graph of the polynomial itself.
+00:13:57.070 --> 00:14:00.296
+and its imaginary part is
+zero throughout the turn.
 
-00:13:05.824 --> 00:13:10.347
-On the horizontal axis put the real input x, equal to
-cosine t.
+00:14:00.586 --> 00:14:03.117
+Now draw the graph
+of the polynomial itself.
 
-00:13:10.507 --> 00:13:13.984
-On the vertical axis put its real value, P three of x.
+00:14:03.157 --> 00:14:07.800
+On the horizontal axis put the real
+input x, equal to cosine t.
 
-00:13:14.144 --> 00:13:17.429
-Begin at angle zero, where the graph starts at one, one.
+00:14:07.840 --> 00:14:11.437
+On the vertical axis put
+its real value, P three of x.
 
-00:13:17.589 --> 00:13:19.061
+00:14:11.477 --> 00:14:14.882
+Begin at angle zero, where
+the graph starts at one, one.
+
+00:14:14.922 --> 00:14:16.514
 Advance to pi over three.
 
-00:13:19.221 --> 00:13:20.565
+00:14:16.554 --> 00:14:18.018
 The input is one half.
 
-00:13:20.725 --> 00:13:27.467
-The triple angle is pi, so the two cosine contributions
-are minus five eighths and plus three sixteenths.
+00:14:18.058 --> 00:14:21.773
+The triple angle is pi,
+so the two cosine contributions
 
-00:13:27.627 --> 00:13:29.632
+00:14:21.773 --> 00:14:24.920
+are minus five eighths
+and plus three sixteenths.
+
+00:14:24.960 --> 00:14:27.085
 Their sum is minus seven sixteenths.
 
-00:13:29.792 --> 00:13:33.184
-Mark that graph point, one half, minus seven sixteenths.
+00:14:27.125 --> 00:14:30.637
+Mark that graph point, one half,
+minus seven sixteenths.
 
-00:13:33.344 --> 00:13:34.859
+00:14:30.677 --> 00:14:32.312
 Complete the half turn to pi.
 
-00:13:35.019 --> 00:13:37.408
+00:14:32.352 --> 00:14:34.861
 The input runs all the way to minus one.
 
-00:13:37.568 --> 00:13:42.133
-Through the next half turn the input travels back and
-retraces the same graph.
+00:14:34.901 --> 00:14:39.596
+Through the next half turn the input
+travels back and retraces the same graph.
 
-00:13:43.230 --> 00:13:45.769
+00:14:40.563 --> 00:14:43.222
 Where does the thesis use this expansion?
 
-00:13:45.929 --> 00:13:50.921
-On the unit circle, Lemma one point one gives interval
-stability in one point two.
+00:14:43.262 --> 00:14:48.374
+On the unit circle, Lemma one point one
+gives interval stability in one point two.
 
-00:13:51.081 --> 00:13:54.409
-Larger radii give basis growth in one point six.
+00:14:48.414 --> 00:14:51.862
+Larger radii give basis
+growth in one point six.
 
-00:13:54.569 --> 00:13:59.305
-Its positive weights and the interval bound help control
-the kernel in one point eight.
+00:14:51.902 --> 00:14:56.758
+Its positive weights and the interval bound
+help control the kernel in one point eight.
 
-00:13:59.465 --> 00:14:03.689
-Combine that with the separate Cauchy contour formula in
-one point seven.
+00:14:56.798 --> 00:15:01.142
+Combine that with the separate Cauchy
+contour formula in one point seven.
 
-00:14:03.849 --> 00:14:10.590
-The result bounds coefficients for bounded analytic input
-in one point nine and Hardy input in one point ten.
+00:15:01.182 --> 00:15:04.371
+The result bounds coefficients
+for bounded analytic
 
-00:14:10.750 --> 00:14:14.441
-For the algebra of the finite expansion, open the separate
-proof.
+00:15:04.371 --> 00:15:08.043
+input in one point nine and
+Hardy input in one point ten.
+
+00:15:08.083 --> 00:15:11.904
+For the algebra of the finite expansion,
+open the separate proof.
 

@@ -1,19 +1,24 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-ellipse-illustration>
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Weighted synthesis and exact tails · Convolution Atlas</title>
 <meta name="description" content="Combine Legendre coefficient decay and ellipse growth, then separate the retained modes from the exact weighted geometric tail.">
 <link rel="stylesheet" href="../joukowski.css?v=56d6031a8be3"><link rel="stylesheet" href="../hardy-embeddings/style.css?v=7c1918bd1ec1">
-<link rel="stylesheet" href="tail-target.css?v=8a6b1fe2295c">
-<link rel="stylesheet" href="../hardy-embeddings/chapter.css?v=37295e81b75b">
+<link rel="stylesheet" href="tail-target.css?v=acef9a515cc9">
+<link rel="stylesheet" href="../hardy-embeddings/chapter.css?v=deb6b4f7541f">
 <script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'none'},startup:{typeset:false},options:{enableMenu:false}};</script>
+<script defer src="../confocal-view.js?v=111adca21a74"></script>
 <script defer src="../../vendor/tex-svg.js?v=d4295dc33744"></script>
 <script defer src="../lesson-navigation.js?v=bb9ff39db220"></script>
-<script defer src="../hardy-embeddings/math.js?v=1237b8bf1726"></script>
-<script defer src="../hardy-embeddings/plots.js?v=da161f155f1c"></script>
-<script defer src="../hardy-embeddings/lesson.js?v=5523d9bbfcf2"></script>
-<script defer src="tail-target.js?v=e7313d3b5cf9"></script>
+<link rel="stylesheet" href="../lesson-sliders.css?v=433f7594c388"><script defer src="../lesson-sliders.js?v=1ca6bbc5eb78"></script>
+
+<script defer src="../hardy-embeddings/math.js?v=d7670104bd91"></script>
+<script defer src="../hardy-embeddings/mapping-art.js?v=495b2ef5a1a3"></script>
+<script defer src="../hardy-embeddings/plots.js?v=cc40c3737b77"></script>
+<script defer src="../hardy-embeddings/spacing.js?v=c6e6879a249c"></script>
+<script defer src="../hardy-embeddings/lesson.js?v=6a3bfe3b14a6"></script>
+<script defer src="tail-target.js?v=7d577ee80f99"></script>
 <link rel="stylesheet" href="../home-palette.css?v=7aed544b8fa9">
 </head>
 <body class="hardy-page">
@@ -23,8 +28,12 @@
 <header class="hardy-intro math-static">
 <p class="eyebrow">09 · WEIGHTED SYNTHESIS AND EXACT TAILS</p>
 <h1>Embedding bookkeeping, synthesis, and exact tail sums</h1>
-<p>A Legendre mode grows on an ellipse, while its coefficient decays with the larger analytic radius. Multiply the two estimates, then decide which modes to keep.</p>
-<p>For \(1&lt;r&lt;R\), the remaining geometric factor is \(q=r/R&lt;1\). The real-line truncation \(\mathcal P_N\) keeps exactly \(N\) terms, with degrees \(0,\ldots,N-1\).</p>
+<p>How accurately can the first \(N\) Legendre coefficients reconstruct \(f\) on the inner ellipse \(E_r\)? Each coefficient inherits decay from the outer ellipse \(E_R\). Each polynomial grows on \(E_r\). The gap \(1&lt;r&lt;R\) leaves a factor \((r/R)^n\) at degree \(n\).</p>
+<nav class="synthesis-films" id="proof-films" aria-label="Narrated proofs in the Distilled thesis">
+<a href="../../weighted-synthesis-proof/index.html?v=7c1e7d1b5057"><span aria-hidden="true">▶</span><span><small>Watch proof · Lemma 3.19</small>Synthesis from weighted Legendre coefficients</span></a>
+<a href="../../exact-tail-sums-proof/index.html?v=bb44244cb841"><span aria-hidden="true">▶</span><span><small>Watch proof · Lemma 3.20</small>Exact Legendre finite sums and tails</span></a>
+</nav>
+<p id="ellipse-film-chapters">Jump to the new ellipse demonstrations. <a href="../../weighted-synthesis-proof/index.html?v=7c1e7d1b5057#t=300.000">Measure the two polynomials on the inner ellipse (5:00)</a> · <a href="../../exact-tail-sums-proof/index.html?v=bb44244cb841#t=325.333">Follow each degree across the cutoff (5:25)</a></p>
 </header>
 <nav class="thesis-switcher hardy-chapter-nav" data-lesson-navigation data-lesson="weighted-synthesis" aria-label="Switch thesis lesson">
 <div class="hardy-chapter-heading"><h2>Two Hardy embeddings and Legendre projection tails</h2><span>Lessons 9–12</span></div>
@@ -35,6 +44,16 @@
 <details class="hardy-prerequisites"><summary>Lessons 1–8 · Laurent expansion to factorisation</summary><div><a href="../index.html">1 · Laurent expansion</a><a href="../real-line/index.html">2 · Real-line stability</a><a href="../ellipse-growth/index.html">3 · Geometric growth</a><a href="../contour-coefficients/index.html">4 · Boundary coefficients</a><a href="../kernel-structure/index.html">5 · Kernel frequencies</a><a href="../hinf-coefficients/index.html">6 · Bounded analytic coefficients</a><a href="../hardy-coefficients/index.html">7 · Hardy coefficients and tails</a><a href="../factorisation/index.html">8 · Factorisation and embeddings</a></div></details></nav>
 <p class="hardy-experiment-link" hidden><a href="#tail-target">Find the mode count for a tolerance ↓</a></p>
 <noscript><p>Enable JavaScript to explore the controls and render the formulas. The explanations below remain available.</p></noscript>
+<section class="synthesis-book math-static" aria-labelledby="synthesis-book-title">
+<div class="synthesis-book-heading"><h2 id="synthesis-book-title">Which coefficients become the polynomial?</h2><a href="#hardy-app">Measure it on the ellipse ↓</a></div>
+<p>Compute \(a_n(f)=(n+\tfrac12)\int_{-1}^1 f(x)P_n(x)\,dx\) with the unnormalised Legendre polynomials. In the sequence \(c=(a_n(f))_{n\ge0}\), the coordinate projection \(\mathbf P_N\) keeps degrees below \(N\). Synthesis turns those entries back into a function on \(E_r\).</p>
+<div class="synthesis-identity">\[\mathcal S_r\mathbf P_N c=\sum_{n=0}^{N-1}a_n(f)P_n=\mathcal P_N f.\]</div>
+<div id="synthesis-cut" hidden>
+<div class="synthesis-cut-heading"><h3>The cut in the example’s coefficient sequence</h3><button type="button" id="synthesis-small-example">Try \(N=2\)</button></div>
+<div class="synthesis-pair"><div><strong>Last retained coefficient</strong><output id="synthesis-last"></output></div><div><strong>First omitted coefficient</strong><output id="synthesis-first"></output></div></div>
+<p class="synthesis-cut-note" id="synthesis-cut-note"></p>
+</div>
+</section>
 <section id="hardy-app" class="hardy-lab" data-kind="synthesis" aria-label="Interactive weighted Legendre synthesis">
 <div class="hardy-stages" role="group" aria-label="Choose a synthesis step">
 <button type="button" data-stage="0" aria-pressed="true">1 · Compare decay and growth</button>
@@ -46,13 +65,13 @@
 <div id="hardy-legend"></div>
 <svg id="hardy-scene" viewBox="0 0 800 480" role="img" aria-label="Legendre synthesis on nested Bernstein ellipses"></svg>
 <div id="hardy-readings"></div>
-<svg id="hardy-profile" viewBox="0 0 800 300" role="img" aria-label="Weighted modes separated into retained terms and discarded tail"></svg>
+<svg id="hardy-profile" viewBox="0 0 800 300" role="img" aria-label="Selected polynomial along the inner ellipse"></svg>
 <div id="hardy-results"></div>
 <p id="hardy-live" class="sr-only" aria-live="polite" aria-atomic="true"></p>
 </section>
 <section id="tail-target" class="math-static" aria-labelledby="tail-target-title" hidden>
   <h2 id="tail-target-title">How many modes meet your tolerance?</h2>
-  <p>Choose the largest scalar tail \(\varepsilon\) you will allow. Compare three inner ellipses while the outer radius stays at \(R=2\).</p>
+  <p>Choose the largest scalar tail \(\varepsilon\) you will allow. Keep \(E_R\) fixed at \(R=2\), and compare three choices for \(E_r\). As \(r\) approaches \(R\), \(q=r/R\) approaches one and the omitted sum decreases more slowly.</p>
   <div class="tail-target-grid">
     <div>
       <label for="tail-tolerance">Scalar tail tolerance \(\varepsilon\)</label>
@@ -73,14 +92,19 @@
     <div class="tail-decision">
       <div class="tail-radius" id="tail-current-radius"></div>
       <strong id="tail-minimum" role="status" aria-live="polite" aria-atomic="true"></strong>
-      <p id="tail-bracket"></p>
+      <div class="tail-threshold"><h3>Two successive cutoffs</h3><p>The gold marker is the chosen \(\varepsilon\). The lengths use the same scale.</p>
+<div class="tail-threshold-row" data-attempt="previous"><span></span><div class="tail-threshold-track" aria-hidden="true"><i></i></div><output></output></div>
+<div class="tail-threshold-row" data-attempt="accepted"><span></span><div class="tail-threshold-track" aria-hidden="true"><i></i></div><output></output></div>
+<p id="tail-bracket"></p></div>
       <button type="button" id="tail-apply"></button>
       <p id="tail-example" class="tail-target-caption"></p>
     </div>
   </div>
   <details>
     <summary>Why is this the first possible mode count?</summary>
-    <p>Keeping one more mode removes the positive term \((2N+1)q^N\) from \(\mathsf T_N(q)\). The first count with \(\mathsf T_N(q)\leq\varepsilon\) therefore meets the target, while the preceding count exceeds it. For the displayed polynomial family the corresponding function bound is \(A\,\mathsf T_N(q)\).</p>
+    <p>One more mode transfers its entire weight from the omitted sum to the retained sum. Since this weight is positive, the first count whose tail is small enough is the minimum.</p>
+<div class="math-block">\[\mathsf T_N(q)-\mathsf T_{N+1}(q)=(2N+1)q^N.\]</div>
+<p>For this family \(|c_n|\le A(2n+1)R^{-n}\), so \(A\,\mathsf T_N(q)\) bounds the residual in both target norms on \(E_r\).</p>
   </details>
 </section>
 <section class="hardy-explanation math-static" aria-label="Understanding weighted synthesis">
@@ -88,23 +112,28 @@
 <p class="dependency"><strong>Earlier ingredients.</strong> <a href="../ellipse-growth/index.html">Geometric growth</a> bounds each Legendre mode. <a href="../hinf-coefficients/index.html">Bounded analytic coefficients</a> and <a href="../hardy-coefficients/index.html">Hardy coefficients</a> supply the decay that outweighs that growth.</p>
 <details>
 <summary>Intuitive/geometric explanation</summary>
-<p>The larger ellipse supplies a coefficient factor \(R^{-n}\), and reconstruction on the smaller ellipse costs at most \(r^n\). Their product is \(q^n\). The coefficient estimate also contributes \(2n+1\), producing the scalar majorant \(b_n=(2n+1)q^n\).</p>
-<p>The weighted coefficient norm is \(\|c\|_{\ell^1_r}=\sum_{n\ge0}|c_n|r^n\). The factor \(2n+1\) belongs to the coefficient estimate, rather than to the definition of this norm. Summing the weighted magnitudes bounds the reconstructed function on the whole target ellipse.</p>
-<p>The finite example uses \(c_n=A(2n+1)2^{-n}e^{-in\alpha}\) for \(0\le n\le47\). Changing the phase control changes this polynomial. Here \(A\) controls the coefficient envelope, while the outer Hardy reading is a diagnostic measurement.</p>
-<p>The moving hump records a local squared modulus, while the lighthouse records a local modulus. A full Hardy norm requires the normalized angular average and a square root. The schematic hump shape does not represent the entire boundary profile.</p>
+<p>The larger ellipse supplies a coefficient factor \(R^{-n}\), and reconstruction on the smaller ellipse costs at most \(r^n\). Their product is \(q^n\). The coefficient estimate also contributes \(2n+1\), producing the scalar majorant \((2n+1)q^n\).</p>
+<p>The thesis defines \(\|c\|_{\ell^1_\sigma}=\sum_{n\ge0}|c_n|\sigma^n\) and \(\mathcal S_\sigma c=\sum_{n\ge0}c_nP_n\). Here \(\sigma=r\) because reconstruction takes place on the inner ellipse \(E_r\). The factor \(2n+1\) belongs to the coefficient estimate, rather than to the definition of this norm. Summing the weighted magnitudes bounds the reconstructed function on the whole target ellipse.</p>
+<p>The finite example uses \(c_n=A(2n+1)2^{-n}e^{-in\alpha}\) for \(0\le n\le47\), with zero coefficients thereafter. The amplitude \(A\) and coefficient phase \(\alpha\) set the polynomial. The probe angle \(t\) chooses the point \(\Gamma_r(t)\) where the selected polynomial is measured.</p>
+<p>Both instruments sit on \(\partial E_r\). The histogram samples squared modulus over a \(28^\circ\) window. The bell taper and compressed heights help locate the window, while its integral uses the original squared moduli with measure \(dt/(2\pi)\). The cone reads local modulus. A full turn gives the Hardy mean square or the supremum, according to the instrument.</p>
 </details>
 <details>
 <summary>Why the estimate follows</summary>
 <p>The bound \(\|P_n\|_{A(E_r)}\le r^n\) makes the Weierstrass majorant test applicable whenever \(c\in\ell^1_r\). Thus synthesis \(\mathcal S_rc=\sum c_nP_n\) has norm at most one into \(A(E_r)\), \(H^\infty(E_r)\), and \(H^2(E_r)\).</p>
 <div class="math-block">\[\begin{aligned}\mathsf S_N(q)&=\sum_{n=0}^{N-1}(2n+1)q^n,\\\mathsf T_N(q)&=\sum_{n=N}^{\infty}(2n+1)q^n.\end{aligned}\]</div>
 <div class="math-block">\[\mathsf T_N(q)=q^N\!\left(\frac{2N+1}{1-q}+\frac{2q}{(1-q)^2}\right).\]</div>
-<p>Applying \(2q\,d/dq+1\) to the geometric series gives these exact scalar sums. In particular, \(\mathsf S_N+\mathsf T_N=\mathsf S_\infty=(1+q)/(1-q)^2\). A finite displayed set of bars does not remove the remaining infinite tail.</p>
+<p>The operator \(2q\,\frac{d}{dq}+1\) sends \(q^n\) to \((2n+1)q^n\). Applied to the full geometric series, it gives \(\mathsf S_\infty(q)=(1+q)/(1-q)^2\). The same operation applied to the finite series and its remainder gives Lemma 3.20:</p>
+<div class="math-block">\[\begin{aligned}
+\mathsf S_N(q)&=\frac{1+q-(2N+1)q^N+(2N-1)q^{N+1}}{(1-q)^2},\\
+\mathsf T_N(q)&=\frac{(2N+1)q^N-(2N-1)q^{N+1}}{(1-q)^2}.
+\end{aligned}\]</div>
+<p>The two sums add to \(\mathsf S_\infty(q)\) for every cutoff. The tail includes all degrees from \(N\) onward.</p>
 <p>These scalar equalities produce upper bounds for function and operator norms. They do not assert that every coefficient estimate is attained simultaneously. The illustrative polynomial and the infinite scalar majorant therefore have separate readings.</p>
 </details>
 <details>
 <summary>Connection to the thesis</summary>
-<p>This lesson follows “Embedding bookkeeping, synthesis, and exact tail sums” in the Distilled section “Two Hardy embeddings and Legendre projection tails.” It packages the preceding coefficient and mode estimates for the next two restrictions.</p>
-<p>The real-line coefficients are \(a_n(f)=(n+\tfrac12)\int_{-1}^{1}f(x)P_n(x)\,dx\). Hence \(\mathcal P_Nf=\sum_{n=0}^{N-1}a_n(f)P_n\), with \(\mathcal P_0=0\). This projector differs from the later Hardy orthogonal projector \(\mathcal P_N^X\), even though both retain the same polynomial space.</p>
+<p>This lesson follows “Embedding bookkeeping, synthesis, and exact tail sums” in the Distilled section “Two Hardy embeddings and Legendre projection tails.” Lesson 10 uses this sum for the Hardy-to-uniform restriction in Bandtlow’s Lemma 1.11. Lesson 11 uses the same split for the Legendre projection and its tail in the reverse direction, Lemma 1.12.</p>
+<p>Distilled Definitions 3.17 and 3.18 specify the truncation and weighted synthesis. Lemma 3.19 bounds the synthesis map and Lemma 3.20 evaluates its scalar budgets. Later the Hardy orthogonal projection \(\mathcal P_N^X\) uses a different inner product on the same trial space.</p>
 <p>The full sum supplies embedding constants, and the scalar tail supplies a projection-error comparator. This scalar \(\mathsf T_N(q)\) is distinct from the finite connection matrix denoted \(\mathsf T_N(r)\) later in the thesis.</p>
 </details>
 </section>

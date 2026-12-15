@@ -1,0 +1,477 @@
+WEBVTT
+
+00:00:00.220 --> 00:00:02.547
+Can a function come back half as large?
+
+00:00:02.857 --> 00:00:06.241
+Start with the first Legendre
+polynomial. Call it f.
+
+00:00:06.241 --> 00:00:09.362
+Give it the point omega,
+and it returns omega.
+
+00:00:09.532 --> 00:00:12.195
+Follow the cyan point round
+the middle ellipse.
+
+00:00:12.195 --> 00:00:14.930
+The cyan arrow is
+the value of the function.
+
+00:00:15.100 --> 00:00:19.042
+After three operations,
+the violet arrow points the same way,
+
+00:00:19.042 --> 00:00:20.926
+but it reaches only halfway.
+
+00:00:21.096 --> 00:00:23.419
+Which operation cut the length in half?
+
+00:00:23.419 --> 00:00:26.083
+Watch what happens when
+two arrows are added.
+
+00:00:26.887 --> 00:00:28.455
+Why draw three ellipses?
+
+00:00:28.765 --> 00:00:33.115
+Each ellipse comes from a circle. Its label
+tells you the radius of that circle.
+
+00:00:33.285 --> 00:00:36.823
+Our measuring space is the Hardy
+space on the cyan ellipse.
+
+00:00:36.823 --> 00:00:38.299
+We call that space X.
+
+00:00:38.469 --> 00:00:41.027
+The mint ellipse sits strictly inside it.
+
+00:00:41.027 --> 00:00:44.250
+Its parameter depends on where
+the inverse branches land.
+
+00:00:44.420 --> 00:00:47.919
+The pink ellipse surrounds both.
+Its circle has radius two.
+
+00:00:48.089 --> 00:00:50.560
+We start and finish on the cyan ellipse,
+
+00:00:50.560 --> 00:00:54.192
+so we can compare the two functions
+on exactly the same scale.
+
+00:00:54.887 --> 00:00:56.648
+What does the Hardy hump measure?
+
+00:00:56.958 --> 00:00:58.996
+Follow the angle t on the circle.
+
+00:00:58.996 --> 00:01:02.270
+A turn on that circle traces
+one trip round the ellipse.
+
+00:01:02.440 --> 00:01:06.063
+At each angle, take the length
+of our function value and square it.
+
+00:01:06.063 --> 00:01:07.304
+That gives one height.
+
+00:01:07.474 --> 00:01:11.605
+Unroll the turn. Every equal interval
+of angle gets the same width,
+
+00:01:11.605 --> 00:01:13.704
+even where the point moves faster.
+
+00:01:13.874 --> 00:01:16.597
+The dashed line gives
+the mean of all the heights.
+
+00:01:16.597 --> 00:01:19.164
+The moving hump marks just a small window.
+
+00:01:19.334 --> 00:01:23.266
+Take the square root of that mean.
+This is the Hardy norm of our input.
+
+00:01:24.220 --> 00:01:26.170
+What does the first restriction keep?
+
+00:01:26.480 --> 00:01:30.882
+Pick the gold point inside the mint
+ellipse. Read the value of the input there.
+
+00:01:31.052 --> 00:01:33.538
+Now restrict the function
+to the mint ellipse.
+
+00:01:33.538 --> 00:01:35.532
+Call this smaller-domain function g.
+
+00:01:35.702 --> 00:01:38.911
+The gold point stays put.
+Its value stays the same.
+
+00:01:38.911 --> 00:01:41.610
+We have changed where
+we may ask for values.
+
+00:01:41.780 --> 00:01:45.451
+The dashed arrow stands for
+this operation on the whole function.
+
+00:01:45.621 --> 00:01:49.655
+The mint cone measures the modulus
+at a point. Lesson ten will
+
+00:01:49.655 --> 00:01:54.027
+explain how the outer Hardy norm
+controls every one of those readings.
+
+00:01:54.887 --> 00:01:56.790
+Where do the solid arrows land?
+
+00:01:57.100 --> 00:02:01.446
+Choose omega on the pink rim.
+We want one output value at that point.
+
+00:02:01.616 --> 00:02:06.183
+Our first inverse branch takes
+the midpoint between omega and minus one.
+
+00:02:06.353 --> 00:02:09.662
+The other takes the midpoint
+between omega and plus one.
+
+00:02:09.832 --> 00:02:12.948
+As omega moves, these two
+points trace smaller loops.
+
+00:02:12.948 --> 00:02:14.952
+Both stay inside the mint ellipse.
+
+00:02:15.122 --> 00:02:19.154
+Here the solid arrows act on points.
+They tell us where to evaluate g.
+
+00:02:19.887 --> 00:02:21.687
+How do we know the branches fit?
+
+00:02:21.997 --> 00:02:24.929
+Look at the right branch.
+Its image is a half-size
+
+00:02:24.929 --> 00:02:28.311
+copy of the pink ellipse,
+shifted half a unit to the right.
+
+00:02:28.481 --> 00:02:30.278
+For a point on the pink rim,
+
+00:02:30.278 --> 00:02:33.390
+the two distances to the foci
+add to two and a half.
+
+00:02:33.560 --> 00:02:35.466
+To bound the sum for the image,
+
+00:02:35.466 --> 00:02:39.237
+take a detour of two extra units
+before halving both distances.
+
+00:02:39.407 --> 00:02:41.419
+That gives at most two and a quarter.
+
+00:02:41.419 --> 00:02:45.177
+The mint rim requires a larger sum,
+about two point two nine.
+
+00:02:45.347 --> 00:02:48.555
+The left branch has the same
+margin by reflection.
+
+00:02:48.555 --> 00:02:52.025
+So the entire closed pink
+region maps strictly inside.
+
+00:02:52.887 --> 00:02:54.376
+What do we add at the top?
+
+00:02:54.686 --> 00:02:56.790
+Stop at the top of the pink ellipse,
+
+00:02:56.790 --> 00:02:59.616
+three quarters of the way
+up the imaginary axis.
+
+00:02:59.786 --> 00:03:02.501
+The two midpoints have
+opposite horizontal parts.
+
+00:03:02.501 --> 00:03:05.205
+Both stand three eighths
+above the real line.
+
+00:03:05.375 --> 00:03:07.670
+Our input returns the points themselves.
+
+00:03:07.670 --> 00:03:12.330
+Give each value weight one half,
+so each arrow has half its original length.
+
+00:03:12.500 --> 00:03:16.809
+Slide the second arrow to the tip
+of the first. The horizontal parts cancel.
+
+00:03:16.979 --> 00:03:19.328
+The two vertical parts
+add to three eighths.
+
+00:03:19.328 --> 00:03:22.334
+This is the value of the response,
+h, at the top.
+
+00:03:23.220 --> 00:03:25.697
+Does the same cancellation work everywhere?
+
+00:03:26.007 --> 00:03:30.252
+Let omega move again.
+The two branch values always differ by one.
+
+00:03:30.422 --> 00:03:34.605
+With equal weights, the shifts to the left
+and right cancel at every point.
+
+00:03:34.775 --> 00:03:37.374
+Their sum after weighting is half of omega.
+
+00:03:37.374 --> 00:03:40.856
+The violet tip draws the entire
+response on this circuit.
+
+00:03:41.026 --> 00:03:42.744
+The dashed arrow goes outward.
+
+00:03:42.744 --> 00:03:46.935
+It creates a function on the pink
+ellipse by reading values further in.
+
+00:03:47.105 --> 00:03:50.307
+For finitely many branches,
+use weights called phi.
+
+00:03:50.477 --> 00:03:54.902
+Suppose the branches and weights are
+analytic near the closed pink ellipse,
+
+00:03:54.902 --> 00:03:58.031
+and all branch images lie
+inside the mint ellipse.
+
+00:03:58.201 --> 00:04:03.195
+Then the weighted sum is holomorphic inside
+and continuous up to the pink rim.
+
+00:04:03.887 --> 00:04:05.801
+What comes back to the middle ellipse?
+
+00:04:06.111 --> 00:04:10.444
+Take the response h on the pink ellipse
+and restrict it to the cyan one.
+
+00:04:10.614 --> 00:04:13.873
+At the right tip of the pink
+rim the value is five eighths.
+
+00:04:13.873 --> 00:04:15.563
+The cyan tip is further in.
+
+00:04:15.733 --> 00:04:20.469
+Evaluate h again at this new point.
+Its value is just under zero point six.
+
+00:04:20.639 --> 00:04:23.413
+The returning dashed arrow
+is the second restriction.
+
+00:04:23.413 --> 00:04:26.421
+It brings us back to the Hardy
+space where we started.
+
+00:04:26.591 --> 00:04:29.844
+Lesson eleven proves that
+this restriction has norm one.
+
+00:04:29.844 --> 00:04:32.756
+The factor of one half
+came from the weighted sum.
+
+00:04:33.553 --> 00:04:35.767
+Why does the energy fall to one quarter?
+
+00:04:36.077 --> 00:04:39.083
+Put both probes at the same
+angle on the same ellipse.
+
+00:04:39.083 --> 00:04:43.950
+The cyan bars describe the input and
+the violet bars describe the output.
+
+00:04:44.119 --> 00:04:47.077
+The output value is half
+as long at every angle.
+
+00:04:47.077 --> 00:04:50.114
+Squaring this length gives
+one quarter of the energy.
+
+00:04:50.284 --> 00:04:54.809
+The whole area under the energy graph
+falls to one quarter, so its mean does too.
+
+00:04:54.979 --> 00:04:58.370
+Taking square roots gives
+half the original Hardy norm.
+
+00:04:58.370 --> 00:05:00.910
+This comparison is for our linear input.
+
+00:05:01.887 --> 00:05:04.065
+Would every input lose half its size?
+
+00:05:04.375 --> 00:05:06.351
+Try the constant polynomial one.
+
+00:05:06.351 --> 00:05:09.708
+Wherever the two branches land,
+both values are one.
+
+00:05:09.878 --> 00:05:13.989
+The two half weights add back to one.
+The two Hardy norms are identical.
+
+00:05:14.159 --> 00:05:17.114
+Now select degree two
+in the interactive lesson.
+
+00:05:17.114 --> 00:05:21.583
+The quadratic bends, so averaging
+its two values gives a different result.
+
+00:05:21.753 --> 00:05:24.528
+Predict which pieces
+of the quadratic will cancel.
+
+00:05:25.220 --> 00:05:27.432
+Which terms cancel in the quadratic?
+
+00:05:27.742 --> 00:05:31.542
+Insert the two midpoints
+into the second Legendre polynomial.
+
+00:05:31.712 --> 00:05:34.240
+Their squares give equal constant terms,
+
+00:05:34.240 --> 00:05:37.388
+equal quadratic terms,
+and opposite linear terms.
+
+00:05:37.558 --> 00:05:41.185
+Add the two rows with equal weights.
+The linear terms disappear.
+
+00:05:41.355 --> 00:05:45.076
+What remains is one quarter
+of the second Legendre polynomial.
+
+00:05:45.076 --> 00:05:49.888
+Scaling the input by three halves,
+as in the lesson, preserves that ratio.
+
+00:05:50.058 --> 00:05:53.904
+Three inputs have now given three answers.
+The constant stays fixed,
+
+00:05:53.904 --> 00:05:57.248
+the linear mode halves,
+and the quadratic keeps a quarter.
+
+00:05:58.220 --> 00:05:59.892
+Why keep a gap on each side?
+
+00:06:00.202 --> 00:06:04.285
+For the input restriction, divide
+the mint parameter by the cyan one.
+
+00:06:04.285 --> 00:06:07.882
+For the output, divide the cyan
+parameter by the pink one.
+
+00:06:08.052 --> 00:06:10.009
+Both ratios are less than one.
+
+00:06:10.009 --> 00:06:15.070
+Each new degree multiplies its radial
+factor by the corresponding ratio.
+
+00:06:15.240 --> 00:06:17.074
+Here the two ratios are close.
+
+00:06:17.074 --> 00:06:21.662
+Watch the mint bar shrink faster
+as the degree rises from zero to thirty.
+
+00:06:21.832 --> 00:06:26.378
+These bars show just the geometric factors.
+Lesson nine adds the weights,
+
+00:06:26.378 --> 00:06:30.131
+and Lesson twelve shows where
+both gaps enter the error bound.
+
+00:06:30.887 --> 00:06:32.787
+Follow one complete transfer.
+
+00:06:32.957 --> 00:06:35.325
+Start in the Hardy space
+on the middle ellipse.
+
+00:06:35.325 --> 00:06:38.333
+The first restriction gives
+g on the inner ellipse.
+
+00:06:38.503 --> 00:06:42.323
+From a chosen outer point,
+follow the two solid arrows inward.
+
+00:06:42.323 --> 00:06:43.986
+Evaluate g at their tips.
+
+00:06:44.156 --> 00:06:48.103
+Combine the two values to form h.
+Repeat for every outer point.
+
+00:06:48.273 --> 00:06:50.460
+Restrict h back to the middle ellipse.
+
+00:06:50.460 --> 00:06:54.118
+We have a new function in the same
+space as the original one.
+
+00:06:54.288 --> 00:06:56.504
+Read the formula from right to left.
+
+00:06:56.504 --> 00:06:59.630
+The two restrictions keep values
+where they are defined.
+
+00:06:59.630 --> 00:07:02.334
+The weighted sum is
+where the function changes.
+

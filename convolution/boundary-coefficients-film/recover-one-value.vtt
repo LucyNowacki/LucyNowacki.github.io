@@ -7,10 +7,12 @@ Can a loop recover one value?
 Take the function omega squared.
 
 00:00:04.134 --> 00:00:08.464
-Our target is its value at x equal to one half, namely one quarter.
+Our target is its value at x equal
+to one half, namely one quarter.
 
-00:00:08.464 --> 00:00:12.496
-Cauchy's formula recovers this number from a counterclockwise circuit.
+00:00:08.464 --> 00:00:12.626
+Cauchy's formula recovers this number
+from a counterclockwise circuit.
 
 00:00:12.796 --> 00:00:14.451
 Place a pole at the target.
@@ -19,9 +21,10 @@ Place a pole at the target.
 Divide the function by omega minus x.
 
 00:00:17.160 --> 00:00:21.810
-The denominator vanishes at one half, while the numerator there is one quarter.
+The denominator vanishes at one half,
+while the numerator there is one quarter.
 
-00:00:21.810 --> 00:00:23.602
+00:00:21.810 --> 00:00:23.732
 This gives a genuine simple pole.
 
 00:00:23.902 --> 00:00:25.494
@@ -31,35 +34,74 @@ Start with a small circle.
 Its centre is x.
 
 00:00:26.859 --> 00:00:30.527
-Take its radius epsilon to be one quarter for the drawing.
+Take its radius epsilon to be
+one quarter for the drawing.
 
-00:00:30.527 --> 00:00:36.778
-Any sufficiently small positive radius works if the circle and its interior lie inside the ellipse.
+00:00:30.527 --> 00:00:33.198
+Any sufficiently small
+positive radius works
+
+00:00:33.198 --> 00:00:36.908
+if the circle and its interior
+lie inside the ellipse.
 
 00:00:37.078 --> 00:00:39.566
 The tangent cancels the denominator.
 
 00:00:39.566 --> 00:00:44.194
-On the circle, omega minus x is epsilon times e to the i t.
+On the circle, omega minus x
+is epsilon times e to the i t.
 
 00:00:44.194 --> 00:00:48.695
-The differential contributes i times that same factor times d t.
+The differential contributes i
+times that same factor times d t.
 
-00:00:48.695 --> 00:00:54.903
-After dividing by two pi i, only the function value times d t over two pi remains.
+00:00:48.695 --> 00:00:50.926
+After dividing by two pi i,
 
-00:00:55.203 --> 00:00:56.752
+00:00:50.926 --> 00:00:55.033
+only the function value
+times d t over two pi remains.
+
+00:00:55.287 --> 00:00:57.880
+Why does a whole turn
+pick out the centre value?
+
+00:00:58.190 --> 00:00:59.934
+The square gives us three arrows.
+
+00:01:00.104 --> 00:01:01.894
+For the arrow that turns once,
+
+00:01:01.894 --> 00:01:05.162
+look half a turn ahead and
+you find its exact opposite.
+
+00:01:05.332 --> 00:01:09.152
+The faster arrow finds its opposite
+after just a quarter turn.
+
+00:01:09.322 --> 00:01:11.282
+Those pairs cancel in the average,
+
+00:01:11.282 --> 00:01:14.807
+while the fixed arrow keeps pointing
+right with length one quarter.
+
+00:01:15.536 --> 00:01:17.085
 Keep the constant part.
 
-00:00:56.752 --> 00:00:58.757
+00:01:17.085 --> 00:01:19.090
 Expand the square along the circle.
 
-00:00:58.757 --> 00:01:02.810
-One term is constant, one turns once, and another turns twice.
+00:01:19.090 --> 00:01:23.143
+One term is constant, one turns
+once, and another turns twice.
 
-00:01:02.810 --> 00:01:06.500
-Both rotating terms average to zero over a full turn.
+00:01:23.143 --> 00:01:26.833
+Both rotating terms average
+to zero over a full turn.
 
-00:01:06.500 --> 00:01:09.081
+00:01:26.833 --> 00:01:29.544
 What survives is x squared, or one quarter.
 

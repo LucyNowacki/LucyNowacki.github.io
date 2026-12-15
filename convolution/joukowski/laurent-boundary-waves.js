@@ -13,7 +13,7 @@
     return `<figure class="lw-pane"><figcaption>${name === 'ellipse' ? 'Ellipse boundary' : 'Circle after pullback'}</figcaption>
       <svg data-lw-plane="${name}" viewBox="0 0 300 210" role="img" aria-label="${name === 'ellipse' ? 'Ellipse' : 'Circle'} with a signed wave height and moving sample">
         <path class="lw-axes" d=""></path><path class="lw-mesh"></path>
-        <path class="lw-rim"></path><path class="lw-ridge"></path><path class="lw-sweep"></path>
+        <path class="lw-rim"></path><g data-interval-host></g><path class="lw-ridge"></path><path class="lw-sweep"></path>
         <circle class="lw-source-dot" r="3.8"/><line class="lw-stalk"/><circle class="lw-base" r="3.2"/><circle class="lw-tip" r="4.1"/>
       </svg><output data-lw-point="${name}"></output></figure>`;
   }
@@ -38,7 +38,10 @@
     function configure(r, readHeight, scale) {
       const major = ellipse ? (r+1/r)/2 : r;
       const minor = ellipse ? (r-1/r)/2 : r;
-      const px = 124/r, ax=px*major, by=px*minor*.46;
+      const px=124/r,view=window.ConfocalView.create({scale:px}),source=view.illustrated?px:view.focal;
+      const [ax,ay]=ellipse?view.axes(r):[source*major,source*minor],by=ay*.46;
+      const guide=node('[data-interval-host]');guide.replaceChildren();
+      if(ellipse)window.ConfocalView.drawFocalGuide(guide,{cx:150,cy:105,focal:view.focal},'#ff7189');
       ground = t => [150+ax*Math.cos(t),105-by*Math.sin(t)];
       height = readHeight;
       lift = 36/scale;
@@ -97,7 +100,7 @@
         </div>
         <button type="button" data-lw="play">Play rotation</button>
       </div>
-      <div class="lw-charts">${chart('ellipse')}${chart('circle')}</div>
+      <label>Ellipse view <select data-confocal-size><option value="illustration">Short interval</option><option value="1">True scale</option><option value="2">True scale · half size</option><option value="3">True scale · one-third size</option></select></label><div class="lw-charts">${chart('ellipse')}${chart('circle')}</div>
       <div class="lw-read"><span data-lw="angle"></span><strong data-lw="height"></strong><span data-lw="scale"></span></div>
       <p class="lw-caption" data-lw="caption">Both rims show zero height in the same tilted view. The rose curve gives the chosen component. Watch the gold stem rise and fall as the point travels around the stationary wave.</p>
       <p data-lw="edge" class="lw-edge" hidden></p>`;
@@ -160,7 +163,7 @@
     }
     function render(S) {
       previous=S;
-      const key=[S.n,S.j,S.r,weighted?S.mag:1,weighted?S.phi:0,mode,component,frame].join('/');
+      const key=[S.n,S.j,S.r,window.ConfocalView.mode,weighted?S.mag:1,weighted?S.phi:0,mode,component,frame].join('/');
       if (key!==lastKey) {
         configure(S);lastKey=key;
         const sweeping=frame==='sweep';
@@ -204,6 +207,7 @@
       if (button.dataset.lwPart) component=button.dataset.lwPart;
       if (previous) render(previous);
     });
+    window.addEventListener('confocal-view-change',()=>{if(previous)render(previous)});
     typeset([host]);
     return {render};
   };

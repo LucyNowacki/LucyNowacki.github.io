@@ -4,56 +4,99 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Read the finite packet · Narrated Laurent lesson</title>
-  <link rel="stylesheet" href="film.css?v=8818a3353ecf">
+  <link rel="stylesheet" href="film.css?v=ba78f09b78db">
   <link rel="stylesheet" href="../joukowski/laurent-correspondence.css?v=487eb61332f0">
   <script defer src="../mathjax-config.js?v=fb5c0f9a8785"></script>
   <script defer src="../vendor/tex-svg.js?v=d4295dc33744"></script>
   <script defer src="../joukowski/joukowski-math.js?v=3427a013034b"></script>
   <script defer src="../joukowski/laurent-correspondence.js?v=45b2a5b51832"></script>
-  <script defer src="player.js?v=1d2bd17afe84"></script>
+  <script defer src="player.js?v=6351849fe34d"></script>
 </head>
 <body class="film-page">
   <main class="film-layout">
     <header class="film-heading">
-      <a href="../joukowski/index.html#ll-step-2">← Laurent expansion lesson</a>
+      <a href="../joukowski/index.html#ll-step-2">← Laurent expansion lesson</a><a class="film-guide-link" href="../film-guide.html#lesson-1">All 12 lessons</a>
       <h1>Read the finite packet</h1>
     </header>
     <section class="film-screen" aria-label="Narrated animation">
       <div class="film-stage">
         <video id="film" width="1920" height="1080" controls playsinline preload="none"
-               poster="finite-packet-poster.jpg?v=ba343ca3047a" aria-label="Read the finite packet with English narration">
-          <source src="finite-packet.webm?v=40565f2d1749" type='video/webm; codecs="vp9, opus"'>
-          <source src="finite-packet.mp4?v=b8e58f501263" type="video/mp4">
-          <track kind="captions" srclang="en" label="English" default src="finite-packet.vtt?v=33c4667dd595">
+               poster="finite-packet-poster.jpg?v=0fc5090da4da" aria-label="Read the finite packet with English narration">
+          <source src="finite-packet.webm?v=0458b8aa55ce" type='video/webm; codecs="vp9, opus"'>
+          <source src="finite-packet.mp4?v=14b51fd1fbc3" type="video/mp4">
+          <track kind="captions" srclang="en" label="English" default src="finite-packet.vtt?v=fc1e8b1b4334">
         </video>
         <button class="film-cover" id="film-cover" aria-label="Play Read the finite packet with narration" hidden>
-          <img src="finite-packet-poster.jpg?v=ba343ca3047a" width="1280" height="720" alt="">
+          <img src="finite-packet-poster.jpg?v=0fc5090da4da" width="1280" height="720" alt="">
           <span class="film-cover-action"><span aria-hidden="true">▶</span> Play with narration</span>
         </button>
       </div>
       <div class="film-tools">
         <button id="film-toggle" type="button" aria-controls="film" hidden>Play film</button>
         <button id="watch-correspondence" type="button" hidden>Play the four-arrow walkthrough</button>
-        <span class="film-duration">2:00</span>
-        <a href="finite-packet.mp4?v=b8e58f501263" download>Download MP4</a>
+        <span class="film-duration">2:18</span>
+        <a href="finite-packet.mp4?v=14b51fd1fbc3" download>Download MP4</a>
       </div>
       <p class="film-status" role="status" id="film-status"></p>
+<nav class="film-examples" aria-label="Illustrated questions"><h2>Worked example</h2><div><a class="film-time" href="#t=47.700" data-until="65.700"><span>Which arrows point down after a quarter turn?</span><small>0:47</small></a></div></nav>
     </section>
     <nav class="film-chapters" aria-label="Laurent films">
       <h2>Watch by step</h2>
-      <a href="index.html">Joukowski–Legendre overview</a>
-      <a href="worked-example.html"><span>Full worked example</span><small>6:41</small></a>
-<a href="circle-to-ellipse.html"><span>1. Circle to ellipse</span><small>1:16</small></a>
-<a href="extract-one-degree.html"><span>2. Extract one degree</span><small>2:02</small></a>
-<a href="finite-packet.html" aria-current="page"><span>3. Read the finite packet</span><small>2:00</small></a>
-<a href="swap-preimages.html"><span>4. Swap the preimages</span><small>0:19</small></a>
+      <a href="index.html?v=dc3181a3bd54">Joukowski–Legendre overview</a>
+      <a href="worked-example.html?v=e04188c917b0"><span>Full worked example</span><small>8:09</small></a>
+<a href="circle-to-ellipse.html?v=9ee0cdc5a8bf"><span>1. Circle to ellipse</span><small>1:36</small></a>
+<a href="extract-one-degree.html?v=ea67b848ad3f"><span>2. Extract one degree</span><small>2:18</small></a>
+<a href="finite-packet.html?v=dc3ef08f40d5" aria-current="page"><span>3. Read the finite packet</span><small>2:18</small></a>
+<a href="swap-preimages.html?v=fc10567f9913"><span>4. Swap the preimages</span><small>0:36</small></a>
     </nav>
-    <details class="film-script" id="opening-script">
-      <summary>Read the introduction script</summary>
-      <h3>How the two binomial factors give the Laurent weights</h3><p>Here is our destination. Choose the Legendre degree n. The index j runs from zero to n and selects one term. Fix the radius rho. J sends the complex circle point z to omega on the ellipse boundary. Each term has coefficient alpha sub n comma j and exponent n minus twice j. Where does that coefficient come from? The variable s counts degree in the Legendre generating function. At omega equals J of z, it splits into two inverse square roots. Expand each factor using the binomial series. The first coefficients are one, one half, three eighths, and five sixteenths. Why these numbers? The binomial rule gives the product of the first ell odd numbers, divided by two to the power ell times ell factorial. Multiply top and bottom by the missing even factors. This gives the central binomial coefficient divided by four to the power ell. For ell equal to two, this gives three eighths. For s to the power n, choose degree n minus j from the first factor and j from the second. Multiply their coefficients. The powers of z subtract to give n minus twice j. At degree three, choose j equal to one. Three eighths times one half gives three sixteenths. The term is three sixteenths times z. Once n is fixed, write this coefficient as the weight w sub j. It is the same number. This gives the weighted sum of rotating powers.</p><h3>From a circle point to a Fourier mode</h3><p>Take a complex point z on a circle of radius rho, at angle theta. The Joukowski map sends z to omega on the ellipse. The pullback expresses P sub n at omega as a function of the original circle angle. In the cubic term, five sixteenths is the Laurent coefficient, and three is the exponent. At fixed radius, z cubed is rho cubed times the Fourier mode, e to the power three i theta. So the Fourier coefficient is five sixteenths times rho cubed, and the mode makes three turns per circuit.</p><h3>Omega and s in one generating function</h3><p>Fix the circle radius. Omega is the point on the boundary of the ellipse where we evaluate the polynomial. In the generating function, s is a separate variable. Its exponent tells us which Legendre polynomial to read. Look beside s squared. Its coefficient is P two of omega. Move the point along the ellipse and that value changes, while the power of s stays two.</p><h3>What the variable s counts</h3><p>The auxiliary variable s keeps track of the Legendre degree. Choose s to the power p from the first factor, and s to the power q from the second. Their product is s to the power p plus q. For example, s squared times s gives s cubed, so this pair contributes to degree three. Its power of z is p minus q. Here, two minus one equals one.</p>
-      <a href="opening-script.txt?v=9b303d012a73" download>Download the spoken text</a>
-    </details>
-    <section id="entry-to-arrow" class="film-correspondence" data-start="56.5" data-end="101" data-cues="[56.73, 64.3403, 71.4944, 78.1599, 85.2735, 94.0558]" data-infinite-start="101" aria-label="Match matrix entries to arrows" hidden></section>
-  </main>
+    <details class="film-script" id="opening-script"><summary>Read or search the timed transcript</summary>
+<div class="transcript-search" hidden><label>Find a passage <input type="search" autocomplete="off" placeholder="Search the narration"></label><span role="status"></span></div>
+<section class="transcript-passage"><h3>Read the finite packet</h3>
+<p data-until="3.598"><a class="film-time" href="#t=0.230" aria-label="Jump to 0:00, How does each surviving pair become a rotating arrow?">0:00</a> How does each surviving pair become a rotating arrow?</p>
+<p data-until="5.933"><a class="film-time" href="#t=3.878" aria-label="Jump to 0:03, The weight and radius set its length.">0:03</a> The weight and radius set its length.</p>
+<p data-until="9.212"><a class="film-time" href="#t=6.213" aria-label="Jump to 0:06, The difference of the indices sets how it turns.">0:06</a> The difference of the indices sets how it turns.</p>
+<p data-until="12.431"><a class="film-time" href="#t=10.200" aria-label="Jump to 0:10, Each choice gives a power of z.">0:10</a> Each choice gives a power of z.</p>
+<p data-until="15.286"><a class="film-time" href="#t=12.741" aria-label="Jump to 0:12, Read p minus q from left to right.">0:12</a> Read p minus q from left to right.</p>
+<p data-until="18.775"><a class="film-time" href="#t=15.596" aria-label="Jump to 0:15, Three, one, minus one, minus three.">0:15</a> Three, one, minus one, minus three.</p>
+<p data-until="22.277"><a class="film-time" href="#t=19.085" aria-label="Jump to 0:19, Their weights are five sixteenths, three sixteenths,">0:19</a> Their weights are five sixteenths, three sixteenths,</p>
+<p data-until="25.308"><a class="film-time" href="#t=22.417" aria-label="Jump to 0:22, three sixteenths, and five sixteenths.">0:22</a> three sixteenths, and five sixteenths.</p>
+<p data-until="29.613"><a class="film-time" href="#t=26.200" aria-label="Jump to 0:26, Turn z again and watch the four arrows.">0:26</a> Turn z again and watch the four arrows.</p>
+<p data-until="32.461"><a class="film-time" href="#t=29.923" aria-label="Jump to 0:29, For exponent k and weight w,">0:29</a> For exponent k and weight w,</p>
+<p data-until="35.662"><a class="film-time" href="#t=32.601" aria-label="Jump to 0:32, the length is w times rho to the power k.">0:32</a> the length is w times rho to the power k.</p>
+<p data-until="38.674"><a class="film-time" href="#t=35.972" aria-label="Jump to 0:35, The angle is k times the angle of z,">0:35</a> The angle is k times the angle of z,</p>
+<p data-until="41.494"><a class="film-time" href="#t=38.814" aria-label="Jump to 0:38, so a negative exponent reverses the turn.">0:38</a> so a negative exponent reverses the turn.</p>
+<p data-until="47.553"><a class="film-time" href="#t=42.700" aria-label="Jump to 0:42, For example, z cubed has the radius cubed and three times the angle.">0:42</a> For example, z cubed has the radius cubed and three times the angle.</p>
+</section>
+<section class="transcript-passage"><h3>Which arrows point down after a quarter turn?</h3>
+<p data-until="50.337"><a class="film-time" href="#t=47.920" aria-label="Jump to 0:47, Which arrows point down after a quarter turn?">0:47</a> Which arrows point down after a quarter turn?</p>
+<p data-until="54.792"><a class="film-time" href="#t=50.777" aria-label="Jump to 0:50, Watch the directions alone. Turn the circle point through ninety degrees.">0:50</a> Watch the directions alone. Turn the circle point through ninety degrees.</p>
+<p data-until="60.061"><a class="film-time" href="#t=55.092" aria-label="Jump to 0:55, The blue arrow turns three times as far. The violet arrow turns a quarter turn backwards.">0:55</a> The blue arrow turns three times as far. The violet arrow turns a quarter turn backwards.</p>
+<p data-until="64.858"><a class="film-time" href="#t=60.361" aria-label="Jump to 1:00, They both point down. The other two point up. Now bring back the actual lengths.">1:00</a> They both point down. The other two point up. Now bring back the actual lengths.</p>
+</section>
+<section class="transcript-passage"><h3>Place the four arrows head to tail</h3>
+<p data-until="68.821"><a class="film-time" href="#t=65.863" aria-label="Jump to 1:05, Now place the four weighted arrows head to tail.">1:05</a> Now place the four weighted arrows head to tail.</p>
+<p data-until="73.789"><a class="film-time" href="#t=69.131" aria-label="Jump to 1:09, The tip lands at the value of the third Legendre polynomial at our midpoint.">1:09</a> The tip lands at the value of the third Legendre polynomial at our midpoint.</p>
+</section>
+<section class="transcript-passage"><h3>From matrix entries to arrows</h3>
+<p data-until="82.060"><a class="film-time" href="#t=74.730" aria-label="Jump to 1:14, In this product array, p plus q selects the Legendre degree, and p minus q selects the power of z.">1:14</a> In this product array, p plus q selects the Legendre degree, and p minus q selects the power of z.</p>
+<p data-until="89.214"><a class="film-time" href="#t=82.340" aria-label="Jump to 1:22, At p equals three and q equals zero, five sixteenths times z cubed gives the blue arrow.">1:22</a> At p equals three and q equals zero, five sixteenths times z cubed gives the blue arrow.</p>
+<p data-until="95.880"><a class="film-time" href="#t=89.494" aria-label="Jump to 1:29, At p equals two and q equals one, three sixteenths times z gives the mint arrow.">1:29</a> At p equals two and q equals one, three sixteenths times z gives the mint arrow.</p>
+<p data-until="102.994"><a class="film-time" href="#t=96.160" aria-label="Jump to 1:36, At p equals one and q equals two, three sixteenths times z inverse gives the violet arrow.">1:36</a> At p equals one and q equals two, three sixteenths times z inverse gives the violet arrow.</p>
+<p data-until="111.776"><a class="film-time" href="#t=103.274" aria-label="Jump to 1:43, At p equals zero and q equals three, five sixteenths times z to the power minus three gives the orchid arrow.">1:43</a> At p equals zero and q equals three, five sixteenths times z to the power minus three gives the orchid arrow.</p>
+<p data-until="118.376"><a class="film-time" href="#t=112.056" aria-label="Jump to 1:52, The gold arrow runs from the origin to the final tip and shows their sum, P three at J of z.">1:52</a> The gold arrow runs from the origin to the final tip and shows their sum, P three at J of z.</p>
+</section>
+<section class="transcript-passage"><h3>Forty arrows of the generating series</h3>
+<p data-until="122.650"><a class="film-time" href="#t=119.150" aria-label="Jump to 1:59, What if we add one arrow for every Legendre degree?">1:59</a> What if we add one arrow for every Legendre degree?</p>
+<p data-until="127.700"><a class="film-time" href="#t=122.900" aria-label="Jump to 2:02, The fourth is our whole four-arrow sum, multiplied by s cubed.">2:02</a> The fourth is our whole four-arrow sum, multiplied by s cubed.</p>
+<p data-until="132.500"><a class="film-time" href="#t=128.000" aria-label="Jump to 2:08, Follow the tip in the zoom window as we add the first forty.">2:08</a> Follow the tip in the zoom window as we add the first forty.</p>
+<p data-until="137.650"><a class="film-time" href="#t=132.850" aria-label="Jump to 2:12, The gold diamond marks the limit. The smaller arrows keep closing the gap.">2:12</a> The gold diamond marks the limit. The smaller arrows keep closing the gap.</p>
+</section>
+<a href="opening-script.txt?v=9b303d012a73" download>Download the introduction script</a></details>
+    <section id="entry-to-arrow" class="film-correspondence" data-start="74.5" data-end="119.0" data-cues="[74.73, 82.34, 89.494, 96.16, 103.273, 112.056]" data-infinite-start="119.0" aria-label="Match matrix entries to arrows" hidden></section>
+  <nav class="film-route" aria-label="Related films"><a href="index.html?v=dc3181a3bd54">Full lesson</a>
+<a href="../lemma-1-1-proof/index.html?v=7b7caee2e487">Detailed proof of Lemma 1.1</a>
+<a href="../real-line-film/index.html?v=be1a46191844">2 · Real-line stability →</a></nav>
+</main>
+<script type="application/json" id="film-index">{"chapters":[[0.0,"Read the finite packet"],[47.7,"Which arrows point down after a quarter turn?"],[65.7,"Place the four arrows head to tail"],[74.5,"From matrix entries to arrows"],[119.0,"Forty arrows of the generating series"]],"lines":[[0.23,3.728,"How does each surviving pair become a rotating arrow?"],[3.878,6.063,"The weight and radius set its length."],[6.213,9.342,"The difference of the indices sets how it turns."],[10.2,12.561,"Each choice gives a power of z."],[12.741,15.416,"Read p minus q from left to right."],[15.596,18.905,"Three, one, minus one, minus three."],[19.085,22.377,"Their weights are five sixteenths, three sixteenths,"],[22.417,25.438,"three sixteenths, and five sixteenths."],[26.2,29.743,"Turn z again and watch the four arrows."],[29.923,32.561,"For exponent k and weight w,"],[32.601,35.792,"the length is w times rho to the power k."],[35.972,38.774,"The angle is k times the angle of z,"],[38.814,41.624,"so a negative exponent reverses the turn."],[42.7,47.683,"For example, z cubed has the radius cubed and three times the angle."],[47.92,50.467,"Which arrows point down after a quarter turn?"],[50.777,54.922,"Watch the directions alone. Turn the circle point through ninety degrees."],[55.092,57.37,"The blue arrow turns three times as far."],[57.37,60.191,"The violet arrow turns a quarter turn backwards."],[60.361,64.988,"They both point down. The other two point up. Now bring back the actual lengths."],[65.863,68.951,"Now place the four weighted arrows head to tail."],[69.131,73.919,"The tip lands at the value of the third Legendre polynomial at our midpoint."],[74.73,79.2,"In this product array, p plus q selects the Legendre degree,"],[79.2,82.19,"and p minus q selects the power of z."],[82.34,85.412,"At p equals three and q equals zero,"],[85.412,89.344,"five sixteenths times z cubed gives the blue arrow."],[89.494,92.365,"At p equals two and q equals one,"],[92.365,96.01,"three sixteenths times z gives the mint arrow."],[96.16,99.009,"At p equals one and q equals two,"],[99.009,103.124,"three sixteenths times z inverse gives the violet arrow."],[103.274,107.466,"At p equals zero and q equals three, five sixteenths"],[107.466,111.906,"times z to the power minus three gives the orchid arrow."],[112.056,115.305,"The gold arrow runs from the origin to the final tip"],[115.305,118.506,"and shows their sum, P three at J of z."],[119.15,122.78,"What if we add one arrow for every Legendre degree?"],[122.9,127.83,"The fourth is our whole four-arrow sum, multiplied by s cubed."],[128.0,132.63,"Follow the tip in the zoom window as we add the first forty."],[132.85,137.78,"The gold diamond marks the limit. The smaller arrows keep closing the gap."]]}</script>
 </body>
 </html>

@@ -3,96 +3,154 @@ WEBVTT
 00:00:00.260 --> 00:00:02.141
 What does the boundary measure?
 
-00:00:02.141 --> 00:00:09.374
-In Lesson six, we bounded a Legendre coefficient using the largest magnitude of the function on the outer ellipse.
+00:00:02.141 --> 00:00:05.940
+Lesson six used
+the supremum inside the open
+
+00:00:05.940 --> 00:00:09.374
+outer ellipse to bound
+a Legendre coefficient.
 
 00:00:09.374 --> 00:00:13.684
-Now replace that measurement with the root mean square over a full turn.
+Now replace that measurement with the root
+mean square over a full turn.
 
 00:00:13.684 --> 00:00:17.589
-Follow the same function, omega squared, through both measurements.
+Follow the same function, omega squared,
+through both measurements.
 
 00:00:17.589 --> 00:00:22.383
-They lead to different constants and the same geometric decay with degree.
+They lead to different constants and
+the same geometric decay with degree.
 
 00:00:22.383 --> 00:00:24.435
 One angle locates two points.
 
 00:00:24.435 --> 00:00:27.380
-Choose the outer circle of radius one and a half.
+Choose the outer circle
+of radius one and a half.
 
 00:00:27.380 --> 00:00:29.663
 The cyan point is z on that circle.
 
-00:00:29.663 --> 00:00:35.466
-The Joukowski map sends it to the gold point omega on the boundary of the violet ellipse.
+00:00:29.663 --> 00:00:33.049
+The Joukowski map sends
+it to the gold point omega
+
+00:00:33.049 --> 00:00:35.466
+on the boundary of the violet ellipse.
 
 00:00:35.466 --> 00:00:38.347
-Move the two points by increasing the same angle.
+Move the two points
+by increasing the same angle.
 
 00:00:38.347 --> 00:00:42.252
-Equal steps on the circle cover different lengths along the ellipse.
+Equal steps on the circle cover
+different lengths along the ellipse.
 
-00:00:42.252 --> 00:00:46.555
-Each angular step still gets equal weight in the Hardy integral.
+00:00:42.252 --> 00:00:46.685
+Each angular step still gets equal
+weight in the Hardy integral.
 
-00:00:46.555 --> 00:00:48.586
+00:00:46.753 --> 00:00:49.144
+Do equal angles give equal energy?
+
+00:00:49.454 --> 00:00:53.232
+Take thirty degrees around the right tip,
+then thirty around the top.
+
+00:00:53.402 --> 00:00:55.814
+Each window takes up
+one twelfth of the turn.
+
+00:00:55.984 --> 00:01:00.125
+But our function squares the point,
+and the energy squares its length again.
+
+00:01:00.295 --> 00:01:04.905
+The taller strip near the tip contributes
+about thirty-four times as much energy.
+
+00:01:05.555 --> 00:01:07.586
 Each height contributes to the mean.
 
-00:00:48.586 --> 00:00:53.749
-Raise a cyan stem over the ellipse point by the squared magnitude of omega squared.
+00:01:07.586 --> 00:01:12.749
+Raise a cyan stem over the ellipse point
+by the squared magnitude of omega squared.
 
-00:00:53.749 --> 00:00:58.401
-As the point travels, the stem traces a ridge, tallest at the real tips.
+00:01:12.749 --> 00:01:17.401
+As the point travels, the stem traces
+a ridge, tallest at the real tips.
 
-00:00:58.401 --> 00:01:03.607
-The matching graph unwraps one circuit and shades the accumulated angular energy.
+00:01:17.401 --> 00:01:22.607
+The matching graph unwraps one circuit
+and shades the accumulated angular energy.
 
-00:01:03.607 --> 00:01:08.877
-Divide the full area by two pi to get the mean, about zero point five seven nine.
+00:01:22.607 --> 00:01:25.508
+Divide the full area
+by two pi to get the mean,
 
-00:01:08.877 --> 00:01:15.783
-Its square root, about zero point seven six one, is the Hardy norm of this function on the outer ellipse.
+00:01:25.508 --> 00:01:27.877
+about zero point five seven nine.
 
-00:01:16.593 --> 00:01:18.432
+00:01:27.877 --> 00:01:31.225
+Its square root, about
+zero point seven six one,
+
+00:01:31.225 --> 00:01:34.913
+is the Hardy norm of this function
+on the outer ellipse.
+
+00:01:35.593 --> 00:01:37.432
 How tall is one sample?
 
-00:01:18.432 --> 00:01:22.166
-Follow the gold point from the right tip to the top of the ellipse.
+00:01:37.432 --> 00:01:41.166
+Follow the gold point from the right
+tip to the top of the ellipse.
 
-00:01:22.166 --> 00:01:25.431
-The cyan stem stands perpendicular to the boundary.
+00:01:41.166 --> 00:01:44.431
+The cyan stem stands
+perpendicular to the boundary.
 
-00:01:25.431 --> 00:01:28.866
-Its length measures the squared magnitude of omega squared.
+00:01:44.431 --> 00:01:47.866
+Its length measures the squared
+magnitude of omega squared.
 
-00:01:28.866 --> 00:01:32.508
-The tapered sides help you follow that single measurement.
+00:01:47.866 --> 00:01:51.508
+The tapered sides help you follow
+that single measurement.
 
-00:01:32.508 --> 00:01:34.411
+00:01:51.508 --> 00:01:53.411
 Give two arcs the same angle.
 
-00:01:34.411 --> 00:01:38.657
-Advance fifteen degrees from the right tip, then fifteen degrees from the top.
+00:01:53.411 --> 00:01:57.657
+Advance fifteen degrees from the right tip,
+then fifteen degrees from the top.
 
-00:01:38.657 --> 00:01:42.647
-The second arc is longer because the boundary point moves faster there.
+00:01:57.657 --> 00:02:01.647
+The second arc is longer because
+the boundary point moves faster there.
 
-00:01:42.647 --> 00:01:46.417
-Both arcs receive one twenty-fourth of the angular measure.
+00:02:01.647 --> 00:02:05.417
+Both arcs receive one twenty-fourth
+of the angular measure.
 
-00:01:46.417 --> 00:01:47.893
+00:02:05.417 --> 00:02:06.893
 Unroll the full turn.
 
-00:01:47.893 --> 00:01:51.606
-Each gold point now sets the height of one vertical slice.
+00:02:06.893 --> 00:02:10.606
+Each gold point now sets
+the height of one vertical slice.
 
-00:01:51.606 --> 00:01:55.958
-Watch the shaded area grow as the angle runs through a full turn.
+00:02:10.606 --> 00:02:14.958
+Watch the shaded area grow
+as the angle runs through a full turn.
 
-00:01:55.958 --> 00:01:58.967
-Divide the area by two pi to get the mean square.
+00:02:14.958 --> 00:02:17.967
+Divide the area by two pi
+to get the mean square.
 
-00:01:58.967 --> 00:02:01.926
-Taking its square root gives the Hardy norm.
+00:02:17.967 --> 00:02:21.056
+Taking its square root
+gives the Hardy norm.
 

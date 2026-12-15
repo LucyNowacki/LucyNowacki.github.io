@@ -4,52 +4,84 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Circle to ellipse · Narrated Laurent lesson</title>
-  <link rel="stylesheet" href="film.css?v=8818a3353ecf">
+  <link rel="stylesheet" href="film.css?v=ba78f09b78db">
   
-  <script defer src="player.js?v=1d2bd17afe84"></script>
+  <script defer src="player.js?v=6351849fe34d"></script>
 </head>
 <body class="film-page">
   <main class="film-layout">
     <header class="film-heading">
-      <a href="../joukowski/index.html#ll-step-0">← Laurent expansion lesson</a>
+      <a href="../joukowski/index.html#ll-step-0">← Laurent expansion lesson</a><a class="film-guide-link" href="../film-guide.html#lesson-1">All 12 lessons</a>
       <h1>Circle to ellipse</h1>
     </header>
     <section class="film-screen" aria-label="Narrated animation">
       <div class="film-stage">
         <video id="film" width="1920" height="1080" controls playsinline preload="none"
-               poster="circle-to-ellipse-poster.jpg?v=04f18ee2bac4" aria-label="Circle to ellipse with English narration">
-          <source src="circle-to-ellipse.webm?v=24dd05394152" type='video/webm; codecs="vp9, opus"'>
-          <source src="circle-to-ellipse.mp4?v=93b0c6842d5d" type="video/mp4">
-          <track kind="captions" srclang="en" label="English" default src="circle-to-ellipse.vtt?v=d959ff5de22b">
+               poster="circle-to-ellipse-poster.jpg?v=d9a984055356" aria-label="Circle to ellipse with English narration">
+          <source src="circle-to-ellipse.webm?v=b0d9eb7f1aac" type='video/webm; codecs="vp9, opus"'>
+          <source src="circle-to-ellipse.mp4?v=140b1a0c9283" type="video/mp4">
+          <track kind="captions" srclang="en" label="English" default src="circle-to-ellipse.vtt?v=409d66c5752a">
         </video>
         <button class="film-cover" id="film-cover" aria-label="Play Circle to ellipse with narration" hidden>
-          <img src="circle-to-ellipse-poster.jpg?v=04f18ee2bac4" width="1280" height="720" alt="">
+          <img src="circle-to-ellipse-poster.jpg?v=d9a984055356" width="1280" height="720" alt="">
           <span class="film-cover-action"><span aria-hidden="true">▶</span> Play with narration</span>
         </button>
       </div>
       <div class="film-tools">
         <button id="film-toggle" type="button" aria-controls="film" hidden>Play film</button>
         
-        <span class="film-duration">1:16</span>
-        <a href="circle-to-ellipse.mp4?v=93b0c6842d5d" download>Download MP4</a>
+        <span class="film-duration">1:36</span>
+        <a href="circle-to-ellipse.mp4?v=140b1a0c9283" download>Download MP4</a>
       </div>
       <p class="film-status" role="status" id="film-status"></p>
+<nav class="film-examples" aria-label="Illustrated questions"><h2>Worked example</h2><div><a class="film-time" href="#t=9.733" data-until="30.400"><span>Which point goes into the polynomial?</span><small>0:09</small></a></div></nav>
     </section>
     <nav class="film-chapters" aria-label="Laurent films">
       <h2>Watch by step</h2>
-      <a href="index.html">Joukowski–Legendre overview</a>
-      <a href="worked-example.html"><span>Full worked example</span><small>6:41</small></a>
-<a href="circle-to-ellipse.html" aria-current="page"><span>1. Circle to ellipse</span><small>1:16</small></a>
-<a href="extract-one-degree.html"><span>2. Extract one degree</span><small>2:02</small></a>
-<a href="finite-packet.html"><span>3. Read the finite packet</span><small>2:00</small></a>
-<a href="swap-preimages.html"><span>4. Swap the preimages</span><small>0:19</small></a>
+      <a href="index.html?v=dc3181a3bd54">Joukowski–Legendre overview</a>
+      <a href="worked-example.html?v=e04188c917b0"><span>Full worked example</span><small>8:09</small></a>
+<a href="circle-to-ellipse.html?v=9ee0cdc5a8bf" aria-current="page"><span>1. Circle to ellipse</span><small>1:36</small></a>
+<a href="extract-one-degree.html?v=ea67b848ad3f"><span>2. Extract one degree</span><small>2:18</small></a>
+<a href="finite-packet.html?v=dc3ef08f40d5"><span>3. Read the finite packet</span><small>2:18</small></a>
+<a href="swap-preimages.html?v=fc10567f9913"><span>4. Swap the preimages</span><small>0:36</small></a>
     </nav>
-    <details class="film-script" id="opening-script">
-      <summary>Read the introduction script</summary>
-      <h3>How the two binomial factors give the Laurent weights</h3><p>Here is our destination. Choose the Legendre degree n. The index j runs from zero to n and selects one term. Fix the radius rho. J sends the complex circle point z to omega on the ellipse boundary. Each term has coefficient alpha sub n comma j and exponent n minus twice j. Where does that coefficient come from? The variable s counts degree in the Legendre generating function. At omega equals J of z, it splits into two inverse square roots. Expand each factor using the binomial series. The first coefficients are one, one half, three eighths, and five sixteenths. Why these numbers? The binomial rule gives the product of the first ell odd numbers, divided by two to the power ell times ell factorial. Multiply top and bottom by the missing even factors. This gives the central binomial coefficient divided by four to the power ell. For ell equal to two, this gives three eighths. For s to the power n, choose degree n minus j from the first factor and j from the second. Multiply their coefficients. The powers of z subtract to give n minus twice j. At degree three, choose j equal to one. Three eighths times one half gives three sixteenths. The term is three sixteenths times z. Once n is fixed, write this coefficient as the weight w sub j. It is the same number. This gives the weighted sum of rotating powers.</p><h3>From a circle point to a Fourier mode</h3><p>Take a complex point z on a circle of radius rho, at angle theta. The Joukowski map sends z to omega on the ellipse. The pullback expresses P sub n at omega as a function of the original circle angle. In the cubic term, five sixteenths is the Laurent coefficient, and three is the exponent. At fixed radius, z cubed is rho cubed times the Fourier mode, e to the power three i theta. So the Fourier coefficient is five sixteenths times rho cubed, and the mode makes three turns per circuit.</p><h3>Omega and s in one generating function</h3><p>Fix the circle radius. Omega is the point on the boundary of the ellipse where we evaluate the polynomial. In the generating function, s is a separate variable. Its exponent tells us which Legendre polynomial to read. Look beside s squared. Its coefficient is P two of omega. Move the point along the ellipse and that value changes, while the power of s stays two.</p><h3>What the variable s counts</h3><p>The auxiliary variable s keeps track of the Legendre degree. Choose s to the power p from the first factor, and s to the power q from the second. Their product is s to the power p plus q. For example, s squared times s gives s cubed, so this pair contributes to degree three. Its power of z is p minus q. Here, two minus one equals one.</p>
-      <a href="opening-script.txt?v=9b303d012a73" download>Download the spoken text</a>
-    </details>
+    <details class="film-script" id="opening-script"><summary>Read or search the timed transcript</summary>
+<div class="transcript-search" hidden><label>Find a passage <input type="search" autocomplete="off" placeholder="Search the narration"></label><span role="status"></span></div>
+<section class="transcript-passage"><h3>From a circle point to a Fourier mode</h3>
+<p data-until="5.327"><a class="film-time" href="#t=0.230" aria-label="Jump to 0:00, Take a complex point z on a circle of radius rho, at angle theta.">0:00</a> Take a complex point z on a circle of radius rho, at angle theta.</p>
+<p data-until="9.601"><a class="film-time" href="#t=5.607" aria-label="Jump to 0:05, The Joukowski map sends z to omega on the ellipse.">0:05</a> The Joukowski map sends z to omega on the ellipse.</p>
+</section>
+<section class="transcript-passage"><h3>Which point goes into the polynomial?</h3>
+<p data-until="11.988"><a class="film-time" href="#t=9.953" aria-label="Jump to 0:09, Which point goes into the polynomial?">0:09</a> Which point goes into the polynomial?</p>
+<p data-until="18.400"><a class="film-time" href="#t=12.428" aria-label="Jump to 0:12, Start on the right. Halfway between three halves and two thirds, the gold point sits at thirteen twelfths.">0:12</a> Start on the right. Halfway between three halves and two thirds, the gold point sits at thirteen twelfths.</p>
+<p data-until="25.844"><a class="film-time" href="#t=18.700" aria-label="Jump to 0:18, Turn a quarter of the way round. Now the two heights have opposite signs, so the midpoint rises just five twelfths above zero.">0:18</a> Turn a quarter of the way round. Now the two heights have opposite signs, so the midpoint rises just five twelfths above zero.</p>
+<p data-until="29.676"><a class="film-time" href="#t=26.144" aria-label="Jump to 0:26, That gold point is omega. Feed it into the polynomial.">0:26</a> That gold point is omega. Feed it into the polynomial.</p>
+</section>
+<section class="transcript-passage"><h3>Pull the polynomial back to the circle</h3>
+<p data-until="36.256"><a class="film-time" href="#t=30.548" aria-label="Jump to 0:30, The pullback expresses P sub n at omega as a function of the original circle angle.">0:30</a> The pullback expresses P sub n at omega as a function of the original circle angle.</p>
+<p data-until="42.631"><a class="film-time" href="#t=36.536" aria-label="Jump to 0:36, In the cubic term, five sixteenths is the Laurent coefficient, and three is the exponent.">0:36</a> In the cubic term, five sixteenths is the Laurent coefficient, and three is the exponent.</p>
+<p data-until="50.300"><a class="film-time" href="#t=42.911" aria-label="Jump to 0:42, At fixed radius, z cubed is rho cubed times the Fourier mode, e to the power three i theta.">0:42</a> At fixed radius, z cubed is rho cubed times the Fourier mode, e to the power three i theta.</p>
+<p data-until="57.767"><a class="film-time" href="#t=50.580" aria-label="Jump to 0:50, So the Fourier coefficient is five sixteenths times rho cubed, and the mode makes three turns per circuit.">0:50</a> So the Fourier coefficient is five sixteenths times rho cubed, and the mode makes three turns per circuit.</p>
+</section>
+<section class="transcript-passage"><h3>Circle to ellipse</h3>
+<p data-until="60.986"><a class="film-time" href="#t=58.397" aria-label="Jump to 0:58, How can points on a circle trace an ellipse?">0:58</a> How can points on a circle trace an ellipse?</p>
+<p data-until="64.378"><a class="film-time" href="#t=61.266" aria-label="Jump to 1:01, Follow the midpoint between a point and its reciprocal.">1:01</a> Follow the midpoint between a point and its reciprocal.</p>
+<p data-until="68.542"><a class="film-time" href="#t=65.547" aria-label="Jump to 1:05, Start with a point z on the outer circle.">1:05</a> Start with a point z on the outer circle.</p>
+<p data-until="72.881"><a class="film-time" href="#t=68.852" aria-label="Jump to 1:08, Its distance from the origin is rho, which we’ll set to one and a half.">1:08</a> Its distance from the origin is rho, which we’ll set to one and a half.</p>
+<p data-until="76.847"><a class="film-time" href="#t=73.867" aria-label="Jump to 1:13, Now mark one over z on the inner circle.">1:13</a> Now mark one over z on the inner circle.</p>
+<p data-until="79.600"><a class="film-time" href="#t=77.157" aria-label="Jump to 1:17, Join the two points and take their midpoint.">1:17</a> Join the two points and take their midpoint.</p>
+<p data-until="82.476"><a class="film-time" href="#t=79.910" aria-label="Jump to 1:19, That’s the Joukowski map, J of z.">1:19</a> That’s the Joukowski map, J of z.</p>
+<p data-until="85.324"><a class="film-time" href="#t=83.367" aria-label="Jump to 1:23, Turn z counterclockwise.">1:23</a> Turn z counterclockwise.</p>
+<p data-until="88.812"><a class="film-time" href="#t=85.634" aria-label="Jump to 1:25, Its reciprocal turns clockwise through the same angle.">1:25</a> Its reciprocal turns clockwise through the same angle.</p>
+<p data-until="90.321"><a class="film-time" href="#t=89.122" aria-label="Jump to 1:29, Watch their midpoint.">1:29</a> Watch their midpoint.</p>
+<p data-until="95.217"><a class="film-time" href="#t=90.631" aria-label="Jump to 1:30, As z makes one full turn, the midpoint traces a Bernstein ellipse.">1:30</a> As z makes one full turn, the midpoint traces a Bernstein ellipse.</p>
+</section>
+<a href="opening-script.txt?v=9b303d012a73" download>Download the introduction script</a></details>
     
-  </main>
+  <nav class="film-route" aria-label="Related films"><a href="index.html?v=dc3181a3bd54">Full lesson</a>
+<a href="../lemma-1-1-proof/index.html?v=7b7caee2e487">Detailed proof of Lemma 1.1</a>
+<a href="../real-line-film/index.html?v=be1a46191844">2 · Real-line stability →</a></nav>
+</main>
+<script type="application/json" id="film-index">{"chapters":[[0.0,"From a circle point to a Fourier mode"],[9.733333333333333,"Which point goes into the polynomial?"],[30.4,"Pull the polynomial back to the circle"],[58.16666666666667,"Circle to ellipse"]],"lines":[[0.23,5.457,"Take a complex point z on a circle of radius rho, at angle theta."],[5.607,9.731,"The Joukowski map sends z to omega on the ellipse."],[9.953,12.118,"Which point goes into the polynomial?"],[12.428,16.173,"Start on the right. Halfway between three halves and two thirds,"],[16.173,18.53,"the gold point sits at thirteen twelfths."],[18.7,22.792,"Turn a quarter of the way round. Now the two heights have opposite signs,"],[22.792,25.974,"so the midpoint rises just five twelfths above zero."],[26.144,29.806,"That gold point is omega. Feed it into the polynomial."],[30.548,33.842,"The pullback expresses P sub n at omega as a function"],[33.842,36.386,"of the original circle angle."],[36.536,40.813,"In the cubic term, five sixteenths is the Laurent coefficient,"],[40.813,42.761,"and three is the exponent."],[42.911,47.888,"At fixed radius, z cubed is rho cubed times the Fourier mode,"],[47.888,50.43,"e to the power three i theta."],[50.58,54.893,"So the Fourier coefficient is five sixteenths times rho cubed,"],[54.893,57.897,"and the mode makes three turns per circuit."],[58.397,61.116,"How can points on a circle trace an ellipse?"],[61.266,64.508,"Follow the midpoint between a point and its reciprocal."],[65.547,68.672,"Start with a point z on the outer circle."],[68.852,73.011,"Its distance from the origin is rho, which we’ll set to one and a half."],[73.867,76.977,"Now mark one over z on the inner circle."],[77.157,79.73,"Join the two points and take their midpoint."],[79.91,82.606,"That’s the Joukowski map, J of z."],[83.367,85.454,"Turn z counterclockwise."],[85.634,88.942,"Its reciprocal turns clockwise through the same angle."],[89.122,90.451,"Watch their midpoint."],[90.631,95.347,"As z makes one full turn, the midpoint traces a Bernstein ellipse."]]}</script>
 </body>
 </html>

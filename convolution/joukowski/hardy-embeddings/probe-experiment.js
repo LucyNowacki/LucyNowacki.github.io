@@ -7,34 +7,9 @@
   const wrap = angle => (angle % fullTurn + fullTurn) % fullTurn;
   const format = number => Number(number.toPrecision(5)).toString();
 
-  // The d-th coefficient of |F|² is the autocorrelation at frequency difference d.
-  function energyHarmonics(packet) {
-    const coefficients = packet.coefficients;
-    return coefficients.map((_, difference) => {
-      let real = 0, imaginary = 0;
-      for (let k = difference; k < coefficients.length; k++) {
-        const [a, b] = coefficients[k];
-        const [c, d] = coefficients[k - difference];
-        real += a * c + b * d;
-        imaginary += b * c - a * d;
-      }
-      return [real, imaginary];
-    });
-  }
-
-  function arcEnergy(harmonics, center, width) {
-    const whole = harmonics[0][0];
-    if (!width) return 0;
-    if (width >= fullTurn) return whole;
-    let result = whole * width / fullTurn;
-    for (let d = 1; d < harmonics.length; d++) {
-      const [real, imaginary] = harmonics[d];
-      const valueAtCenter = real * Math.cos(d * center) - imaginary * Math.sin(d * center);
-      result += 2 * Math.sin(d * width / 2) / (Math.PI * d) * valueAtCenter;
-    }
-    // At a zero, evaluation of the finite trigonometric sum can cancel to roundoff.
-    return Math.max(0, Math.min(whole, result));
-  }
+  const math = typeof module === 'object' && module.exports ? require('./math.js') : window.HardyMath;
+  if (!math) return;
+  const {energyHarmonics, arcEnergy, angularIntervals} = math;
 
   function samplePeak(packet, center, width, packetValue) {
     const start = center - width / 2;
@@ -56,13 +31,6 @@
     return { value, angle: wrap(angle) };
   }
 
-  function angularIntervals(center, width) {
-    if (width >= fullTurn) return [[0, fullTurn]];
-    const start = wrap(center - width / 2);
-    const end = start + width;
-    return end <= fullTurn ? [[start, end]] : [[start, fullTurn], [0, end - fullTurn]];
-  }
-
   if (typeof module === 'object' && module.exports) {
     module.exports = { energyHarmonics, arcEnergy, samplePeak, angularIntervals };
     return;
@@ -72,7 +40,6 @@
   const panel = document.getElementById('angular-window');
   if (!root || !panel || !window.HardyMath) return;
 
-  const math = window.HardyMath;
   const scene = document.getElementById('hardy-scene');
   const profile = document.getElementById('hardy-profile');
   const widthSlider = document.getElementById('angular-window-width');
@@ -168,9 +135,82 @@
     if (peak) plot.append(peakDiamond(x(peak.angle), y(peak.value), color));
   }
 
+  const splitPlot = root.querySelector('[data-degree-split]');
+  const caption = root.querySelector('[data-degree-caption]');
+  const ratio = root.querySelector('[data-sharp-ratio]');
+  const coarseValue = root.querySelector('[data-coarse-value]');
+  const exactTail = root.querySelector('[data-exact-tail-value]');
+  let splitKey = '';
+
+  function drawDegrees(model) {
+    const {N, R, r, amplitude, part, family} = model.state;
+    const pixelWidth = Math.max(1, splitPlot.clientWidth);
+    const key = [N, R, r, amplitude, part, family, Math.round(pixelWidth)].join('|');
+    if (key === splitKey) return;
+    splitKey = key;
+    root.querySelectorAll('[data-embedding-part]').forEach(button => {
+      button.setAttribute('aria-pressed', String(button.dataset.embeddingPart === part));
+    });
+    const cells = model.terms;
+    const sizes = cells.map(cell => cell.magnitude * r ** cell.n);
+    const top = Math.max(...sizes);
+    const left = 9, stride = (pixelWidth - 2 * left) / cells.length;
+    const width = stride * 0.62, base = 70, scale = 48;
+    splitPlot.setAttribute('viewBox', '0 0 '+pixelWidth+' 95');
+    splitPlot.setAttribute('height', '95');
+    const cyan = 'var(--hardy-input)', orchid = 'var(--hardy-tail, #d5a5ff)';
+    const gold = 'var(--hardy-image)';
+    function mark(tag, attrs, text) {
+      const node = document.createElementNS(svgNamespace, tag);
+      for (const [name, value] of Object.entries(attrs)) node.setAttribute(name, value);
+      if (text !== undefined) node.textContent = text;
+      splitPlot.append(node);
+      return node;
+    }
+    splitPlot.replaceChildren();
+    mark('line', {x1:left, x2:left+stride*cells.length, y1:base, y2:base, stroke:'var(--line)'});
+    for (const {n, retained} of cells) {
+      const selected = part === 'full' || (part === 'prefix' ? retained : !retained);
+      const h = top ? scale * sizes[n] / top : 0;
+      const color = retained ? cyan : orchid;
+      const x = left+(n+.5)*stride-width/2;
+      // A zero coefficient stays on the baseline even when this degree is selected.
+      const bar = h ? mark('rect', {x, y:base-h, width, height:h, rx:2, fill:color, opacity:selected ? 1 : 0.16})
+                    : mark('circle', {cx:x+width/2, cy:base, r:2, fill:'var(--panel)', stroke:color, opacity:selected ? 1 : 0.4});
+      const description = document.createElementNS(svgNamespace, 'title');
+      description.textContent = 'Degree '+n+' · '+format(sizes[n])+' · '+(selected ? 'included in this view' : 'excluded from this view');
+      bar.append(description);
+      mark('text', {x:x+width/2, y:88, 'text-anchor':'middle', fill:selected?'var(--ink)':'var(--muted)', style:'font: 12px system-ui, sans-serif'}, String(n));
+    }
+    const boundary=left+N*stride;
+    mark('text', {x:boundary, y:13, 'text-anchor':N>4?'end':'start', fill:gold,style:'font: 600 12px system-ui, sans-serif'}, 'N = '+N);
+    mark('line', {x1:boundary, x2:boundary, y1:17, y2:base+2, stroke:gold, 'stroke-width':1.6, 'stroke-dasharray':'3 2'});
+    const last = cells.length-1;
+    const range = (lo,hi) => lo>hi ? 'no example degrees' : lo===hi ? 'degree '+lo : 'degrees '+lo+'–'+hi;
+    const selectedRange = part==='full' ? range(0,last) : part==='prefix' ? range(0,N-1) : range(N,last);
+    const summary = (part==='full'?'Full restriction':part==='prefix'?'Retained polynomial':'Omitted tail')+' · '+selectedRange+'.';
+    caption.textContent = part==='tail' && N>last ? 'The example ends at degree '+last+'. Every term is retained, so its projection error is zero.' :
+      summary+' The full example sets the height scale. Its largest weighted coefficient is '+format(top)+'.'+(family==='constant'?' Only degree zero can contribute.':'');
+    splitPlot.setAttribute('aria-label', summary+' The cut is at degree '+N+'.');
+    if (ratio) {
+      ratio.textContent = model.sourceNorm === 0
+        ? 'Zero input has zero target norm. The ratio is undefined.'
+        : 'Full restriction only · target Hardy norm / source supremum ≈ '+format(model.parts.full/model.sourceNorm)+
+          (family==='constant'?' · the constant attains the operator norm 1.':' · try the unit constant to attain 1.');
+    }
+    const q=model.ratios.q;
+    const constant = model.kind==='j2' ? model.constants.C2 : model.constants.Cinf;
+    const elementary = model.kind==='j2' ? model.constants.C2 : model.constants.CinfSafe;
+    coarseValue.textContent = N===0 ? 'The displayed preprint tail estimate assumes N ≥ 1.' :
+      '≈ '+format(elementary*(2*N+1)*q**N/(1-q)**2);
+    exactTail.textContent = '≈ '+format(constant*model.scalar.T)+
+      (model.kind==='jinf' ? ' (perimeter by quadrature)' : '');
+  }
+
   function update() {
     if (!current) return;
     const { model, gauge } = current;
+    drawDegrees(model);
     // The polynomial is independent of angle for both embedding lessons.
     const part = gauge.key === 'source' ? 'full' : model.state.part;
     const key = JSON.stringify([gauge.radius, part, part === 'full' ? 0 : model.state.N, model.coefficients]);
@@ -201,7 +241,8 @@
     }
     const measuredFunction = gauge.key === 'source' ? 'full input' : part === 'tail' ? 'discarded tail' :
       part === 'prefix' ? 'retained modes' : 'restricted function';
-    const location = (gauge.key === 'source' ? 'Outer' : 'Inner') + ' ellipse, ' + measuredFunction;
+    const location = (gauge.key === 'source' ? 'Outer ellipse (R = ' : 'Inner ellipse (r = ') +
+      format(gauge.radius) + '), ' + measuredFunction;
     help.textContent = gauge.energy
       ? 'The highlighted arc unfolds into the filled area below. Each angle carries equal weight in the mean.'
       : 'The diamonds mark the same sampled peak on the ellipse and on its profile. The dotted line carries that height across the window.';

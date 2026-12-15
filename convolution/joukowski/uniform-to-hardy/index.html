@@ -1,29 +1,37 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-ellipse-illustration>
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Uniform to Hardy · Convolution Atlas</title>
 <meta name="description" content="Understand the sharp norm-one uniform-to-Hardy restriction and the separate coefficient estimates needed for finite Legendre projections and tails.">
 <link rel="stylesheet" href="../joukowski.css?v=56d6031a8be3"><link rel="stylesheet" href="../hardy-embeddings/style.css?v=7c1918bd1ec1">
-<link rel="stylesheet" href="../hardy-embeddings/chapter.css?v=37295e81b75b">
+<link rel="stylesheet" href="../hardy-embeddings/chapter.css?v=deb6b4f7541f">
 <script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'none'},startup:{typeset:false},options:{enableMenu:false}};</script>
+<script defer src="../confocal-view.js?v=111adca21a74"></script>
 <script defer src="../../vendor/tex-svg.js?v=d4295dc33744"></script>
 <script defer src="../lesson-navigation.js?v=bb9ff39db220"></script>
-<script defer src="../hardy-embeddings/math.js?v=1237b8bf1726"></script>
-<script defer src="../hardy-embeddings/plots.js?v=da161f155f1c"></script>
-<script defer src="../hardy-embeddings/probe-experiment.js?v=4c79d862ad28"></script>
-<script defer src="../hardy-embeddings/lesson.js?v=5523d9bbfcf2"></script>
+<link rel="stylesheet" href="../lesson-sliders.css?v=433f7594c388"><script defer src="../lesson-sliders.js?v=1ca6bbc5eb78"></script>
+
+<script defer src="../hardy-embeddings/math.js?v=d7670104bd91"></script>
+<script defer src="../hardy-embeddings/mapping-art.js?v=495b2ef5a1a3"></script>
+<script defer src="../hardy-embeddings/plots.js?v=cc40c3737b77"></script>
+<script defer src="../hardy-embeddings/probe-experiment.js?v=7b409e71b85d"></script>
+<script defer src="../hardy-embeddings/spacing.js?v=c6e6879a249c"></script>
+<script defer src="comparison.js?v=ec74a44812b2"></script>
+<script defer src="../hardy-embeddings/lesson.js?v=6a3bfe3b14a6"></script>
 <link rel="stylesheet" href="../home-palette.css?v=7aed544b8fa9">
+<link rel="stylesheet" href="comparison.css?v=590cb00f04e1">
 </head>
 <body class="hardy-page">
 <a class="skip" href="#hardy-app">Skip to the interactive laboratory</a>
 <header class="site-header"><a href="../index.html">← Joukowski–Legendre</a><nav aria-label="Atlas navigation"><a href="../../index.html">Convolution Atlas</a><a href="../factorisation/index.html">Factorisation overview</a></nav></header>
 <main class="hardy-main">
 <header class="hardy-intro math-static">
-<p class="eyebrow">11 · UNIFORM TO HARDY</p>
+<p class="eyebrow">11 · BANDTLOW LEMMA 1.12</p>
 <h1>The generic embedding \(\mathcal J_\infty^{R\to r}\)</h1>
 <div class="math-block">\[H^\infty(E_R)\hookrightarrow H^2(E_r),\qquad 1&lt;r&lt;R.\]</div>
 <p>A uniform ceiling controls the average energy on every smaller ellipse. This restriction has norm exactly one. Approximating the restricted function by Legendre polynomials requires a separate coefficient estimate.</p>
+<div class="embedding-links"><a class="proof-link" id="proof-film" href="../../uniform-to-hardy-proof/index.html?v=d459a4e81d29"><span aria-hidden="true">▶</span> Watch the narrated proof · Distilled Lemmas 3.24–3.26</a><a href="#two-measurements">Compare Lessons 10 and 11 ↓</a></div>
 </header>
 <nav class="thesis-switcher hardy-chapter-nav" data-lesson-navigation data-lesson="uniform-to-hardy" aria-label="Switch thesis lesson">
 <div class="hardy-chapter-heading"><h2>Two Hardy embeddings and Legendre projection tails</h2><span>Lessons 9–12</span></div>
@@ -34,11 +42,131 @@
 <details class="hardy-prerequisites"><summary>Lessons 1–8 · Laurent expansion to factorisation</summary><div><a href="../index.html">1 · Laurent expansion</a><a href="../real-line/index.html">2 · Real-line stability</a><a href="../ellipse-growth/index.html">3 · Geometric growth</a><a href="../contour-coefficients/index.html">4 · Boundary coefficients</a><a href="../kernel-structure/index.html">5 · Kernel frequencies</a><a href="../hinf-coefficients/index.html">6 · Bounded analytic coefficients</a><a href="../hardy-coefficients/index.html">7 · Hardy coefficients and tails</a><a href="../factorisation/index.html">8 · Factorisation and embeddings</a></div></details></nav>
 <p class="hardy-experiment-link" hidden><a href="#boundary-diagram">Explore the ellipses ↓</a><a href="#angular-window">Measure the energy in an arc ↓</a></p>
 <noscript><p>Enable JavaScript to explore the controls and render the formulas. The explanations below remain available.</p></noscript>
+<section id="two-measurements" class="math-static" aria-labelledby="two-measurements-title">
+<h2 id="two-measurements-title">One function, two ways to measure its restriction</h2>
+<p>In both lessons the dashed arrow carries \(f\) from \(E_R\) to \(f|_{E_r}\) on the smaller ellipse. Switch lessons to exchange the two measuring instruments. An inverse would have to extend a function from \(E_r\) back to \(E_R\). Both arrows here point inward.</p>
+<div class="measure-modes" role="group" aria-label="Compare the full restrictions">
+<button type="button" data-measure-mode="j2" aria-pressed="false"><strong>Lesson 10</strong><span>Hardy → uniform</span></button>
+<button type="button" data-measure-mode="jinf" aria-pressed="true"><strong>Lesson 11</strong><span>Uniform → Hardy</span></button>
+</div>
+<div class="measure-workspace">
+<figure class="measure-drawing">
+<figcaption>
+<span data-map-title="j2" hidden>\(\mathcal J_2^{R\to r}: H^2(E_R)\hookrightarrow H^\infty(E_r)\)</span>
+<span data-map-title="full">\(\mathcal J_\infty^{R\to r}: H^\infty(E_R)\hookrightarrow H^2(E_r)\)</span>
+<span data-map-title="prefix" hidden>\(\mathcal P_N: H^\infty(E_R)\longrightarrow H^2(E_r)\)</span>
+<span data-map-title="tail" hidden>\(\mathcal J_\infty^{R\to r}-\mathcal P_N: H^\infty(E_R)\longrightarrow H^2(E_r)\)</span>
+<span class="measure-rim-key" aria-label="Boundaries in the diagram">
+<span class="outer-rim">Outer \(\partial E_R\) · \(R=\)<span data-rim-radius="R">2.2</span></span>
+<span class="inner-rim">Inner \(\partial E_r\) · \(r=\)<span data-rim-radius="r">1.4</span></span>
+</span>
+</figcaption>
+<svg id="measure-diagram" role="img" aria-label="Boundary instruments on two nested ellipses"></svg>
+<div class="measure-readings">
+<div data-meter="source"><h3>Outer · \(E_R\)</h3><strong data-meter-name></strong><span data-meter-local></span><span data-meter-guide></span><b data-meter-norm></b></div>
+<div data-meter="target"><h3>Inner · \(E_r\)</h3><strong data-meter-name></strong><span data-meter-local></span><span data-meter-guide></span><b data-meter-norm></b></div>
+</div>
+<p class="measure-caption">The cone reads the modulus at the cross. Each histogram bar samples squared modulus at its own angle. The centre gives the probe reading, and the side bars taper into a bell shape. The dashed tick on the Hardy rim marks the full-turn mean energy. Its square root is the Hardy norm.</p>
+</figure>
+<div class="measure-settings">
+<h3>Input and probes</h3>
+<p class="measure-example" data-family-copy="packet">The selected input is \(f=Ap/\|p\|_{H^\infty(E_R)}\), where \(p=\sum_{n=0}^{8}0.45^nP_n\). Changing \(R\) renormalises this polynomial.</p>
+<p class="measure-example" data-family-copy="constant" hidden>The selected input is constant, \(f(z)=A\). Its squared modulus is \(A^2\) everywhere.</p>
+<p data-fixed-value></p>
+<div class="measure-presets"><button type="button" data-example="constant">Try the unit constant</button><button type="button" data-example="packet">Use nine terms</button></div>
+<div class="measure-fields">
+<label for="measure-outer">Outer radius \(R\) <output for="measure-outer"></output><input id="measure-outer" data-linked-control="R" type="range" min="1.35" max="3" step=".05" value="2.2" aria-describedby="measure-hump-response"><small data-radius-meter="source"></small></label>
+<label for="measure-inner">Inner radius \(r\) <output for="measure-inner"></output><input id="measure-inner" data-linked-control="r" type="range" min="1.05" max="2.12" step=".01" value="1.4" aria-describedby="measure-hump-response"><small data-radius-meter="target"></small></label>
+<label for="measure-angle">Outer probe angle <output for="measure-angle"></output><input id="measure-angle" data-linked-control="angle" type="range" min="0" max="360" step="1" value="135" aria-describedby="measure-hump-response"></label>
+<label for="measure-amplitude">Input amplitude \(A\) <output for="measure-amplitude"></output><input id="measure-amplitude" data-linked-control="amplitude" type="range" min="0" max="2" step=".05" value="1" aria-describedby="measure-hump-response"></label>
+</div>
+<p id="measure-hump-response"></p>
+<p class="measure-caption">Drag either probe. The inner probe stays a quarter turn behind the outer one. The red segment joins the foci \(-1\) and \(1\). This drawing uses equal units on both axes.</p>
+</div></div>
+<p class="measure-observation" data-map-title="j2" hidden>Lesson 10 starts with an outer Hardy mean. The strict radius gap controls the inner supremum through coefficient decay and reconstruction. The two norms below the drawing measure this one input.</p>
+<p class="measure-observation" data-map-title="full">Lesson 11 starts with an outer uniform ceiling. Every point on the inner rim lies under that ceiling. The normalised mean of the squared readings gives the square of the target norm.</p>
+<p class="measure-observation" data-map-title="prefix" hidden>The outer gauge still measures \(f\). The inner gauge now measures \(\mathcal P_Nf\), the polynomial obtained by keeping degrees \(0,\ldots,N-1\).</p>
+<p class="measure-observation" data-map-title="tail" hidden>The outer gauge still measures \(f\). The inner gauge now measures the error left by the retained polynomial, \((\mathcal J_\infty^{R\to r}-\mathcal P_N)f\).</p>
+<section class="measure-transfer" aria-labelledby="measure-transfer-title">
+<h3 id="measure-transfer-title">Move one degree from the tail to the retained polynomial</h3>
+<p>Keep the outer input fixed while the inner boundary moves. At each point of \(E_r\), raising the cutoff from \(N\) to \(N+1\) adds \(a_N(f)P_N\) to the retained polynomial and subtracts it from the omitted polynomial.</p>
+<div class="measure-presets" role="group" aria-label="Explore the proof film example">
+<button type="button" data-transfer-example>Start the film example</button>
+<button type="button" data-transfer-radius="1.2">Inner \(r=1.20\)</button>
+<button type="button" data-transfer-radius="1.6">Inner \(r=1.60\)</button>
+<a href="../../uniform-to-hardy-proof/index.html?v=d459a4e81d29#t=433.000">Watch this example in the proof ↗</a>
+</div>
+<div class="transfer-control" role="group" aria-label="Move the Legendre cutoff">
+<button type="button" data-transfer-step="-1">Return one degree to the tail</button>
+<strong data-transfer-cut></strong>
+<button type="button" data-transfer-step="1">Keep the next degree</button>
+</div>
+<div class="transfer-degrees" aria-label="The nine example degrees from zero through eight"></div>
+<div class="transfer-readings">
+<div><strong>Retained on \(E_r\)</strong><span data-transfer-prefix></span></div>
+<div><strong>Omitted on \(E_r\)</strong><span data-transfer-tail></span></div>
+</div>
+<p data-transfer-weight></p>
+<p class="measure-caption">The strip divides the example at the current cutoff. The scalar weight \((2N+1)(r/R)^N\) passes from \(\mathsf T_N\) to \(\mathsf S_N\) when degree \(N\) enters. The Hardy norm measures the squared modulus of the combined waves around the whole inner ellipse.</p>
+<div class="measure-presets" role="group" aria-label="Choose the polynomial measured by the inner histogram">
+<button type="button" data-transfer-display="prefix">Show retained hump</button><button type="button" data-transfer-display="tail">Show omitted hump</button>
+</div>
+</section>
+<details class="measure-worked">
+<summary>Work the film example with \(f(z)=z\), \(R=2\) and \(r=\tfrac32\)</summary>
+<p>On either rim, \(f(\Gamma_u(t))=\tfrac12(ue^{it}+u^{-1}e^{-it})\). The maximum modulus occurs at a real vertex and equals \((u+u^{-1})/2\). Averaging the squared modulus over one turn removes the cross terms, giving the Hardy norm \(\sqrt{u^2+u^{-2}}/2\).</p>
+<table><caption>Outer and inner norms of the same polynomial</caption>
+<thead><tr><th scope="col">Restriction</th><th scope="col">Outer norm</th><th scope="col">Inner norm</th><th scope="col">Inner ÷ outer</th></tr></thead>
+<tbody>
+<tr><th scope="row">L10 · \(\mathcal J_2\)</th><td>Hardy \(\tfrac{\sqrt{17}}4\)</td><td>Uniform \(\tfrac{13}{12}\)</td><td>\(\tfrac{13}{3\sqrt{17}}&gt;1\)</td></tr>
+<tr><th scope="row">L11 · \(\mathcal J_\infty\)</th><td>Uniform \(\tfrac54\)</td><td>Hardy \(\tfrac{\sqrt{97}}{12}\)</td><td>\(\tfrac{\sqrt{97}}{15}&lt;1\)</td></tr>
+</tbody></table>
+<p>These are ratios for \(f(z)=z\). In Lesson 10 this one polynomial already gives a ratio above \(1\), so a uniform operator bound of \(1\) would fail at these radii. In Lesson 11 the ratio lies below \(1\), and \(f\equiv1\) attains the sharp bound.</p>
+</details>
+<section class="measure-proof" aria-labelledby="measure-proof-title">
+<h3 id="measure-proof-title">Follow the three Distilled lemmas</h3>
+<p>Choose a result to see which function it measures on the inner ellipse. The same selection carries through to the angular profile and the coefficient bars below.</p>
+<div class="measure-steps" role="group" aria-label="Select a Lesson 11 proof">
+<button type="button" data-proof-part="full" aria-pressed="true">3.24 · Restriction</button><button type="button" data-proof-part="prefix" aria-pressed="false">3.25 · Projection</button><button type="button" data-proof-part="tail" aria-pressed="false">3.26 · Tail and compactness</button>
+</div>
+<article data-proof-copy="full">
+<h4>Why is the full restriction norm exactly one?</h4>
+<p>Write \(M=\|f\|_{H^\infty(E_R)}\). Since \(\partial E_r\subset E_R\), we have \(|f(\Gamma_r(t))|\le M\) for each angle. Square and average with the probability measure \(dt/(2\pi)\).</p>
+<div class="math-block">\[\|\mathcal J_\infty^{R\to r}f\|_{H^2(E_r)}^2=\frac1{2\pi}\int_0^{2\pi}|f(\Gamma_r(t))|^2\,dt\le M^2.\]</div>
+<p>The constant \(f\equiv1\) attains equality. Its source and target norms both equal \(1\), giving \(\|\mathcal J_\infty^{R\to r}\|=1\).</p>
+</article>
+<article data-proof-copy="prefix" hidden>
+<h4>Which degrees does the finite projection keep?</h4>
+<p>The real-line Legendre projection is \(\mathcal P_Nf=\sum_{n=0}^{N-1}a_n(f)P_n\). The outer coefficient estimate gives \(|a_n(f)|\le (2n+1)C_\infty(R)MR^{-n}\), where \(C_\infty(R)=|\partial E_R|/[\pi(R-R^{-1})]\) and \(M=\|f\|_{H^\infty(E_R)}\). On the inner ellipse each mode costs at most \(r^n\) in Hardy norm.</p>
+<div class="math-block">\[\begin{aligned}\|\mathcal P_N f\|_{H^2(E_r)}
+&\le \sum_{n<N}|a_n(f)|r^n\\
+&\le C_\infty(R)M\,\mathsf S_N(q),\\
+\mathsf S_N(q)&=\sum_{n=0}^{N-1}(2n+1)q^n,\qquad q=r/R.\end{aligned}\]</div>
+<p>Taking the supremum over unit inputs gives the projection bound \(\|\mathcal P_N\|\le C_\infty(R)\mathsf S_N(q)\).</p>
+</article>
+<article data-proof-copy="tail" hidden>
+<h4>How does a finite-rank approximation prove compactness?</h4>
+<p>Choose \(r&lt;\sigma&lt;R\). On \(\overline{E_r}\), Neumann reconstruction identifies \(f\) with its uniformly convergent Legendre series. Subtracting the first \(N\) terms leaves precisely the degrees \(n\ge N\). Applying coefficient decay and weighted synthesis to those terms gives</p>
+<div class="math-block">\[\begin{aligned}\|\mathcal J_\infty^{R\to r}-\mathcal P_N\|
+&\le C_\infty(R)\mathsf T_N(q),\\
+\mathsf T_N(q)&=\sum_{n=N}^{\infty}(2n+1)q^n\\
+&=\frac{(2N+1)q^N-(2N-1)q^{N+1}}{(1-q)^2}.\end{aligned}\]</div>
+<p>For fixed \(q=r/R&lt;1\) this exact scalar sum tends to zero. Each \(\mathcal P_N\) has range in \(\operatorname{span}\{P_0,\ldots,P_{N-1}\}\). Thus the finite-rank maps converge in operator norm to \(\mathcal J_\infty^{R\to r}\), which proves compactness.</p>
+<dl class="measure-decay" aria-label="Operator tail estimate as the truncation order grows"><div><dt>\(N=9\)</dt><dd data-tail-at="9"></dd></div><div><dt>\(N=36\)</dt><dd data-tail-at="36"></dd></div><div><dt>\(N=144\)</dt><dd data-tail-at="144"></dd></div><div><dt>\(N=576\)</dt><dd data-tail-at="576"></dd></div></dl>
+<p class="measure-caption">These are rounded upper bounds \(C_\infty(R)\mathsf T_N(q)\) for the operator error at the selected radii. All nine example terms have already been retained at \(N=9\).</p>
+</article>
+<div class="measure-cut" hidden>
+<label for="measure-cutoff">Retained modes \(N\) <output for="measure-cutoff"></output><input id="measure-cutoff" data-linked-control="N" type="range" min="0" max="9" step="1" value="4"></label>
+</div>
+<p class="measure-evidence" data-proof-reading></p>
+<a href="#boundary-diagram">Explore the boundary profile and degree split ↓</a>
+</section>
+</section>
 <section id="hardy-app" class="hardy-lab" data-kind="jinf" aria-label="Interactive uniform-to-Hardy restriction">
 <div class="hardy-stages" role="group" aria-label="Choose a uniform-to-Hardy step">
 <button type="button" data-stage="0" aria-pressed="true">1 · Start with a uniform ceiling</button>
 <button type="button" data-stage="1" aria-pressed="false">2 · Average on the inner ellipse</button>
-<button type="button" data-stage="2" aria-pressed="false">3 · Control the projection tail</button>
+<button type="button" data-stage="2" aria-pressed="false">3 · Split at degree N</button>
 </div>
 <div id="hardy-controls"></div>
 <div id="hardy-stage-copy"></div>
@@ -64,7 +192,27 @@
 <p><strong data-arc-label></strong> <output data-arc-value></output> <span data-arc-comparison></span></p>
 <p id="angular-window-summary" class="hardy-profile-note"></p>
 </section>
+<section id="embedding-parts" aria-labelledby="embedding-parts-title" hidden>
+<h4 id="embedding-parts-title">Which function is measured on the inner ellipse?</h4>
+<div class="hardy-motion" role="group" aria-label="Function on the inner ellipse">
+<button type="button" data-embedding-part="full" aria-pressed="true">Full restriction</button>
+<button type="button" data-embedding-part="prefix" aria-pressed="false">Retained polynomial</button>
+<button type="button" data-embedding-part="tail" aria-pressed="false">Omitted tail</button>
+</div>
+<p class="hardy-profile-note">Bars show the example’s weighted coefficient sizes \(|a_n(f)|r^n\). The vertical line separates degrees below \(N\) from degrees starting at \(N\).</p>
+<svg data-degree-split viewBox="0 0 520 68" width="100%" role="img" aria-label="Weighted sizes of the example coefficients by Legendre degree"></svg>
+<p class="hardy-profile-note" data-degree-caption></p>
+<p class="hardy-profile-note" data-sharp-ratio></p>
+</section>
 <div id="hardy-results"></div>
+<details class="hardy-explanation math-static" id="embedding-comparison">
+<summary>Compare Bandtlow’s estimate with the Distilled thesis</summary>
+<p>Bandtlow’s Lemma 1.12 (p. 8) bounds the uniform-to-Hardy restriction and its finite-rank approximation using an elementary perimeter estimate. The thesis uses the perimeter constant \(C_\infty(R)=|\partial E_R|/[\pi(R-R^{-1})]\) for the projection estimates and obtains the sharp full restriction norm \(1\) from the normalised angular average.</p>
+<div class="math-block">\[ \|\mathcal J_\infty^{R\to r}-\mathcal P_N\| \le \frac{R+R^{-1}}{R-R^{-1}}\,\frac{(2N+1)q^N}{(1-q)^2},\qquad N\ge1.\]</div>
+<div class="math-block">\[ \|\mathcal J_\infty^{R\to r}-\mathcal P_N\| \le C_\infty(R)\,\mathsf T_N(q).\]</div>
+<p>Operator upper bounds at the selected radii and truncation.</p>
+<dl><dt>Preprint estimate</dt><dd data-coarse-value></dd><dt>Distilled exact-tail estimate</dt><dd data-exact-tail-value></dd></dl>
+</details>
 <p id="hardy-live" class="sr-only" aria-live="polite" aria-atomic="true"></p>
 </section>
 <section class="hardy-explanation math-static" aria-label="Understanding the uniform-to-Hardy estimate">
@@ -72,11 +220,11 @@
 <p class="dependency"><strong>Earlier ingredients.</strong> The normalized Hardy average gives the restriction estimate directly. <a href="../hinf-coefficients/index.html">Bounded analytic coefficients</a>, <a href="../ellipse-growth/index.html">mode growth</a>, and <a href="../weighted-synthesis/index.html">weighted synthesis</a> are needed for the projection bounds.</p>
 <details>
 <summary>Intuitive/geometric explanation</summary>
-<p>The nine-term example starts from \(p=\sum_{n=0}^{8}0.45^nP_n\) and sets \(f=Ap/\|p\|_{\mathrm{source}}\). The source norm is the one shown in the first stage. The constant option uses \(f\equiv A\).</p>
+<p>Changing the outer radius renormalises the example. Changing only the inner radius keeps the input fixed. The nine-term example starts from \(p=\sum_{n=0}^{8}0.45^nP_n\) and sets \(f=Ap/\|p\|_{\mathrm{source}}\). The source norm is the one shown in the first stage. The constant option uses \(f\equiv A\).</p>
 <p>Let \(M=\|f\|_{H^\infty(E_R)}\). Every point of the inner boundary lies inside the source ellipse, so its energy is at most \(M^2\). Averaging those energies with total weight one cannot exceed the same ceiling.</p>
 <div class="math-block">\[\|\mathcal J_\infty^{R\to r}f\|_{H^2(E_r)}^2\le M^2.\]</div>
-<p>The constant function \(f\equiv1\) attains equality, proving \(\|\mathcal J_\infty^{R\to r}\|=1\). A nonconstant illustrative polynomial will usually give a smaller ratio. The moving hump displays local energy, and the Hardy norm uses its full angular average followed by a square root.</p>
-<p>Both generic embeddings restrict to a smaller ellipse. They differ in their source and target norms, and are not inverse operations. The outer-boundary lighthouse is available for the continuous polynomial example. General \(H^\infty\) functions are defined by their supremum inside the open source ellipse.</p>
+<p>The constant function \(f\equiv1\) attains equality, proving \(\|\mathcal J_\infty^{R\to r}\|=1\). The unit-constant preset sets both norms to one. For zero input the inequality still holds, while the ratio of norms is undefined. The moving hump displays local energy, and the Hardy norm uses its full angular average followed by a square root.</p>
+<p>Each generic embedding restricts a function to a smaller ellipse. Their source and target norms differ. The outer-boundary lighthouse is available for the continuous polynomial example. General \(H^\infty\) functions are defined by their supremum inside the open source ellipse.</p>
 </details>
 <details>
 <summary>Why the estimate follows</summary>
@@ -90,7 +238,8 @@
 <details>
 <summary>Connection to the thesis</summary>
 <p>This follows “The generic embedding \(\mathcal J_\infty^{R\to r}:H^\infty(E_R)\hookrightarrow H^2(E_r)\)” in the Distilled section “Two Hardy embeddings and Legendre projection tails.” The sharp restriction norm is a thesis sharpening. The exact scalar tail refines the earlier coarse projection estimate.</p>
-<p>This is the output restriction in the transfer factorisation. For the later space \(X=H^2(E_r)\), Hardy best approximation allows</p>
+<p>In <a href="../factorisation/index.html">Lesson 8’s transfer factorisation</a>, this output leg takes the analytic response \(h=\widetilde{\mathcal L}_{\rho,\tau}g\) on \(E_\rho\) to \(h|_{E_r}\). The generic outer radius \(R\) here plays the role of \(\rho\) there.</p>
+<p>For the later space \(X=H^2(E_r)\), Hardy best approximation allows</p>
 <div class="math-block">\[\|(I-\mathcal P_N^X)\mathcal J_\infty f\|_X\le\|\mathcal J_\infty f-\mathcal P_Nf\|_X.\]</div>
 <p>Indeed, \(\mathcal P_Nf\) belongs to the retained polynomial space. This output comparison is valid even though \(\mathcal P_N\) and \(\mathcal P_N^X\) differ. The next chapter refines and packages the output tail with the single-space input bound.</p>
 </details>

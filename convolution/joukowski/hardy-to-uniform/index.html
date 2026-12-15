@@ -1,29 +1,50 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-ellipse-illustration>
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hardy to uniform · Convolution Atlas</title>
 <meta name="description" content="See how Hardy boundary energy on a larger ellipse controls uniform size and Legendre projection tails on a smaller ellipse.">
 <link rel="stylesheet" href="../joukowski.css?v=56d6031a8be3"><link rel="stylesheet" href="../hardy-embeddings/style.css?v=7c1918bd1ec1">
-<link rel="stylesheet" href="../hardy-embeddings/chapter.css?v=37295e81b75b">
+<link rel="stylesheet" href="../hardy-embeddings/chapter.css?v=deb6b4f7541f">
 <script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'none'},startup:{typeset:false},options:{enableMenu:false}};</script>
+<script defer src="../confocal-view.js?v=111adca21a74"></script>
 <script defer src="../../vendor/tex-svg.js?v=d4295dc33744"></script>
 <script defer src="../lesson-navigation.js?v=bb9ff39db220"></script>
-<script defer src="../hardy-embeddings/math.js?v=1237b8bf1726"></script>
-<script defer src="../hardy-embeddings/plots.js?v=da161f155f1c"></script>
-<script defer src="../hardy-embeddings/probe-experiment.js?v=4c79d862ad28"></script>
-<script defer src="../hardy-embeddings/lesson.js?v=5523d9bbfcf2"></script>
+<link rel="stylesheet" href="../lesson-sliders.css?v=433f7594c388"><script defer src="../lesson-sliders.js?v=1ca6bbc5eb78"></script>
+
+<script defer src="../hardy-embeddings/math.js?v=d7670104bd91"></script>
+<link rel="stylesheet" href="../hardy-embeddings/factorisation-radii.css?v=09a65c5194a4">
+<script defer src="../hardy-embeddings/factorisation-radii.js?v=a5db816799d3"></script>
+<script defer src="../hardy-embeddings/mapping-art.js?v=495b2ef5a1a3"></script>
+<script defer src="../hardy-embeddings/plots.js?v=cc40c3737b77"></script>
+<script defer src="../hardy-embeddings/probe-experiment.js?v=7b409e71b85d"></script>
+<script defer src="../hardy-embeddings/spacing.js?v=c6e6879a249c"></script>
+<script defer src="mode-transfer.js?v=53f117e540c6"></script>
+<script defer src="../hardy-embeddings/lesson.js?v=6a3bfe3b14a6"></script>
 <link rel="stylesheet" href="../home-palette.css?v=7aed544b8fa9">
+<style>
+body.hardy-page { --hardy-input:#c69df5; }
+.hardy-intro .proof-link { display:inline-flex; align-items:center; gap:.65rem; padding:.65rem .9rem; margin-top:.3rem; background:var(--plum); border:1px solid var(--rose); border-radius:.45rem; color:var(--ink); font-weight:600; text-decoration:none; }
+.hardy-intro .proof-link span { color:var(--rose); }
+.hardy-intro .proof-link:is(:hover,:focus-visible) { background:var(--raised); border-color:var(--focus); }
+</style>
+<link rel="stylesheet" href="landscape.css?v=80481030508c">
+<script defer src="landscape.js?v=2d890a757e11"></script>
+<style>
+#mode-transfer .transfer-readings{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr));gap:.6rem;margin:1rem 0}#mode-transfer .transfer-readings div{padding:.45rem .65rem;border-inline-start:2px solid var(--hardy-image)}#mode-transfer .transfer-readings div:first-child{border-color:var(--hardy-input)}#mode-transfer dt{font-size:.85em}#mode-transfer dd{margin:.2em 0 0;font-weight:650;font-variant-numeric:tabular-nums}
+</style>
 </head>
 <body class="hardy-page">
 <a class="skip" href="#hardy-app">Skip to the interactive laboratory</a>
 <header class="site-header"><a href="../index.html">← Joukowski–Legendre</a><nav aria-label="Atlas navigation"><a href="../../index.html">Convolution Atlas</a><a href="../factorisation/index.html">Factorisation overview</a></nav></header>
 <main class="hardy-main">
 <header class="hardy-intro math-static">
-<p class="eyebrow">10 · HARDY TO UNIFORM</p>
+<p class="eyebrow">10 · BANDTLOW LEMMA 1.11</p>
 <h1>The generic embedding \(\mathcal J_2^{R\to r}\)</h1>
 <div class="math-block">\[H^2(E_R)\hookrightarrow H^\infty(E_r),\qquad 1&lt;r&lt;R.\]</div>
 <p>Average boundary energy on the larger ellipse controls every value on the smaller one. The radius gap makes the coefficient decay strong enough to sum all the reconstructed modes.</p>
+<a class="proof-link" id="proof-film" href="../../hardy-to-uniform-proof/index.html?v=a8cf750df6c7"><span aria-hidden="true">▶</span> Watch the narrated proof · Distilled Lemmas 3.21–3.23</a>
+<a class="proof-link" href="#embedding-landscape">Follow the embedding from Lesson 8 ↓</a>
 </header>
 <nav class="thesis-switcher hardy-chapter-nav" data-lesson-navigation data-lesson="hardy-to-uniform" aria-label="Switch thesis lesson">
 <div class="hardy-chapter-heading"><h2>Two Hardy embeddings and Legendre projection tails</h2><span>Lessons 9–12</span></div>
@@ -34,11 +55,107 @@
 <details class="hardy-prerequisites"><summary>Lessons 1–8 · Laurent expansion to factorisation</summary><div><a href="../index.html">1 · Laurent expansion</a><a href="../real-line/index.html">2 · Real-line stability</a><a href="../ellipse-growth/index.html">3 · Geometric growth</a><a href="../contour-coefficients/index.html">4 · Boundary coefficients</a><a href="../kernel-structure/index.html">5 · Kernel frequencies</a><a href="../hinf-coefficients/index.html">6 · Bounded analytic coefficients</a><a href="../hardy-coefficients/index.html">7 · Hardy coefficients and tails</a><a href="../factorisation/index.html">8 · Factorisation and embeddings</a></div></details></nav>
 <p class="hardy-experiment-link" hidden><a href="#boundary-diagram">Explore the ellipses ↓</a><a href="#angular-window">Compare outer energy and inner peak ↓</a></p>
 <noscript><p>Enable JavaScript to explore the controls and render the formulas. The explanations below remain available.</p></noscript>
+<section id="embedding-landscape" class="math-static" data-view="factorisation" aria-labelledby="landscape-title">
+<h2 id="landscape-title">Where does this embedding appear in Lesson 8?</h2>
+<figure class="map-factorisation" id="mapping-journey" aria-labelledby="factorisation-caption">
+<figcaption id="factorisation-caption">Transfer factorisation on \(X=H^2(E_r)\)</figcaption>
+<div class="map-identity">\(\displaystyle \mathcal L=\mathcal J_\infty^{\rho\to r}\,\widetilde{\mathcal L}_{\rho,\tau}\,\mathcal J_2^{r\to r_\tau(\rho)}\)</div>
+<p>Apply the factors from right to left. Follow the three dashed arrows from <strong>Start</strong> at the cyan hump for \(f\) to <strong>End</strong> at the violet hump for \(\mathcal L f\). Both humps lie on \(\partial E_r\).</p>
+<ol class="map-factor-steps">
+<li data-factor="j2"><strong>Restrict the input</strong><span>\(f\longmapsto g=f|_{E_{r_\tau(\rho)}}\)</span><small>\(g\in H^\infty(E_{r_\tau(\rho)})\)</small></li>
+<li data-factor="core"><strong>Sum the weighted branch values</strong><span>\(g\longmapsto h=\widetilde{\mathcal L}_{\rho,\tau}\,g\)</span><small>\(h\in A(E_\rho)\)</small></li>
+<li data-factor="jinf"><strong>Restrict the response</strong><span>\(h\longmapsto\mathcal L f=h|_{E_r}\)</span><small>\(\mathcal L f\in X\)</small></li>
+</ol>
+</figure>
+<p>The cyan arrow is Lesson 10’s Hardy-to-uniform restriction (Bandtlow’s Lemma 1.11). It takes \(f\) from the middle ellipse \(E_r\) to its restriction \(g\) on the innermost ellipse \(E_{r_\tau(\rho)}\). The last factor to act is the uniform-to-Hardy restriction of Lemma 1.12.</p>
+<div class="landscape-modes" role="group" aria-label="Choose which operators to follow">
+<button type="button" data-view-button="factorisation" aria-pressed="true">Whole factorisation</button>
+<button type="button" data-view-button="journey" aria-pressed="false">Trace the maps</button>
+<button type="button" data-view-button="restriction" aria-pressed="false">Isolate the input restriction</button>
+</div>
+<p class="landscape-key"><span class="key-dash">Whole functions</span><span class="key-solid">Point maps \(\tau_\pm:\overline{E_\rho}\to E_{r_\tau(\rho)}\)</span><span class="key-mid">\(E_r\) middle</span><span class="key-in">\(E_{r_\tau(\rho)}\) innermost</span><span class="key-out">\(E_\rho\) outer</span></p>
+<div class="landscape-screen" id="factorisation-diagram"><svg role="img" aria-label="The four boundary measurements in Lesson 8"></svg></div>
+<p class="hardy-profile-note" data-view-copy="factorisation" data-open-branch-caption>Over one turn of the outer point, the cyan dot and rose diamond each trace a closed loop strictly inside the mint ellipse.</p>
+<p class="hardy-profile-note" data-view-copy="journey" hidden data-open-branch-caption>Over one turn of the outer point, the cyan dot and rose diamond each trace a closed loop strictly inside the mint ellipse.</p>
+<p class="hardy-profile-note">The red endpoints mark −1 and 1. True scale shows the Euclidean foci.</p>
+<p data-confocal-caption></p>
+<div class="landscape-controls">
+<label for="landscape-angle"><span>Cyan probe angle · <output data-angle-out for="landscape-angle">135°</output></span><input type="range" id="landscape-angle" min="0" max="360" step="1" value="135"></label>
+<button type="button" data-play aria-pressed="false">Move once around</button>
+<label class="form-check">Ellipse view <select data-confocal-size><option value="illustration" selected>Short interval</option><option value="1">True scale</option><option value="2">True scale · half size</option><option value="3">True scale · one-third size</option></select></label>
+<label class="diagram-scale" for="landscape-drawing-scale">Drawing scale <output for="landscape-drawing-scale" data-scale-out>85%</output>
+<input id="landscape-drawing-scale" type="range" min="65" max="100" step="1" value="85"></label>
+<label><input type="checkbox" data-closeup> Show a separate probe close-up</label>
+</div>
+<figure data-probe-detail hidden><figcaption>Probe close-up</figcaption>
+<svg role="img" aria-label="Enlarged detail of the probes on the complete diagram above"><use href="#landscape-drawing"></use></svg></figure>
+<fieldset class="factor-radii" id="ellipse-radii"><legend>Mapping radii</legend>
+<div class="radius-fields">
+<label for="landscape-radius-s" data-key="s"><span class="math">Inner \(E_{r_\tau(\rho)}\)</span><output for="landscape-radius-s">1</output>
+<input type="range" id="landscape-radius-s" data-ellipse-control="s" aria-label="Inner ellipse radius" aria-describedby="landscape-radius-s-limits" step="any" min="1" max="2.998" value="1">
+<small id="landscape-radius-s-limits" data-range-for="s"></small></label>
+<label for="landscape-radius-r" data-key="r"><span class="math">Middle \(E_r\)</span><output for="landscape-radius-r">1</output>
+<input type="range" id="landscape-radius-r" data-ellipse-control="r" aria-label="Middle ellipse radius" aria-describedby="landscape-radius-r-limits" step="any" min="1" max="2.999" value="1">
+<small id="landscape-radius-r-limits" data-range-for="r"></small></label>
+<label for="landscape-radius-rho" data-key="rho"><span class="math">Outer \(E_\rho\)</span><output for="landscape-radius-rho">1</output>
+<input type="range" id="landscape-radius-rho" data-ellipse-control="rho" aria-label="Outer ellipse radius" aria-describedby="landscape-radius-rho-limits" step="any" min="1" max="3" value="1">
+<small id="landscape-radius-rho-limits" data-range-for="rho"></small></label>
+</div><div class="radius-help"><p>Lift any slider from 1 to open the three ellipses. Move it back to 1 to collapse the inner ellipse onto the red interval. The other radii move when needed to keep the ellipses nested and both branch images inside.</p>
+<button type="button" data-reset-radii>Load worked example</button></div>
+<p data-radius-status role="status">All three radii are 1. The inner boundary is the focal segment [−1, 1].</p>
+<details><summary>How do the radii stay compatible?</summary>
+<p class="math">For \(\rho&gt;1\), write \(a_\rho=(\rho+\rho^{-1})/2\). The rightmost outer point maps under \(\tau_+\) to \((a_\rho+1)/2\), and the leftmost point maps under \(\tau_-\) to its negative. A confocal ellipse through these two vertices encloses both branch images. For the selected outer radius its parameter is approximately <span data-image-threshold>1</span>. The inner radius stays above this threshold while \(r_\tau(\rho)&lt;r&lt;\rho\).</p>
+<p class="math">At radius 1 the horizontal semiaxis equals 1 and the vertical semiaxis is zero. The trace \(\Gamma_1(t)=\cos t\) covers \([-1,1]\). This limiting segment has empty interior, so strict containment resumes only when the radii rise above 1.</p>
+</details></fieldset>
+<figure class="factor-energy" data-input-arc>
+<figcaption><strong>Input energy around \(\partial E_r\)</strong></figcaption>
+<div class="arc-body">
+<div><p>The cyan bars mark a 28° arc. Bar heights follow the local energy and cone depths follow the local modulus, both on a fixed, compressed scale. The graph unwraps the full boundary and shades that arc under \(|f(\Gamma_r(t))|^2\).</p>
+<dl><div><dt>Arc contribution <small data-arc-range></small></dt><dd data-arc-contribution></dd></div>
+<div><dt>Full-turn mean <small>0°–360°</small></dt><dd data-turn-mean></dd></div></dl></div>
+<svg viewBox="0 0 410 102" role="img" aria-label="Squared input modulus against boundary angle. The fill follows the moving arc and the dot marks its centre."></svg></div>
+<details><summary>What changes as the hump moves?</summary>
+<p>Each bar samples the squared modulus at the midpoint of its angular bin. The centre bar shows the probe reading. The side bars taper towards the edges to mark the selected arc. The shaded area on the flat graph, divided by \(2\pi\), gives the arc’s contribution. With \(f\) and \(r\) fixed that contribution can change as the arc moves. The full turn always gives \(\displaystyle\|f\|_{H^2(E_r)}^2=\frac{1}{2\pi}\int_0^{2\pi}|f(\Gamma_r(t))|^2\,dt\).</p>
+<p>Changing \(r\) changes the boundary sampled by \(\Gamma_r(t)\). The angular range and the measure \(dt/(2\pi)\) stay the same.</p></details>
+</figure>
+<div data-view-copy="journey" class="mapping-journey" hidden>
+<div class="map-controls" role="group" aria-label="Step through the maps">
+<button type="button" data-previous>Previous</button><output data-position aria-live="polite"></output><button type="button" data-next>Next</button>
+<button type="button" data-follow>Play trace</button><button type="button" data-top>Use the top of \(E_\rho\)</button></div>
+<article data-step="j2"><h3>Restrict the input function</h3><p>Our input is \(f(\omega)=\tfrac32P_2(\omega)=\tfrac{9\omega^2-3}{4}\). \(\mathcal J_2^{r\to r_\tau(\rho)}\) takes \(f\in H^2(E_r)\) to \(g=f|_{E_{r_\tau(\rho)}}\). At every point of the innermost ellipse the two functions agree. The cyan hump rises to the input energy at its probe. The mint cone measures the modulus of the restricted function at its neon cross.</p></article>
+<article data-step="point" hidden><h3>Choose an argument for the transfer operator</h3><p>The dashed arrow \(\widetilde{\mathcal L}_{\rho,\tau}\) takes \(g\) to the whole function \(h\) on the outer ellipse. To compute one value \(h(\omega)\), start at the rose cross, \(\omega\in\partial E_\rho\). Both solid arrows start here.</p></article>
+<article data-step="minus" hidden><h3>Read the first branch at the cyan dot</h3><p>The point map \(\tau_-(\omega)=(\omega-1)/2\) sends the outer point to the cyan dot. With the ellipses open, this dot lies strictly inside \(E_{r_\tau(\rho)}\). Read the polynomial there, then multiply this reading by its branch weight \(1/2\).</p></article>
+<article data-step="plus" hidden><h3>Read the second branch at the rose diamond</h3><p>From the same \(\omega\), the point map \(\tau_+(\omega)=(\omega+1)/2\) lands at the rose diamond. With the ellipses open, the diamond lies strictly inside \(E_{r_\tau(\rho)}\). Read the polynomial there and multiply by the second weight \(1/2\).</p></article>
+<article data-step="sum" hidden><h3>Add the readings at the original outer argument</h3><p>Place the two weighted values head to tail in the complex-value plane. Their sum is \(h(\omega)=\tfrac12 g(\tau_-(\omega))+\tfrac12 g(\tau_+(\omega))\). The outer light reads \(|h(\omega)|\). Moving the outer point repeats this construction along its boundary.</p></article>
+<article data-step="jinf" hidden><h3>Restrict the whole response to the middle ellipse</h3><p>\(\mathcal J_\infty^{\rho\to r}\) takes \(h\in A(E_\rho)\) to \(h|_{E_r}\in H^2(E_r)\). At the shared point \(0\), both branches read \(g(\pm1/2)=-3/16\), so \((h|_{E_r})(0)=h(0)=-3/16\). The violet hump rises to \(|h|^2\) at the probe on the middle boundary. Averaging \(|h|^2\) around this boundary gives the squared output Hardy norm.</p></article>
+<div class="mapping-values" data-values hidden>
+<div><p>Outer argument \(\omega\) <strong data-at></strong></p>
+<table><thead><tr><th>Branch</th><th>Inner point \(\tau_\pm(\omega)\)</th><th>Reading \(g(\tau_\pm(\omega))\)</th><th>Half the reading</th></tr></thead><tbody>
+<tr data-side="minus"><th scope="row">\(\tau_-\)</th><td></td><td></td><td></td></tr>
+<tr data-side="plus"><th scope="row">\(\tau_+\)</th><td></td><td></td><td></td></tr></tbody></table></div>
+<div data-sum-view hidden><svg viewBox="0 0 270 128" role="img" aria-label="Head-to-tail addition of weighted complex readings"></svg><p>\(h(\omega)\) <strong data-answer></strong></p></div>
+</div></div>
+<div class="landscape-readings" aria-label="Local readings and whole-boundary guides">
+<div data-reading="input"><strong>Input Hardy hump</strong>\(\partial E_r\) · <output></output><small>Angular mean <span data-reference></span></small></div>
+<div data-reading="image"><strong>Inner supremum cone</strong>\(\partial E_{r_\tau(\rho)}\) · <output></output><small>Maximum <span data-reference></span></small></div>
+<div data-reading="response"><strong>Outer supremum cone</strong>\(\partial E_\rho\) · <output></output><small>Maximum <span data-reference></span></small></div>
+<div data-reading="output"><strong>Output Hardy hump</strong>\(\partial E_r\) · <output></output><small>Angular mean <span data-reference></span></small></div>
+</div>
+<div data-view-copy="factorisation">
+<p>The two solid arrows start at the rose cross, \(\omega\in\partial E_\rho\). Their endpoints are \(\tau_-(\omega)=(\omega-1)/2\) (dot) and \(\tau_+(\omega)=(\omega+1)/2\) (diamond). In this example \(f=\tfrac32 P_2\), and the average of the two values of \(g\) gives \(h(\omega)\). The last dashed arrow takes \(h\) back to \(E_r\), where the violet hump measures its squared modulus at the probe.</p>
+</div>
+<div data-view-copy="restriction" hidden>
+<p>Reading just the first arrow gives \(g(\omega)=f(\omega)\) at every \(\omega\in E_{r_\tau(\rho)}\). The cyan hump marks \(|f|^2\) at the probe on the middle boundary. The angular mean of \(|f|^2\) gives the squared Hardy norm. The mint cone measures \(|g|\) on the inner boundary. The largest reading on that boundary gives its supremum.</p>
+<p>The generic source \(E_R\) in Lesson 10 takes the role of the middle \(E_r\) in Lesson 8. The generic target \(E_r\) takes the role of the inner \(E_{r_\tau(\rho)}\). At the selected radii, \(q_{\rm gap}=r_\tau(\rho)/r\approx\) <span data-gap-ratio>0.9207</span>. The degree factor \((r/R)^n\) becomes \((r_\tau(\rho)/r)^n\).</p>
+</div>
+<p class="hardy-profile-note">The ellipses use the same unit on both axes. The neon × is the boundary point where the modulus is evaluated. The rose cone fits between the outer and middle rims. Its dashed mark locates the outer maximum on the same local scale.</p>
+<p><a href="../../hardy-to-uniform-proof/index.html?v=a8cf750df6c7#t=181.010">Watch the narrated map trace</a> · <a href="../../hardy-to-uniform-proof/index.html?v=a8cf750df6c7#t=318.001">Watch the two readings add</a> · <a href="../factorisation/index.html#hardy-moving-landscape">Open the full Lesson 8 experiment</a></p>
+</section>
 <section id="hardy-app" class="hardy-lab" data-kind="j2" aria-label="Interactive Hardy-to-uniform restriction">
 <div class="hardy-stages" role="group" aria-label="Choose a Hardy-to-uniform step">
 <button type="button" data-stage="0" aria-pressed="true">1 · Measure outer Hardy energy</button>
 <button type="button" data-stage="1" aria-pressed="false">2 · Restrict to the inner ellipse</button>
-<button type="button" data-stage="2" aria-pressed="false">3 · Discard modes from N</button>
+<button type="button" data-stage="2" aria-pressed="false">3 · Split at degree N</button>
 </div>
 <div id="hardy-controls"></div>
 <div id="hardy-stage-copy"></div>
@@ -64,7 +181,42 @@
 <p><strong data-arc-label></strong> <output data-arc-value></output> <span data-arc-comparison></span></p>
 <p id="angular-window-summary" class="hardy-profile-note"></p>
 </section>
+<section id="embedding-parts" aria-labelledby="embedding-parts-title" hidden>
+<h4 id="embedding-parts-title">Which function is measured on the inner ellipse?</h4>
+<div class="hardy-motion" role="group" aria-label="Function on the inner ellipse">
+<button type="button" data-embedding-part="full" aria-pressed="true">Full restriction</button>
+<button type="button" data-embedding-part="prefix" aria-pressed="false">Retained polynomial</button>
+<button type="button" data-embedding-part="tail" aria-pressed="false">Omitted tail</button>
+</div>
+<p class="hardy-profile-note">Bars show the example’s weighted coefficient sizes \(|a_n(f)|r^n\). The vertical line separates degrees below \(N\) from degrees starting at \(N\).</p>
+<svg data-degree-split viewBox="0 0 520 68" width="100%" role="img" aria-label="Weighted sizes of the example coefficients by Legendre degree"></svg>
+<p class="hardy-profile-note" data-degree-caption></p>
+<section id="mode-transfer" class="hardy-explanation math-static" aria-labelledby="mode-transfer-title">
+<h4 id="mode-transfer-title">Move one mode on the inner ellipse</h4>
+<p>Begin with two retained terms. Move the inner rim, then keep the quadratic and the cubic in turn. Each crosses the cutoff on the degree chart above.</p>
+<div class="hardy-motion" role="group" aria-label="Change the measured example">
+<button type="button" data-measure="example">Start the film example</button>
+<button type="button" data-measure="radius">Use \(R=2,\ r=1.60\)</button>
+<button type="button" data-measure="keep">Keep the next degree</button>
+<button type="button" data-measure="return">Return a degree to the tail</button>
+</div>
+<p><strong data-read="radii"></strong></p>
+<dl class="transfer-readings"><div><dt>Outer Hardy mean energy</dt><dd data-read="energy">—</dd></div><div><dt>Retained supremum on \(E_r\)</dt><dd data-read="prefix">—</dd></div><div><dt>Tail supremum on \(E_r\)</dt><dd data-read="tail">—</dd></div></dl>
+<p class="hardy-profile-note" data-read="next"></p>
+<p class="hardy-profile-note">The outer energy stays fixed when only \(r\) or \(N\) changes. Moving the amplitude slider scales every outer energy bin by \(A^2\). Switch between the retained polynomial and the tail to compare their cones on \(\partial E_r\).</p>
+<a href="../../hardy-to-uniform-proof/index.html?v=a8cf750df6c7#t=840.333">Watch these measurements in the proof film</a>
+</section>
+</section>
 <div id="hardy-results"></div>
+<details class="hardy-explanation math-static" id="embedding-comparison">
+<summary>Compare Bandtlow’s estimate with the Distilled thesis</summary>
+<p>Lesson 11 uses the same two ellipses and exchanges the norms. <a href="../uniform-to-hardy/index.html#two-measurements">Compare both restrictions on the same function.</a></p>
+<p>Bandtlow’s Lemma 1.11 (pp. 7–8) bounds the Hardy-to-uniform restriction and its finite-rank approximation. The thesis retains the exact scalar tail \(\mathsf T_N(q)\) computed in the preprint proof. Its negative correction sharpens the stated coarse bound.</p>
+<div class="math-block">\[ \|\mathcal J_2^{R\to r}-\mathcal P_N\| \le C_2(R)\,\frac{(2N+1)q^N}{(1-q)^2},\qquad N\ge1.\]</div>
+<div class="math-block">\[ \|\mathcal J_2^{R\to r}-\mathcal P_N\| \le C_2(R)\,\mathsf T_N(q).\]</div>
+<p>Operator upper bounds at the selected radii and truncation.</p>
+<dl><dt>Preprint estimate</dt><dd data-coarse-value></dd><dt>Distilled exact-tail estimate</dt><dd data-exact-tail-value></dd></dl>
+</details>
 <p id="hardy-live" class="sr-only" aria-live="polite" aria-atomic="true"></p>
 </section>
 <section class="hardy-explanation math-static" aria-label="Understanding the Hardy-to-uniform estimate">
@@ -72,25 +224,28 @@
 <p class="dependency"><strong>Earlier ingredients.</strong> <a href="../hardy-coefficients/index.html">Hardy coefficients</a> gives the coefficient estimate. <a href="../ellipse-growth/index.html">Geometric growth</a> and <a href="../weighted-synthesis/index.html">weighted synthesis</a> turn it into uniform control.</p>
 <details>
 <summary>Intuitive/geometric explanation</summary>
-<p>The nine-term example starts from \(p=\sum_{n=0}^{8}0.45^nP_n\) and sets \(f=Ap/\|p\|_{\mathrm{source}}\). The source norm is the one shown in the first stage. The constant option uses \(f\equiv A\).</p>
-<p>Restriction keeps the same holomorphic function and changes where it is measured. The outer hump shows the local energy \(|f(\Gamma_R(t))|^2\). Its normalized angular mean is the squared source norm. The inner lighthouse shows \(|f(\Gamma_r(t))|\), and the target norm is the supremum over the smaller ellipse.</p>
+<p>Changing the outer radius renormalises the example. Changing only the inner radius keeps the input fixed. The nine-term example starts from \(p=\sum_{n=0}^{8}0.45^nP_n\) and sets \(f=Ap/\|p\|_{\mathrm{source}}\). The source norm is the one shown in the first stage. The constant option uses \(f\equiv A\).</p>
+<p>The outer ellipse is \(E_R\) and the inner ellipse is \(E_r\). The dashed arrow sends the whole function to its restriction, its retained polynomial, or its remainder, as selected. The striped violet hump on \(\partial E_R\) shows the local energy \(|f(\Gamma_R(t))|^2\). Its normalized angular mean is the squared source norm. The gold cone on \(\partial E_r\) shows the local modulus of the selected output. Its dashed guide marks the largest modulus on that boundary.</p>
 <div class="math-block">\[\|f\|_{H^2(E_R)}^2=\frac1{2\pi}\int_0^{2\pi}|f(\Gamma_R(t))|^2\,dt.\]</div>
 <p>Here \(\Gamma_R(t)=(Re^{it}+R^{-1}e^{-it})/2\). This is an average in the Joukowski angle, rather than in arclength. For a general Hardy element, the boundary expression is understood through the Hardy completion. Polynomial examples have ordinary continuous boundary values.</p>
+<p>Since \(1&lt;r&lt;R\), the function is holomorphic on a neighbourhood of \(\overline{E_r}\). The maximum modulus principle and continuity give \(\sup_{\omega\in E_r}|f(\omega)|=\max_{\omega\in\partial E_r}|f(\omega)|\). An interior probe approaching a brightest boundary point approaches the same value. This is why a bound all around \(\partial E_r\) controls the entire inner ellipse. <a href="../../hardy-to-uniform-proof/index.html?v=a8cf750df6c7#t=83.774">Watch the maximum modulus example</a></p>
 <p>A local value or a finite polynomial example is not an operator norm. In this direction, the restriction need not be a contraction. The available bound accounts for both the source radius and its gap from the target.</p>
 </details>
 <details>
 <summary>Why the estimate follows</summary>
+<p>For the film’s \(R=2,\ r=\tfrac{3}{2}\), the shortest crossing joins the real tips and has length \(1/6\). The tops are \(1/3\) apart. The sum of the distances to the two foci increases by \(2a_R-2a_r\) between the ellipses. Each focal distance changes by at most the length of the crossing. Every crossing therefore has length at least \(a_R-a_r\), attained at the real tips. The degree estimate uses the radius ratio \(r/R=3/4\). <a href="../../hardy-to-uniform-proof/index.html?v=a8cf750df6c7#t=498.053">Watch the two distances on the nested ellipses</a></p>
 <p>Write \(q=r/R\) and</p>
 <div class="math-block">\[C_2(R)=\left(\frac{R^2+R^{-2}}{R^2-R^{-2}}\right)^{1/2}.\]</div>
 <p>The Hardy coefficient estimate is \(|a_n(f)|\le(2n+1)C_2(R)\|f\|_{H^2(E_R)}R^{-n}\). Multiply by \(\|P_n\|_{A(E_r)}\le r^n\), then sum the full series, its prefix, or its tail.</p>
 <div class="math-block">\[\begin{aligned}\|\mathcal J_2^{R\to r}\|&\le C_2(R)\mathsf S_\infty(q),\\\|\mathcal P_N\|&\le C_2(R)\mathsf S_N(q),\\\|\mathcal J_2^{R\to r}-\mathcal P_N\|&\le C_2(R)\mathsf T_N(q).\end{aligned}\]</div>
+<nav aria-label="Jump to a lemma in the proof film" class="hardy-experiment-link"><a href="../../hardy-to-uniform-proof/index.html?v=a8cf750df6c7#t=583.333">3.21 · Full restriction</a> <a href="../../hardy-to-uniform-proof/index.html?v=a8cf750df6c7#t=669.000">3.22 · Finite projection</a> <a href="../../hardy-to-uniform-proof/index.html?v=a8cf750df6c7#t=764.333">3.23 · Tail and compactness</a></nav>
 <p>All three operator norms here run from \(H^2(E_R)\) to \(H^\infty(E_r)\). Neumann reconstruction identifies the sum with the canonical holomorphic representative of \(f\). The scalar sums are exact, while these are upper bounds.</p>
 <p>For a fixed strict gap, \(\mathsf T_N(q)\to0\). Since \(\mathcal P_N\) has finite rank, the restriction is compact. The argument requires \(r&lt;R\).</p>
 </details>
 <details>
 <summary>Connection to the thesis</summary>
-<p>This follows “The generic embedding \(\mathcal J_2^{R\to r}:H^2(E_R)\hookrightarrow H^\infty(E_r)\)” in the Distilled section “Two Hardy embeddings and Legendre projection tails.” The manuscript organizes the earlier Hardy-to-uniform mechanism by exact scalar sums and refines its coarse tail bound.</p>
-<p>In the later transfer factorisation, this restriction reaches the smaller ellipse containing the inverse-branch images. The single-space input remainder instead uses \(\mathcal J_2^{r\to s}(I-\mathcal P_N^X)\), where \(X=H^2(E_r)\). Its Hardy orthogonal projector requires the later Chebyshev-packet argument. Replacing the real-line \(\mathcal P_N\) in the generic tail by \(\mathcal P_N^X\) would leave a proof obligation.</p>
+<p>This follows “The generic embedding \(\mathcal J_2^{R\to r}:H^2(E_R)\hookrightarrow H^\infty(E_r)\)” in the Distilled section “Two Hardy embeddings and Legendre projection tails.” Bandtlow’s Lemma 1.11 (pp. 7–8) supplies the embedding and its coarse tail estimate. The thesis separates the full series, the retained polynomial, and the remainder.</p>
+<p>In the later transfer factorisation, this restriction reaches the smaller ellipse containing the inverse-branch images. The single-space input remainder instead uses \(\mathcal J_2^{r\to r_\tau(\rho)}(I-\mathcal P_N^X)\), where \(X=H^2(E_r)\). Its Hardy orthogonal projector requires the later Chebyshev-packet argument. Replacing the real-line \(\mathcal P_N\) in the generic tail by \(\mathcal P_N^X\) would leave a proof obligation.</p>
 </details>
 </section>
 <footer><a href="../weighted-synthesis/index.html">← 9 · Weighted synthesis and exact tails</a><a href="../uniform-to-hardy/index.html">11 · Uniform to Hardy →</a></footer>

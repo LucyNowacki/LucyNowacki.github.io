@@ -36,25 +36,37 @@
     const scale = pixels/M.abs(tangent);
     return arrow(p,[p[0]+scale*tangent.re,p[1]-scale*tangent.im],colour);
   }
-  function rim(o, scale, R, colour) {
-    return shape(samples(0,tau,112,t=>polarPoint(o,scale,M.gamma(R,t))),colour,2.2);
+  // Fit the outer rim while keeping a single focal distance for both ellipses.
+  function fitView(outer, maxX, maxY) {
+    const [a,b]=window.ConfocalView.create({scale:1,mode:"1"}).axes(outer);
+    return window.ConfocalView.create({scale:Math.min(maxX/a,maxY/b)});
   }
-  function foci(o, scale) {
-    const p=pt(o[0]-scale,o[1]), q=pt(o[0]+scale,o[1]);
-    return shape([p,q],ink.interval,2.5)+dot(p,ink.interval,2.6)+dot(q,ink.interval,2.6);
+  function onRim(o, view, R, t) {
+    const [x,y]=view.at(R,t);
+    return [o[0]+x,o[1]-y];
+  }
+  function rim(o, view, R, colour) {
+    const [a,b]=view.axes(R);
+    return '<ellipse cx="'+o[0]+'" cy="'+o[1]+'" rx="'+a+'" ry="'+b+'" stroke="'+colour+'" stroke-width="2.2" fill="none"/>';
+  }
+  function addFoci(svg, origin, view) {
+    window.ConfocalView.drawFocalGuide(svg.querySelector('[data-foci]'),
+      {cx:origin[0],cy:origin[1],focal:view.focal},ink.interval);
   }
   function map(t,R) {
     const left=pt(96,106), right=pt(333,106), scale=71/R;
+    const view=window.ConfocalView.create({scale});
     const z=M.polar(R,t), w=M.gamma(R,t);
-    const p=polarPoint(left,scale,z), q=polarPoint(right,scale,w);
+    const p=polarPoint(left,view.illustrated?scale:view.focal,z), q=onRim(right,view,R,t);
     id('map').innerHTML=shape([p,q],ink.guide,1.6,'none','stroke-dasharray="4 5"') +
-      shape(samples(0,tau,96,u=>polarPoint(left,scale,M.polar(R,u))),ink.circle) +
-      rim(right,scale,R,ink.outer) + foci(right,scale) +
-      shape([left,p],ink.faint,1.3) + shape([right,q],ink.faint,1.3) +
-      directed(p,M.mul(M.C(0,1),z),20,ink.circle) + directed(q,M.tangent(R,t),20,ink.outer) +
+      shape(samples(0,tau,96,u=>polarPoint(left,view.illustrated?scale:view.focal,M.polar(R,u))),ink.circle) +
+      rim(right,view,R,ink.outer) + shape([left,p],ink.faint,1.3) + shape([right,q],ink.faint,1.3) +
+      '<g data-foci></g>' +
+      directed(p,M.mul(M.C(0,1),z),20,ink.circle) + directed(q,M.C(...view.tangent(R,t)),20,ink.outer) +
       dot(p,ink.target) + dot(q,ink.target) + label([96,209],'|z| = '+fmt(R),ink.circle) +
       label([333,209],'Outer ellipse · R = '+fmt(R),ink.outer);
-    id('map-values').textContent='z = '+xy(z)+'  →  ω = '+xy(w)+'. Equal coordinate scales. Arrows show direction.';
+    addFoci(id('map'),right,view);
+    id('map-values').textContent='z = '+xy(z)+'  →  ω = '+xy(w)+'. Arrows show the direction of travel.';
   }
   function kernelData(n,R,L) {
     const terms=M.qTerms(n,R,L);
@@ -71,32 +83,28 @@
     return {mean,peak:(a+0.5)**2,value:t=>(a+0.5*Math.cos(2*t))**2,
       arc:t=>t===tau?mean:(t*mean+a*Math.sin(2*t)/2+Math.sin(4*t)/32)/tau};
   }
-  const humpOrigin=pt(220,109);
-  function humpScale(R) {
-    return Math.min(145/((R+1/R)/2),55/((R-1/R)/2));
+  const humpOrigin=pt(220,211);
+  function humpView(R) {
+    return fitView(R, 156, 83);
   }
   function hump(t,R,data,colour,magnify) {
-    const o=humpOrigin, scale=humpScale(R);
-    const foot=u=>polarPoint(o,scale,M.gamma(R,u));
+    const o=humpOrigin, view=humpView(R);
+    const foot=u=>onRim(o,view,R,u);
     const ratio=data.value(t)/data.peak;
     const gain=magnify && ratio>0 ? Math.max(1,2**Math.floor(Math.log2(.9/ratio))) : 1;
-    const height=48*ratio*gain, span=.50;
-    // The two flanks taper to the boundary. Only the central normal encodes density.
-    const ridge=u=>{
-      const tangent=M.tangent(R,u), f=foot(u);
-      const bump=Math.cos(Math.PI*(u-t)/(2*span))**2;
-      const h=height*bump/M.abs(tangent);
-      return [f[0]+h*tangent.im,f[1]+h*tangent.re];
-    };
-    const lo=t-span, hi=t+span, local=samples(lo,hi,64,ridge), base=samples(hi,lo,64,foot);
-    const ribs=[-.48,.48].map(v=>shape([foot(t+span*v),ridge(t+span*v)],colour,1,'none','stroke-opacity=".45"')).join('');
-    const tip=ridge(t), anchor=foot(t);
-    id('hump').innerHTML=rim(o,scale,R,ink.outer)+foci(o,scale)+
-      shape([...base,...local,base[0]],'none',0,colour,'fill-opacity=".30"')+
-      shape(base,colour,2.2)+ribs+shape(local,colour,2.7)+
+    const height=48*ratio*gain;
+    const normal=u=>{const [dx,dy]=view.tangent(R,u),length=Math.hypot(dx,dy);
+      return [dy/length,dx/length]};
+    const speed=Math.hypot(...view.tangent(R,t)),span=Math.min(.93,49/speed);
+    const bars=window.ConfocalView.hardyBars({angle:t,halfAngle:span,peak:height,pointAt:foot,normalAt:normal,count:17});
+    const draws=bars.map((bar,index)=>shape([...bar.points,bar.points[0]],colour,.55,colour,
+      'data-hardy-bin="'+index+'" data-bin-height="'+bar.height+'" fill-opacity="'+(index===8?.95:.57)+'"')).join('');
+    const anchor=bars[8].points[1],tip=bars[8].points[4];
+    id('hump').innerHTML=rim(o,view,R,ink.outer)+'<g data-foci></g>'+draws+
       shape([anchor,tip],colour,1.8)+dot(anchor,ink.target,4.4)+
       (height>=6?dot(tip,colour,3.5):'')+
       shape(samples(0,tau,112,foot),'transparent',22,'none','data-rim-hit="" style="cursor:crosshair;touch-action:none"');
+    addFoci(id('hump'),o,view);
     return gain;
   }
   function profile(target,data,phase,colour,{pair=false,modulus=false}={}) {
@@ -117,11 +125,12 @@
       label([x0-5,base+4],'0',ink.faint,'end');
   }
   function tailDiagram(R,r,t,N) {
-    const a=(R+1/R)/2, o=pt(220,112), scale=Math.min(148/a,73/((R-1/R)/2));
-    const out=polarPoint(o,scale,M.gamma(R,t)), inner=polarPoint(o,scale,M.gamma(r,t));
-    id('nested').innerHTML=rim(o,scale,R,ink.outer)+rim(o,scale,r,ink.target)+foci(o,scale)
+    const o=pt(220,179), view=fitView(R, 167, 112);
+    const out=onRim(o,view,R,t), inner=onRim(o,view,r,t);
+    id('nested').innerHTML=rim(o,view,R,ink.outer)+rim(o,view,r,ink.target)+'<g data-foci></g>'
       +shape([out,inner],ink.circle,2,'none','stroke-dasharray="3 3"')+dot(out,ink.outer)+dot(inner,ink.target)
-      +label([118,220],'Outer ellipse · R = '+fmt(R),ink.outer)+label([313,220],'Target ellipse · r = '+fmt(r),ink.target);
+      +label([118,364],'Outer ellipse · R = '+fmt(R),ink.outer)+label([313,364],'Target ellipse · r = '+fmt(r),ink.target);
+    addFoci(id('nested'),o,view);
     const w=M.gamma(r,t), p2=M.scale(M.sub(M.scale(M.mul(w,w),3),M.C(1)),0.5);
     const error=N<=2?2*M.abs(p2)/3:0;
     const semi=(r+1/r)/2, sup=N<=2?semi*semi-1/3:0;
@@ -227,7 +236,8 @@
       if(!matrix || !current)return;
       const at=new DOMPoint(event.clientX,event.clientY).matrixTransform(matrix.inverse());
       const {R}=current;
-      const x=(at.x-humpOrigin[0])/(R+1/R), y=(humpOrigin[1]-at.y)/(R-1/R);
+      const [a,b]=humpView(R).axes(R);
+      const x=(at.x-humpOrigin[0])/a, y=(humpOrigin[1]-at.y)/b;
       if(Math.hypot(x,y)<1e-6)return;
       angle=(360+Math.round(Math.atan2(y,x)*180/Math.PI))%360;
       paint();
@@ -253,6 +263,7 @@
       update({view:next==='target'?'tail':'energy'});
       requestAnimationFrame(()=>id(next).scrollIntoView({block:'start'}));
     }
+    window.addEventListener('confocal-view-change',paint);
     return {sync,visitChapter};
   };
 })();

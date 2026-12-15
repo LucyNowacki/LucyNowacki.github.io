@@ -1,53 +1,99 @@
 WEBVTT
 
-00:00:00.230 --> 00:00:05.327
-Take a complex point z on a circle of radius rho, at angle theta.
+00:00:00.230 --> 00:00:05.457
+Take a complex point z on a circle
+of radius rho, at angle theta.
 
-00:00:05.607 --> 00:00:09.601
-The Joukowski map sends z to omega on the ellipse.
+00:00:05.607 --> 00:00:09.731
+The Joukowski map sends z
+to omega on the ellipse.
 
-00:00:09.881 --> 00:00:15.589
-The pullback expresses P sub n at omega as a function of the original circle angle.
+00:00:09.953 --> 00:00:12.118
+Which point goes into the polynomial?
 
-00:00:15.869 --> 00:00:21.964
-In the cubic term, five sixteenths is the Laurent coefficient, and three is the exponent.
+00:00:12.428 --> 00:00:16.173
+Start on the right. Halfway
+between three halves and two thirds,
 
-00:00:22.244 --> 00:00:29.633
-At fixed radius, z cubed is rho cubed times the Fourier mode, e to the power three i theta.
+00:00:16.173 --> 00:00:18.530
+the gold point sits at thirteen twelfths.
 
-00:00:29.913 --> 00:00:37.100
-So the Fourier coefficient is five sixteenths times rho cubed, and the mode makes three turns per circuit.
+00:00:18.700 --> 00:00:22.792
+Turn a quarter of the way round.
+Now the two heights have opposite signs,
 
-00:00:37.730 --> 00:00:40.319
-How can points on a circle trace an ellipse?
+00:00:22.792 --> 00:00:25.974
+so the midpoint rises just
+five twelfths above zero.
 
-00:00:40.599 --> 00:00:43.711
-Follow the midpoint between a point and its reciprocal.
+00:00:26.144 --> 00:00:29.806
+That gold point is omega.
+Feed it into the polynomial.
 
-00:00:44.880 --> 00:00:47.875
+00:00:30.548 --> 00:00:33.842
+The pullback expresses P
+sub n at omega as a function
+
+00:00:33.842 --> 00:00:36.386
+of the original circle angle.
+
+00:00:36.536 --> 00:00:40.813
+In the cubic term, five sixteenths
+is the Laurent coefficient,
+
+00:00:40.813 --> 00:00:42.761
+and three is the exponent.
+
+00:00:42.911 --> 00:00:47.888
+At fixed radius, z cubed is rho
+cubed times the Fourier mode,
+
+00:00:47.888 --> 00:00:50.430
+e to the power three i theta.
+
+00:00:50.580 --> 00:00:54.893
+So the Fourier coefficient is
+five sixteenths times rho cubed,
+
+00:00:54.893 --> 00:00:57.897
+and the mode makes three turns per circuit.
+
+00:00:58.397 --> 00:01:01.116
+How can points on a circle
+trace an ellipse?
+
+00:01:01.266 --> 00:01:04.508
+Follow the midpoint between
+a point and its reciprocal.
+
+00:01:05.547 --> 00:01:08.672
 Start with a point z on the outer circle.
 
-00:00:48.185 --> 00:00:52.214
-Its distance from the origin is rho, which we’ll set to one and a half.
+00:01:08.852 --> 00:01:13.011
+Its distance from the origin is rho,
+which we’ll set to one and a half.
 
-00:00:53.200 --> 00:00:56.180
+00:01:13.867 --> 00:01:16.977
 Now mark one over z on the inner circle.
 
-00:00:56.490 --> 00:00:58.933
-Join the two points and take their midpoint.
+00:01:17.157 --> 00:01:19.730
+Join the two points
+and take their midpoint.
 
-00:00:59.243 --> 00:01:01.809
+00:01:19.910 --> 00:01:22.606
 That’s the Joukowski map, J of z.
 
-00:01:02.700 --> 00:01:04.657
+00:01:23.367 --> 00:01:25.454
 Turn z counterclockwise.
 
-00:01:04.967 --> 00:01:08.145
-Its reciprocal turns clockwise through the same angle.
+00:01:25.634 --> 00:01:28.942
+Its reciprocal turns clockwise
+through the same angle.
 
-00:01:08.455 --> 00:01:09.654
+00:01:29.122 --> 00:01:30.451
 Watch their midpoint.
 
-00:01:09.964 --> 00:01:14.550
-As z makes one full turn, the midpoint traces a Bernstein ellipse.
+00:01:30.631 --> 00:01:35.347
+As z makes one full turn,
+the midpoint traces a Bernstein ellipse.
 

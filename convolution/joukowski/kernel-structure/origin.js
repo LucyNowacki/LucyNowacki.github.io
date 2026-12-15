@@ -9,7 +9,7 @@
 <div id="kw-plane-view">
 <p class="math-static">Move \(t\) to choose a point \(x=\cos t\) on the integration interval. Move \(\theta\) to choose where \(Q_n\) is evaluated. The dashed segment on the right represents the denominator \(\omega-x\).</p>
 <div class="kw-grid kw-maps"><section class="kw-card"><h4 class="math-static">Circle in the \(z\)-plane</h4><svg id="kw-z" class="kw-plot" role="img" aria-label="Circle and conjugate points"></svg><div class="kw-plane-readout"><span class="kw-key"><i style="--chip:var(--positive)"></i><span id="kw-zval"></span></span><span class="kw-key"><i style="--chip:var(--gold)"></i><span class="math-static">\(e^{it}\)</span></span><span class="kw-key"><i style="--chip:var(--degree)"></i><span class="math-static">\(e^{-it}\)</span></span></div></section>
-<section class="kw-card"><h4 class="math-static">Image in the \(\omega\)-plane</h4><svg id="kw-omega" class="kw-plot" role="img" aria-label="Bernstein ellipse and integration interval"></svg><div class="kw-plane-readout"><span class="kw-key"><i style="--chip:var(--positive)"></i><span id="kw-wval"></span></span><span class="kw-key"><i style="--chip:var(--gold)"></i><span id="kw-xval"></span></span><span class="kw-key"><i style="--chip:#ff737e"></i>[−1, 1]</span></div></section></div>
+<section class="kw-card"><h4 class="math-static">Image in the \(\omega\)-plane</h4><label>Ellipse view <select data-confocal-size><option value="illustration">Short interval</option><option value="1">True scale</option><option value="2">True scale · half size</option><option value="3">True scale · one-third size</option></select></label><svg id="kw-omega" class="kw-plot" role="img" aria-label="Bernstein ellipse and integration interval"></svg><div class="kw-plane-readout"><span class="kw-key"><i style="--chip:var(--positive)"></i><span id="kw-wval"></span></span><span class="kw-key"><i style="--chip:var(--gold)"></i><span id="kw-xval"></span></span><span class="kw-key"><i style="--chip:#ff737e"></i>[−1, 1]</span></div></section></div>
 <p class="math-static">\(\omega=\operatorname{Jouk}(z)=\tfrac12(z+z^{-1})\). Both unit-circle points \(e^{it}\) and \(e^{-it}\) map to \(x=\cos t\). The red interval is excluded from the domain of \(Q_n\).</p>
 <div class="math-static lesson-formula">\[Q_n(\omega)=\tfrac12\int_{-1}^{1}\frac{P_n(x)}{\omega-x}\,dx=\tfrac12\int_0^\pi P_n(\cos t)\frac{\sin t}{\omega-\cos t}\,dt.\]</div></div>
 <div id="kw-series-view" hidden><p class="math-static">Divide each unit phase by \(z\). The ratios \(u_\pm=e^{\pm it}/z\) have modulus \(1/\varrho&lt;1\), so their powers shrink. Follow each coloured path to its partial sum. The hollow rings are the closed-form limits \(u_\pm/(1-u_\pm)\).</p>
@@ -25,32 +25,43 @@
   const zero = M.C(0,0);
   let state, mode = 'planes';
 
-  function plane(svg, points, description) {
+  function plane(svg, points, description, imageRadius) {
     const w = Math.max(220, svg.getBoundingClientRect().width), h = 216;
     const extentX = d3.extent(points, p => p.re), extentY = d3.extent(points, p => p.im);
     const span = Math.max(.001,extentX[1]-extentX[0],extentY[1]-extentY[0]);
-    const scale = Math.min((w-60)/Math.max(.12*span,extentX[1]-extentX[0]),(h-46)/Math.max(.12*span,extentY[1]-extentY[0]));
+    const full = Math.min((w-60)/Math.max(.12*span,extentX[1]-extentX[0]),(h-46)/Math.max(.12*span,extentY[1]-extentY[0]));
+    const scale=svg.id==='kw-z' && window.ConfocalView.mode!=='illustration'?window.ConfocalView.create({scale:full}).focal:full;
     const x = u => w/2 + (u-(extentX[0]+extentX[1])/2)*scale;
     const y = v => h/2 - (v-(extentY[0]+extentY[1])/2)*scale;
+    const view = imageRadius && window.ConfocalView.create({scale});
+    function screen(p) {
+      if (!view) return [x(p.re),y(p.im)];
+      const [dx,dy]=view.point(p.re,p.im);
+      return [x(0)+dx,y(0)-dy];
+    }
     const plot = d3.select(svg).attr('viewBox','0 0 '+w+' '+h).attr('height',h);
     plot.selectAll('*').remove();
     plot.append('title').text(description);
     function line(a,b,color,width=1,dash='') {
-      plot.append('line').attr('x1',x(a.re)).attr('y1',y(a.im)).attr('x2',x(b.re)).attr('y2',y(b.im)).attr('stroke',color).attr('stroke-width',width).attr('stroke-dasharray',dash);
+      const [x1,y1]=screen(a),[x2,y2]=screen(b);
+      plot.append('line').attr('x1',x1).attr('y1',y1).attr('x2',x2).attr('y2',y2).attr('stroke',color).attr('stroke-width',width).attr('stroke-dasharray',dash);
     }
     function ellipse(a,b,color,dash='') {
-      plot.append('ellipse').attr('cx',x(0)).attr('cy',y(0)).attr('rx',a*scale).attr('ry',b*scale).attr('fill','none').attr('stroke',color).attr('stroke-width',2).attr('stroke-dasharray',dash);
+      const [rx,ry]=view?view.axes(imageRadius):[a*scale,b*scale];
+      plot.append('ellipse').attr('cx',x(0)).attr('cy',y(0)).attr('rx',rx).attr('ry',ry).attr('fill','none').attr('stroke',color).attr('stroke-width',2).attr('stroke-dasharray',dash);
     }
     function dot(p,color,r=4,hollow=false) {
-      plot.append('circle').attr('cx',x(p.re)).attr('cy',y(p.im)).attr('r',r).attr('fill',hollow?'var(--panel)':color).attr('stroke',color).attr('stroke-width',2);
+      const [px,py]=screen(p);
+      plot.append('circle').attr('cx',px).attr('cy',py).attr('r',r).attr('fill',hollow?'var(--panel)':color).attr('stroke',color).attr('stroke-width',2);
     }
     function path(ps,color) {
-      plot.append('path').attr('d',d3.line().x(p=>x(p.re)).y(p=>y(p.im))(ps)).attr('stroke',color).attr('stroke-width',2.5).attr('fill','none');
+      plot.append('path').attr('d',d3.line().x(p=>screen(p)[0]).y(p=>screen(p)[1])(ps)).attr('stroke',color).attr('stroke-width',2.5).attr('fill','none');
     }
     plot.append('path').attr('d','M10 '+y(0)+'H'+(w-10)+' M'+x(0)+' 10V'+(h-10)).attr('stroke',colors.axis).attr('fill','none');
     plot.append('text').attr('x',w-8).attr('y',Math.min(h-5,Math.max(15,y(0)-6))).attr('text-anchor','end').text('Re');
     plot.append('text').attr('x',Math.min(w-20,Math.max(3,x(0)+5))).attr('y',13).text('Im');
-    return {line,ellipse,dot,path};
+    function interval(){window.ConfocalView.drawFocalGuide(plot.node(),{cx:x(0),cy:y(0),focal:view.focal},colors.cut)}
+    return {line,ellipse,dot,path,interval};
   }
 
   function geometric(ratio,K) {
@@ -76,9 +87,9 @@
       src.line(minus,plus,colors.plus,1.5,'3 4');
       src.line(zero,z,colors.eval,2);
       src.dot(plus,colors.plus); src.dot(minus,colors.minus,5,true); src.dot(z,colors.eval,5);
-      const dst=plane($('#kw-omega'),corners,'Joukowski ellipse, integration point x and displacement from x to the boundary point');
+      const dst=plane($('#kw-omega'),corners,'Joukowski ellipse, integration point x and displacement to the boundary point; use True scale to measure displacement',rho);
       dst.ellipse((rho+1/rho)/2,(rho-1/rho)/2,colors.eval);
-      dst.line(M.C(-1,0),M.C(1,0),colors.cut,3);
+      dst.interval();
       dst.line(real,omega,colors.text,1.6,'4 4'); dst.dot(real,colors.plus); dst.dot(omega,colors.eval,5);
       $('#kw-zval').textContent='z ≈ '+complex(z);
       $('#kw-wval').textContent='ω ≈ '+complex(omega);
@@ -106,6 +117,6 @@
     $('#kw-plane-view').hidden=mode!=='planes'; $('#kw-series-view').hidden=mode!=='series'; render();
   }));
   $('#kw-series-depth').addEventListener('input',render);
+  window.addEventListener('confocal-view-change',render);
   root.addEventListener('kernel:update',e=>{state=e.detail;render();});
 })();
-

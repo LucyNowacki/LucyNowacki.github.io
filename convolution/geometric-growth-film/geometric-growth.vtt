@@ -1,28 +1,43 @@
 WEBVTT
 
-00:00:00.230 --> 00:00:04.518
-Bandtlow's Lemma one point six is thesis Lemma three point nineteen.
+00:00:00.230 --> 00:00:04.638
+Bandtlow’s Lemma one point six is
+research Lemma three point nineteen.
 
-00:00:04.678 --> 00:00:10.438
-P sub n is the standard Legendre polynomial of nonnegative integer degree n.
+00:00:04.678 --> 00:00:07.379
+P sub n is the standard Legendre
 
-00:00:10.598 --> 00:00:15.057
-Rho, greater than one, sets the size of the Bernstein ellipse, E sub rho.
+00:00:07.379 --> 00:00:10.558
+polynomial of nonnegative integer degree n.
 
-00:00:15.477 --> 00:00:20.383
-The maximum magnitude is bounded by the mean of rho to the n and its reciprocal.
+00:00:10.598 --> 00:00:15.187
+Rho, greater than one, sets the size
+of the Bernstein ellipse, E sub rho.
 
-00:00:20.543 --> 00:00:25.642
-The boundary root mean square is bounded by the root mean square of those same two numbers.
+00:00:15.477 --> 00:00:20.503
+The maximum magnitude is bounded by the
+mean of rho to the n and its reciprocal.
+
+00:00:20.543 --> 00:00:23.474
+The boundary root mean
+square is bounded by the root
+
+00:00:23.474 --> 00:00:25.772
+mean square of those same two numbers.
 
 00:00:27.260 --> 00:00:29.470
 What changes when the circle grows?
 
-00:00:29.470 --> 00:00:35.315
-On the real interval, the usual Legendre polynomials stayed within one in absolute value.
+00:00:29.470 --> 00:00:30.941
+On the real interval,
 
-00:00:35.315 --> 00:00:38.131
-Keep the polynomial and move the circle outward.
+00:00:30.941 --> 00:00:35.315
+the usual Legendre polynomials
+stayed within one in absolute value.
+
+00:00:35.315 --> 00:00:38.261
+Keep the polynomial and
+move the circle outward.
 
 00:00:38.431 --> 00:00:40.300
 Begin with a point on a circle.
@@ -33,585 +48,924 @@ Its radius is rho and its angle is theta.
 00:00:43.286 --> 00:00:44.608
 Fix rho at two.
 
-00:00:44.608 --> 00:00:47.744
-As theta changes, z travels around the circle.
+00:00:44.608 --> 00:00:47.874
+As theta changes,
+z travels around the circle.
 
 00:00:48.044 --> 00:00:50.276
 The reciprocal runs the other way.
 
 00:00:50.276 --> 00:00:54.009
-Its radius is one half, and its angle is minus theta.
+Its radius is one half,
+and its angle is minus theta.
 
-00:00:54.009 --> 00:00:56.803
-Join the two moving points and mark their midpoint.
+00:00:54.009 --> 00:00:56.933
+Join the two moving points
+and mark their midpoint.
 
 00:00:57.103 --> 00:00:58.930
 The midpoint traces an ellipse.
 
 00:00:58.930 --> 00:01:02.172
-The Joukowski map sends z to this midpoint, omega.
+The Joukowski map sends z
+to this midpoint, omega.
 
-00:01:02.172 --> 00:01:05.372
-Here on the ellipse is where we evaluate the polynomial.
+00:01:02.172 --> 00:01:05.502
+Here on the ellipse is where
+we evaluate the polynomial.
 
 00:01:05.672 --> 00:01:07.349
 Read the two semiaxes.
 
 00:01:07.349 --> 00:01:11.721
-At angle zero, the midpoint is five quarters to the right of the origin.
+At angle zero, the midpoint is five
+quarters to the right of the origin.
 
 00:01:11.721 --> 00:01:16.499
-After a quarter turn, the two points lie on opposite sides of the real axis.
+After a quarter turn, the two points
+lie on opposite sides of the real axis.
 
-00:01:16.499 --> 00:01:18.675
+00:01:16.499 --> 00:01:18.805
 Their midpoint is three quarters above it.
 
-00:01:18.975 --> 00:01:21.292
+00:01:19.053 --> 00:01:21.750
+What stays fixed as we
+travel round the ellipse?
+
+00:01:22.060 --> 00:01:25.639
+Draw a line from each end of the red
+segment to the moving point.
+
+00:01:25.639 --> 00:01:27.524
+At the top the two lengths agree.
+
+00:01:27.694 --> 00:01:31.401
+Keep moving. One length gains
+exactly what the other loses.
+
+00:01:31.571 --> 00:01:34.381
+At this radius their sum
+is always two and a half.
+
+00:01:34.381 --> 00:01:36.563
+That is the full width of this ellipse.
+
+00:01:37.308 --> 00:01:39.625
 The interval is the limiting picture.
 
-00:01:21.292 --> 00:01:26.049
-At radius one the vertical semiaxis vanishes, leaving the real interval.
+00:01:39.625 --> 00:01:44.382
+At radius one the vertical semiaxis
+vanishes, leaving the real interval.
 
-00:01:26.049 --> 00:01:29.313
-Increase rho beyond one and the ellipse opens up again.
+00:01:44.382 --> 00:01:47.776
+Increase rho beyond one and
+the ellipse opens up again.
 
-00:01:30.260 --> 00:01:31.937
+00:01:48.593 --> 00:01:50.270
 Now follow the output.
 
-00:01:31.937 --> 00:01:34.027
+00:01:50.270 --> 00:01:52.360
 The point on the ellipse is our input.
 
-00:01:34.027 --> 00:01:38.998
-Add the weighted powers of z in a second plane to find the polynomial value.
+00:01:52.360 --> 00:01:57.461
+Add the weighted powers of z in a second
+plane to find the polynomial value.
 
-00:01:39.298 --> 00:01:41.017
+00:01:57.631 --> 00:01:59.350
 Each power has a frequency.
 
-00:01:41.017 --> 00:01:43.833
+00:01:59.350 --> 00:02:02.166
 Term j has frequency n minus twice j.
 
-00:01:43.833 --> 00:01:48.313
-At degree three the frequencies are three, one, minus one and minus three.
+00:02:02.166 --> 00:02:06.776
+At degree three the frequencies are three,
+one, minus one and minus three.
 
-00:01:48.613 --> 00:01:50.418
+00:02:06.946 --> 00:02:08.751
 Radius sets the arrow length.
 
-00:01:50.418 --> 00:01:53.297
-The length is the weight times rho to the power m.
+00:02:08.751 --> 00:02:11.630
+The length is the weight
+times rho to the power m.
 
-00:01:53.297 --> 00:01:59.932
-Positive powers grow as rho increases, negative powers shrink, and the zero frequency keeps its weight.
+00:02:11.630 --> 00:02:14.169
+Positive powers grow as rho increases,
 
-00:02:00.232 --> 00:02:01.866
+00:02:14.169 --> 00:02:18.395
+negative powers shrink,
+and the zero frequency keeps its weight.
+
+00:02:18.620 --> 00:02:21.156
+How can equal weights give
+such different lengths?
+
+00:02:21.466 --> 00:02:25.477
+Begin at radius one. Both cubic
+terms have length five sixteenths.
+
+00:02:25.647 --> 00:02:29.501
+Double the radius. The positive
+cube grows eight times as long.
+
+00:02:29.501 --> 00:02:32.450
+Its partner shrinks to one
+eighth of its former length.
+
+00:02:32.620 --> 00:02:36.381
+Fit the short piece along the long one.
+It fits sixty-four times.
+
+00:02:37.232 --> 00:02:38.866
 Angle sets the direction.
 
-00:02:01.866 --> 00:02:04.127
+00:02:38.866 --> 00:02:41.127
 An arrow turns through m times theta.
 
-00:02:04.127 --> 00:02:08.585
-Positive frequencies turn anticlockwise, negative ones clockwise.
+00:02:41.127 --> 00:02:45.585
+Positive frequencies turn anticlockwise,
+negative ones clockwise.
 
-00:02:08.585 --> 00:02:10.377
+00:02:45.585 --> 00:02:47.507
 A zero frequency stays still.
 
-00:02:10.677 --> 00:02:12.290
+00:02:47.677 --> 00:02:49.290
 Start with the cubic arrow.
 
-00:02:12.290 --> 00:02:16.001
-Five sixteenths times two cubed gives a length of five halves.
+00:02:49.290 --> 00:02:53.001
+Five sixteenths times two cubed
+gives a length of five halves.
 
-00:02:16.001 --> 00:02:18.903
-Three times thirty degrees points the arrow straight up.
+00:02:53.001 --> 00:02:56.033
+Three times thirty degrees
+points the arrow straight up.
 
-00:02:19.203 --> 00:02:21.285
+00:02:56.203 --> 00:02:58.285
 Place the middle arrows head to tail.
 
-00:02:21.285 --> 00:02:25.871
-With weight three sixteenths, their lengths are three eighths and three over thirty-two.
+00:02:58.285 --> 00:02:59.840
+With weight three sixteenths,
 
-00:02:25.871 --> 00:02:30.266
-One points thirty degrees above horizontal, the other thirty degrees below.
+00:02:59.840 --> 00:03:02.871
+their lengths are three eighths
+and three over thirty-two.
 
-00:02:30.566 --> 00:02:32.264
+00:03:02.871 --> 00:03:07.396
+One points thirty degrees above horizontal,
+the other thirty degrees below.
+
+00:03:07.566 --> 00:03:09.264
 Magnify the last arrow.
 
-00:02:32.264 --> 00:02:35.272
-Follow the camera into the cluster at the end of the chain.
+00:03:09.264 --> 00:03:12.272
+Follow the camera into the cluster
+at the end of the chain.
 
-00:02:35.272 --> 00:02:37.234
+00:03:12.272 --> 00:03:14.234
 The pink arrow points straight down.
 
-00:02:37.234 --> 00:02:43.142
-The reciprocal cube contributes one eighth, making the true length five over one hundred twenty-eight.
+00:03:14.234 --> 00:03:16.761
+The reciprocal cube contributes one eighth,
 
-00:02:43.142 --> 00:02:46.939
-At thirty-two times magnification, its tail and tip separate.
+00:03:16.761 --> 00:03:20.142
+making the true length five
+over one hundred twenty-eight.
 
-00:02:46.939 --> 00:02:48.475
+00:03:20.142 --> 00:03:23.939
+At thirty-two times magnification,
+its tail and tip separate.
+
+00:03:23.939 --> 00:03:25.605
 Pull back to the whole chain.
 
-00:02:48.775 --> 00:02:51.007
+00:03:25.775 --> 00:03:28.007
 Join the origin to the final tip.
 
-00:02:51.007 --> 00:02:54.782
-The gold arrow gives P three of omega in the output plane.
+00:03:28.007 --> 00:03:31.782
+The gold arrow gives P three
+of omega in the output plane.
 
-00:02:54.782 --> 00:02:57.299
+00:03:31.782 --> 00:03:34.429
 Its input, omega, stays on the ellipse.
 
-00:02:58.260 --> 00:03:00.150
+00:03:35.260 --> 00:03:37.150
 How long can the sum become?
 
-00:03:00.150 --> 00:03:03.904
-Follow the same angle theta through all four boundary waves.
+00:03:37.150 --> 00:03:40.904
+Follow the same angle theta
+through all four boundary waves.
 
-00:03:03.904 --> 00:03:09.749
-At the moving marker, take each mode with its full complex direction and its own radial length.
+00:03:40.904 --> 00:03:45.051
+At the moving marker, take each mode
+with its full complex direction
 
-00:03:09.749 --> 00:03:12.287
+00:03:45.051 --> 00:03:46.749
+and its own radial length.
+
+00:03:46.749 --> 00:03:49.287
 Now place those four arrows head to tail.
 
-00:03:12.287 --> 00:03:16.105
-Their gold resultant runs from the origin to the last tip.
+00:03:49.287 --> 00:03:53.105
+Their gold resultant runs
+from the origin to the last tip.
 
-00:03:16.105 --> 00:03:20.223
-At thirty degrees the path turns corners, so the direct route is shorter.
+00:03:53.105 --> 00:03:57.353
+At thirty degrees the path turns corners,
+so the direct route is shorter.
 
-00:03:20.523 --> 00:03:21.880
+00:03:57.523 --> 00:03:58.880
 Add the four lengths.
 
-00:03:21.880 --> 00:03:24.162
+00:03:58.880 --> 00:04:01.162
 These are lengths of individual arrows.
 
-00:03:24.162 --> 00:03:27.169
-Add them along one straight ruler to get capital S.
+00:04:01.162 --> 00:04:04.169
+Add them along one straight
+ruler to get capital S.
 
-00:03:27.169 --> 00:03:28.683
+00:04:04.169 --> 00:04:05.683
 Turn the shared angle.
 
-00:03:28.683 --> 00:03:34.037
-The four phases move, the chain changes shape, and its tip moves inside the circle.
+00:04:05.683 --> 00:04:08.710
+The four phases move,
+the chain changes shape,
 
-00:03:34.037 --> 00:03:35.786
+00:04:08.710 --> 00:04:11.037
+and its tip moves inside the circle.
+
+00:04:11.037 --> 00:04:12.786
 Its path length stays fixed.
 
-00:03:35.786 --> 00:03:40.223
-The triangle inequality gives a disk of radius S for every angle.
+00:04:12.786 --> 00:04:17.353
+The triangle inequality gives
+a disk of radius S for every angle.
 
-00:03:40.523 --> 00:03:42.648
+00:04:17.523 --> 00:04:19.648
 Alignment attains the supremum.
 
-00:03:42.648 --> 00:03:46.872
-At angle zero, all arrows point right and their sum reaches S.
+00:04:19.648 --> 00:04:23.872
+At angle zero, all arrows point right
+and their sum reaches S.
 
-00:03:46.872 --> 00:03:54.317
-The polynomial is analytic, so the maximum modulus principle gives the same supremum over the ellipse interior.
+00:04:23.872 --> 00:04:27.563
+The polynomial is analytic,
+so the maximum modulus
 
-00:03:54.617 --> 00:03:56.465
+00:04:27.563 --> 00:04:31.447
+principle gives the same supremum
+over the ellipse interior.
+
+00:04:31.617 --> 00:04:33.465
 Pair the opposite frequencies.
 
-00:03:56.465 --> 00:03:59.600
-The terms at m and minus m have equal weights.
+00:04:33.465 --> 00:04:36.600
+The terms at m and minus m
+have equal weights.
 
-00:03:59.600 --> 00:04:02.565
+00:04:36.600 --> 00:04:39.565
 Write lowercase s for the logarithm of rho.
 
-00:04:02.565 --> 00:04:05.594
-The radial factors now have opposite exponents.
+00:04:39.565 --> 00:04:42.724
+The radial factors now
+have opposite exponents.
 
-00:04:05.894 --> 00:04:07.571
+00:04:42.894 --> 00:04:44.571
 Trace the boundary waves.
 
-00:04:07.571 --> 00:04:09.960
+00:04:44.571 --> 00:04:46.960
 Theta marks position around the ellipse.
 
-00:04:09.960 --> 00:04:14.823
-Draw the real part of each angular mode at a common height to compare its shape.
+00:04:46.960 --> 00:04:51.823
+Draw the real part of each angular mode
+at a common height to compare its shape.
 
-00:04:14.823 --> 00:04:18.364
-The modes plus one and minus one each have one crest.
+00:04:51.823 --> 00:04:55.364
+The modes plus one and
+minus one each have one crest.
 
-00:04:18.364 --> 00:04:21.350
-Plus three and minus three each have three crests.
+00:04:55.364 --> 00:04:58.350
+Plus three and minus three
+each have three crests.
 
-00:04:21.350 --> 00:04:25.083
-Advance the same display phase, phi, for every wave.
+00:04:58.350 --> 00:05:02.083
+Advance the same display phase,
+phi, for every wave.
 
-00:04:25.083 --> 00:04:28.283
-Opposite signs send the crests in opposite directions.
+00:05:02.083 --> 00:05:05.413
+Opposite signs send the crests
+in opposite directions.
 
-00:04:28.583 --> 00:04:31.198
+00:05:05.583 --> 00:05:08.198
 Degree five adds two more frequencies.
 
-00:04:31.198 --> 00:04:35.848
-Degree five keeps the frequencies plus and minus one and three, with new weights.
+00:05:08.198 --> 00:05:12.848
+Degree five keeps the frequencies plus and
+minus one and three, with new weights.
 
-00:04:35.848 --> 00:04:38.962
-Its extra powers are plus five and minus five.
+00:05:12.848 --> 00:05:15.962
+Its extra powers are
+plus five and minus five.
 
-00:04:38.962 --> 00:04:41.351
+00:05:15.962 --> 00:05:18.351
 Each new wave has five crests per circuit.
 
-00:04:41.351 --> 00:04:46.044
-The exponent tells us both the radial power and the signed angular frequency.
+00:05:18.351 --> 00:05:23.044
+The exponent tells us both the radial
+power and the signed angular frequency.
 
-00:04:46.044 --> 00:04:49.009
-The number of crests counts cycles along the boundary.
+00:05:23.044 --> 00:05:26.139
+The number of crests counts
+cycles along the boundary.
 
-00:04:49.309 --> 00:04:50.922
+00:05:26.309 --> 00:05:27.922
 Pairing preserves the total.
 
-00:04:50.922 --> 00:04:54.057
-Watch the two cubic waves while we compare their lengths.
+00:05:27.922 --> 00:05:31.057
+Watch the two cubic waves
+while we compare their lengths.
 
-00:04:54.057 --> 00:04:57.747
-At radius two, their radial factors are eight and one eighth.
+00:05:31.057 --> 00:05:34.747
+At radius two, their radial
+factors are eight and one eighth.
 
-00:04:57.747 --> 00:04:59.795
+00:05:34.747 --> 00:05:36.795
 Both carry weight five sixteenths.
 
-00:04:59.795 --> 00:05:05.597
-The long arrow and the short arrow contribute five halves and five over one hundred twenty-eight.
+00:05:36.795 --> 00:05:40.231
+The long arrow and the short
+arrow contribute five halves
 
-00:05:05.597 --> 00:05:07.900
+00:05:40.231 --> 00:05:42.597
+and five over one hundred twenty-eight.
+
+00:05:42.597 --> 00:05:44.900
 Slide those lengths together on the ruler.
 
-00:05:07.900 --> 00:05:10.929
-Now divide the same bar into two equal shares.
+00:05:44.900 --> 00:05:47.929
+Now divide the same bar
+into two equal shares.
 
-00:05:10.929 --> 00:05:15.110
-Its total is still three hundred twenty-five over one hundred twenty-eight.
+00:05:47.929 --> 00:05:52.110
+Its total is still three hundred
+twenty-five over one hundred twenty-eight.
 
-00:05:15.110 --> 00:05:17.541
+00:05:52.110 --> 00:05:54.541
 The waves keep their actual amplitudes.
 
-00:05:17.541 --> 00:05:20.100
-Only the way we record the pair has changed.
+00:05:54.541 --> 00:05:57.100
+Only the way we record
+the pair has changed.
 
-00:05:20.100 --> 00:05:26.863
-For any opposite pair, the average of the two radial factors is the hyperbolic cosine of m times s.
+00:05:57.100 --> 00:06:00.441
+For any opposite pair,
+the average of the two
 
-00:05:27.163 --> 00:05:29.544
+00:06:00.441 --> 00:06:03.993
+radial factors is the hyperbolic
+cosine of m times s.
+
+00:06:04.163 --> 00:06:06.544
 The largest frequency gives a ceiling.
 
-00:05:29.544 --> 00:05:35.069
-Overlay the one-crest and three-crest profiles to see which frequencies the cubic contains.
+00:06:06.544 --> 00:06:09.669
+Overlay the one-crest and
+three-crest profiles to see
 
-00:05:35.069 --> 00:05:37.970
-The estimate compares their paired radial factors.
+00:06:09.669 --> 00:06:12.069
+which frequencies the cubic contains.
 
-00:05:37.970 --> 00:05:42.129
-At radius two, the factor for magnitude one is five quarters.
+00:06:12.069 --> 00:06:14.970
+The estimate compares their
+paired radial factors.
 
-00:05:42.129 --> 00:05:45.350
-For magnitude three it is sixty-five sixteenths.
+00:06:14.970 --> 00:06:19.129
+At radius two, the factor for
+magnitude one is five quarters.
 
-00:05:45.350 --> 00:05:46.906
+00:06:19.129 --> 00:06:22.350
+For magnitude three it
+is sixty-five sixteenths.
+
+00:06:22.350 --> 00:06:23.906
 Follow the four rows.
 
-00:05:46.906 --> 00:05:50.490
-The outer rows already have frequency magnitude three.
+00:06:23.906 --> 00:06:27.490
+The outer rows already have
+frequency magnitude three.
 
-00:05:50.490 --> 00:05:55.076
-Raise each inner row from its own factor to the larger one, keeping its weight.
+00:06:27.490 --> 00:06:32.076
+Raise each inner row from its own factor
+to the larger one, keeping its weight.
 
-00:05:55.076 --> 00:06:00.174
-Hyperbolic cosine is even and increases with the magnitude of its argument.
+00:06:32.076 --> 00:06:37.174
+Hyperbolic cosine is even and increases
+with the magnitude of its argument.
 
-00:06:00.174 --> 00:06:06.339
-The weights sum to one, so this gives the ceiling B, the average of rho to the n and rho to the minus n.
+00:06:37.174 --> 00:06:40.314
+The weights sum to one,
+so this gives the ceiling B,
 
-00:06:06.639 --> 00:06:08.124
+00:06:40.314 --> 00:06:43.469
+the average of rho to the n
+and rho to the minus n.
+
+00:06:43.639 --> 00:06:45.124
 There are two different gaps.
 
-00:06:08.124 --> 00:06:12.796
-At thirty degrees, the gold resultant has length about two point six three three.
+00:06:45.124 --> 00:06:49.796
+At thirty degrees, the gold resultant has
+length about two point six three three.
 
-00:06:12.796 --> 00:06:16.678
-Compare it with the path length, about three point zero zero eight.
+00:06:49.796 --> 00:06:53.678
+Compare it with the path length,
+about three point zero zero eight.
 
-00:06:16.678 --> 00:06:17.978
+00:06:53.678 --> 00:06:54.978
 Turn to zero.
 
-00:06:17.978 --> 00:06:20.836
+00:06:54.978 --> 00:06:57.836
 The arrows align and that first gap closes.
 
-00:06:20.836 --> 00:06:22.521
+00:06:57.836 --> 00:06:59.521
 The second gap stays put.
 
-00:06:22.521 --> 00:06:32.654
-Replacing the inner frequencies by the extreme raises the length sum from about three point zero zero eight to a ceiling of about four point zero six three.
+00:06:59.521 --> 00:07:02.322
+Replacing the inner
+frequencies by the extreme
 
-00:06:32.654 --> 00:06:34.360
+00:07:02.322 --> 00:07:06.030
+raises the length sum
+from about three point zero
+
+00:07:06.030 --> 00:07:09.654
+zero eight to a ceiling of about
+four point zero six three.
+
+00:07:09.654 --> 00:07:11.360
 One loss depends on angle.
 
-00:06:34.360 --> 00:06:36.984
-The other depends only on degree and radius.
+00:07:11.360 --> 00:07:14.114
+The other depends only
+on degree and radius.
 
-00:06:37.284 --> 00:06:39.387
+00:07:14.353 --> 00:07:16.723
+Which part of the cubic raises the ceiling?
+
+00:07:17.033 --> 00:07:19.682
+The outer pair stays blue
+and keeps its length.
+
+00:07:19.682 --> 00:07:22.251
+The inner pair has total
+weight six sixteenths.
+
+00:07:22.251 --> 00:07:24.775
+Its own radial average is five quarters.
+
+00:07:24.945 --> 00:07:29.195
+Give just that pair the larger radial
+average, sixty-five sixteenths.
+
+00:07:29.195 --> 00:07:31.836
+The violet extension shows what we added.
+
+00:07:32.006 --> 00:07:34.378
+The whole gap comes
+from that one replacement.
+
+00:07:34.378 --> 00:07:36.337
+Turning the angle cannot remove it.
+
+00:07:36.951 --> 00:07:39.054
 Which degrees reach the ceiling?
 
-00:06:39.387 --> 00:06:40.966
+00:07:39.054 --> 00:07:40.633
 Keep the radius at two.
 
-00:06:40.966 --> 00:06:43.994
-For degree zero, the only frequency is zero.
+00:07:40.633 --> 00:07:43.661
+For degree zero,
+the only frequency is zero.
 
-00:06:43.994 --> 00:06:47.364
-The exact maximum and the ceiling both equal one.
+00:07:43.661 --> 00:07:47.031
+The exact maximum and
+the ceiling both equal one.
 
-00:06:47.364 --> 00:06:53.124
-For degree one, both frequencies are already extreme, so both values are five quarters.
+00:07:47.031 --> 00:07:50.520
+For degree one,
+both frequencies are already extreme,
 
-00:06:53.124 --> 00:06:56.878
-Degree two introduces a middle term at frequency zero.
+00:07:50.520 --> 00:07:52.791
+so both values are five quarters.
 
-00:06:56.878 --> 00:07:00.141
-The exact maximum is fifty-nine over thirty-two.
+00:07:52.791 --> 00:07:56.545
+Degree two introduces a middle
+term at frequency zero.
 
-00:07:00.141 --> 00:07:02.978
-The ceiling is seventeen eighths, which is larger.
+00:07:56.545 --> 00:07:59.808
+The exact maximum is
+fifty-nine over thirty-two.
 
-00:07:02.978 --> 00:07:05.004
+00:07:59.808 --> 00:08:02.645
+The ceiling is seventeen
+eighths, which is larger.
+
+00:08:02.645 --> 00:08:04.671
 The same gap appeared at degree three.
 
-00:07:05.004 --> 00:07:12.854
-For every degree at least two and radius greater than one, a positive weight at an inner frequency makes the inequality strict.
+00:08:04.671 --> 00:08:08.450
+For every degree at least two
+and radius greater than one,
 
-00:07:13.760 --> 00:07:15.992
+00:08:08.450 --> 00:08:12.651
+a positive weight at an inner
+frequency makes the inequality strict.
+
+00:08:13.427 --> 00:08:15.659
 The Hardy norm measures a full turn.
 
-00:07:15.992 --> 00:07:19.490
-At one ellipse point, add the four complex arrows first.
+00:08:15.659 --> 00:08:19.157
+At one ellipse point,
+add the four complex arrows first.
 
-00:07:19.490 --> 00:07:23.308
-The squared length of their resultant is the energy at that angle.
+00:08:19.157 --> 00:08:22.975
+The squared length of their resultant
+is the energy at that angle.
 
-00:07:23.308 --> 00:07:26.400
-Move around the ellipse and watch that energy change.
+00:08:22.975 --> 00:08:26.067
+Move around the ellipse
+and watch that energy change.
 
-00:07:26.400 --> 00:07:29.045
-The colour follows the height of the energy curve.
+00:08:26.067 --> 00:08:28.712
+The colour follows the height
+of the energy curve.
 
-00:07:29.045 --> 00:07:31.818
-Average those squared values over the full turn.
+00:08:28.712 --> 00:08:31.485
+Average those squared
+values over the full turn.
 
-00:07:31.818 --> 00:07:34.378
-The square root of that mean is the Hardy norm.
+00:08:31.485 --> 00:08:34.175
+The square root of that
+mean is the Hardy norm.
 
-00:07:34.678 --> 00:07:36.760
+00:08:34.345 --> 00:08:36.427
 Give equal angles equal weight.
 
-00:07:36.760 --> 00:07:42.285
-Divide the circle into equal angle steps, and mark the corresponding cells on the ellipse.
+00:08:36.427 --> 00:08:38.992
+Divide the circle into equal angle steps,
 
-00:07:42.285 --> 00:07:43.927
+00:08:38.992 --> 00:08:41.952
+and mark the corresponding
+cells on the ellipse.
+
+00:08:41.952 --> 00:08:43.594
 Their arc lengths can differ.
 
-00:07:43.927 --> 00:07:45.612
+00:08:43.594 --> 00:08:45.279
 Read the energy in each cell.
 
-00:07:45.612 --> 00:07:51.328
-Its sample height times the angle step gives the area of a rectangle on the angular plot.
+00:08:45.279 --> 00:08:48.038
+Its sample height
+times the angle step gives
 
-00:07:51.328 --> 00:07:55.360
-As the steps get finer, the rectangle sum approaches the integral.
+00:08:48.038 --> 00:08:50.995
+the area of a rectangle
+on the angular plot.
 
-00:07:55.360 --> 00:07:58.453
-Dividing by two pi gives the mean squared size.
+00:08:50.995 --> 00:08:55.027
+As the steps get finer,
+the rectangle sum approaches the integral.
 
-00:07:58.753 --> 00:08:00.622
+00:08:55.027 --> 00:08:58.250
+Dividing by two pi gives
+the mean squared size.
+
+00:08:58.420 --> 00:09:00.289
 Watch a cross term rotate.
 
-00:08:00.622 --> 00:08:04.654
-Multiply the sum of the four modes by its complex conjugate.
+00:09:00.289 --> 00:09:04.321
+Multiply the sum of the four
+modes by its complex conjugate.
 
-00:08:04.654 --> 00:08:08.322
-The grid shows each mode paired with each conjugate mode.
+00:09:04.321 --> 00:09:07.989
+The grid shows each mode paired
+with each conjugate mode.
 
-00:08:08.322 --> 00:08:13.399
-A diagonal pair has frequency difference zero, so its contribution stays fixed.
+00:09:07.989 --> 00:09:13.066
+A diagonal pair has frequency difference
+zero, so its contribution stays fixed.
 
-00:08:13.399 --> 00:08:17.196
-An off-diagonal pair has a nonzero integer difference.
+00:09:13.066 --> 00:09:16.863
+An off-diagonal pair has
+a nonzero integer difference.
 
-00:08:17.196 --> 00:08:23.894
-Its phase completes full turns as theta runs from zero to two pi, and its angular average is zero.
+00:09:16.863 --> 00:09:21.411
+Its phase completes full turns
+as theta runs from zero to two pi,
 
-00:08:24.194 --> 00:08:25.957
+00:09:21.411 --> 00:09:23.691
+and its angular average is zero.
+
+00:09:23.920 --> 00:09:26.234
+Why does the cross term average to zero?
+
+00:09:26.544 --> 00:09:29.965
+Pair frequency three with frequency one.
+Their difference is two,
+
+00:09:29.965 --> 00:09:34.054
+so a quarter turn of the input
+gives a half turn of the cross term.
+
+00:09:34.224 --> 00:09:37.878
+At those two angles the contributions
+point in opposite directions,
+
+00:09:37.878 --> 00:09:39.303
+with the same length.
+
+00:09:39.473 --> 00:09:43.925
+Shift the whole circle by that quarter
+turn. The average stays the same,
+
+00:09:43.925 --> 00:09:47.699
+yet every contribution changes sign.
+The average must be zero.
+
+00:09:48.527 --> 00:09:50.290
 Only squared lengths survive.
 
-00:08:25.957 --> 00:08:30.308
-After averaging the full grid, only four diagonal entries remain.
+00:09:50.290 --> 00:09:54.641
+After averaging the full grid,
+only four diagonal entries remain.
 
-00:08:30.308 --> 00:08:32.398
+00:09:54.641 --> 00:09:56.731
 Each is the square of one arrow length.
 
-00:08:32.398 --> 00:08:34.339
+00:09:56.731 --> 00:09:58.672
 This is Parseval's identity.
 
-00:08:34.339 --> 00:08:40.631
-Add the squares of five halves, three eighths, three over thirty-two, and five over one hundred twenty-eight.
+00:09:58.672 --> 00:10:01.491
+Add the squares of five
+halves, three eighths,
 
-00:08:40.631 --> 00:08:44.898
-The exact mean squared size is about six point four zero one.
+00:10:01.491 --> 00:10:04.964
+three over thirty-two, and five
+over one hundred twenty-eight.
 
-00:08:44.898 --> 00:08:48.866
-Taking the square root gives a Hardy norm of about two point five three.
+00:10:04.964 --> 00:10:09.231
+The exact mean squared size is
+about six point four zero one.
 
-00:08:49.166 --> 00:08:51.547
+00:10:09.231 --> 00:10:13.329
+Taking the square root gives a Hardy
+norm of about two point five three.
+
+00:10:13.499 --> 00:10:15.880
 Square the reciprocal radial factors.
 
-00:08:51.547 --> 00:08:56.495
-For the cubic pair, eight and one eighth become sixty-four and one over sixty-four.
+00:10:15.880 --> 00:10:20.828
+For the cubic pair, eight and one eighth
+become sixty-four and one over sixty-four.
 
-00:08:56.495 --> 00:09:00.143
-Multiply each by the square of its weight to get its energy.
+00:10:20.828 --> 00:10:24.476
+Multiply each by the square
+of its weight to get its energy.
 
-00:09:00.143 --> 00:09:02.659
+00:10:24.476 --> 00:10:26.992
 The doubled exponents belong to the radius.
 
-00:09:02.659 --> 00:09:05.795
-The original boundary waves still have three crests each.
+00:10:26.992 --> 00:10:30.258
+The original boundary waves
+still have three crests each.
 
-00:09:06.095 --> 00:09:07.986
+00:10:30.428 --> 00:10:32.319
 Drop one factor of each weight.
 
-00:09:07.986 --> 00:09:14.300
-Each colour starts with its exact Fourier energy, the squared weight times the doubled radial power.
+00:10:32.319 --> 00:10:35.455
+Each colour starts
+with its exact Fourier energy,
 
-00:09:14.300 --> 00:09:16.219
+00:10:35.455 --> 00:10:38.633
+the squared weight
+times the doubled radial power.
+
+00:10:38.633 --> 00:10:40.552
 Keep its radial factor fixed.
 
-00:09:16.219 --> 00:09:18.714
-Replace the squared weight by the weight itself.
+00:10:40.552 --> 00:10:43.047
+Replace the squared weight
+by the weight itself.
 
-00:09:18.714 --> 00:09:23.002
-Every weight lies between zero and one, so each bar can only grow.
+00:10:43.047 --> 00:10:47.335
+Every weight lies between zero
+and one, so each bar can only grow.
 
-00:09:23.002 --> 00:09:31.493
-For example, the positive cubic term keeps its radial energy factor sixty-four while five sixteenths squared becomes five sixteenths.
+00:10:47.335 --> 00:10:52.217
+For example, the positive cubic
+term keeps its radial energy factor
 
-00:09:31.793 --> 00:09:33.363
+00:10:52.217 --> 00:10:55.956
+sixty-four while five sixteenths
+squared becomes five sixteenths.
+
+00:10:56.126 --> 00:10:57.696
 Pair the doubled powers.
 
-00:09:33.363 --> 00:09:35.709
+00:10:57.696 --> 00:11:00.042
 Read these bars on one energy scale.
 
-00:09:35.709 --> 00:09:39.527
-The exact squared norm is about six point four zero one.
+00:11:00.042 --> 00:11:03.860
+The exact squared norm is
+about six point four zero one.
 
-00:09:39.527 --> 00:09:44.561
-After dropping one weight from each term, the sum is about twenty point eight zero two.
+00:11:03.860 --> 00:11:06.203
+After dropping one weight from each term,
 
-00:09:44.561 --> 00:09:49.339
-Pair the reciprocal radial factors with twice the logarithmic radius.
+00:11:06.203 --> 00:11:08.894
+the sum is about twenty
+point eight zero two.
 
-00:09:49.339 --> 00:09:51.557
+00:11:08.894 --> 00:11:13.672
+Pair the reciprocal radial factors
+with twice the logarithmic radius.
+
+00:11:13.672 --> 00:11:15.890
 Pairing keeps that intermediate total.
 
-00:09:51.557 --> 00:09:59.279
-Replacing all frequency magnitudes by the extreme gives the squared ceiling, about thirty-two point zero zero eight.
+00:11:15.890 --> 00:11:19.329
+Replacing all frequency
+magnitudes by the extreme gives
 
-00:09:59.279 --> 00:10:00.857
+00:11:19.329 --> 00:11:23.612
+the squared ceiling, about
+thirty-two point zero zero eight.
+
+00:11:23.612 --> 00:11:25.190
 Now take square roots.
 
-00:10:00.857 --> 00:10:06.596
-The Hardy norm is about two point five three, and its upper bound is about five point six five eight.
+00:11:25.190 --> 00:11:27.849
+The Hardy norm is about
+two point five three,
 
-00:10:06.896 --> 00:10:08.466
+00:11:27.849 --> 00:11:31.059
+and its upper bound is about
+five point six five eight.
+
+00:11:31.229 --> 00:11:32.799
 Check the constant mode.
 
-00:10:08.466 --> 00:10:11.986
-At degree zero there is just one phase and it stays fixed.
+00:11:32.799 --> 00:11:36.319
+At degree zero there is just
+one phase and it stays fixed.
 
-00:10:11.986 --> 00:10:16.358
-The output is always one, so the energy profile is flat at height one.
+00:11:36.319 --> 00:11:40.691
+The output is always one, so the energy
+profile is flat at height one.
 
-00:10:16.358 --> 00:10:19.280
+00:11:40.691 --> 00:11:43.613
 Every equal-angle cell has the same energy.
 
-00:10:19.280 --> 00:10:22.416
-Its mean, its square root and both bounds are all one.
+00:11:43.613 --> 00:11:46.749
+Its mean, its square root
+and both bounds are all one.
 
-00:10:22.416 --> 00:10:26.660
-As the radius tends to one, the ellipse collapses to the real interval.
+00:11:46.749 --> 00:11:50.993
+As the radius tends to one,
+the ellipse collapses to the real interval.
 
-00:10:26.660 --> 00:10:30.010
-This is the limiting picture of the angular construction.
+00:11:50.993 --> 00:11:54.473
+This is the limiting picture
+of the angular construction.
 
-00:10:30.310 --> 00:10:32.904
+00:11:54.720 --> 00:11:56.942
+How does an average compare with the peak?
+
+00:11:57.252 --> 00:11:59.380
+Open the ellipse back to radius two.
+
+00:11:59.380 --> 00:12:02.627
+For the linear polynomial
+the value is the point itself.
+
+00:12:02.627 --> 00:12:04.749
+Watch its squared distance from zero.
+
+00:12:04.919 --> 00:12:08.699
+The highest reading is twenty-five
+sixteenths. The squared cosine
+
+00:12:08.699 --> 00:12:12.919
+averages to a half, so the gold
+mean sits at seventeen sixteenths.
+
+00:12:13.089 --> 00:12:15.618
+Take square roots.
+The Hardy norm is the square
+
+00:12:15.618 --> 00:12:20.218
+root of seventeen divided by four,
+below the peak of five quarters.
+
+00:12:20.977 --> 00:12:23.571
 Orthonormal scaling changes the size.
 
-00:10:32.904 --> 00:10:36.936
-For the real-line orthonormal mode, start with two n plus one.
+00:12:23.571 --> 00:12:27.603
+For the real-line orthonormal mode,
+start with two n plus one.
 
-00:10:36.936 --> 00:10:39.324
+00:12:27.603 --> 00:12:29.991
 Divide by two and take the square root.
 
-00:10:39.324 --> 00:10:43.484
-Multiply the polynomial and both norm bounds by that factor.
+00:12:29.991 --> 00:12:34.151
+Multiply the polynomial and
+both norm bounds by that factor.
 
-00:10:43.484 --> 00:10:45.126
+00:12:34.151 --> 00:12:35.923
 Squared energies take its square.
 
-00:10:45.426 --> 00:10:47.274
+00:12:36.093 --> 00:12:37.941
 Compare the two cubic graphs.
 
-00:10:47.274 --> 00:10:52.265
-At each angle, evaluate both polynomials at the same point on the same ellipse.
+00:12:37.941 --> 00:12:42.932
+At each angle, evaluate both polynomials
+at the same point on the same ellipse.
 
-00:10:52.265 --> 00:10:55.251
-The graphs show the real parts of those two values.
+00:12:42.932 --> 00:12:45.918
+The graphs show the real
+parts of those two values.
 
-00:10:55.251 --> 00:10:59.560
-For degree three, the scaling factor is the square root of seven halves.
+00:12:45.918 --> 00:12:50.227
+For degree three, the scaling factor
+is the square root of seven halves.
 
-00:10:59.560 --> 00:11:04.743
-The heights are multiplied by that factor, and their zero crossings stay at the same angles.
+00:12:50.227 --> 00:12:52.587
+The heights are multiplied by that factor,
 
-00:11:04.743 --> 00:11:09.458
-The full complex value and both of its norm bounds scale by the same factor.
+00:12:52.587 --> 00:12:55.410
+and their zero crossings
+stay at the same angles.
 
-00:11:09.758 --> 00:11:11.350
+00:12:55.410 --> 00:13:00.255
+The full complex value and both of its norm
+bounds scale by the same factor.
+
+00:13:00.425 --> 00:13:02.017
 Return to the real line.
 
-00:11:11.350 --> 00:11:18.325
-Here x runs from minus one to one along the horizontal axis of an ordinary polynomial graph.
+00:13:02.017 --> 00:13:06.051
+Here x runs from minus one
+to one along the horizontal
 
-00:11:18.325 --> 00:11:23.039
-In the previous plot, the horizontal coordinate was the angle around the ellipse.
+00:13:06.051 --> 00:13:08.992
+axis of an ordinary polynomial graph.
 
-00:11:23.039 --> 00:11:25.129
+00:13:08.992 --> 00:13:10.374
+In the previous plot,
+
+00:13:10.374 --> 00:13:13.706
+the horizontal coordinate was
+the angle around the ellipse.
+
+00:13:13.706 --> 00:13:15.796
 P zero is the constant one.
 
-00:11:25.129 --> 00:11:28.158
-Its graph stays at the same height across the interval.
+00:13:15.796 --> 00:13:18.825
+Its graph stays at the same
+height across the interval.
 
-00:11:28.158 --> 00:11:29.651
+00:13:18.825 --> 00:13:20.318
 P one equals x.
 
-00:11:29.651 --> 00:11:32.701
-It rises along the diagonal through the origin.
+00:13:20.318 --> 00:13:23.368
+It rises along the diagonal
+through the origin.
 
-00:11:32.701 --> 00:11:34.471
+00:13:23.368 --> 00:13:25.138
 P two is the quadratic.
 
-00:11:34.471 --> 00:11:38.950
-Its graph dips to minus one half at the centre and reaches one at both ends.
+00:13:25.138 --> 00:13:29.617
+Its graph dips to minus one half
+at the centre and reaches one at both ends.
 
-00:11:38.950 --> 00:11:40.528
+00:13:29.617 --> 00:13:31.195
 P three is the cubic.
 
-00:11:40.528 --> 00:11:45.605
-It crosses the horizontal axis three times and has two interior turning points.
+00:13:31.195 --> 00:13:36.272
+It crosses the horizontal axis three
+times and has two interior turning points.
 
-00:11:45.605 --> 00:11:48.527
-Compare P three with its orthonormal version.
+00:13:36.272 --> 00:13:39.194
+Compare P three
+with its orthonormal version.
 
-00:11:48.527 --> 00:11:52.516
-Multiply the height at each x by the square root of seven halves.
+00:13:39.194 --> 00:13:43.183
+Multiply the height at each x
+by the square root of seven halves.
 
-00:11:52.516 --> 00:11:59.300
-The zeros and turning points keep their horizontal positions, while the extreme heights are scaled by that same factor.
+00:13:43.183 --> 00:13:46.681
+The zeros and turning points
+keep their horizontal positions,
+
+00:13:46.681 --> 00:13:50.097
+while the extreme heights are
+scaled by that same factor.
 

@@ -20,7 +20,7 @@
   const KINDS = ['synthesis', 'j2', 'jinf', 'transfer'];
   const PARTS = ['full', 'prefix', 'tail'];
   const DEFAULTS = Object.freeze({
-    synthesis: Object.freeze({ R: 2, r: 1.5, N: 8, angle: 40, amplitude: 1, family: 'packet', part: 'tail' }),
+    synthesis: Object.freeze({ R: 2, r: 1.5, N: 8, angle: 40, phase: 0, amplitude: 1, family: 'packet', part: 'tail' }),
     j2: Object.freeze({ R: 2.2, r: 1.4, N: 4, angle: 135, amplitude: 1, family: 'packet', part: 'tail' }),
     jinf: Object.freeze({ R: 2.2, r: 1.4, N: 4, angle: 135, amplitude: 1, family: 'packet', part: 'full' }),
     transfer: Object.freeze({ rho: 2, image: 0.22, hardy: 0.465, N: 8, angle: 315, amplitude: 1, family: 'packet', part: 'full' })
@@ -39,6 +39,119 @@
   const multiply = (a, b) => [a[0] * b[0] - a[1] * b[1], a[0] * b[1] + a[1] * b[0]];
   const scaleCoefficients = (c, scale) => c.map(z => [z[0] * scale, z[1] * scale]);
 
+  // For z=(w+1)/2, |z-1|+|z+1| = (|w-1|+|w+3|)/2 <= a(rho)+1.
+  // Equality holds at the right real vertex. Reflection gives the other branch.
+  const affineRadiusMargin = .001;
+  function affineImageThreshold(rho) {
+    // Near the focal segment a_rho - 1 is quadratic in rho - 1.
+    if (rho < 1.1) {
+      const h = (rho - 1) / (2 * Math.sqrt(2 * rho));
+      return 1 + 2 * h * (h + Math.hypot(1, h));
+    }
+    const a = (axes(rho)[0] + 1) / 2;
+    return a + Math.sqrt((a - 1) * (a + 1));
+  }
+  function affineBranchesInside(s, rho) {
+    return Number.isFinite(s) && Number.isFinite(rho) && rho >= 1 && s > affineImageThreshold(rho);
+  }
+  function affineExampleRadii() {
+    const r = 1.85, rho = 2, threshold = affineImageThreshold(rho);
+    return {s: threshold + .3 * (r - threshold), r, rho};
+  }
+  function affineRadiusRanges(raw) {
+    // Keep open mathematical endpoints reachable as *strictly interior* slider settings.
+    const {s, r, rho} = repairAffineRadii(raw);
+    if (rho === 1) return {s:[1,1], r:[1,1], rho:[1,1]};
+    const margin = radiusGapAt(rho);
+    const inner = s - margin;
+    const a = inner + 1 / inner - 1;
+    const outerLimit = a + Math.sqrt((a - 1) * (a + 1));
+    return {
+      s: [Math.min(s, affineImageThreshold(rho) + margin), Math.max(s, r - margin)],
+      r: [Math.min(r, s + margin), Math.max(r, rho - margin)],
+      rho: [Math.min(rho, Math.max(LIMITS.rho[0], r + margin)), Math.max(rho, Math.min(LIMITS.rho[1], outerLimit))]
+    };
+  }
+  // For the geometry lab the inner boundary may reach the focal segment.
+  // The strict theorem still uses admissibleExampleRadii and the branch threshold.
+  function explorationRadiusRanges({s, r, rho}) {
+    const gap = .001;
+    return {s: [1, r - gap], r: [s + gap, rho - gap],
+      rho: [Math.max(LIMITS.rho[0], r + gap), LIMITS.rho[1]]};
+  }
+  function explorableExampleRadii(raw) {
+    if (!raw || ![raw.s, raw.r, raw.rho].every(Number.isFinite)) return false;
+    const ranges = explorationRadiusRanges(raw);
+    return Object.entries(ranges).every(([key,[lo,hi]]) =>
+      raw[key] >= lo - 1e-12 && raw[key] <= hi + 1e-12) && raw.s >= 1;
+  }
+  function admissibleExampleRadii(raw) {
+    if (!raw || ![raw.s, raw.r, raw.rho].every(Number.isFinite) ||
+        raw.rho <= 1 || raw.rho > LIMITS.rho[1] || !affineBranchesInside(raw.s, raw.rho)) return false;
+    // Allow arithmetic roundoff at a slider endpoint while keeping the display
+    // margin between each pair of neighbouring radii, including exact contact.
+    if (!(raw.s < raw.r && raw.r < raw.rho)) return false;
+    const requiredGap = radiusGapAt(raw.rho) - 1e-12;
+    return raw.s - affineImageThreshold(raw.rho) >= requiredGap &&
+      raw.r - raw.s >= requiredGap && raw.rho - raw.r >= requiredGap;
+  }
+  function radiusGapAt(rho) {
+    return Math.min(affineRadiusMargin, (rho - affineImageThreshold(rho)) / 4);
+  }
+  const segmentRadii = () => ({s:1, r:1, rho:1});
+  function mappedSliderRanges() {
+    const max = LIMITS.rho[1];
+    return {s:[1, max - 2 * affineRadiusMargin], r:[1, max - affineRadiusMargin], rho:[1, max]};
+  }
+  // Display precision near 1 must still resolve a positive semimajor-axis gap.
+  // A 10^-6 radius increment leaves that gap above double-precision roundoff.
+  const firstOpenRadius = 1.000001;
+  function limitsAt(rho) {
+    const gap = radiusGapAt(rho), threshold = affineImageThreshold(rho);
+    return {s:[threshold + gap, rho - 2 * gap], r:[threshold + 2 * gap, rho - gap]};
+  }
+  function repairAffineRadii(raw) {
+    if (!raw || ![raw.s, raw.r, raw.rho].every(Number.isFinite)) return affineExampleRadii();
+    if (raw.s === 1 && raw.r === 1 && raw.rho === 1) return segmentRadii();
+    if (admissibleExampleRadii(raw)) return {s:raw.s, r:raw.r, rho:raw.rho};
+    const rho = clamp(raw.rho <= 1 ? LIMITS.rho[0] : raw.rho, firstOpenRadius, LIMITS.rho[1]);
+    const bounds = limitsAt(rho);
+    const s = clamp(raw.s, ...bounds.s);
+    const r = clamp(raw.r, s + radiusGapAt(rho), bounds.r[1]);
+    return {s, r, rho};
+  }
+  function coupledAffineRadii(current, key, requested) {
+    const previous = repairAffineRadii(current), ranges = mappedSliderRanges();
+    if (!Object.hasOwn(ranges,key) || !Number.isFinite(requested)) return previous;
+    if (requested <= 1) return segmentRadii();
+    const value = clamp(requested, firstOpenRadius, ranges[key][1]);
+    if (key === 'rho') {
+      const seed = previous.rho === 1 ? affineExampleRadii() : previous;
+      const scale = previous.rho === 1 ? (value - 1) / (seed.rho - 1) : 1;
+      return repairAffineRadii({s:1 + (seed.s-1)*scale, r:1 + (seed.r-1)*scale, rho:value});
+    }
+    const seed = previous.rho === 1 ? affineExampleRadii() : previous;
+    const scale = previous.rho === 1 ? (value - 1) / (seed[key] - 1) : 1;
+    let rho = clamp(1 + (seed.rho - 1) * scale, firstOpenRadius, ranges.rho[1]);
+    const [lower,upper] = limitsAt(rho)[key];
+    if (value < lower || value > upper) {
+      // Both feasible endpoints increase with rho. Retain the outer radius
+      // whenever possible; otherwise move it to the nearest feasible value.
+      const lowering = value < lower;
+      let lo = lowering ? 1 : rho, hi = lowering ? rho : ranges.rho[1];
+      for (let k=0; k<54; k++) {
+        const mid = (lo + hi) / 2;
+        if (limitsAt(mid)[key][lowering ? 0 : 1] < value) lo = mid;
+        else hi = mid;
+      }
+      rho = lowering ? lo : hi;
+    }
+    const gap = radiusGapAt(rho), bounds = limitsAt(rho);
+    const s = key === 's' ? value : clamp(1 + (seed.s-1)*scale, bounds.s[0], value - gap);
+    const r = key === 'r' ? value : clamp(1 + (seed.r-1)*scale, value + gap, bounds.r[1]);
+    return {s, r, rho};
+  }
+
   function sanitize(kind, input) {
     if (!KINDS.includes(kind)) throw new RangeError('Unknown Hardy lesson: ' + kind);
     const raw = input && typeof input === 'object' ? input : {};
@@ -46,6 +159,7 @@
     const state = Object.assign({}, defaults);
     state.amplitude = clamp(finite(raw.amplitude, defaults.amplitude), 0, 2);
     state.angle = clamp(finite(raw.angle, defaults.angle), 0, 360);
+    if (kind === 'synthesis') state.phase = clamp(finite(raw.phase, defaults.phase), 0, 360);
     state.family = raw.family === 'constant' ? 'constant' : 'packet';
     state.part = PARTS.includes(raw.part) ? raw.part : defaults.part;
     state.N = Math.round(clamp(finite(raw.N, defaults.N), 0, kind === 'j2' || kind === 'jinf' ? 9 : 48));
@@ -57,10 +171,20 @@
       // packet/constant and truncation selectors used by the other lessons.
       state.family = 'packet';
       state.part = 'full';
-      const a0 = (axes(state.rho)[0] + 1) / 2;
-      state.s0 = a0 + Math.sqrt(a0 * a0 - 1);
-      state.s = state.s0 + state.image * (state.rho - state.s0);
-      state.r = state.s + state.hardy * (state.rho - state.s);
+      state.geometryOnly = raw.geometryOnly === true && explorableExampleRadii(raw.boundaryRadii);
+      if (raw.boundaryRadii) {
+        const {s, r, rho} = state.geometryOnly ? raw.boundaryRadii : repairAffineRadii(raw.boundaryRadii);
+        Object.assign(state, {s, r, rho});
+        state.boundaryRadii = {s, r, rho};
+        if (rho === 1) state.geometryOnly = true;
+        state.s0 = affineImageThreshold(rho);
+        state.image = rho === 1 ? 0 : (s - state.s0) / (rho - state.s0);
+        state.hardy = rho === 1 ? 0 : (r - s) / (rho - s);
+      } else {
+        state.s0 = affineImageThreshold(state.rho);
+        state.s = state.s0 + state.image * (state.rho - state.s0);
+        state.r = state.s + state.hardy * (state.rho - state.s);
+      }
       state.R = state.rho;
     } else {
       state.R = clamp(finite(raw.R, defaults.R), 1.35, 3);
@@ -176,18 +300,58 @@
       tail: coefficients.map((z, n) => n >= N ? z.slice() : [0, 0])
     };
   }
-  function gauge(key, label, radius, angle, isEnergy, coefficients, unitCoefficients, colorKey, knownSupremum) {
-    const p = packet(coefficients, radius);
-    const referencePacket = packet(unitCoefficients, radius);
-    // The coefficient triangle sum is a convenient fixed reference for complex
-    // phases; it is not presented as their actual supremum.
-    const referenceMaximum = referencePacket.coefficients.reduce((total, z) => total + magnitude(z), 0);
+  // The d-th coefficient of |F|² is the autocorrelation at frequency difference d.
+  function energyHarmonics(packet) {
+    const coefficients = packet.coefficients;
+    return coefficients.map((_, difference) => {
+      let real = 0, imaginary = 0;
+      for (let k = difference; k < coefficients.length; k++) {
+        const [a, b] = coefficients[k];
+        const [c, d] = coefficients[k - difference];
+        real += a * c + b * d;
+        imaginary += b * c - a * d;
+      }
+      return [real, imaginary];
+    });
+  }
+
+  function arcEnergy(harmonics, center, width) {
+    const whole = harmonics[0][0];
+    if (!width) return 0;
+    if (width >= TAU) return whole;
+    let result = whole * width / TAU;
+    for (let d = 1; d < harmonics.length; d++) {
+      const [real, imaginary] = harmonics[d];
+      const valueAtCenter = real * Math.cos(d * center) - imaginary * Math.sin(d * center);
+      result += 2 * Math.sin(d * width / 2) / (Math.PI * d) * valueAtCenter;
+    }
+    // At a zero, evaluation of the finite trigonometric sum can cancel to roundoff.
+    return Math.max(0, Math.min(whole, result));
+  }
+
+  function angularIntervals(center, width) {
+    if (width >= TAU) return [[0, TAU]];
+    const start = ((center-width/2)%TAU + TAU)%TAU;
+    const end = start + width;
+    return end <= TAU ? [[start, end]] : [[start, TAU], [0, end - TAU]];
+  }
+
+  // One numerical unit always occupies half the available scale. The
+  // logarithmic argument keeps small tails and large energies distinguishable.
+  function meterLength(value, small, room = Infinity) {
+    if (!(value > 0) || !Number.isFinite(value) || !(room > 0)) return 0;
+    const extent = Math.min(small ? 44 : 72, room);
+    return extent * (0.5 + Math.atan(Math.log(value) / 2) / Math.PI);
+  }
+  function gauge(key, label, radius, angle, isEnergy, coefficients, colorKey, knownSupremum, boundaryPacket) {
+    const p = boundaryPacket || packet(coefficients, radius);
     const norm = knownSupremum === undefined ? (!isEnergy ? supremum(p) : 0) : knownSupremum;
     const measure = t => { const v = magnitude(packetValue(p, t)); return isEnergy ? v * v : v; };
     return {
       key, label, radius, angle, energy: isEnergy, colorKey,
+      measureAt: measure,
       local: measure(angle), whole: isEnergy ? energy(p) : norm,
-      reference: Math.max(1e-12, isEnergy ? referenceMaximum ** 2 : referenceMaximum),
+      reference: 1,
       profile: Array.from({ length: PROFILE_SAMPLES }, (_, j) => ({ angle: TAU * j / PROFILE_SAMPLES, value: measure(TAU * j / PROFILE_SAMPLES) })),
       wholeMethod: isEnergy ? 'Laurent Parseval mean' : p.positive ? 'exact positive-vertex maximum' : '4096-angle sampled maximum',
       units: isEnergy ? 'squared modulus' : 'modulus'
@@ -226,8 +390,8 @@
       kind, state, radii: { R: state.R, r: state.r }, sourceNorm, normalizer,
       ellipses: [{ key: 'source', radius: state.R, colorKey: 'source' }, { key: 'target', radius: state.r, colorKey: 'target' }],
       gauges: [
-        gauge('source', 'Full input f', state.R, angle, kind === 'j2', c, unit, 'source'),
-        gauge('target', state.part === 'full' ? 'Restricted f' : state.part === 'prefix' ? 'Retained P_N f' : 'Tail (I-P_N)f', state.r, angle - Math.PI / 2, kind === 'jinf', selected[state.part], unit, 'target', kind === 'j2' ? parts[state.part] : undefined)
+        gauge('source', 'Full input f', state.R, angle, kind === 'j2', c, 'source'),
+        gauge('target', state.part === 'full' ? 'Restricted f' : state.part === 'prefix' ? 'Retained P_N f' : (kind === 'j2' ? 'Hardy-to-uniform restriction minus the real-line projection' : 'Uniform-to-Hardy restriction minus the real-line projection'), state.r, angle - Math.PI / 2, kind === 'jinf', selected[state.part], 'target', kind === 'j2' ? parts[state.part] : undefined)
       ],
       parts, bounds: normBounds(multiplier), safeBounds: normBounds(kind === 'j2' ? C.C2 : C.CinfSafe),
       ratios: { q }, scalar, constants: C, branches: [],
@@ -235,32 +399,59 @@
       numerical: { certified: false, normMethod: 'Laurent Parseval / positive-vertex identities', perimeterApproximate: true, boundConstantApproximate: kind === 'jinf' }
     }, coefficientInfo(c, state, c.map(z => magnitude(z))));
   }
-  function computeSynthesis(state) {
-    const angle = state.angle * Math.PI / 180;
-    const unit = Array.from({ length: 48 }, (_, n) => {
-      const size = state.family === 'constant' ? (n === 0 ? 1 : 0) : (2 * n + 1) * state.R ** -n;
-      return [size * Math.cos(n * angle), -size * Math.sin(n * angle)];
+  let synthesisCache;
+  function synthesisData(state) {
+    // Moving the probe reuses the finite Laurent packets and whole-rim readings.
+    const key = [state.R, state.r, state.N, state.phase, state.family, state.amplitude].join('/');
+    if (synthesisCache?.key === key) return synthesisCache;
+    const phase = (state.phase % 360) * Math.PI / 180;
+    const c = Array.from({length: 48}, (_, n) => {
+      const size = state.amplitude * (state.family === 'constant' ? (n === 0 ? 1 : 0) : (2*n+1) * state.R ** -n);
+      return [size * Math.cos(n*phase), -size * Math.sin(n*phase)];
     });
-    const c = scaleCoefficients(unit, state.amplitude);
     const selected = split(c, state.N);
-    const parts = {};
-    for (const part of PARTS) parts[part] = supremum(packet(selected[part], state.r));
+    const packets = {}, parts = {}, finiteMajorants = {};
+    const majorants = c.map((_, n) => state.amplitude * (2*n+1) * state.R ** -n);
+    for (const part of PARTS) {
+      packets[part] = packet(selected[part], state.r);
+      parts[part] = supremum(packets[part]);
+      finiteMajorants[part] = majorants.reduce((total, v, n) => total +
+        ((part === 'full' || (part === 'prefix' ? n < state.N : n >= state.N)) ? v * state.r ** n : 0), 0);
+    }
+    const sourceNorm = Math.sqrt(energy(packet(c, state.R)));
+    synthesisCache = {key, c, selected, packets, parts, majorants, finiteMajorants, sourceNorm, instruments: {}};
+    return synthesisCache;
+  }
+  function computeSynthesis(state) {
+    const data = synthesisData(state);
+    const part = state.part, angle = state.angle * Math.PI / 180;
+    if (!data.instruments[part]) {
+      const p = data.packets[part], c = data.selected[part];
+      const label = {full:'Full example polynomial', prefix:'Retained Legendre polynomial', tail:'Omitted Legendre polynomial'}[part];
+      const hardy = gauge('source', label, state.r, 0, true, c, 'source', undefined, p);
+      const sup = gauge('target', label, state.r, 0, false, c, 'target', data.parts[part], p);
+      // Every angle lies within pi / SUP_SAMPLES of a grid point. The finite
+      // Laurent sum gives |F'| <= sum |k b_k|. With nonnegative coefficients
+      // all arrows align at t=0 and the maximum is attained there.
+      const derivativeBound = p.coefficients.reduce((sum, z, index) => sum + Math.abs(index-p.offset)*magnitude(z), 0);
+      sup.supUpper = p.positive ? sup.whole : sup.whole + Math.PI/SUP_SAMPLES * derivativeBound;
+      hardy.windowWidth = 28 * Math.PI / 180;
+      data.instruments[part] = {hardy, sup, harmonics: energyHarmonics(p)};
+    }
+    const {hardy, sup, harmonics} = data.instruments[part];
     const q = state.r / state.R, scalar = sums(q, state.N);
-    const majorants = c.map((_, n) => state.amplitude * (2 * n + 1) * state.R ** -n);
-    const finiteMajorants = {};
-    for (const part of PARTS) finiteMajorants[part] = majorants.reduce((total, v, n) => total + ((part === 'full' || (part === 'prefix' ? n < state.N : n >= state.N)) ? v * state.r ** n : 0), 0);
     return Object.assign({
-      kind: 'synthesis', state, radii: { R: state.R, r: state.r },
-      sourceNorm: Math.sqrt(energy(packet(c, state.R))), normalizer: 1,
-      ellipses: [{ key: 'source', radius: state.R, colorKey: 'source' }, { key: 'target', radius: state.r, colorKey: 'target' }],
+      kind: 'synthesis', state, radii: {R: state.R, r: state.r}, sourceNorm: data.sourceNorm, normalizer: 1,
+      ellipses: [{key:'source', radius:state.R, colorKey:'response'}, {key:'target', radius:state.r, colorKey:'source'}],
       gauges: [
-        gauge('source', 'Full polynomial f', state.R, angle, true, c, unit, 'source'),
-        Object.assign(gauge('target', state.part === 'full' ? 'Restricted f' : state.part === 'prefix' ? 'Retained P_N f' : 'Tail (I-P_N)f', state.r, angle - Math.PI / 2, false, selected[state.part], unit, 'target', parts[state.part]), { wholeMethod: 'sampled maximum' })
+        {...hardy, angle, local: hardy.measureAt(angle), windowEnergy: arcEnergy(harmonics, angle, hardy.windowWidth)},
+        {...sup, angle, local: sup.measureAt(angle)}
       ],
-      parts, bounds: { full: state.amplitude * scalar.total, prefix: state.amplitude * scalar.S, tail: state.amplitude * scalar.T }, finiteMajorants,
-      ratios: { q }, scalar, constants: { coefficientMajorant: state.amplitude }, branches: [], targetNorm: 'H-infinity',
-      numerical: { certified: false, normMethod: '4096-angle sampled target maxima', supremumSamples: SUP_SAMPLES, phaseChangesFunction: true }
-    }, coefficientInfo(c, state, majorants));
+      parts: data.parts, bounds: {full: state.amplitude*scalar.total, prefix: state.amplitude*scalar.S, tail: state.amplitude*scalar.T},
+      finiteMajorants: data.finiteMajorants, ratios: {q}, scalar, constants: {coefficientMajorant:state.amplitude},
+      branches: [], targetNorm: 'H-infinity',
+      numerical: {certified:false, normMethod:sup.wholeMethod, supremumSamples:SUP_SAMPLES, phaseChangesFunction:false}
+    }, coefficientInfo(data.c, state, data.majorants));
   }
   function computeTransfer(state) {
     const angle = state.angle * Math.PI / 180;
@@ -270,24 +461,26 @@
     const omega = gamma(state.rho, outerAngle);
     const qgap = state.s / state.r, qout = state.r / state.rho, qstar = Math.max(qgap, qout);
     const powers = { gap: qgap ** state.N, out: qout ** state.N, star: qstar ** state.N };
-    const C = constants(state.r);
-    const qSums = sums(qgap, state.N);
+    const collapsed = state.rho === 1;
+    const C = collapsed ? {} : constants(state.r);
+    const qSums = collapsed ? null : sums(qgap, state.N);
+    const branchContainment = affineBranchesInside(state.s, state.rho);
     return Object.assign({
-      kind: 'transfer', state,
+      kind: 'transfer', state, branchContainment,
       radii: { R: state.rho, r: state.r, s: state.s, rho: state.rho, s0: state.s0 },
       sourceNorm: Math.sqrt(energy(packet(f, state.r))), normalizer: 1,
       ellipses: [{ key: 'image', radius: state.s, colorKey: 'image' }, { key: 'hardy', radius: state.r, colorKey: 'input' }, { key: 'response', radius: state.rho, colorKey: 'response' }],
       gauges: [
-        gauge('input', 'f in X', state.r, angle, true, f, unitF, 'input'),
-        gauge('image', 'g = J2 f', state.s, angle - 100 * Math.PI / 180, false, f, unitF, 'image'),
-        gauge('response', 'h = L-tilde g', state.rho, outerAngle, false, h, unitH, 'response'),
-        gauge('output', 'J-infinity h in X', state.r, angle + Math.PI, true, h, unitH, 'output')
+        gauge('input', 'f in X', state.r, angle, true, f, 'input'),
+        gauge('image', 'g = J2 f', state.s, angle - 100 * Math.PI / 180, false, f, 'image'),
+        gauge('response', 'h = L-tilde g', state.rho, outerAngle, false, h, 'response'),
+        gauge('output', 'J-infinity h in X', state.r, angle + Math.PI, true, h, 'output')
       ],
-      branches: [-1, 1].map(sign => ({ source: omega.slice(), target: [(omega[0] + sign) / 2, omega[1] / 2], sign })),
+      branches: state.geometryOnly ? [] : [-1, 1].map(sign => ({ source: omega.slice(), target: [(omega[0] + sign) / 2, omega[1] / 2], sign })),
       parts: { full: Math.sqrt(energy(packet(h, state.r))), prefix: null, tail: null },
       bounds: { full: null, prefix: null, tail: null },
       ratios: { q: qgap, qgap, qout, qstar, qgapPower: powers.gap, qoutPower: powers.out, qstarPower: powers.star, inputFactor: powers.gap, outputFactor: powers.out, balancedRadius: Math.sqrt(state.s * state.rho), powers },
-      powers, scalar: qSums, constants: Object.assign(C, { J2Bound: C.C2 * qSums.total, coreBound: 1 }),
+      powers, scalar: qSums, constants: Object.assign(C, { J2Bound: collapsed ? null : C.C2 * qSums.total, coreBound: state.geometryOnly ? null : 1 }),
       targetNorm: 'H2', numerical: { certified: false, normMethod: 'Laurent Parseval / positive-vertex identities', geometricPowersOnly: true }
     }, coefficientInfo(f, state, f.map(z => magnitude(z))));
   }
@@ -302,5 +495,5 @@
     return Object.assign({}, DEFAULTS[kind]);
   }
 
-  return Object.freeze({ compute, sanitize, defaults, defaultStates: DEFAULTS, limits: LIMITS, axes, gamma, evaluate, packet, boundaryPacket: packet, packetValue, energy, supremum, sums, constants, perimeter, split, PROFILE_SAMPLES, SUP_SAMPLES });
+  return Object.freeze({ compute, meterLength, sanitize, defaults, defaultStates: DEFAULTS, limits: LIMITS, mappedSliderRanges, coupledAffineRadii, affineRadiusMargin, affineImageThreshold, affineBranchesInside, affineExampleRadii, affineRadiusRanges, admissibleExampleRadii, repairAffineRadii, explorationRadiusRanges, explorableExampleRadii, axes, gamma, evaluate, packet, boundaryPacket: packet, packetValue, energy, energyHarmonics, arcEnergy, angularIntervals, supremum, sums, constants, perimeter, split, PROFILE_SAMPLES, SUP_SAMPLES });
 });

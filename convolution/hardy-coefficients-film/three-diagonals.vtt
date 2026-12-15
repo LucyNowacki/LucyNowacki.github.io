@@ -4,16 +4,26 @@ WEBVTT
 Build the kernel from three waves.
 
 00:00:02.184 --> 00:00:06.921
-Lesson five, Bandtlow’s Lemma one point eight, gives the one-sided ladder.
+Lesson five, Bandtlow’s Lemma one
+point eight, gives the one-sided ladder.
 
-00:00:06.921 --> 00:00:12.617
-For degree two, the first three frequencies are minus three, minus five, and minus seven.
+00:00:06.921 --> 00:00:10.432
+For degree two, the first three
+frequencies are minus three,
+
+00:00:10.432 --> 00:00:12.617
+minus five, and minus seven.
 
 00:00:12.617 --> 00:00:17.695
-Each coloured arrow turns clockwise and adds one term to the kernel approximation.
+Each coloured arrow turns clockwise and
+adds one term to the kernel approximation.
 
-00:00:17.695 --> 00:00:24.608
-Its length is the real coefficient sigma multiplied by the outer radius to the negative frequency index.
+00:00:17.695 --> 00:00:22.907
+For index k, divide the coefficient
+sigma by the outer radius raised to k.
+
+00:00:22.907 --> 00:00:24.608
+That gives the arrow length.
 
 00:00:24.608 --> 00:00:27.333
 The gold tip follows the finite sum.
@@ -21,135 +31,230 @@ The gold tip follows the finite sum.
 00:00:27.333 --> 00:00:29.172
 Select a pair of frequencies.
 
-00:00:29.172 --> 00:00:34.506
-Multiply the three-term sum by its complex conjugate and the squared boundary speed.
+00:00:29.172 --> 00:00:32.408
+Multiply the three-term sum
+by its complex conjugate
 
-00:00:34.506 --> 00:00:41.824
-Row three and column five select a product with amplitude c three times c five and phase twice the angle.
+00:00:32.408 --> 00:00:34.506
+and the squared boundary speed.
 
-00:00:41.824 --> 00:00:47.179
-The speed squared has a constant wave and two waves with frequencies plus and minus two.
+00:00:34.506 --> 00:00:38.459
+Row three and column five
+select a product with amplitude
+
+00:00:38.459 --> 00:00:41.824
+c three times c five
+and phase twice the angle.
+
+00:00:41.824 --> 00:00:44.062
+The speed squared has a constant wave
+
+00:00:44.062 --> 00:00:47.179
+and two waves with frequencies
+plus and minus two.
 
 00:00:47.179 --> 00:00:49.654
-The minus two wave cancels this pair’s phase.
+The minus two wave
+cancels this pair’s phase.
 
 00:00:49.654 --> 00:00:54.150
-Its constant contribution survives averaging over the full circuit.
+Its constant contribution survives
+averaging over the full circuit.
 
 00:00:54.150 --> 00:00:56.564
 Three diagonals survive a full turn.
 
 00:00:56.564 --> 00:01:01.557
-The main diagonal contributes a positive multiple of each squared amplitude.
+The main diagonal contributes a positive
+multiple of each squared amplitude.
 
 00:01:01.557 --> 00:01:06.187
-Each adjacent cell contributes minus one quarter of a neighbouring product.
+Each adjacent cell contributes minus one
+quarter of a neighbouring product.
 
 00:01:06.187 --> 00:01:08.663
 The reflected cell makes a second copy.
 
-00:01:08.663 --> 00:01:16.642
-For three terms, subtract about zero point zero one zero zero five from zero point zero six nine nine four.
+00:01:08.663 --> 00:01:12.324
+For three terms, subtract
+about zero point zero one
 
-00:01:16.642 --> 00:01:22.381
-The resulting zero point zero five nine eight nine is the energy of the three-term packet.
+00:01:12.324 --> 00:01:16.642
+zero zero five from zero
+point zero six nine nine four.
 
-00:01:22.381 --> 00:01:26.343
-Adding further kernel terms changes this finite energy.
+00:01:16.642 --> 00:01:19.338
+The resulting zero
+point zero five nine eight
 
-00:01:26.343 --> 00:01:28.737
+00:01:19.338 --> 00:01:22.381
+nine is the energy
+of the three-term packet.
+
+00:01:22.381 --> 00:01:26.473
+Adding further kernel terms
+changes this finite energy.
+
+00:01:26.520 --> 00:01:28.570
+Can another wave lower the energy?
+
+00:01:28.880 --> 00:01:31.492
+Add the wave that turns
+clockwise nine times.
+
+00:01:31.492 --> 00:01:35.344
+Its length includes the ninth
+reciprocal power of the radius.
+
+00:01:35.514 --> 00:01:37.969
+Its square adds a small positive entry.
+
+00:01:38.139 --> 00:01:42.536
+But nine also meets seven in both orders,
+giving two negative entries.
+
+00:01:42.706 --> 00:01:45.415
+Here the two subtractions
+outweigh the addition.
+
+00:01:45.415 --> 00:01:47.762
+The four-wave energy is slightly smaller.
+
+00:01:48.343 --> 00:01:50.737
 Turn the exact identity into a bound.
 
-00:01:28.737 --> 00:01:36.311
-For the full ladder, every surviving coefficient is nonnegative, so discarding the subtracted correction gives an upper bound.
+00:01:50.737 --> 00:01:54.662
+For the full ladder, every surviving
+coefficient is nonnegative,
 
-00:01:36.311 --> 00:01:37.933
+00:01:54.662 --> 00:01:58.311
+so discarding the subtracted
+correction gives an upper bound.
+
+00:01:58.311 --> 00:01:59.933
 Each sigma is at most two.
 
-00:01:37.933 --> 00:01:45.678
-Squaring the radial factors makes the remaining geometric sum decrease by a factor of R to the minus four at every step.
+00:01:59.933 --> 00:02:03.409
+Squaring the radial factors
+makes the remaining geometric
 
-00:01:45.678 --> 00:01:48.686
-Its sum gives the explicit constant C two of R.
+00:02:03.409 --> 00:02:07.678
+sum decrease by a factor of R
+to the minus four at every step.
 
-00:01:48.686 --> 00:01:53.139
-Bandtlow’s Lemma one point ten follows by taking the square root.
+00:02:07.678 --> 00:02:10.686
+Its sum gives the explicit
+constant C two of R.
 
-00:01:53.960 --> 00:01:55.905
+00:02:10.686 --> 00:02:15.269
+Bandtlow’s Lemma one point ten
+follows by taking the square root.
+
+00:02:15.960 --> 00:02:17.905
 How fast does a pair turn?
 
-00:01:55.905 --> 00:01:58.637
+00:02:17.905 --> 00:02:20.637
 Take degree two and radius one and a half.
 
-00:01:58.637 --> 00:02:00.557
+00:02:20.637 --> 00:02:22.557
 Pick row three and column five.
 
-00:02:00.557 --> 00:02:02.926
+00:02:22.557 --> 00:02:24.926
 The row arrow makes three clockwise turns.
 
-00:02:02.926 --> 00:02:07.876
-Conjugation reverses the column arrow, giving five counterclockwise turns.
+00:02:24.926 --> 00:02:29.876
+Conjugation reverses the column arrow,
+giving five counterclockwise turns.
 
-00:02:07.876 --> 00:02:13.460
-Multiplication adds the signed angles, so the product turns twice counterclockwise.
+00:02:29.876 --> 00:02:32.389
+Multiplication adds the signed angles,
 
-00:02:13.460 --> 00:02:15.554
+00:02:32.389 --> 00:02:35.460
+so the product turns
+twice counterclockwise.
+
+00:02:35.460 --> 00:02:37.554
 Which part of the speed survives?
 
-00:02:15.554 --> 00:02:18.158
-The squared boundary speed has three frequencies.
+00:02:37.554 --> 00:02:40.158
+The squared boundary speed
+has three frequencies.
 
-00:02:18.158 --> 00:02:20.057
+00:02:40.158 --> 00:02:42.057
 Combine each with our two turns.
 
-00:02:20.057 --> 00:02:23.642
-The results make two turns, four turns, and zero turns.
+00:02:42.057 --> 00:02:45.642
+The results make two turns,
+four turns, and zero turns.
 
-00:02:23.642 --> 00:02:28.378
-Each rotating arrow averages to zero because opposite directions cancel.
+00:02:45.642 --> 00:02:50.378
+Each rotating arrow averages to zero
+because opposite directions cancel.
 
-00:02:28.378 --> 00:02:32.347
-The stationary product keeps the minus one quarter from the speed.
+00:02:50.378 --> 00:02:54.347
+The stationary product keeps
+the minus one quarter from the speed.
 
-00:02:32.347 --> 00:02:39.146
-Multiplying by both amplitudes gives about minus zero point zero zero four seven six.
+00:02:54.347 --> 00:02:58.246
+Multiplying by both amplitudes
+gives about minus zero
 
-00:02:39.146 --> 00:02:41.476
+00:02:58.246 --> 00:03:01.146
+point zero zero four seven six.
+
+00:03:01.146 --> 00:03:03.476
 What changes across the matrix?
 
-00:02:41.476 --> 00:02:42.927
+00:03:03.476 --> 00:03:04.927
 Swap row and column.
 
-00:02:42.927 --> 00:02:47.664
-The pair now turns twice clockwise, so the opposite speed wave brings it to rest.
+00:03:04.927 --> 00:03:09.664
+The pair now turns twice clockwise, so
+the opposite speed wave brings it to rest.
 
-00:02:47.664 --> 00:02:50.886
-The reflected entry contributes the same amount again.
+00:03:09.664 --> 00:03:12.886
+The reflected entry contributes
+the same amount again.
 
-00:02:50.886 --> 00:02:52.423
+00:03:12.886 --> 00:03:14.423
 Now pair three with seven.
 
-00:02:52.423 --> 00:02:58.013
-Four turns survive even conjugation, and shifting by two cannot bring four to zero.
+00:03:14.423 --> 00:03:16.917
+Four turns survive even conjugation,
 
-00:02:58.013 --> 00:02:59.841
+00:03:16.917 --> 00:03:20.013
+and shifting by two
+cannot bring four to zero.
+
+00:03:20.013 --> 00:03:21.841
 That corner vanishes.
 
-00:02:59.841 --> 00:03:01.573
+00:03:21.841 --> 00:03:23.573
 Why does the bound shrink?
 
-00:03:01.573 --> 00:03:04.945
-Only equal frequencies and immediate neighbours survive.
+00:03:23.573 --> 00:03:26.945
+Only equal frequencies and
+immediate neighbours survive.
 
-00:03:04.945 --> 00:03:11.516
-The neighbour products are nonnegative and enter with a minus sign, so dropping them raises the estimate.
+00:03:26.945 --> 00:03:31.123
+The neighbour products are nonnegative
+and enter with a minus sign,
 
-00:03:11.516 --> 00:03:13.159
+00:03:31.123 --> 00:03:33.516
+so dropping them raises the estimate.
+
+00:03:33.516 --> 00:03:35.159
 Bound each sigma by two.
 
-00:03:13.159 --> 00:03:16.552
-Along the odd ladder, each step adds two to the frequency.
+00:03:35.159 --> 00:03:38.552
+Along the odd ladder,
+each step adds two to the frequency.
 
-00:03:16.552 --> 00:03:23.458
-Squaring the radial factor doubles that increment, so successive upper bars have ratio R to the minus four.
+00:03:38.552 --> 00:03:41.526
+Squaring the radial factor
+doubles that increment,
+
+00:03:41.526 --> 00:03:45.588
+so successive upper bars have
+ratio R to the minus four.
 

@@ -3,147 +3,267 @@ WEBVTT
 00:00:00.260 --> 00:00:02.355
 Extend the estimate by density.
 
-00:00:02.355 --> 00:00:08.883
-We first wrote the contour formula for functions continuous up to the outer boundary and holomorphic inside.
+00:00:02.355 --> 00:00:04.984
+We first wrote the contour
+formula for functions
+
+00:00:04.984 --> 00:00:08.883
+continuous up to the outer
+boundary and holomorphic inside.
 
 00:00:08.883 --> 00:00:13.428
-Approximate a Hardy input in the outer Hardy norm by such functions.
+Approximate a Hardy input in the outer
+Hardy norm by such functions.
 
 00:00:13.428 --> 00:00:17.738
-The coefficient bound makes their coefficient values a Cauchy sequence.
+The coefficient bound makes their
+coefficient values a Cauchy sequence.
 
 00:00:17.738 --> 00:00:22.240
-Its limit defines the coefficient continuously for every Hardy input.
+Its limit defines the coefficient
+continuously for every Hardy input.
 
-00:00:22.240 --> 00:00:28.826
-For its holomorphic representative, this is the same coefficient that we recover from the red interval.
+00:00:22.240 --> 00:00:24.337
+For its holomorphic representative,
+
+00:00:24.337 --> 00:00:28.826
+this is the same coefficient that
+we recover from the red interval.
 
 00:00:28.826 --> 00:00:30.793
 Two ellipses supply two powers.
 
 00:00:30.793 --> 00:00:35.466
-Keep the violet outer analytic ellipse fixed at R equal to one and a half.
+Keep the violet outer analytic ellipse
+fixed at R equal to one and a half.
 
 00:00:35.466 --> 00:00:39.349
-Choose the gold target ellipse with r equal to one point two.
+Choose the gold target ellipse
+with r equal to one point two.
 
 00:00:39.349 --> 00:00:44.150
-The coefficient estimate supplies R to the minus n from the outer Hardy norm.
+The coefficient estimate supplies R
+to the minus n from the outer Hardy norm.
 
-00:00:44.150 --> 00:00:52.662
-Lesson three, Bandtlow’s Lemma one point six, bounds the magnitude of the basis polynomial by r to the n throughout the inner ellipse.
+00:00:44.150 --> 00:00:48.491
+Lesson three, Bandtlow’s Lemma one
+point six, bounds the magnitude
+
+00:00:48.491 --> 00:00:52.662
+of the basis polynomial by r to the n
+throughout the inner ellipse.
 
 00:00:52.662 --> 00:00:54.327
 Multiply the two powers.
 
-00:00:54.327 --> 00:00:58.502
-Each term now carries the ratio zero point eight to the n.
+00:00:54.327 --> 00:00:58.632
+Each term now carries the ratio
+zero point eight to the n.
 
-00:00:58.502 --> 00:01:00.512
+00:00:58.687 --> 00:01:00.701
+Why do the first few bars grow?
+
+00:01:01.011 --> 00:01:05.194
+At each step the radial power keeps
+four fifths of its previous value.
+
+00:01:05.364 --> 00:01:08.289
+But the degree factor grows
+from one to three to five.
+
+00:01:08.459 --> 00:01:11.746
+Together they give one,
+two point four, then three point two.
+
+00:01:11.916 --> 00:01:15.194
+Even while these bars grow,
+moving the cut past
+
+00:01:15.194 --> 00:01:18.830
+one of them reduces the remaining
+sum by exactly its height.
+
+00:01:19.502 --> 00:01:21.512
 Sum every discarded degree.
 
-00:01:00.512 --> 00:01:05.099
-Keep the real-line Legendre modes of degrees zero through N minus one.
+00:01:21.512 --> 00:01:26.099
+Keep the real-line Legendre modes
+of degrees zero through N minus one.
 
-00:01:05.099 --> 00:01:07.212
+00:01:26.099 --> 00:01:28.212
 The first omitted bar is degree N.
 
-00:01:07.212 --> 00:01:12.887
-Sum the upper envelopes from that bar onward, including the infinitely many bars beyond the chart.
+00:01:28.212 --> 00:01:30.920
+Sum the upper envelopes
+from that bar onward,
 
-00:01:12.887 --> 00:01:18.285
-Moving the cutoff to the right drives the bound to zero throughout the fixed closed inner ellipse.
+00:01:30.920 --> 00:01:33.887
+including the infinitely
+many bars beyond the chart.
 
-00:01:18.285 --> 00:01:23.619
-With omega squared as input, the actual error vanishes as soon as three modes are kept.
+00:01:33.887 --> 00:01:36.107
+Moving the cutoff
+to the right drives the bound
 
-00:01:23.619 --> 00:01:28.755
-The positive bound still applies to all inputs of the same outer Hardy norm.
+00:01:36.107 --> 00:01:39.285
+to zero throughout the fixed
+closed inner ellipse.
 
-00:01:28.755 --> 00:01:30.807
+00:01:39.285 --> 00:01:41.061
+With omega squared as input,
+
+00:01:41.061 --> 00:01:44.619
+the actual error vanishes
+as soon as three modes are kept.
+
+00:01:44.619 --> 00:01:49.755
+The positive bound still applies to all
+inputs of the same outer Hardy norm.
+
+00:01:49.755 --> 00:01:51.807
 Follow the two measurements together.
 
-00:01:30.807 --> 00:01:37.250
-On the outer ellipse, the rotating point measures the function energy and the tangent-weighted kernel energy.
+00:01:51.807 --> 00:01:55.994
+On the outer ellipse, the rotating
+point measures the function energy
 
-00:01:37.250 --> 00:01:40.344
-The three diagonals evaluate that kernel energy.
+00:01:55.994 --> 00:01:58.250
+and the tangent-weighted kernel energy.
 
-00:01:40.344 --> 00:01:44.612
-The resulting coefficient bound shrinks with degree on the outer circle.
+00:01:58.250 --> 00:02:01.344
+The three diagonals evaluate
+that kernel energy.
 
-00:01:44.612 --> 00:01:47.684
-On the smaller target ellipse the basis can grow.
+00:02:01.344 --> 00:02:05.612
+The resulting coefficient bound shrinks
+with degree on the outer circle.
 
-00:01:47.684 --> 00:01:51.034
-Their ratio controls the uniform reconstruction error.
+00:02:05.612 --> 00:02:08.684
+On the smaller target
+ellipse the basis can grow.
 
-00:01:51.034 --> 00:01:59.540
-If the two radii coincide, the ratio becomes one and this geometric tail argument no longer supplies convergence.
+00:02:08.684 --> 00:02:12.034
+Their ratio controls the uniform
+reconstruction error.
 
-00:02:00.360 --> 00:02:02.455
+00:02:12.034 --> 00:02:15.963
+If the two radii coincide,
+the ratio becomes one
+
+00:02:15.963 --> 00:02:20.670
+and this geometric tail argument
+no longer supplies convergence.
+
+00:02:21.360 --> 00:02:23.455
 Approach two thirds from both sides.
 
-00:02:02.455 --> 00:02:06.551
-Take the same quadratic and scale it down in cyan, or up in pink.
+00:02:23.455 --> 00:02:27.551
+Take the same quadratic and scale
+it down in cyan, or up in pink.
 
-00:02:06.551 --> 00:02:10.563
-At step one, the two degree-two coefficients are one third and one.
+00:02:27.551 --> 00:02:31.563
+At step one, the two degree-two
+coefficients are one third and one.
 
-00:02:10.563 --> 00:02:15.619
-Each step halves the Hardy distance to the quadratic, and halves each coefficient gap.
+00:02:31.563 --> 00:02:34.623
+Each step halves the Hardy
+distance to the quadratic,
 
-00:02:15.619 --> 00:02:18.600
+00:02:34.623 --> 00:02:36.619
+and halves each coefficient gap.
+
+00:02:36.619 --> 00:02:39.600
 Watch the bracket close around two thirds.
 
-00:02:18.600 --> 00:02:21.036
+00:02:39.600 --> 00:02:42.036
 Why do different approximations agree?
 
-00:02:21.036 --> 00:02:26.264
-Choose two sequences of analytic approximants approaching the same Hardy input.
+00:02:42.036 --> 00:02:44.898
+Choose two sequences
+of analytic approximants
 
-00:02:26.264 --> 00:02:28.888
-Apply the coefficient estimate to their difference.
+00:02:44.898 --> 00:02:47.264
+approaching the same Hardy input.
 
-00:02:28.888 --> 00:02:35.268
-Within one sequence the coefficients are Cauchy, and across the two sequences their difference tends to zero.
+00:02:47.264 --> 00:02:49.888
+Apply the coefficient
+estimate to their difference.
 
-00:02:35.268 --> 00:02:38.212
-The common limit therefore defines the coefficient.
+00:02:49.888 --> 00:02:52.681
+Within one sequence
+the coefficients are Cauchy,
 
-00:02:38.212 --> 00:02:44.436
-Uniform convergence on the real interval also recovers its usual Legendre integral.
+00:02:52.681 --> 00:02:56.268
+and across the two sequences
+their difference tends to zero.
 
-00:02:44.436 --> 00:02:46.082
+00:02:56.268 --> 00:02:59.212
+The common limit therefore
+defines the coefficient.
+
+00:02:59.212 --> 00:03:02.642
+Uniform convergence
+on the real interval also
+
+00:03:02.642 --> 00:03:05.436
+recovers its usual Legendre integral.
+
+00:03:05.436 --> 00:03:07.082
 Move the target ellipse.
 
-00:02:46.082 --> 00:02:51.246
-Fix the violet outer ellipse at one point five, and give the input unit Hardy norm.
+00:03:07.082 --> 00:03:09.990
+Fix the violet outer
+ellipse at one point five,
 
-00:02:51.246 --> 00:02:53.550
+00:03:09.990 --> 00:03:12.246
+and give the input unit Hardy norm.
+
+00:03:12.246 --> 00:03:14.550
 Keep degrees zero through twenty-three.
 
-00:02:53.550 --> 00:02:57.775
-On the smaller gold target the geometric ratio is point seven.
+00:03:14.550 --> 00:03:18.775
+On the smaller gold target
+the geometric ratio is point seven.
 
-00:02:57.775 --> 00:03:01.083
-Expand the target until the ratio reaches point eight.
+00:03:18.775 --> 00:03:22.083
+Expand the target until
+the ratio reaches point eight.
 
-00:03:01.083 --> 00:03:08.991
-Summing every omitted degree gives about point zero four two on the first target and one point six four four on the second.
+00:03:22.083 --> 00:03:25.426
+Summing every omitted degree
+gives about point zero four
 
-00:03:08.991 --> 00:03:11.747
-What error does the quadratic actually have?
+00:03:25.426 --> 00:03:29.991
+two on the first target and one
+point six four four on the second.
 
-00:03:11.747 --> 00:03:15.695
-Its only nonzero coefficients belong to degrees zero and two.
+00:03:29.991 --> 00:03:32.747
+What error does
+the quadratic actually have?
 
-00:03:15.695 --> 00:03:19.471
-Keeping three terms already gives zero error on either ellipse.
+00:03:32.747 --> 00:03:36.695
+Its only nonzero coefficients
+belong to degrees zero and two.
 
-00:03:19.471 --> 00:03:29.541
-For a general input, the outer energy controls each coefficient, inner growth supplies the ratio, and summing the omitted terms gives a uniform error bound.
+00:03:36.695 --> 00:03:40.471
+Keeping three terms already gives
+zero error on either ellipse.
 
-00:03:29.541 --> 00:03:34.762
-On each fixed smaller ellipse, that bound tends to zero as more terms are kept.
+00:03:40.471 --> 00:03:44.581
+For a general input, the outer
+energy controls each coefficient,
+
+00:03:44.581 --> 00:03:46.810
+inner growth supplies the ratio,
+
+00:03:46.810 --> 00:03:50.541
+and summing the omitted terms
+gives a uniform error bound.
+
+00:03:50.541 --> 00:03:52.549
+On each fixed smaller ellipse,
+
+00:03:52.549 --> 00:03:55.892
+that bound tends to zero
+as more terms are kept.
 

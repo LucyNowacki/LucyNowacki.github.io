@@ -75,20 +75,22 @@
   function map(svg, packet, state) {
     const a = packet.semiaxes.a, b = packet.semiaxes.b, g = packet.gamma;
     const F = frame(svg, 'map', packet, state, 'Input point on the Joukowski ellipse',
-      `The angle theta selects Gamma rho(theta) on the input ellipse with semiaxes ${fmt(a)} and ${fmt(b)}. Its real and imaginary coordinates are ${fmt(g.re)} and ${fmt(g.im)}. Equal real and imaginary scales are used.`);
+      `The angle theta selects Gamma rho(theta) on the input ellipse with semiaxes ${fmt(a)} and ${fmt(b)}. Its real and imaginary coordinates are ${fmt(g.re)} and ${fmt(g.im)}. Readouts give true coordinates.`);
     const P = plane(F, Math.max(a, 1) * 1.22);
-    let body = P.defs + P.axes;
+    const cc=window.ConfocalView,view=cc.create({scale:P.scale});
+    const [major,minor]=view.axes(state.r),[dx,dy]=view.at(state.r,theta(packet,state)),px=P.cx+dx,py=P.cy-dy;
+    let body=P.defs+((view.illustrated || view.focal!==P.scale)?line(P.left,P.cy,P.right,P.cy,`stroke="${C.grid}"`)+line(P.cx,P.top,P.cx,P.bottom,`stroke="${C.grid}"`):P.axes);
     body += `<g clip-path="url(#${P.clip})">`;
-    if (b < 1e-12) body += line(P.X(-a),P.cy,P.X(a),P.cy,`data-role="input-ellipse" stroke="${C.ceiling}" stroke-width="3"`);
-    else body += `<ellipse data-role="input-ellipse" cx="${P.cx}" cy="${P.cy}" rx="${a*P.scale}" ry="${b*P.scale}" fill="none" stroke="${C.ceiling}" stroke-width="2.5"/>`;
-    body += line(P.X(g.re),P.cy,P.X(g.re),P.Y(g.im),`stroke="${C.gold}" stroke-dasharray="4 4" stroke-opacity=".6"`);
-    body += line(P.cx,P.Y(g.im),P.X(g.re),P.Y(g.im),`stroke="${C.gold}" stroke-dasharray="4 4" stroke-opacity=".6"`);
-    for (const f of [-1,1]) body += dot(P.X(f),P.cy,3,C.muted,`data-role="focus" data-real="${f}"`);
-    body += dot(P.X(g.re),P.Y(g.im),6,C.gold,'data-role="input-point" stroke="#261731" stroke-width="2"');
+    body+='<g data-interval-host></g>';
+    if(minor>0)body+=`<ellipse data-role="input-ellipse" cx="${P.cx}" cy="${P.cy}" rx="${major}" ry="${minor}" fill="none" stroke="${C.ceiling}" stroke-width="2.5"/>`;
+    body+=line(px,P.cy,px,py,`stroke="${C.gold}" stroke-dasharray="4 4"`)+line(P.cx,py,px,py,`stroke="${C.gold}" stroke-dasharray="4 4"`);
+
+    body+=dot(px,py,6,C.gold,'data-role="input-point" stroke="#261731" stroke-width="2"');
     body += '</g>' + text(F.width/2,17,'Input ellipse (ω-plane)','text-anchor="middle"');
     body += text(F.width/2,F.height-25,`Γ = ${fmt(g.re)} ${g.im < 0 ? '−' : '+'} ${fmt(Math.abs(g.im))}i`,'text-anchor="middle"');
-    body += text(F.width/2,F.height-7,b < 1e-12 ? 'ρ = 1: the interval [−1, 1]' : 'Foci: ±1 · equal Re/Im scale','text-anchor="middle" font-size="11"');
+    body += text(F.width/2,F.height-7,b < 1e-12 ? 'ρ = 1: the interval [−1, 1]' : view.illustrated ? 'Short interval · readouts give true coordinates' : 'Foci: ±1 · equal Re/Im scale','text-anchor="middle" font-size="11"');
     F.draw(body);
+    cc.drawFocalGuide(svg.querySelector('[data-interval-host]'),{cx:P.cx,cy:P.cy,focal:view.focal},'#ff7189');
     Object.assign(svg.dataset,{scaleX:String(P.scale),scaleY:String(P.scale),inputReal:String(g.re),inputImaginary:String(g.im),semiaxisA:String(a),semiaxisB:String(b)});
     return {width:F.width,height:F.height,scale:P.scale};
   }

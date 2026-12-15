@@ -1,124 +1,185 @@
 WEBVTT
 
-00:00:00.230 --> 00:00:05.158
-Lemma one point two gives the real-line bound for the
-Legendre polynomials.
+00:00:00.230 --> 00:00:05.278
+Lemma one point two gives the real-line
+bound for the Legendre polynomials.
 
-00:00:05.318 --> 00:00:12.870
-For every degree, including zero, the maximum absolute
-value on the interval from minus one to one is exactly
-one.
+00:00:05.318 --> 00:00:08.951
+For every degree, including
+zero, the maximum absolute
 
-00:00:13.030 --> 00:00:16.230
-At the right endpoint, P sub n of one equals one.
+00:00:08.951 --> 00:00:12.990
+value on the interval from minus one
+to one is exactly one.
 
-00:00:16.390 --> 00:00:21.339
-To see why the other values stay within this bound, follow
-a point around the unit circle.
+00:00:13.030 --> 00:00:16.350
+At the right endpoint,
+P sub n of one equals one.
 
-00:00:22.230 --> 00:00:24.769
+00:00:16.390 --> 00:00:19.279
+To see why the other values
+stay within this bound,
+
+00:00:19.279 --> 00:00:21.469
+follow a point around the unit circle.
+
+00:00:22.230 --> 00:00:24.889
 One angle gives the polynomial its input.
 
-00:00:24.929 --> 00:00:30.155
-As the angle t grows from zero to pi, the point travels
-along the upper semicircle.
+00:00:24.929 --> 00:00:27.494
+As the angle t grows from zero to pi,
 
-00:00:30.315 --> 00:00:36.609
-Its reciprocal moves below it, and their midpoint slides
-from one to minus one along the real axis.
+00:00:27.494 --> 00:00:30.275
+the point travels along
+the upper semicircle.
 
-00:00:36.769 --> 00:00:39.819
-This interval is the limiting ellipse at radius one.
+00:00:30.315 --> 00:00:32.284
+Its reciprocal moves below it,
 
-00:00:39.979 --> 00:00:43.137
-The midpoint has coordinate x equal to cosine t.
+00:00:32.284 --> 00:00:36.729
+and their midpoint slides from one
+to minus one along the real axis.
 
-00:00:43.297 --> 00:00:48.651
-The two graphs show the same height, P two of x, now
-written as P two of cosine t.
+00:00:36.769 --> 00:00:39.939
+This interval is the limiting
+ellipse at radius one.
 
-00:00:50.230 --> 00:00:52.705
+00:00:39.979 --> 00:00:43.257
+The midpoint has coordinate
+x equal to cosine t.
+
+00:00:43.297 --> 00:00:46.331
+The two graphs show
+the same height, P two of x,
+
+00:00:46.331 --> 00:00:48.781
+now written as P two of cosine t.
+
+00:00:50.230 --> 00:00:52.825
 What changes when the frequency changes?
 
-00:00:52.865 --> 00:00:56.790
-Hold t at pi over four and watch the height of sine of k
-t.
+00:00:52.865 --> 00:00:56.910
+Hold t at pi over four and
+watch the height of sine of k t.
 
-00:00:56.950 --> 00:01:00.385
-With k equal to one, the height is half the square root of
-two.
+00:00:56.950 --> 00:01:00.505
+With k equal to one, the height
+is half the square root of two.
 
-00:01:00.545 --> 00:01:03.062
+00:01:00.545 --> 00:01:03.182
 With k equal to two, it rises to one.
 
-00:01:03.222 --> 00:01:07.020
-With k equal to three, it returns to half the square root
-of two.
+00:01:03.222 --> 00:01:07.140
+With k equal to three, it returns
+to half the square root of two.
 
-00:01:07.180 --> 00:01:12.342
-As t runs from zero to pi, the three waves trace one, two,
-and three half waves.
+00:01:07.180 --> 00:01:09.058
+As t runs from zero to pi,
 
-00:01:12.502 --> 00:01:15.382
-The positive integer k counts those half waves.
+00:01:09.058 --> 00:01:12.462
+the three waves trace one,
+two, and three half waves.
 
-00:01:16.230 --> 00:01:18.470
+00:01:12.502 --> 00:01:15.512
+The positive integer k
+counts those half waves.
+
+00:01:16.230 --> 00:01:18.590
 Multiply the two heights at the same angle.
 
-00:01:18.630 --> 00:01:20.699
+00:01:18.630 --> 00:01:20.819
 Use degree two and frequency two.
 
-00:01:20.859 --> 00:01:25.681
-First take the cosine of t, then feed that number into the
-Legendre polynomial.
+00:01:20.859 --> 00:01:25.801
+First take the cosine of t, then feed
+that number into the Legendre polynomial.
 
-00:01:25.841 --> 00:01:29.979
-Read the sine wave at the same angle and multiply the two
-values.
+00:01:25.841 --> 00:01:30.099
+Read the sine wave at the same angle
+and multiply the two values.
 
-00:01:30.139 --> 00:01:33.702
-At pi over four, one quarter times one gives one quarter.
+00:01:30.139 --> 00:01:33.822
+At pi over four, one quarter
+times one gives one quarter.
 
-00:01:33.862 --> 00:01:41.627
-At three pi over four, the polynomial still gives one
-quarter, but the sine is minus one, so the product is
-minus one quarter.
+00:01:33.862 --> 00:01:37.681
+At three pi over four,
+the polynomial still gives one quarter,
 
-00:01:41.787 --> 00:01:45.862
-Repeating this multiplication at every angle draws the
-product curve.
+00:01:37.681 --> 00:01:41.747
+but the sine is minus one,
+so the product is minus one quarter.
 
-00:01:47.230 --> 00:01:49.001
+00:01:41.787 --> 00:01:45.992
+Repeating this multiplication
+at every angle draws the product curve.
+
+00:01:47.230 --> 00:01:49.121
 What does the signed area count?
 
-00:01:49.161 --> 00:01:54.003
-From zero to pi, add the area above the axis and subtract
-the area below.
+00:01:49.161 --> 00:01:53.522
+From zero to pi, take area
+above the axis minus area below.
 
-00:01:54.163 --> 00:01:55.891
-This gives the coefficient sigma.
+00:01:53.522 --> 00:01:56.011
+That gives the kernel coefficient sigma.
 
-00:01:56.051 --> 00:02:02.451
-At frequency two, reflection about pi over two pairs equal
-areas of opposite sign, giving zero.
+00:01:56.051 --> 00:01:59.170
+At frequency two,
+reflection about pi over two
 
-00:02:02.611 --> 00:02:07.753
-At frequency three, some area is left over, and sigma
-equals sixteen fifteenths.
+00:01:59.170 --> 00:02:02.581
+pairs equal areas of opposite
+sign, giving zero.
 
-00:02:07.913 --> 00:02:16.937
-For any degree and positive integer frequency, the
-triangle inequality bounds the magnitude of sigma by the
-area under the absolute product.
+00:02:02.762 --> 00:02:04.790
+What makes the cancellation exact?
 
-00:02:17.097 --> 00:02:24.308
-The Legendre factor has magnitude at most one, so the
-absolute sine wave lies above or on the absolute product.
+00:02:05.100 --> 00:02:08.106
+Follow two angles equally
+far from the centre.
 
-00:02:24.468 --> 00:02:26.878
+00:02:08.106 --> 00:02:11.586
+The quadratic gives the same
+value at opposite inputs.
+
+00:02:11.756 --> 00:02:15.406
+The sine changes sign, so the two
+product heights are opposites.
+
+00:02:15.576 --> 00:02:18.255
+Sweep the entire interval in these pairs.
+
+00:02:18.255 --> 00:02:21.784
+Every positive contribution
+has an equal negative partner.
+
+00:02:22.611 --> 00:02:25.636
+At frequency three, some area is left over,
+
+00:02:25.636 --> 00:02:27.873
+and sigma equals sixteen fifteenths.
+
+00:02:27.913 --> 00:02:32.579
+For any degree and positive integer
+frequency, the triangle inequality
+
+00:02:32.579 --> 00:02:37.057
+bounds the magnitude of sigma
+by the area under the absolute product.
+
+00:02:37.097 --> 00:02:40.050
+The Legendre factor has
+magnitude at most one,
+
+00:02:40.050 --> 00:02:44.428
+so the absolute sine wave lies
+above or on the absolute product.
+
+00:02:44.468 --> 00:02:46.998
 Its k lobes have area two over k each.
 
-00:02:27.038 --> 00:02:30.857
-Their total area, two, bounds the magnitude of the
-coefficient.
+00:02:47.038 --> 00:02:50.987
+Their total area, two, bounds
+the magnitude of the coefficient.
 

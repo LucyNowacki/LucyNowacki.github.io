@@ -4,17 +4,17 @@
  *
  * Model values are authoritative. `whole` is a mean ENERGY for a Hardy
  * hump and a boundary supremum for a lighthouse; the renderer computes no
- * norms. Gauge height uses reference, never the current local reading or N.
+ * norms. Each gauge uses the fixed measurement scale in HardyMath.meterLength.
  * profile is [{angle: radians, value: number}], in the gauge's actual units.
  * `baseAngle` preserves the shared input-angle offset when dragging a profile.
- * The common elliptic-coordinate display map enlarges gaps. Measurements and
- * branch data remain in the original complex coordinates.
+ * The rims, interval and branch points share a display map. Numerical rulers give physical distances.
  */
 (function (global) {
   'use strict';
 
   const NS = 'http://www.w3.org/2000/svg';
   const TAU = 2 * Math.PI;
+  const math = global.HardyMath || (typeof module === 'object' && require('./math.js'));
   const contexts = new WeakMap();
   let serial = 0;
   const colors = {
@@ -72,7 +72,7 @@
   function marker(defs, id, fill) {
     const mark = node(defs, 'marker', {
       id, viewBox: '0 0 10 10', refX: 8, refY: 5,
-      markerWidth: 8, markerHeight: 8, orient: 'auto', markerUnits: 'userSpaceOnUse'
+      markerWidth: 6, markerHeight: 6, orient: 'auto', markerUnits: 'userSpaceOnUse'
     });
     node(mark, 'path', {d: 'M0,0 L10,5 L0,10 Z', fill});
     return `url(#${id})`;
@@ -143,48 +143,36 @@
     return ctx;
   }
 
-  function geometry(width, ellipses, gauges, labelsVisible) {
+  function geometry(width, ellipses, gauges, labelsVisible, options) {
+    const {scaleRadius, drawingScale} = options;
     const small = width < 520;
-    const radii = [...new Set([...ellipses, ...gauges].map(item => finite(item.radius, 1)).filter(r => r > 1))].sort((a, b) => a - b);
+    const radii = [...new Set([...ellipses, ...gauges].map(item => Math.max(1, finite(item.radius, 1))))].sort((a, b) => a - b);
     if (!radii.length) radii.push(2);
-    const n = radii.length;
-    const displayKnots = n === 1 ? [14] : n === 2 ? [7.7, 14] : radii.map((r, i) => 6 + 8 * i / (n - 1));
-    const xs = [0, ...radii.map(Math.log)];
-    const ys = [0, ...displayKnots.map(Math.log)];
-    function displayRadius(radius) {
-      const x = Math.log(Math.max(1, radius));
-      let i = 0;
-      while (i < xs.length - 2 && x > xs[i + 1]) i++;
-      return Math.exp(ys[i] + (ys[i + 1] - ys[i]) * (x - xs[i]) / (xs[i + 1] - xs[i]));
-    }
     const topRows = labelsVisible ? Math.ceil(gauges.length / (small ? 2 : 4)) : 0;
     const top = topRows ? 10 + 23 * topRows : 0;
     const bottom = labelsVisible ? (small ? 46 : 30) : 0;
-    const padding = small ? 49 : 82;
-    const rx = Math.min(420, Math.max(20, (width - 2 * padding) / 2));
-    const ry = Math.min(174, rx * (small ? 0.82 : 0.68));
+    const padding = drawingScale !== undefined && small ? 31 : (small ? 49 : 82);
+    const rx = Math.min(drawingScale === undefined ? 420 : 360, Math.max(20, (width - 2 * padding) / 2));
+    const ry = scaleRadius
+      ? rx * (scaleRadius - 1 / scaleRadius) / (scaleRadius + 1 / scaleRadius)
+      : Math.min(174, rx * (small ? 0.82 : 0.68));
     const extent = small ? 48 : 78;
-    const height = top + 2 * (ry + extent) + bottom;
-    const cx = width / 2, cy = top + ry + extent;
-    const focal = rx / ((14 + 1 / 14) / 2);
-    const vertical = ry / (focal * (14 - 1 / 14) / 2);
-    function axes(radius) {
-      const R = displayRadius(radius);
-      return [focal * (R + 1 / R) / 2, vertical * focal * (R - 1 / R) / 2];
-    }
-    function at(radius, angle) {
-      const ab = axes(radius);
-      return [cx + ab[0] * Math.cos(angle), cy - ab[1] * Math.sin(angle)];
-    }
-    function point(z) {
-      const [x, y] = z;
-      if (Math.abs(y) < 1e-13 && Math.abs(x) <= 1 + 1e-13) return [cx + focal * x, cy];
-      const a = Math.max(1, (Math.hypot(x - 1, y) + Math.hypot(x + 1, y)) / 2);
-      const b = Math.sqrt(Math.max(0, a * a - 1));
-      if (b < 1e-13) return [cx + focal * x, cy];
-      return at(a + b, Math.atan2(y / b, x / a));
-    }
-    return {width, height, small, top, bottom, cx, cy, focal, axes, at, point, displayRadius, radii};
+
+    const outerRadius = radii.at(-1);
+    const outer = Math.max(scaleRadius || outerRadius, outerRadius);
+    const a = (outer + 1 / outer) / 2, b = (outer - 1 / outer) / 2;
+    const baseScale = Math.min(rx / a, b > 0 ? ry / b : Infinity);
+    const compact = options.compact;
+    const view = global.ConfocalView.create({scale: baseScale * (drawingScale ?? 1), compact, mode:options.mode, transitionRadius:radii[1]});
+    const axes = view.axes;
+    // Keep the full outer rim and room for the outward meter at every zoom.
+    const frameRy = Math.max(axes(outerRadius)[1] / (drawingScale || 1), drawingScale === undefined ? ry : 0);
+    const height = top + 2*(frameRy+extent) + bottom;
+    const cx = width/2, cy = top+frameRy+extent;
+    const canvasPoint = ([x,y]) => [cx+x,cy-y];
+    const at = (radius, angle) => canvasPoint(view.at(radius, angle));
+    const point = ([x, y]) => canvasPoint(view.point(x, y));
+    return {width, height, small, top, bottom, cx, cy, focal:view.focal, referenceScale:view.referenceScale, illustrated:view.illustrated, compact:compact ?? global.ConfocalView.compact, axes, at, point, radii};
   }
 
   function drawGauge(layer, defs, gauge, geo, ctx, focus) {
@@ -192,41 +180,46 @@
     const active = focus === key;
     const ab = geo.axes(gauge.radius), foot = geo.at(gauge.radius, t);
     const tangent = [-ab[0] * Math.sin(t), -ab[1] * Math.cos(t)];
-    const length = Math.hypot(...tangent), T = tangent.map(v => v / length);
+    const collapsed = ab[1] === 0;
+    const length = Math.hypot(...tangent), T = length ? tangent.map(v => v / length) : [1,0];
     const normal = [-T[1], T[0]];
     const xy = (u, v) => [foot[0] + T[0] * u + normal[0] * v, foot[1] + T[1] * u + normal[1] * v];
     // Distance to the OTHER intersection along the inward unit normal.
-    const chord = 2 * ((foot[0] - geo.cx) * normal[0] / ab[0] ** 2 + (foot[1] - geo.cy) * normal[1] / ab[1] ** 2)
+    const chord = collapsed ? 0 : 2 * ((foot[0] - geo.cx) * normal[0] / ab[0] ** 2 + (foot[1] - geo.cy) * normal[1] / ab[1] ** 2)
       / (normal[0] ** 2 / ab[0] ** 2 + normal[1] ** 2 / ab[1] ** 2);
-    const H = Math.min(geo.small ? 44 : 72, gauge.energy ? Infinity : 0.68 * Math.max(0, chord));
-    const reference = Math.max(1e-300, finite(gauge.reference, 1));
-    const scale = value => H * Math.sqrt(Math.max(0, finite(value)) / (Math.max(0, finite(value)) + reference / 4));
+    const innerRadius = geo.radii.filter(radius => radius < gauge.radius).at(-1);
+    const innerAxes = innerRadius && geo.axes(innerRadius);
+    const room = gauge.energy ? Infinity : global.ConfocalView.coneCapacity(ab,innerAxes);
+    const reference = gauge.reference > 0 ? gauge.reference : 1;
+    const scale = value => math.meterLength(value/reference,geo.small,room);
     const local = scale(gauge.local), whole = scale(gauge.whole);
+    const heightAt = gauge.measureAt && (angle => scale(gauge.measureAt(angle)));
     const group = node(layer, 'g', {
       'data-gauge': key, 'data-active-gauge': active, opacity: focus && !active ? 0.84 : 1,
-      'data-local': gauge.local, 'data-whole': gauge.whole, 'data-reference': reference,
+      'data-local': gauge.local, 'data-whole': gauge.whole, 'data-reference':reference,
+      'data-cap-height':whole, ...(!gauge.energy && {'data-cone-capacity':room}),
       'data-angle': t, 'data-radius': gauge.radius, 'data-height': local,
       'data-normal-chord': chord, 'data-energy': Boolean(gauge.energy)
     });
     const measure = gauge.energy ? 'energy' : 'modulus';
-    node(group, 'title', {}, `${gauge.label || key}. Local ${measure} ${format(gauge.local)}. Whole-boundary ${guideName(gauge).toLowerCase()} ${format(gauge.whole)}. ${gauge.wholeMethod || ''}`);
+    node(group, 'title', {}, `${gauge.label || key}. Local ${measure} ${format(gauge.local)}. Whole-boundary ${guideName(gauge).toLowerCase()} ${format(gauge.whole)}. ${gauge.wholeMethod || ''}. Half-height is ${format(reference)} ${gauge.energy ? 'energy units' : 'modulus units'}.`);
     const guide = (parent, offset) => {
-      const half = geo.small ? 13 : 18;
+      const half = gauge.energy ? (geo.small ? 13 : 18) : Math.min(geo.small ? 5.5 : 7.5,0.30*Math.abs(offset));
       const from = xy(-half, offset), to = xy(half, offset);
       line(parent, from, to, {stroke: colors.background, 'stroke-width': 5, 'stroke-dasharray': '4 3'});
-      line(parent, from, to, {stroke: ink, 'stroke-width': 2.2, 'stroke-dasharray': '4 3', 'data-whole-guide': key});
+      line(parent, from, to, {stroke: ink, 'stroke-width': 2.2, 'stroke-dasharray': '4 3', 'data-whole-guide': key, 'data-guide':key, 'data-cap-height':Math.abs(offset)});
     };
-    if (gauge.energy) {
-      const half = geo.small ? 24 : 43, base = [], ridge = [];
-      for (let i = 0; i <= 48; i++) {
-        const u = 2 * i / 48 - 1;
-        const p = geo.at(gauge.radius, t + u * half / length);
-        const lift = local * (Math.exp(-4.5 * u * u) - Math.exp(-4.5)) / (1 - Math.exp(-4.5));
-        base.push(p); ridge.push([p[0] + normal[0] * lift, p[1] + normal[1] * lift]);
-      }
-      path(group, [...base, ...ridge.slice().reverse(), base[0]], {fill: ink, 'fill-opacity': active ? 0.32 : 0.22, 'data-glyph': 'hardy-hump'});
-      path(group, ridge, {stroke: colors.background, 'stroke-width': 5.5, 'stroke-linejoin': 'round'});
-      path(group, ridge, {stroke: ink, 'stroke-width': active ? 3 : 2.4, 'stroke-linejoin': 'round'});
+    if (collapsed) {
+      circle(group, foot, 4, {fill:ink,stroke:colors.background,'stroke-width':1.2,'data-degenerate-tip':key});
+    } else if (global.HardyMapArt) {
+      global.HardyMapArt.meter({parent:group,defs,prefix:ctx.id+'-probe',key,
+        angle:t,pointAt:u=>geo.at(gauge.radius,u),energyAt:gauge.measureAt,heightAt,xy,foot,axes:ab,innerAxes,centre:[geo.cx,geo.cy],
+        ink,energy:gauge.energy,local,whole,small:geo.small,intensity:gauge.whole ? clamp(gauge.local/gauge.whole,0,1) : 0});
+    } else if (gauge.energy) {
+      const hump = node(group, 'g', {'data-glyph':'hardy-hump', 'data-reading':gauge.local, 'data-probe-height':local});
+      global.ConfocalView.drawHardyBars(hump, {ink, small:geo.small, angle:t, halfAngle:14*Math.PI/180,
+        peak:local, heightAt, pointAt:angle=>geo.at(gauge.radius,angle),
+        normalAt:angle=>[Math.cos(angle)/ab[0],-Math.sin(angle)/ab[1]]});
       guide(group, whole);
       if (local >= 9) {
         line(group, foot, xy(0, local), {stroke: ink, 'stroke-width': 1.3, opacity: 0.78});
@@ -234,25 +227,39 @@
       }
     } else {
       const clipID = `${ctx.id}-inside-${key.replace(/[^a-z0-9_-]/gi, '-')}`;
-      const clip = node(defs, 'clipPath', {id: clipID});
-      node(clip, 'ellipse', {cx: geo.cx, cy: geo.cy, rx: ab[0], ry: ab[1]});
-      const inside = node(group, 'g', {'clip-path': `url(#${clipID})`, 'data-meter-interior': key});
-      const half = (geo.small ? 9 : 12) * Math.min(1, local / 16);
-      path(inside, [xy(-half, -local), xy(-half * 0.4, 0), xy(half * 0.4, 0), xy(half, -local), xy(-half, -local)],
-        {fill: ink, 'fill-opacity': 0.3, stroke: ink, 'stroke-width': 1.8, 'data-glyph': 'lighthouse'});
-      const depth = Math.min(local, 22), reach = (geo.small ? 23 : 36) * Math.min(1, local / 20);
-      for (const sign of [-1, 1]) path(inside, [foot, xy(sign * reach, -depth * 0.3), xy(sign * reach, -depth), foot], {fill: ink, 'fill-opacity': active ? 0.32 : 0.22});
+      const clip = global.ConfocalView.coneClip(defs,clipID,[geo.cx,geo.cy],ab,innerAxes);
+      const inside = node(group,'g',{...clip,'data-meter-interior':key});
+      const half = Math.min(geo.small ? 5.5 : 7.5, 0.18*local);
+      path(inside,[foot,xy(-half,-local),xy(half,-local),foot],
+        {fill:ink,'fill-opacity':0.3,stroke:ink,'stroke-width':local>0?1.8:0,'data-glyph':'lighthouse','data-glyph-style':'cone','data-key':key});
       guide(inside, -whole);
-      line(inside, xy(0, -local), foot, {stroke: colors.background, 'stroke-width': 5.8});
-      line(inside, xy(0, -local), foot, {stroke: ink, 'stroke-width': 3.1, 'data-stem': key, 'data-local-length': local});
+      line(inside, xy(0, -local), foot, {stroke: ink, 'stroke-width': 0.9, opacity:0.7, 'data-stem': key, 'data-local-length': local});
     }
-    if (active) circle(group, foot, 10, {fill: 'none', stroke: ink, 'stroke-width': 1.4, opacity: 0.76});
-    circle(group, foot, active ? 5.3 : 4.5, {fill: active ? ink : colors.background,
-      stroke: active ? colors.background : ink, 'stroke-width': 2.2, 'data-foot': key});
+    if (active && !collapsed) {
+      circle(group, foot, 9, {fill: 'none', stroke: colors.background, 'stroke-width': 4.8});
+      circle(group, foot, 9, {fill: 'none', stroke: 'var(--hardy-probe, #ffcf75)', 'stroke-width': 1.9});
+    }
+    if (collapsed || !gauge.energy) {
+      // In a narrow annulus an opaque probe disc would cover the entire cone.
+      // Keep its visible locator outside the rim, leaving the inward depth clear.
+      if (!collapsed && !global.HardyMapArt) {
+        path(group,[xy(-3,3),foot,xy(3,3)],{fill:'none',stroke:ink,'stroke-width':1.5});
+      }
+      circle(group,foot,4,{fill:'transparent','data-foot':key});
+    } else if (key === 'output') {
+      const [x,y] = foot, d = 5.8;
+      path(group, [[x,y-d],[x+d,y],[x,y+d],[x-d,y],[x,y-d]],
+        {fill: colors.background, stroke: ink, 'stroke-width': 2.4,'data-foot': key});
+    } else {
+      const filled = active || key === 'input';
+      circle(group, foot, active ? 5.3 : 4.5, {fill: filled ? ink : colors.background,
+        stroke: filled ? colors.background : ink, 'stroke-width': 2.2, 'data-foot': key});
+    }
     return {key, foot, radius: gauge.radius, angle: t, local: gauge.local, whole: gauge.whole, height: local, normalChord: chord};
   }
 
   function operatorSpecs(model) {
+    if (model.kind === 'synthesis') return []; // The two instruments share one boundary point.
     const get = key => (model.gauges || []).find(g => g.key === key);
     if (get('input') && get('image') && get('response') && get('output')) {
       return [
@@ -273,15 +280,25 @@
   function render(svg, model, options = {}) {
     if (!svg || !model) return null;
     const ctx = context(svg), gauges = model.gauges || [], ellipses = model.ellipses || [];
-    const geo = geometry(widthOf(svg), ellipses, gauges, options.labels !== false);
+    const geo = geometry(widthOf(svg), ellipses, gauges, options.labels !== false, options);
     ctx.options = options; ctx.model = model; ctx.width = geo.width; ctx.height = geo.height;
-    ctx.redraw = () => render(svg, ctx.model, ctx.options);
+    ctx.redraw = options.onResize || (() => render(svg, ctx.model, ctx.options));
     size(svg, geo.width, geo.height);
     svg.classList.add('hardy-scene');
+    if (model.kind==='transfer' && model.state.rho===1 && model.state.s===1 && model.state.r===1) {
+      ctx.pick=null; ctx.drag=null;
+      node(svg,'title',{},'The three ellipses at radius one');
+      node(svg,'desc',{},'The real input moves along [−1, 1]. Its two branch images move along the left and right halves.');
+      const source=model.branches?.[0]?.source[0] ?? Math.cos((model.state.angle+90)*Math.PI/180);
+      const branches=global.ConfocalView.drawAffineIntervalLimit(svg,geo,source);
+      svg.dataset.branches=JSON.stringify(branches);
+      svg.dataset.geometry=JSON.stringify({width:geo.width,height:geo.height,cx:geo.cx,cy:geo.cy,focal:geo.focal,radii:[1]});
+      return {width:geo.width,height:geo.height,gauges:[],branches,geometry:geo};
+    }
     node(svg, 'title', {}, 'Linked boundary gauges on nested ellipses');
     const motion = model.numerical?.phaseChangesFunction ? 'In this synthesis example the angle also changes the polynomial coefficients, so whole norms may change.' : 'Moving the probe alone leaves whole norms fixed.';
-    const branchDescription = model.branches?.length ? 'Solid arrows show affine inverse-branch images. ' : '';
-    node(svg, 'desc', {}, `The ring marks the selected boundary probe. Hardy humps show local boundary energy. Inward lighthouses show local modulus. Gauge heights use a compressed scale and dashed guides mark the whole-boundary reference. Dashed arrows map functions. ${branchDescription}The red segment marks the interval from minus one to one. A shared display map opens up the gaps between ellipses. ${motion} Use the page angle slider for keyboard control.`);
+    const branchDescription = model.branches?.length ? 'The two thin closed paths show where the inverse branches send the outer boundary. Both targets stay strictly inside the inner ellipse. ' : '';
+    node(svg, 'desc', {}, `The ring marks the selected boundary probe. ${global.HardyMapArt ? 'Equal angular divisions rise perpendicular to the ellipse. Each bar rises with squared modulus at its own angle, with a bell-shaped taper away from the centre. The unweighted centre and the dashed mean tick use the same fixed, compressed value scale. A neon cross marks the sampled point and the inward cone shows its modulus.' : 'Hardy humps show local boundary energy. Inward cones show local modulus. Each local reading and whole-boundary tick uses the same fixed, compressed value scale.'} One numerical unit fills half the available height. The inward scale fits the space inside its rim. Dashed guides mark the whole-boundary reference. Dashed arrows map functions. ${branchDescription}${geo.illustrated ? "Short interval view compresses the drawing near the real interval." : "The foci and boundaries share one Euclidean scale."} ${motion} Use the page angle slider for keyboard control.`);
     const defs = node(svg, 'defs');
     const boundaries = node(svg, 'g', {'data-layer': 'boundaries'});
     const focusedRadius = options.focus && gauges.find(g => g.key === options.focus)?.radius;
@@ -291,13 +308,21 @@
       node(boundaries, 'ellipse', {cx: geo.cx, cy: geo.cy, rx: ab[0], ry: ab[1],
         fill: color(e), 'fill-opacity': active ? 0.065 : 0.028,
         stroke: color(e), 'stroke-width': active ? 2.4 : 1.55, 'stroke-opacity': active ? 0.91 : 0.72,
-        'data-boundary': e.key, 'data-radius': e.radius, 'data-display-radius': geo.displayRadius(e.radius)});
+        'data-boundary': e.key, 'data-radius': e.radius, 'data-display-radius': e.radius});
+      if (e.radius === 1) {
+        line(boundaries, [geo.cx - ab[0], geo.cy], [geo.cx + ab[0], geo.cy],
+          {stroke: color(e), 'stroke-width': 5, 'data-limiting-trace': e.key});
+      }
+    }
+    if (model.branches?.length && global.HardyMapArt) {
+      global.HardyMapArt.branchGuide(boundaries,geo,model.branches.map(branch=>branch.target));
     }
     const [axisX, axisY] = geo.axes(geo.radii.at(-1));
     const axes = node(svg, 'g', {'aria-hidden': 'true', 'pointer-events': 'none'});
     const axisStyle = {stroke: colors.line, 'stroke-width': 1, 'stroke-dasharray': '2 5', opacity: 0.62};
     line(axes, [geo.cx - axisX, geo.cy], [geo.cx + axisX, geo.cy], axisStyle);
     line(axes, [geo.cx, geo.cy - axisY], [geo.cx, geo.cy + axisY], axisStyle);
+    options.drawSpacing?.(svg, geo);
     const operatorLayer = node(svg, 'g', {'data-layer': 'operators'});
     const specs = operatorSpecs(model);
     specs.forEach((op, index) => {
@@ -311,12 +336,19 @@
       });
       const focused = !options.focus || [op.from.key, op.to.key].includes(options.focus);
       const staged = !Number.isInteger(options.stage) || specs.length === 1 || options.stage === index;
-      path(operatorLayer, points, {stroke: op.color, 'stroke-width': staged ? 2.1 : 1.6,
+      path(operatorLayer, points, {stroke: op.color, 'stroke-width': staged ? 1.3 : 1.05,
         opacity: focused && staged ? 0.95 : 0.64, 'stroke-dasharray': '7 5',
         'marker-end': marker(defs, `${ctx.id}-arrow-${op.key}`, op.color), 'data-operator': op.key});
     });
+    const interval = node(svg, 'g', {'data-layer': 'interval'});
+    global.ConfocalView.drawFocalGuide(interval, geo, colors.interval);
     const branchLayer = node(svg, 'g', {'data-layer': 'branches'}), branchData = [];
-    const branchMarker = marker(defs, `${ctx.id}-branch-arrow`, colors.ink);
+    if (model.branches?.length) {
+      global.ConfocalView.drawBranchLoci(branchLayer, model.state.rho, geo.point, colors.input, colors.response);
+      const source=model.branches[0].source;
+      circle(branchLayer,geo.point(source),0,{fill:'none','data-branch-origin':'',
+        'data-argument':source.every(v=>v===0)?'0':'omega'});
+    }
     for (const branch of model.branches || []) {
       const source = geo.point(branch.source), target = geo.point(branch.target);
       // The endpoints are the exact mapped complex values. The connecting
@@ -327,18 +359,14 @@
       const middle = source.map((v, i) => (v + target[i]) / 2 + normal[i] * side * (geo.small ? 7 : 14));
       const key = branch.sign < 0 ? 'minus' : 'plus';
       node(branchLayer, 'path', {d: `M${source[0]},${source[1]} Q${middle[0]},${middle[1]} ${target[0]},${target[1]}`,
-        fill: 'none', stroke: colors.ink, 'stroke-width': 1.7, 'marker-end': branchMarker,
+        fill: 'none', stroke: colors.ink, 'stroke-width': 1.05,
         'data-branch-arrow': key, 'data-source': JSON.stringify(branch.source), 'data-target': JSON.stringify(branch.target)});
-      const attrs = {fill: colors.ink, 'data-branch-point': key, 'data-real': branch.target[0], 'data-imag': branch.target[1]};
-      if (branch.sign < 0) circle(branchLayer, target, 4.5, attrs);
-      else path(branchLayer, [[target[0], target[1] - 6], [target[0] + 6, target[1]], [target[0], target[1] + 6], [target[0] - 6, target[1]], [target[0], target[1] - 6]], attrs);
+      global.ConfocalView.drawBranchLanding(branchLayer, geo, model.state.s, target, middle,
+        branch.sign, branch.target, branch.sign < 0 ? colors.input : colors.response, colors.ink,
+        ctx.id + '-landing-' + key);
       node(branchLayer, 'title', {}, `τ${branch.sign < 0 ? '−' : '+'}(ω) = ${format(branch.target[0])} ${branch.target[1] < 0 ? '−' : '+'} ${format(Math.abs(branch.target[1]))}i`);
       branchData.push({...branch, displaySource: source, displayTarget: target});
     }
-    const interval = node(svg, 'g', {'data-layer': 'interval'});
-    line(interval, [geo.cx - geo.focal, geo.cy], [geo.cx + geo.focal, geo.cy], {stroke: colors.interval, 'stroke-width': 3.3, 'data-interval': '-1,1'});
-    circle(interval, [geo.cx - geo.focal, geo.cy], 2.5, {fill: colors.interval});
-    circle(interval, [geo.cx + geo.focal, geo.cy], 2.5, {fill: colors.interval});
     const meterLayer = node(svg, 'g', {'data-layer': 'gauges'});
     const focusGauge = gauges.find(g => g.key === options.focus) || gauges[0];
     const drawingOrder = [...gauges.filter(g => g !== focusGauge), ...(focusGauge ? [focusGauge] : [])];
@@ -362,15 +390,41 @@
         const x = (i % cols) * colWidth + 10, y = 24 + Math.floor(i / cols) * 23;
         const active = g.key === options.focus;
         line(gutter, [x, y - 4], [x + 13, y - 4], {stroke: color(g), 'stroke-width': active ? 3 : 2, 'stroke-linecap': 'round'});
-        const name = {source: 'Outer', target: 'Inner', input: 'f', image: 'g', response: 'h', output: 'h'}[g.key] || g.key;
-        const radius = {source: 'R', target: 'r', input: 'r', image: 's', response: 'ρ', output: 'r'}[g.key];
+        const name = model.kind === 'synthesis' ? (g.energy ? 'Hardy' : 'Modulus') : {source: 'Outer', target: 'Inner', input: 'f', image: 'g', response: 'h', output: 'h'}[g.key] || g.key;
+        const radius = model.kind === 'synthesis' ? 'r' : {source: 'R', target: 'r', input: 'r', image: 'rτ(ρ)', response: 'ρ', output: 'r'}[g.key];
         const reading = radius ? `${radius} = ${format(g.radius)}` : format(g.radius);
-        label(gutter, x + 18, y, `${name} · ${reading}`, {'data-gauge-label': g.key,
-          style: `fill:${active ? color(g) : colors.ink};font-size:${geo.small ? 12 : 13}px`, 'font-weight': active ? 650 : 500});
+        const regionLabel = model.kind === 'j2' || model.kind === 'synthesis';
+        const legend = label(gutter, x + 18, y, regionLabel ? name + ' ∂E' : `${name} · ${reading}`, {
+          'data-gauge-label': g.key, style: `fill:${regionLabel || active ? color(g) : colors.ink};font-size:${geo.small ? 12 : 13}px`,
+          'font-weight': active ? 650 : 500
+        });
+        if (regionLabel) {
+          node(legend, 'tspan', {'baseline-shift': 'sub', 'font-size': '78%'}, radius);
+          node(legend, 'tspan', {}, ' · ' + reading);
+        }
       });
       const y = geo.height - (geo.small ? 28 : 10);
       const operators = specs.map(s => s.label).join(' · ');
-      if (operators) label(gutter, 10, y, `⋯ ${operators}`, {'data-operator-label': 'true'});
+      if (model.kind === 'j2') {
+        const part = model.state?.part || 'full';
+        const mapping = label(gutter, 10, y, '⋯ ', {'data-operator-label': 'true'});
+        if (part !== 'prefix') {
+          node(mapping, 'tspan', {}, '𝒥');
+          node(mapping, 'tspan', {'baseline-shift': 'sub', 'font-size': '78%'}, '2');
+          node(mapping, 'tspan', {'baseline-shift': 'super', 'font-size': '78%'}, 'R→r');
+        }
+        if (part !== 'full') {
+          node(mapping, 'tspan', {}, part === 'tail' ? ' − 𝒫' : '𝒫');
+          node(mapping, 'tspan', {'baseline-shift': 'sub', 'font-size': '78%'}, 'N');
+        }
+        node(mapping, 'tspan', {}, ' · ' + {full:'Restriction', prefix:'Finite projection', tail:'Omitted tail'}[part]);
+      } else if (model.kind === 'synthesis') {
+        const outer = label(gutter, 10, y, 'Outer E', {fill:colors.response, 'data-synthesis-rim':'R'});
+        node(outer, 'tspan', {'baseline-shift':'sub', 'font-size':'78%'}, 'R');
+        node(outer, 'tspan', {}, ' · coefficient decay · R = ' + format(model.radii.R));
+      } else if (operators) {
+        label(gutter, 10, y, `⋯ ${operators}`, {'data-operator-label': 'true'});
+      }
       const right = model.branches?.length ? '● τ−   ◆ τ+   [−1, 1]' : '[−1, 1]';
       label(gutter, geo.width - 10, geo.small && model.branches?.length ? y + 20 : y, right,
         {'text-anchor': 'end', 'data-branch-label': 'true', style: model.branches?.length ? '' : `fill:${colors.interval}`});
@@ -383,18 +437,19 @@
         if (nearest?.d <= 25) gauge = gauges.find(g => g.key === nearest.record.key);
         else if (focusGauge) {
           const ab = geo.axes(focusGauge.radius);
-          const radial = Math.hypot((point[0] - geo.cx) / ab[0], (geo.cy - point[1]) / ab[1]);
+          const radial = ab[1] ? Math.hypot((point[0] - geo.cx) / ab[0], (geo.cy - point[1]) / ab[1]) : Infinity;
           if (Math.abs(radial - 1) * Math.min(...ab) < 16) gauge = focusGauge;
         }
       }
       if (!gauge) return null;
       const ab = geo.axes(gauge.radius);
       return {offset: finite(gauge.angle) - finite(model.state?.angle, degrees(gauges[0]?.angle || 0)) * Math.PI / 180,
-        angleAt: p => Math.atan2((geo.cy - p[1]) / ab[1], (p[0] - geo.cx) / ab[0])};
+        angleAt: p => ab[1] ? Math.atan2((geo.cy - p[1]) / ab[1], (p[0] - geo.cx) / ab[0]) :
+          (Math.sin(gauge.angle) < 0 ? -1 : 1) * Math.acos(clamp((p[0] - geo.cx) / ab[0], -1, 1))};
     };
     svg.dataset.gauges = JSON.stringify(records);
     svg.dataset.branches = JSON.stringify(branchData);
-    svg.dataset.geometry = JSON.stringify({width: geo.width, height: geo.height, cx: geo.cx, cy: geo.cy, focal: geo.focal, radii: geo.radii});
+    svg.dataset.geometry = JSON.stringify({width: geo.width, height: geo.height, cx: geo.cx, cy: geo.cy, focal: geo.focal, radii: geo.radii, compact: geo.compact, referenceScale: geo.referenceScale, trueScale: !geo.illustrated});
     svg.dataset.ready = 'true';
     return {width: geo.width, height: geo.height, gauges: records, branches: branchData, geometry: geo};
   }
@@ -419,7 +474,7 @@
     const x = angle => left + angle / TAU * (right - left);
     const y = value => bottom - value / ymax * (bottom - top);
     node(svg, 'title', {}, `${gauge.label || gauge.key}: ${gauge.energy ? 'boundary energy' : 'boundary modulus'} profile`);
-    node(svg, 'desc', {}, `Actual values against boundary angle in degrees. The dashed guide is ${guideName(gauge)} ${format(whole)}, using ${gauge.wholeMethod || 'the supplied mathematical model'}. The cursor follows the linked probe. The vertical axis is linear; the diagram's compressed gauge heights are not used here. Use the page angle slider for keyboard control.`);
+    node(svg, 'desc', {}, `Actual values against boundary angle in degrees. The dashed guide is ${guideName(gauge)} ${format(whole)}, using ${gauge.wholeMethod || 'the supplied mathematical model'}. The cursor follows the linked probe. The vertical axis gives the boundary readings on a linear scale. Use the page angle slider for keyboard control.`);
     label(svg, 8, 18, gauge.energy ? 'Boundary energy' : 'Boundary modulus', {'data-axis': 'y', class: 'axis-title'});
     label(svg, 8, 42, `${guideName(gauge)}: ${format(whole)}`, {'data-profile-guide-label': 'true'});
     label(svg, width - 8, 42, `Local: ${format(gauge.local)}`, {'text-anchor': 'end', 'data-profile-local-label': 'true'});
@@ -434,6 +489,15 @@
       label(svg, left - 9, yy + 4, format(value), {'text-anchor': 'end', 'data-y-tick': value, 'font-size': 12});
     }
     node(svg, 'rect', {x: left, y: top, width: right - left, height: bottom - top, fill: 'none', stroke: colors.line, 'stroke-width': 1, 'data-chart-frame': 'true'});
+    if (gauge.energy && gauge.windowWidth) {
+      for (const [start, end] of math.angularIntervals(gauge.angle, gauge.windowWidth)) {
+        const edge = t => [x(t), y(gauge.measureAt(t))];
+        const points = [[x(start), bottom], edge(start),
+          ...data.filter(p => p.angle > start && p.angle < end).map(p => [x(p.angle), y(p.value)]),
+          edge(end), [x(end), bottom]];
+        path(plot, points, {fill:ink, 'fill-opacity':.30, 'data-synthesis-window':gauge.windowEnergy});
+      }
+    }
     if (ceiling !== null) line(plot, [left, y(ceiling)], [right, y(ceiling)], {stroke: colors.muted, 'stroke-width': 1.4, 'stroke-dasharray': '2 4', 'data-profile-ceiling': ceiling});
     line(plot, [left, y(whole)], [right, y(whole)], {stroke: ink, 'stroke-width': 1.8, 'stroke-dasharray': '6 4', 'data-profile-guide': whole});
     path(plot, data.map(p => [x(p.angle), y(p.value)]), {stroke: ink, 'stroke-width': 2.4, 'data-profile-curve': gauge.key});
@@ -442,7 +506,7 @@
     circle(plot, [x(angle), y(Math.max(0, finite(gauge.local)))], 4.5, {fill: ink, stroke: colors.background, 'stroke-width': 1.5, 'data-profile-point': gauge.key});
     const ticks = small ? [0, 180, 360] : [0, 90, 180, 270, 360];
     for (const tick of ticks) label(svg, x(tick * Math.PI / 180), bottom + 22, `${tick}°`, {'text-anchor': tick === 0 ? 'start' : tick === 360 ? 'end' : 'middle', 'data-x-tick': tick, 'font-size': 12});
-    label(svg, (left + right) / 2, height - 8, 'Boundary angle θ (degrees)', {'text-anchor': 'middle', class: 'axis-title', 'data-axis': 'x'});
+    label(svg, (left + right) / 2, height - 8, 'Boundary angle '+(options.angleSymbol || 'θ')+' (degrees)', {'text-anchor': 'middle', class: 'axis-title', 'data-axis': 'x'});
     if (options.onAngle) node(svg, 'rect', {x: left, y: top, width: right - left, height: bottom - top, fill: 'transparent',
       'data-profile-hit': 'true', style: 'touch-action:none;cursor:crosshair'});
     ctx.pick = point => {

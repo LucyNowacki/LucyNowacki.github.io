@@ -6,50 +6,78 @@ One coefficient has many contours.
 00:00:02.625 --> 00:00:04.518
 Pick one Legendre degree, n.
 
-00:00:04.518 --> 00:00:10.144
-The coefficient measures how much of that polynomial occurs in the function on the red interval.
+00:00:04.518 --> 00:00:07.636
+The coefficient measures
+how much of that polynomial
+
+00:00:07.636 --> 00:00:10.144
+occurs in the function on the red interval.
 
 00:00:10.144 --> 00:00:13.999
-The surrounding ellipse gives us another way to measure the same number.
+The surrounding ellipse gives us
+another way to measure the same number.
 
 00:00:13.999 --> 00:00:17.406
-Watch the contour move out while the coefficient stays put.
+Watch the contour move out
+while the coefficient stays put.
 
 00:00:17.406 --> 00:00:19.895
-The estimate above it has three ingredients.
+The estimate above it
+has three ingredients.
 
-00:00:19.895 --> 00:00:28.870
-The largest allowed function value sets a scale, the perimeter measures how far we integrate, and the kernel supplies a power that shrinks with degree.
+00:00:19.895 --> 00:00:22.829
+The largest allowed
+function value sets a scale,
+
+00:00:22.829 --> 00:00:25.441
+the perimeter measures
+how far we integrate,
+
+00:00:25.441 --> 00:00:28.870
+and the kernel supplies
+a power that shrinks with degree.
 
 00:00:28.870 --> 00:00:33.237
-Lesson four, Bandtlow’s Lemma one point seven, gives us the contour.
+Lesson four, Bandtlow’s Lemma one
+point seven, gives us the contour.
 
 00:00:33.237 --> 00:00:37.839
-Lesson five, Lemma one point eight, gives us the decaying kernel waves.
+Lesson five, Lemma one point eight,
+gives us the decaying kernel waves.
 
 00:00:37.839 --> 00:00:42.355
-Together they prove the coefficient estimate in Lemma one point nine.
+Together they prove the coefficient
+estimate in Lemma one point nine.
 
 00:00:42.355 --> 00:00:44.166
 Start on the real interval.
 
 00:00:44.166 --> 00:00:48.021
-Take the function one divided by two and a half minus x.
+Take the function one divided by two
+and a half minus x.
 
 00:00:48.021 --> 00:00:49.529
 Choose degree two.
 
 00:00:49.529 --> 00:00:54.002
-Its Legendre polynomial is one half of three x squared minus one.
+Its Legendre polynomial is one
+half of three x squared minus one.
 
 00:00:54.002 --> 00:00:58.817
-Multiply these two functions and sweep the signed area from minus one to one.
+Multiply these two functions and sweep
+the signed area from minus one to one.
 
 00:00:58.817 --> 00:01:02.737
-The central region subtracts area and the two ends add it back.
+The central region subtracts area
+and the two ends add it back.
 
-00:01:02.737 --> 00:01:09.578
-Multiplying the result by five halves gives a coefficient of about zero point zero four nine four two.
+00:01:02.737 --> 00:01:06.485
+Multiplying the result by five
+halves gives a coefficient
+
+00:01:06.485 --> 00:01:09.578
+of about zero point zero
+four nine four two.
 
 00:01:09.578 --> 00:01:12.943
 Its definition uses only real inputs.
@@ -58,19 +86,31 @@ Its definition uses only real inputs.
 A circle draws each inner ellipse.
 
 00:01:15.159 --> 00:01:18.594
-Choose the outer circle of radius rho in the z plane.
+Choose the outer circle
+of radius rho in the z plane.
 
-00:01:18.594 --> 00:01:27.981
-Its image under the Joukowski map is the boundary of the outer ellipse, where our example is bounded, and the theorem assumes boundedness inside.
+00:01:18.594 --> 00:01:23.292
+Its image under the Joukowski map is
+the boundary of the outer ellipse,
+
+00:01:23.292 --> 00:01:27.981
+where our example is bounded,
+and the theorem assumes boundedness inside.
 
 00:01:27.981 --> 00:01:32.611
-Choose the smaller circle of radius s, with s between one and rho.
+Choose the smaller circle of radius s,
+with s between one and rho.
 
 00:01:32.611 --> 00:01:36.175
-The cyan spoke has length s and turns with the point z.
+The cyan spoke has length s
+and turns with the point z.
 
-00:01:36.175 --> 00:01:41.850
-Its image, the gold point omega, runs along the boundary of the inner ellipse, E sub s.
+00:01:36.175 --> 00:01:38.375
+Its image, the gold point omega,
+
+00:01:38.375 --> 00:01:41.850
+runs along the boundary
+of the inner ellipse, E sub s.
 
 00:01:41.850 --> 00:01:44.808
 At angle zero, omega is at the right tip.
@@ -78,771 +118,1483 @@ At angle zero, omega is at the right tip.
 00:01:44.808 --> 00:01:47.447
 At a quarter turn, omega is at the top.
 
-00:01:47.447 --> 00:01:54.935
-The subscript s records which circle produced the ellipse, while its horizontal and vertical semiaxes have different lengths.
+00:01:47.447 --> 00:01:51.022
+The subscript s records which
+circle produced the ellipse,
 
-00:01:54.935 --> 00:01:59.431
-The entire closed inner ellipse lies inside the open outer one.
+00:01:51.022 --> 00:01:54.935
+while its horizontal and vertical
+semiaxes have different lengths.
 
-00:01:59.431 --> 00:02:02.137
+00:01:54.935 --> 00:01:59.561
+The entire closed inner ellipse
+lies inside the open outer one.
+
+00:01:59.620 --> 00:02:01.369
+Why look towards the right tip?
+
+00:02:01.679 --> 00:02:05.756
+Draw a horizontal line from the pole
+to the vertical through the moving point.
+
+00:02:05.926 --> 00:02:08.265
+The direct distance is the hypotenuse,
+
+00:02:08.265 --> 00:02:10.963
+so it is at least this horizontal distance.
+
+00:02:11.133 --> 00:02:14.655
+Even the horizontal distance
+is smallest at the right tip.
+
+00:02:14.825 --> 00:02:17.960
+That is where this example
+gets closest to its pole,
+
+00:02:17.960 --> 00:02:20.117
+so the reciprocal is largest there.
+
+00:02:20.764 --> 00:02:23.470
 The nearest point gives the largest value.
 
-00:02:02.137 --> 00:02:05.331
-For our example, the cross at two and a half is the pole.
+00:02:23.470 --> 00:02:26.664
+For our example, the cross
+at two and a half is the pole.
 
-00:02:05.331 --> 00:02:10.445
-The size of the function is one over the distance from the moving point to that cross.
+00:02:26.664 --> 00:02:29.481
+The size of the function
+is one over the distance
 
-00:02:10.445 --> 00:02:14.435
-Trace the outer ellipse until the moving point reaches its right tip.
+00:02:29.481 --> 00:02:31.778
+from the moving point to that cross.
 
-00:02:14.435 --> 00:02:18.638
-The mint segment goes from the centre to this tip along the real axis.
+00:02:31.778 --> 00:02:35.768
+Trace the outer ellipse until
+the moving point reaches its right tip.
 
-00:02:18.638 --> 00:02:22.052
-Its length, a sub rho, is the horizontal semiaxis.
+00:02:35.768 --> 00:02:39.971
+The mint segment goes from the centre
+to this tip along the real axis.
 
-00:02:22.052 --> 00:02:29.178
-To find it, apply Joukowski at angle zero, where z equals rho and its reciprocal equals one over rho.
+00:02:39.971 --> 00:02:43.385
+Its length, a sub rho,
+is the horizontal semiaxis.
 
-00:02:29.178 --> 00:02:34.171
-The gold distance from the tip to the pole is therefore two and a half minus a sub rho.
+00:02:43.385 --> 00:02:46.503
+To find it, apply Joukowski at angle zero,
 
-00:02:34.171 --> 00:02:39.590
-Interior points approach that tip, so its reciprocal is the supremum in the open ellipse.
+00:02:46.503 --> 00:02:50.511
+where z equals rho and
+its reciprocal equals one over rho.
 
-00:02:39.590 --> 00:02:45.081
-At outer radius two point one five, this gives about zero point eight three nine.
+00:02:50.511 --> 00:02:53.489
+The gold distance from the tip
+to the pole is therefore two
 
-00:02:45.893 --> 00:02:48.088
+00:02:53.489 --> 00:02:55.504
+and a half minus a sub rho.
+
+00:02:55.504 --> 00:02:57.565
+Interior points approach that tip,
+
+00:02:57.565 --> 00:03:00.923
+so its reciprocal is
+the supremum in the open ellipse.
+
+00:03:00.923 --> 00:03:03.450
+At outer radius two point one five,
+
+00:03:03.450 --> 00:03:06.544
+this gives about zero
+point eight three nine.
+
+00:03:07.226 --> 00:03:09.421
 Recover one real value first.
 
-00:02:48.088 --> 00:02:51.580
-Fix x on the red interval inside the moving contour.
+00:03:09.421 --> 00:03:12.913
+Fix x on the red interval
+inside the moving contour.
 
-00:02:51.580 --> 00:02:53.792
+00:03:12.913 --> 00:03:15.125
 The Cauchy kernel has its pole at x.
 
-00:02:53.792 --> 00:02:59.845
-Turn once counterclockwise around that pole, weighting the kernel by the boundary values of the function.
+00:03:15.125 --> 00:03:17.528
+Turn once counterclockwise
+around that pole,
 
-00:02:59.845 --> 00:03:02.888
+00:03:17.528 --> 00:03:21.178
+weighting the kernel by the boundary
+values of the function.
+
+00:03:21.178 --> 00:03:24.221
 Cauchy's formula recovers the value at x.
 
-00:03:02.888 --> 00:03:09.816
-Now let x run along the interval, weight these recoveries by the second Legendre polynomial, and integrate.
+00:03:24.221 --> 00:03:26.479
+Now let x run along the interval,
 
-00:03:09.816 --> 00:03:13.671
-Collecting their kernels gives the second-kind kernel Q two.
+00:03:26.479 --> 00:03:31.149
+weight these recoveries by the second
+Legendre polynomial, and integrate.
 
-00:03:13.671 --> 00:03:19.681
-With the coefficient normalization, a factor of five remains outside the contour integral.
+00:03:31.149 --> 00:03:35.004
+The integral of those weighted
+kernels is twice Q two.
 
-00:03:19.681 --> 00:03:21.705
+00:03:35.004 --> 00:03:37.237
+With the coefficient normalization,
+
+00:03:37.237 --> 00:03:41.014
+a factor of five remains
+outside the contour integral.
+
+00:03:41.014 --> 00:03:43.038
 Let the tangent turn the product.
 
-00:03:21.705 --> 00:03:23.981
+00:03:43.038 --> 00:03:45.314
 One angle chooses the boundary point.
 
-00:03:23.981 --> 00:03:28.569
-As the point turns, the pink tangent gives its direction and speed per radian.
+00:03:45.314 --> 00:03:49.902
+As the point turns, the pink tangent
+gives its direction and speed per radian.
 
-00:03:28.569 --> 00:03:31.123
-At the right tip the tangent points straight up.
+00:03:49.902 --> 00:03:52.456
+At the right tip the tangent
+points straight up.
 
-00:03:31.123 --> 00:03:32.801
+00:03:52.456 --> 00:03:54.134
 At the top it points left.
 
-00:03:32.801 --> 00:03:40.440
-Now multiply the function value, the second-kind kernel and this tangent to obtain the violet vector in the output plane.
+00:03:54.134 --> 00:03:57.330
+Now multiply the function value,
+the second-kind kernel
 
-00:03:40.440 --> 00:03:44.366
-Dividing by i turns that vector clockwise by a quarter turn.
+00:03:57.330 --> 00:04:01.773
+and this tangent to obtain the violet
+vector in the output plane.
 
-00:03:44.366 --> 00:03:52.957
-Multiplying its length by five over two pi gives the gold arrow, the rate of change of the accumulated integral per radian.
+00:04:01.773 --> 00:04:05.699
+Dividing by i turns that vector
+clockwise by a quarter turn.
 
-00:03:52.957 --> 00:03:54.476
+00:04:05.699 --> 00:04:10.267
+Multiplying its length by five
+over two pi gives the gold arrow,
+
+00:04:10.267 --> 00:04:14.290
+the rate of change of the accumulated
+integral per radian.
+
+00:04:14.290 --> 00:04:15.809
 Halve the angular step.
 
-00:03:54.476 --> 00:03:58.722
-Fix the starting angle at thirty degrees and hold its gold rate fixed.
+00:04:15.809 --> 00:04:20.055
+Fix the starting angle at thirty
+degrees and hold its gold rate fixed.
 
-00:03:58.722 --> 00:04:02.946
-Sweep the cyan arc through four tenths of a radian on the inner ellipse.
+00:04:20.055 --> 00:04:24.279
+Sweep the cyan arc through four tenths
+of a radian on the inner ellipse.
 
-00:04:02.946 --> 00:04:08.302
-Multiplying the starting rate by the angle step gives the gold straight-line prediction.
+00:04:24.279 --> 00:04:27.222
+Multiplying the starting
+rate by the angle step
 
-00:04:08.302 --> 00:04:14.596
-The true increment integrates the changing rate all along the arc, giving the mint arrow in the output plane.
+00:04:27.222 --> 00:04:29.635
+gives the gold straight-line prediction.
 
-00:04:14.596 --> 00:04:16.815
+00:04:29.635 --> 00:04:33.371
+The true increment integrates
+the changing rate all along the arc,
+
+00:04:33.371 --> 00:04:35.929
+giving the mint arrow in the output plane.
+
+00:04:35.929 --> 00:04:38.148
 Now halve the angle step to two tenths.
 
-00:04:16.815 --> 00:04:24.645
-The predicted arrow halves, and the gap between its tip and the integrated tip falls from about sixteen thousandths to four thousandths.
+00:04:38.148 --> 00:04:42.535
+The predicted arrow halves, and the gap
+between its tip and the integrated
 
-00:04:24.645 --> 00:04:26.545
+00:04:42.535 --> 00:04:45.978
+tip falls from about sixteen
+thousandths to four thousandths.
+
+00:04:45.978 --> 00:04:47.878
 Halve the step again to one tenth.
 
-00:04:26.545 --> 00:04:28.636
+00:04:47.878 --> 00:04:49.969
 The gap is now below one thousandth.
 
-00:04:28.636 --> 00:04:34.219
-These small directed increments add head to tail to form the full contour integral.
+00:04:49.969 --> 00:04:53.117
+These small directed
+increments add head to tail
 
-00:04:34.219 --> 00:04:36.648
+00:04:53.117 --> 00:04:55.552
+to form the full contour integral.
+
+00:04:55.552 --> 00:04:57.981
 Two contours add different increments.
 
-00:04:36.648 --> 00:04:41.527
-Keep the same function and use two inner radii, one point five four and two.
+00:04:57.981 --> 00:05:02.860
+Keep the same function and use two inner
+radii, one point five four and two.
 
-00:04:41.527 --> 00:04:43.889
+00:05:02.860 --> 00:05:05.222
 Start both running integrals at zero.
 
-00:04:43.889 --> 00:04:46.742
-Turn both boundary points through the same angle.
+00:05:05.222 --> 00:05:08.075
+Turn both boundary points
+through the same angle.
 
-00:04:46.742 --> 00:04:52.410
-Their radii differ, so they sample different function values, kernel values and tangents.
+00:05:08.075 --> 00:05:11.869
+Their radii differ, so they
+sample different function values,
 
-00:04:52.410 --> 00:04:56.713
-The tips in the output plane trace the accumulated complex integrals.
+00:05:11.869 --> 00:05:13.743
+kernel values and tangents.
 
-00:04:56.713 --> 00:04:58.243
+00:05:13.743 --> 00:05:18.046
+The tips in the output plane trace
+the accumulated complex integrals.
+
+00:05:18.046 --> 00:05:19.576
 Stop at a quarter turn.
 
-00:04:58.243 --> 00:05:00.157
+00:05:19.576 --> 00:05:21.490
 The two tips are visibly apart.
 
-00:05:00.157 --> 00:05:04.524
-A partly traversed contour still remembers which ellipse we chose.
+00:05:21.490 --> 00:05:25.987
+A partly traversed contour still
+remembers which ellipse we chose.
 
-00:05:04.524 --> 00:05:06.975
+00:05:26.053 --> 00:05:28.018
+Why do the two running sums meet?
+
+00:05:28.328 --> 00:05:31.106
+The product is holomorphic
+between the two ellipses,
+
+00:05:31.106 --> 00:05:33.322
+so let us split that region in half.
+
+00:05:33.492 --> 00:05:37.995
+Trace each half with the shading on your
+left, and each closed integral is zero.
+
+00:05:38.165 --> 00:05:42.391
+The two short joins are traversed
+in opposite directions, so they cancel.
+
+00:05:42.561 --> 00:05:45.784
+What remains is the outer
+circuit minus the inner one,
+
+00:05:45.784 --> 00:05:48.345
+which makes the two
+complete integrals equal.
+
+00:05:48.857 --> 00:05:51.308
 Both circuits give the same coefficient.
 
-00:05:06.975 --> 00:05:09.678
-Complete the remaining three quarters of each circuit.
+00:05:51.308 --> 00:05:54.011
+Complete the remaining three
+quarters of each circuit.
 
-00:05:09.678 --> 00:05:13.917
-Watch the cyan and pink traces come together on the real axis.
+00:05:54.011 --> 00:05:58.250
+Watch the cyan and pink traces
+come together on the real axis.
 
-00:05:13.917 --> 00:05:20.439
-Both reach the real integral from our first chapter, approximately zero point zero four nine four two.
+00:05:58.250 --> 00:06:01.646
+Both reach the real integral
+from our first chapter,
 
-00:05:20.439 --> 00:05:21.713
+00:06:01.646 --> 00:06:04.772
+approximately zero point zero
+four nine four two.
+
+00:06:04.772 --> 00:06:06.046
 Why do they meet?
 
-00:05:21.713 --> 00:05:27.168
-The product of the function and the kernel is holomorphic in the region between the two contours.
+00:06:06.046 --> 00:06:07.589
+The product of the function
 
-00:05:27.168 --> 00:05:31.385
-Deforming one contour into the other preserves its complete integral.
+00:06:07.589 --> 00:06:11.501
+and the kernel is holomorphic
+in the region between the two contours.
 
-00:05:31.385 --> 00:05:35.901
-Now we can choose any inner contour to estimate that same coefficient.
+00:06:11.501 --> 00:06:15.718
+Deforming one contour into the other
+preserves its complete integral.
 
-00:05:36.727 --> 00:05:38.985
+00:06:15.718 --> 00:06:20.364
+Now we can choose any inner contour
+to estimate that same coefficient.
+
+00:06:21.060 --> 00:06:23.318
 Straighten the contour contributions.
 
-00:05:38.985 --> 00:05:41.752
-Follow four successive arcs of the inner ellipse.
+00:06:23.318 --> 00:06:26.085
+Follow four successive
+arcs of the inner ellipse.
 
-00:05:41.752 --> 00:05:46.532
-For each arc integrate the complex density, including its oriented tangent.
+00:06:26.085 --> 00:06:30.865
+For each arc integrate the complex density,
+including its oriented tangent.
 
-00:05:46.532 --> 00:05:51.972
-The four coloured output arrows are the resulting increments, delta one through delta four.
+00:06:30.865 --> 00:06:34.219
+The four coloured output arrows
+are the resulting increments,
 
-00:05:51.972 --> 00:05:53.396
+00:06:34.219 --> 00:06:36.305
+delta one through delta four.
+
+00:06:36.305 --> 00:06:37.729
 Join them head to tail.
 
-00:05:53.396 --> 00:06:01.034
-The gold displacement measures the distance from the first tail to the last tip, about zero point zero four nine four two.
+00:06:37.729 --> 00:06:41.092
+The gold displacement measures
+the distance from the first
 
-00:06:01.034 --> 00:06:03.979
-Now straighten the four arrows, preserving their lengths.
+00:06:41.092 --> 00:06:45.367
+tail to the last tip, about zero
+point zero four nine four two.
 
-00:06:03.979 --> 00:06:10.571
-The violet total is about zero point three one five because the directed arrows had partly cancelled.
+00:06:45.367 --> 00:06:48.312
+Now straighten the four arrows,
+preserving their lengths.
 
-00:06:10.571 --> 00:06:17.249
-The mint bar measures the length of the entire curved output path, including the bends within each of the four arcs.
+00:06:48.312 --> 00:06:51.801
+The violet total is about
+zero point three one five
 
-00:06:17.249 --> 00:06:24.774
-On each arc the chord is at most the path length, so adding the four chords gives at most the integral of the absolute density.
+00:06:51.801 --> 00:06:54.904
+because the directed arrows
+had partly cancelled.
 
-00:06:24.774 --> 00:06:27.054
+00:06:54.904 --> 00:06:58.708
+The mint bar measures the length
+of the entire curved output path,
+
+00:06:58.708 --> 00:07:01.582
+including the bends within
+each of the four arcs.
+
+00:07:01.582 --> 00:07:05.358
+On each arc the chord is at most
+the path length, so adding
+
+00:07:05.358 --> 00:07:09.237
+the four chords gives at most
+the integral of the absolute density.
+
+00:07:09.287 --> 00:07:11.081
+Where did the cancellation go?
+
+00:07:11.391 --> 00:07:14.358
+Group the four arcs into an upper
+half and a lower half.
+
+00:07:14.528 --> 00:07:19.120
+For this real example their two
+contributions are complex conjugates,
+
+00:07:19.120 --> 00:07:21.805
+with equal and opposite vertical steps.
+
+00:07:21.975 --> 00:07:26.307
+Adding the arrows cancels those steps
+and leaves a little under five hundredths.
+
+00:07:26.477 --> 00:07:30.832
+Adding their lengths keeps both steps in
+the estimate and gives more than a tenth.
+
+00:07:31.441 --> 00:07:33.721
 Replace the local heights by ceilings.
 
-00:06:27.054 --> 00:06:33.455
-At each angle, taking the modulus changes the contour density into a product of three real heights.
+00:07:33.721 --> 00:07:37.520
+At each angle, taking
+the modulus changes the contour
 
-00:06:33.455 --> 00:06:38.341
-Violet is the magnitude of the function at the moving point on the inner ellipse.
+00:07:37.520 --> 00:07:40.122
+density into a product
+of three real heights.
 
-00:06:38.341 --> 00:06:42.822
-Its horizontal ceiling is the supremum over the outer ellipse, M rho.
+00:07:40.122 --> 00:07:45.008
+Violet is the magnitude of the function
+at the moving point on the inner ellipse.
 
-00:06:42.822 --> 00:06:47.174
-Pink is the magnitude of the degree two kernel on that same inner contour.
+00:07:45.008 --> 00:07:49.489
+Its horizontal ceiling is the supremum
+over the outer ellipse, M rho.
 
-00:06:47.174 --> 00:06:50.012
-Its ceiling is the maximum around that contour.
+00:07:49.489 --> 00:07:53.841
+Pink is the magnitude of the degree
+two kernel on that same inner contour.
 
-00:06:50.012 --> 00:06:53.960
-Mint is the speed, the distance along the ellipse per unit angle.
+00:07:53.841 --> 00:07:56.679
+Its ceiling is the maximum
+around that contour.
 
-00:06:53.960 --> 00:06:58.440
-Multiply speed by a small angle step to obtain a small arc length.
+00:07:56.679 --> 00:08:00.627
+Mint is the speed, the distance
+along the ellipse per unit angle.
 
-00:06:58.440 --> 00:07:03.262
-Summing those lengths around one turn gives the mint area, the perimeter L sub s.
+00:08:00.627 --> 00:08:05.107
+Multiply speed by a small angle
+step to obtain a small arc length.
 
-00:07:03.262 --> 00:07:09.535
-Take the first two ceilings outside the integral and keep the perimeter, giving the bound below for any degree n.
+00:08:05.107 --> 00:08:09.929
+Summing those lengths around one turn
+gives the mint area, the perimeter L sub s.
 
-00:07:09.535 --> 00:07:12.843
-This is the supremum estimate of Lemma one point nine.
+00:08:09.929 --> 00:08:13.823
+Take the first two ceilings outside
+the integral and keep the perimeter,
 
-00:07:12.843 --> 00:07:20.111
-Lesson seven uses Lemma one point ten, where Cauchy Schwarz instead separates two angular mean squares.
+00:08:13.823 --> 00:08:16.202
+giving the bound below for any degree n.
 
-00:07:20.111 --> 00:07:22.285
+00:08:16.202 --> 00:08:19.510
+This is the supremum estimate
+of Lemma one point nine.
+
+00:08:19.510 --> 00:08:22.417
+Lesson seven uses Lemma one point ten,
+
+00:08:22.417 --> 00:08:26.778
+where Cauchy Schwarz instead
+separates two angular mean squares.
+
+00:08:26.778 --> 00:08:28.952
 Every second frequency survives.
 
-00:07:22.285 --> 00:07:26.445
-Switch from the degree two contour example to the kernel of degree three.
+00:08:28.952 --> 00:08:33.112
+Switch from the degree two contour
+example to the kernel of degree three.
 
-00:07:26.445 --> 00:07:32.483
-Lesson five leaves frequencies four, six, eight, and then every second positive index.
+00:08:33.112 --> 00:08:36.555
+Lesson five leaves
+frequencies four, six, eight,
 
-00:07:32.483 --> 00:07:38.777
-The numbers c four, c six and c eight are the lengths of the first three complex arrows on this contour.
+00:08:36.555 --> 00:08:39.150
+and then every second positive index.
 
-00:07:38.777 --> 00:07:40.634
+00:08:39.150 --> 00:08:42.176
+The numbers c four, c six
+and c eight are the lengths
+
+00:08:42.176 --> 00:08:45.444
+of the first three complex
+arrows on this contour.
+
+00:08:45.444 --> 00:08:47.301
 Each length has two ingredients.
 
-00:07:40.634 --> 00:07:48.272
-Sigma is the coefficient found by integrating the third Legendre polynomial of cosine t against sine of k t.
+00:08:47.301 --> 00:08:51.001
+Sigma is the coefficient
+found by integrating the third
 
-00:07:48.272 --> 00:07:52.262
-At frequency four this integral is thirty-two over thirty-five.
+00:08:51.001 --> 00:08:54.939
+Legendre polynomial of cosine
+t against sine of k t.
 
-00:07:52.262 --> 00:08:00.860
-Multiply it by the circle radius one point five four to the power minus four to get about zero point one six two five five.
+00:08:54.939 --> 00:08:58.929
+At frequency four this integral
+is thirty-two over thirty-five.
 
-00:08:00.860 --> 00:08:05.042
-The identical rule gives the pink and violet lengths for six and eight.
+00:08:58.929 --> 00:09:02.437
+Multiply it by the circle
+radius one point five four
 
-00:08:05.042 --> 00:08:10.014
-The remaining exponential has modulus one and rotates each arrow clockwise.
+00:09:02.437 --> 00:09:07.527
+to the power minus four to get about
+zero point one six two five five.
 
-00:08:10.014 --> 00:08:17.908
-Above each dial the wave shows the real projection of that arrow on the ellipse, enlarged separately so all three waves are visible.
+00:09:07.527 --> 00:09:11.709
+The identical rule gives the pink
+and violet lengths for six and eight.
 
-00:08:17.908 --> 00:08:21.087
-A full turn gives four, six and eight oscillations.
+00:09:11.709 --> 00:09:16.681
+The remaining exponential has modulus
+one and rotates each arrow clockwise.
 
-00:08:21.087 --> 00:08:26.158
-Adding their lengths and all the later lengths bounds the complete kernel at any angle.
+00:09:16.681 --> 00:09:20.853
+Above each dial the wave shows
+the real projection of that arrow
 
-00:08:26.158 --> 00:08:28.246
+00:09:20.853 --> 00:09:24.575
+on the ellipse, enlarged separately
+so all three waves are visible.
+
+00:09:24.575 --> 00:09:27.754
+A full turn gives four,
+six and eight oscillations.
+
+00:09:27.754 --> 00:09:30.476
+Adding their lengths
+and all the later lengths
+
+00:09:30.476 --> 00:09:32.825
+bounds the complete kernel at any angle.
+
+00:09:32.825 --> 00:09:34.913
 Sum the geometric majorant.
 
-00:08:28.246 --> 00:08:31.980
-For degree n, the first surviving frequency is n plus one.
+00:09:34.913 --> 00:09:38.647
+For degree n, the first surviving
+frequency is n plus one.
 
-00:08:31.980 --> 00:08:35.160
-The index q counts steps of two, starting at zero.
+00:09:38.647 --> 00:09:41.827
+The index q counts steps
+of two, starting at zero.
 
-00:08:35.160 --> 00:08:40.515
-Take absolute values of the waves and bound each sigma by two using Lesson five.
+00:09:41.827 --> 00:09:47.182
+Take absolute values of the waves and
+bound each sigma by two using Lesson five.
 
-00:08:40.515 --> 00:08:44.377
-The first three upper bounds are the blue, pink and violet blocks.
+00:09:47.182 --> 00:09:51.044
+The first three upper bounds are
+the blue, pink and violet blocks.
 
-00:08:44.377 --> 00:08:50.479
-Dividing any block by its predecessor cancels the initial power and leaves one over s squared.
+00:09:51.044 --> 00:09:53.933
+Dividing any block
+by its predecessor cancels
 
-00:08:50.479 --> 00:08:55.195
-This number is less than one because the inner circle radius s exceeds one.
+00:09:53.933 --> 00:09:57.146
+the initial power and
+leaves one over s squared.
 
-00:08:55.195 --> 00:09:00.678
-The entire strip has length equal to the first block divided by one minus the ratio.
+00:09:57.146 --> 00:10:01.862
+This number is less than one because
+the inner circle radius s exceeds one.
 
-00:09:00.678 --> 00:09:08.743
-Multiply the numerator and denominator by s to obtain two times s to the minus n over s minus its reciprocal.
+00:10:01.862 --> 00:10:04.839
+The entire strip has
+length equal to the first
 
-00:09:08.743 --> 00:09:12.882
-Put that kernel bound into the pink slot of the coefficient estimate.
+00:10:04.839 --> 00:10:07.345
+block divided by one minus the ratio.
 
-00:09:12.882 --> 00:09:16.830
-Its factor of two cancels the two in the contour normalization.
+00:10:07.345 --> 00:10:10.668
+Multiply the numerator and
+denominator by s to obtain
 
-00:09:16.830 --> 00:09:21.310
-Group the perimeter and the remaining denominator into C infinity of s.
+00:10:10.668 --> 00:10:15.410
+two times s to the minus n
+over s minus its reciprocal.
 
-00:09:21.310 --> 00:09:26.830
-The factor s to the minus n stays visible because it controls decay with degree.
+00:10:15.410 --> 00:10:19.549
+Put that kernel bound into the pink
+slot of the coefficient estimate.
 
-00:09:27.660 --> 00:09:29.470
+00:10:19.549 --> 00:10:23.497
+Its factor of two cancels the two
+in the contour normalization.
+
+00:10:23.497 --> 00:10:27.977
+Group the perimeter and the remaining
+denominator into C infinity of s.
+
+00:10:27.977 --> 00:10:30.958
+The factor s to the minus n stays visible
+
+00:10:30.958 --> 00:10:33.627
+because it controls decay with degree.
+
+00:10:34.327 --> 00:10:36.137
 Move the inner contour outward.
 
-00:09:29.470 --> 00:09:34.221
-Fix rho at two point one five and keep the function and its outer norm fixed.
+00:10:36.137 --> 00:10:40.888
+Fix rho at two point one five and keep
+the function and its outer norm fixed.
 
-00:09:34.221 --> 00:09:37.650
-The amber ellipse starts at the inner radius from the lesson.
+00:10:40.888 --> 00:10:44.317
+The amber ellipse starts
+at the inner radius from the lesson.
 
-00:09:37.650 --> 00:09:42.358
-Its value is one point five four zero five before display rounding.
+00:10:44.317 --> 00:10:49.025
+Its value is one point five four
+zero five before display rounding.
 
-00:09:42.358 --> 00:09:44.485
+00:10:49.025 --> 00:10:51.152
 Expand it toward the violet rim.
 
-00:09:44.485 --> 00:09:50.132
-Along the way, the perimeter and the gap s minus its reciprocal both change continuously.
+00:10:51.152 --> 00:10:53.317
+Along the way, the perimeter
 
-00:09:50.132 --> 00:09:55.715
-Their quotient therefore tends to the outer perimeter constant, since rho is greater than one.
+00:10:53.317 --> 00:10:56.799
+and the gap s minus its reciprocal
+both change continuously.
 
-00:09:55.715 --> 00:09:58.759
-The coefficient stays on the left of every inequality.
+00:10:56.799 --> 00:11:00.387
+Their quotient therefore tends
+to the outer perimeter constant,
 
-00:09:58.759 --> 00:10:07.969
-Taking the limit on the right gives the theorem without ever needing values of a general bounded holomorphic function on the outer boundary.
+00:11:00.387 --> 00:11:02.382
+since rho is greater than one.
 
-00:10:07.969 --> 00:10:10.803
+00:11:02.382 --> 00:11:05.426
+The coefficient stays
+on the left of every inequality.
+
+00:11:05.426 --> 00:11:10.027
+Taking the limit on the right gives
+the theorem without ever needing
+
+00:11:10.027 --> 00:11:14.766
+values of a general bounded holomorphic
+function on the outer boundary.
+
+00:11:14.820 --> 00:11:17.020
+Why is the limiting number still a bound?
+
+00:11:17.330 --> 00:11:21.194
+Imagine the coefficient were
+a little larger than the violet limit.
+
+00:11:21.364 --> 00:11:22.751
+Move the contour out,
+
+00:11:22.751 --> 00:11:26.614
+and eventually the gold bound would
+fall below that imagined value.
+
+00:11:26.784 --> 00:11:31.330
+But every inner contour already gives
+a valid upper bound, so this is impossible.
+
+00:11:31.500 --> 00:11:35.747
+We took a limit of numbers and never
+needed a boundary value of the function.
+
+00:11:36.302 --> 00:11:39.136
 Read degree ten on the logarithmic scale.
 
-00:10:10.803 --> 00:10:14.531
-The cyan curve holds the coefficients of our fixed function.
+00:11:39.136 --> 00:11:42.864
+The cyan curve holds the coefficients
+of our fixed function.
 
-00:10:14.531 --> 00:10:17.085
+00:11:42.864 --> 00:11:45.418
 The amber curve gives the inner envelope.
 
-00:10:17.085 --> 00:10:19.382
+00:11:45.418 --> 00:11:47.715
 The violet curve gives its outer limit.
 
-00:10:19.382 --> 00:10:21.083
+00:11:47.715 --> 00:11:49.416
 Read all three at degree ten.
 
-00:10:21.083 --> 00:10:25.791
-The real coefficient is about three point eight times ten to the minus seven.
+00:11:49.416 --> 00:11:54.124
+The real coefficient is about three
+point eight times ten to the minus seven.
 
-00:10:25.791 --> 00:10:29.112
-The inner estimate is about zero point four two three.
+00:11:54.124 --> 00:11:57.445
+The inner estimate is about
+zero point four two three.
 
-00:10:29.112 --> 00:10:36.401
-As the amber contour approaches the violet one, the amber marker descends to about zero point zero one zero eight.
+00:11:57.445 --> 00:12:00.325
+As the amber contour
+approaches the violet one,
 
-00:10:36.401 --> 00:10:38.187
+00:12:00.325 --> 00:12:04.734
+the amber marker descends to about
+zero point zero one zero eight.
+
+00:12:04.734 --> 00:12:06.520
 The cyan marker stays put.
 
-00:10:38.187 --> 00:10:44.368
-Each step of four powers of ten on this vertical axis represents a factor of ten thousand.
+00:12:06.520 --> 00:12:09.936
+Each step of four powers
+of ten on this vertical
 
-00:10:44.368 --> 00:10:46.498
+00:12:09.936 --> 00:12:12.701
+axis represents a factor of ten thousand.
+
+00:12:12.701 --> 00:12:14.831
 Estimate the perimeter in two ways.
 
-00:10:46.498 --> 00:10:50.382
-On the outer ellipse the mint curve is the speed of the boundary point.
+00:12:14.831 --> 00:12:18.715
+On the outer ellipse the mint curve
+is the speed of the boundary point.
 
-00:10:50.382 --> 00:10:53.433
-Integrating the mint height in angle gives the perimeter.
+00:12:18.715 --> 00:12:21.766
+Integrating the mint height
+in angle gives the perimeter.
 
-00:10:53.433 --> 00:10:59.066
-Sample it at equally spaced angles and multiply the sum of the heights by the angular step.
+00:12:21.766 --> 00:12:23.857
+Sample it at equally spaced angles
 
-00:10:59.066 --> 00:11:02.629
-This quadrature gives a perimeter of about six point eight three.
+00:12:23.857 --> 00:12:27.399
+and multiply the sum
+of the heights by the angular step.
 
-00:11:02.629 --> 00:11:08.027
-For an analytic upper bound, consider the real and imaginary components of the tangent.
+00:12:27.399 --> 00:12:30.962
+This quadrature gives a perimeter
+of about six point eight three.
 
-00:11:08.027 --> 00:11:13.255
-The squared speed is a squared times sine squared plus b squared times cosine squared.
+00:12:30.962 --> 00:12:32.838
+For an analytic upper bound,
 
-00:11:13.255 --> 00:11:20.189
-Since b is at most a, the squared speed is at most a squared, so the gold horizontal line bounds every speed.
+00:12:32.838 --> 00:12:36.360
+consider the real and imaginary
+components of the tangent.
 
-00:11:20.189 --> 00:11:26.696
-The rectangle under that ceiling has width two pi and height a, hence the perimeter is at most two pi a.
+00:12:36.360 --> 00:12:39.463
+The squared speed is
+a squared times sine squared
 
-00:11:26.696 --> 00:11:33.908
-Divide this perimeter bound by pi times rho minus its reciprocal, the denominator inherited from the kernel.
+00:12:39.463 --> 00:12:41.588
+plus b squared times cosine squared.
 
-00:11:33.908 --> 00:11:39.796
-Substituting the horizontal semiaxis for a gives the displayed upper bound for C infinity.
+00:12:41.588 --> 00:12:45.515
+Since b is at most a, the squared
+speed is at most a squared,
 
-00:11:39.796 --> 00:11:47.541
-At degree ten, the mint perimeter calculation gives about zero point zero one zero eight for the coefficient envelope.
+00:12:45.515 --> 00:12:48.522
+so the gold horizontal
+line bounds every speed.
 
-00:11:47.541 --> 00:11:53.914
-The gold elementary estimate gives about zero point zero one three for the same envelope.
+00:12:48.522 --> 00:12:52.392
+The rectangle under that ceiling
+has width two pi and height a,
 
-00:11:53.914 --> 00:11:56.236
+00:12:52.392 --> 00:12:55.029
+hence the perimeter is at most two pi a.
+
+00:12:55.029 --> 00:12:59.460
+Divide this perimeter bound by pi
+times rho minus its reciprocal,
+
+00:12:59.460 --> 00:13:02.241
+the denominator inherited from the kernel.
+
+00:13:02.241 --> 00:13:04.245
+Substituting the horizontal
+
+00:13:04.245 --> 00:13:08.129
+semiaxis for a gives the displayed
+upper bound for C infinity.
+
+00:13:08.129 --> 00:13:12.175
+At degree ten, the mint
+perimeter calculation gives about
+
+00:13:12.175 --> 00:13:15.874
+zero point zero one zero eight
+for the coefficient envelope.
+
+00:13:15.874 --> 00:13:18.900
+The gold elementary
+estimate gives about zero
+
+00:13:18.900 --> 00:13:22.247
+point zero one three for the same envelope.
+
+00:13:22.247 --> 00:13:24.569
 Follow one coefficient through the proof.
 
-00:11:56.236 --> 00:12:01.378
-On this graph, cyan follows the actual Legendre coefficients of our fixed function.
+00:13:24.569 --> 00:13:27.619
+On this graph,
+cyan follows the actual Legendre
 
-00:12:01.378 --> 00:12:08.163
-At degree ten the contour integral gives the cyan point, independent of the chosen inner circle radius.
+00:13:27.619 --> 00:13:29.711
+coefficients of our fixed function.
 
-00:12:08.163 --> 00:12:14.201
-Taking absolute values and bounding the kernel gives the amber envelope on the same degree axis.
+00:13:29.711 --> 00:13:33.507
+At degree ten the contour
+integral gives the cyan point,
 
-00:12:14.201 --> 00:12:22.095
-Its factor s to the minus n comes from the first surviving negative power and the geometric sum on the pulled back circle.
+00:13:33.507 --> 00:13:36.496
+independent of the chosen
+inner circle radius.
 
-00:12:22.095 --> 00:12:25.616
-Let s increase to rho, the fixed outer circle radius.
+00:13:36.496 --> 00:13:39.392
+Taking absolute values
+and bounding the kernel
 
-00:12:25.616 --> 00:12:30.374
-The limiting envelope is violet, and the cyan coefficients still stay below it.
+00:13:39.392 --> 00:13:42.534
+gives the amber envelope
+on the same degree axis.
 
-00:12:30.374 --> 00:12:36.220
-To see why the violet curve eventually falls, compare the bounds at two consecutive degrees.
+00:13:42.534 --> 00:13:46.736
+Its factor s to the minus n
+comes from the first surviving
 
-00:12:36.220 --> 00:12:42.087
-Their ratio is two n plus three divided by two n plus one, times one over rho.
+00:13:46.736 --> 00:13:50.428
+negative power and the geometric
+sum on the pulled back circle.
 
-00:12:42.087 --> 00:12:48.658
-The first factor tends to one, leaving one over rho, about zero point four six five for this ellipse.
+00:13:50.428 --> 00:13:53.949
+Let s increase to rho,
+the fixed outer circle radius.
 
-00:12:48.658 --> 00:12:56.567
-This limiting contraction explains the geometric slope of the upper envelope and the guarantee of coefficient decay.
+00:13:53.949 --> 00:13:58.707
+The limiting envelope is violet, and
+the cyan coefficients still stay below it.
 
-00:12:57.393 --> 00:12:59.694
+00:13:58.707 --> 00:14:01.673
+To see why the violet
+curve eventually falls,
+
+00:14:01.673 --> 00:14:04.553
+compare the bounds at two
+consecutive degrees.
+
+00:14:04.553 --> 00:14:08.873
+Their ratio is two n plus three
+divided by two n plus one,
+
+00:14:08.873 --> 00:14:10.420
+times one over rho.
+
+00:14:10.420 --> 00:14:13.903
+The first factor tends to one,
+leaving one over rho,
+
+00:14:13.903 --> 00:14:16.991
+about zero point four six
+five for this ellipse.
+
+00:14:16.991 --> 00:14:20.568
+This limiting contraction
+explains the geometric slope
+
+00:14:20.568 --> 00:14:25.030
+of the upper envelope and
+the guarantee of coefficient decay.
+
+00:14:25.726 --> 00:14:28.027
 Trace the proof back to its two inputs.
 
-00:12:59.694 --> 00:13:03.549
-Read the numbers here as the lemma numbers in Bandtlow’s preprint.
+00:14:28.027 --> 00:14:31.882
+Read the numbers here as the lemma
+numbers in Bandtlow’s preprint.
 
-00:13:03.549 --> 00:13:08.791
-Lesson four, Lemma one point seven, moves the real coefficient onto an ellipse.
+00:14:31.882 --> 00:14:34.443
+Lesson four, Lemma one point seven,
 
-00:13:08.791 --> 00:13:14.757
-Lesson five, Lemma one point eight, tells us which kernel waves survive on its preimage circle.
+00:14:34.443 --> 00:14:37.124
+moves the real coefficient onto an ellipse.
 
-00:13:14.757 --> 00:13:18.164
-These are the two direct inputs to Lemma one point nine.
+00:14:37.124 --> 00:14:39.518
+Lesson five, Lemma one point eight,
 
-00:13:18.164 --> 00:13:19.928
+00:14:39.518 --> 00:14:43.090
+tells us which kernel waves
+survive on its preimage circle.
+
+00:14:43.090 --> 00:14:46.497
+These are the two direct
+inputs to Lemma one point nine.
+
+00:14:46.497 --> 00:14:48.261
 Look one step further back.
 
-00:13:19.928 --> 00:13:28.668
-In the proof of the kernel lemma, the positive Laurent weights from Lesson one, Lemma one point one, give the surviving coefficients their sign.
+00:14:48.261 --> 00:14:52.764
+In the proof of the kernel lemma, the
+positive Laurent weights from Lesson one,
 
-00:13:28.668 --> 00:13:34.635
-Real line stability from Lesson two, Lemma one point two, bounds each coefficient by two.
+00:14:52.764 --> 00:14:57.001
+Lemma one point one,
+give the surviving coefficients their sign.
 
-00:13:34.635 --> 00:13:36.250
+00:14:57.001 --> 00:14:59.377
+Real line stability from Lesson two,
+
+00:14:59.377 --> 00:15:02.968
+Lemma one point two,
+bounds each coefficient by two.
+
+00:15:02.968 --> 00:15:04.583
 Keep Lesson three in sight.
 
-00:13:36.250 --> 00:13:41.556
-We will use its ellipse growth bound when we put the polynomial series back together.
+00:15:04.583 --> 00:15:06.877
+We will use its ellipse growth bound
 
-00:13:41.556 --> 00:13:43.409
+00:15:06.877 --> 00:15:09.889
+when we put the polynomial
+series back together.
+
+00:15:09.889 --> 00:15:11.742
 Read the ellipse from its circle.
 
-00:13:43.409 --> 00:13:51.196
-Start with the cyan point z on the smaller circle of radius s, strictly between one and the fixed outer radius rho.
+00:15:11.742 --> 00:15:16.063
+Start with the cyan point z
+on the smaller circle of radius s,
 
-00:13:51.196 --> 00:13:52.599
+00:15:16.063 --> 00:15:19.529
+strictly between one and
+the fixed outer radius rho.
+
+00:15:19.529 --> 00:15:20.932
 Its angle is theta.
 
-00:13:52.599 --> 00:13:59.810
-The Joukowski map takes it to the gold point omega on the boundary of the inner integration ellipse, E sub s.
+00:15:20.932 --> 00:15:24.256
+The Joukowski map takes
+it to the gold point omega
 
-00:13:59.810 --> 00:14:01.937
+00:15:24.256 --> 00:15:28.143
+on the boundary of the inner
+integration ellipse, E sub s.
+
+00:15:28.143 --> 00:15:30.270
 Move both points with the same angle.
 
-00:14:01.937 --> 00:14:06.261
-The function lives on the ellipse, so we read its value at the gold point.
+00:15:30.270 --> 00:15:34.594
+The function lives on the ellipse,
+so we read its value at the gold point.
 
-00:14:06.261 --> 00:14:12.377
-Writing that very same value as f of J of z makes it a function of the circle point.
+00:15:34.594 --> 00:15:38.234
+Writing that very same
+value as f of J of z makes
 
-00:14:12.377 --> 00:14:14.255
+00:15:38.234 --> 00:15:40.710
+it a function of the circle point.
+
+00:15:40.710 --> 00:15:42.588
 That composition is the pullback.
 
-00:14:14.255 --> 00:14:17.001
-For the contour integral, carry the tangent too.
+00:15:42.588 --> 00:15:45.334
+For the contour integral,
+carry the tangent too.
 
-00:14:17.001 --> 00:14:21.475
-The step on the ellipse is J prime of z times the step on the circle.
+00:15:45.334 --> 00:15:49.808
+The step on the ellipse is J prime
+of z times the step on the circle.
 
-00:14:21.475 --> 00:14:26.887
-Composing the kernel with this same map lets us read its waves in the circle angle.
+00:15:49.808 --> 00:15:55.220
+Composing the kernel with this same map
+lets us read its waves in the circle angle.
 
-00:14:26.887 --> 00:14:28.911
+00:15:55.220 --> 00:15:57.244
 See radius act on one wave.
 
-00:14:28.911 --> 00:14:35.695
-The pullback of the second kind kernel has only negative powers of z, by the expansion in Lesson five.
+00:15:57.244 --> 00:16:01.823
+The pullback of the second kind
+kernel has only negative powers of z,
 
-00:14:35.695 --> 00:14:41.392
-To see what a single power does, substitute s times the exponential of i theta for z.
+00:16:01.823 --> 00:16:04.028
+by the expansion in Lesson five.
 
-00:14:41.392 --> 00:14:49.158
-Raising it to the power minus k gives a length of one over s to the k, and an angle of minus k times theta.
+00:16:04.028 --> 00:16:06.064
+To see what a single power does,
 
-00:14:49.158 --> 00:14:51.954
-Turn the point around the circle at fixed radius.
+00:16:06.064 --> 00:16:09.725
+substitute s times the exponential
+of i theta for z.
 
-00:14:51.954 --> 00:14:54.664
-The directions change and the lengths stay fixed.
+00:16:09.725 --> 00:16:14.679
+Raising it to the power minus k gives
+a length of one over s to the k,
 
-00:14:54.664 --> 00:14:59.507
-Now freeze theta and increase the circle radius from one point two four to two.
+00:16:14.679 --> 00:16:17.491
+and an angle of minus k times theta.
 
-00:14:59.507 --> 00:15:03.753
-All three arrows keep their directions, but higher powers shorten faster.
+00:16:17.491 --> 00:16:20.287
+Turn the point around
+the circle at fixed radius.
 
-00:15:03.753 --> 00:15:07.437
-At radius two, the fourth power has length one sixteenth.
+00:16:20.287 --> 00:16:22.997
+The directions change
+and the lengths stay fixed.
 
-00:15:07.437 --> 00:15:09.671
+00:16:22.997 --> 00:16:27.840
+Now freeze theta and increase the circle
+radius from one point two four to two.
+
+00:16:27.840 --> 00:16:32.086
+All three arrows keep their directions,
+but higher powers shorten faster.
+
+00:16:32.086 --> 00:16:35.770
+At radius two, the fourth
+power has length one sixteenth.
+
+00:16:35.770 --> 00:16:38.004
 The sixth has length one sixty-fourth.
 
-00:15:09.671 --> 00:15:12.714
-The eighth has length one two-hundred-and-fifty-sixth.
+00:16:38.004 --> 00:16:41.047
+The eighth has length one
+two-hundred-and-fifty-sixth.
 
-00:15:12.714 --> 00:15:17.210
-These are the lengths before multiplying by each kernel coefficient.
+00:16:41.047 --> 00:16:45.543
+These are the lengths before
+multiplying by each kernel coefficient.
 
-00:15:17.210 --> 00:15:20.478
-Follow the first kernel wave as degree increases.
+00:16:45.543 --> 00:16:48.811
+Follow the first kernel
+wave as degree increases.
 
-00:15:20.478 --> 00:15:25.662
-Each coloured row now represents a different Legendre degree on the same inner contour.
+00:16:48.811 --> 00:16:51.088
+Each coloured row now
+represents a different
 
-00:15:25.662 --> 00:15:32.767
-In any one row the kernel frequencies advance by two, so the length bounds decrease by a factor of one over s squared.
+00:16:51.088 --> 00:16:53.995
+Legendre degree on the same inner contour.
 
-00:15:32.767 --> 00:15:34.773
+00:16:53.995 --> 00:16:57.198
+In any one row the kernel
+frequencies advance by two,
+
+00:16:57.198 --> 00:17:01.100
+so the length bounds decrease
+by a factor of one over s squared.
+
+00:17:01.100 --> 00:17:03.106
 Look down the first column instead.
 
-00:15:34.773 --> 00:15:41.238
-For degrees two, three, and four, the first allowed powers are minus three, minus four, and minus five.
+00:17:03.106 --> 00:17:05.171
+For degrees two, three, and four,
 
-00:15:41.238 --> 00:15:48.321
-Raising the degree by one therefore moves the whole geometric majorant down by a factor of one over s.
+00:17:05.171 --> 00:17:09.571
+the first allowed powers are minus three,
+minus four, and minus five.
 
-00:15:48.321 --> 00:15:53.826
-The pullback exposes the negative powers, and the kernel lemma tells us which powers can occur.
+00:17:09.571 --> 00:17:13.463
+Raising the degree by one
+therefore moves the whole
 
-00:15:53.826 --> 00:15:59.459
-Summing a row and using the contour estimate gives a bound containing s to the minus n.
+00:17:13.463 --> 00:17:16.654
+geometric majorant down
+by a factor of one over s.
 
-00:15:59.459 --> 00:16:07.581
-Let the inner contour radius approach the fixed outer radius rho to obtain the coefficient bound with rho to the minus n.
+00:17:16.654 --> 00:17:19.059
+The pullback exposes the negative powers,
 
-00:16:07.581 --> 00:16:09.925
+00:17:19.059 --> 00:17:22.159
+and the kernel lemma tells
+us which powers can occur.
+
+00:17:22.159 --> 00:17:24.933
+Summing a row and using
+the contour estimate
+
+00:17:24.933 --> 00:17:27.792
+gives a bound containing s to the minus n.
+
+00:17:27.792 --> 00:17:31.695
+Let the inner contour radius
+approach the fixed outer radius
+
+00:17:31.695 --> 00:17:35.914
+rho to obtain the coefficient
+bound with rho to the minus n.
+
+00:17:35.914 --> 00:17:38.258
 Take the root to read the decay rate.
 
-00:16:09.925 --> 00:16:19.006
-For a fixed outer ellipse, Lemma one point nine bounds the coefficient by a constant, times two n plus one, times rho to the minus n.
+00:17:38.258 --> 00:17:43.053
+For a fixed outer ellipse, Lemma one
+point nine bounds the coefficient
 
-00:16:19.006 --> 00:16:21.710
+00:17:43.053 --> 00:17:47.339
+by a constant, times two n plus one,
+times rho to the minus n.
+
+00:17:47.339 --> 00:17:50.043
 Take the n-th root for positive n.
 
-00:16:21.710 --> 00:16:23.901
+00:17:50.043 --> 00:17:52.234
 The root of the prefactor tends to one.
 
-00:16:23.901 --> 00:16:28.574
-The remaining factor is exactly one over rho, the mint horizontal line.
+00:17:52.234 --> 00:17:56.907
+The remaining factor is exactly one
+over rho, the mint horizontal line.
 
-00:16:28.574 --> 00:16:32.308
-Follow the violet upper envelope of the roots toward that line.
+00:17:56.907 --> 00:18:00.641
+Follow the violet upper envelope
+of the roots toward that line.
 
-00:16:32.308 --> 00:16:37.336
-The upper limit of the actual coefficient roots is therefore at most one over rho.
+00:18:00.641 --> 00:18:05.669
+The upper limit of the actual coefficient
+roots is therefore at most one over rho.
 
-00:16:37.336 --> 00:16:43.460
-For our fixed function, the cyan dots give actual coefficient roots at the displayed integer degrees.
+00:18:05.669 --> 00:18:08.832
+For our fixed function,
+the cyan dots give actual
 
-00:16:43.460 --> 00:16:46.675
-The ellipse supplies a ceiling on their limiting rate.
+00:18:08.832 --> 00:18:11.793
+coefficient roots
+at the displayed integer degrees.
 
-00:16:46.675 --> 00:16:48.784
+00:18:11.793 --> 00:18:15.008
+The ellipse supplies a ceiling
+on their limiting rate.
+
+00:18:15.008 --> 00:18:17.117
 Rebuild the function on the interval.
 
-00:16:48.784 --> 00:16:51.978
-A small coefficient is one part of a small term.
+00:18:17.117 --> 00:18:20.311
+A small coefficient is
+one part of a small term.
 
-00:16:51.978 --> 00:16:55.428
-We also need the size of the polynomial it multiplies.
+00:18:20.311 --> 00:18:23.761
+We also need the size
+of the polynomial it multiplies.
 
-00:16:55.428 --> 00:17:01.970
-On the red interval, Lesson two, Lemma one point two, bounds every Legendre polynomial by one.
+00:18:23.761 --> 00:18:27.615
+On the red interval,
+Lesson two, Lemma one point two,
 
-00:17:01.970 --> 00:17:06.486
-The omitted terms are thus bounded by the sum of the coefficient bounds.
+00:18:27.615 --> 00:18:30.303
+bounds every Legendre polynomial by one.
 
-00:17:06.486 --> 00:17:08.720
+00:18:30.303 --> 00:18:34.819
+The omitted terms are thus bounded
+by the sum of the coefficient bounds.
+
+00:18:34.819 --> 00:18:37.053
 Increase the number of retained terms.
 
-00:17:08.720 --> 00:17:15.071
-Watch the partial polynomial approach the fixed function, and watch its error on a separate logarithmic scale.
+00:18:37.053 --> 00:18:40.292
+Watch the partial polynomial
+approach the fixed function,
 
-00:17:15.071 --> 00:17:18.307
+00:18:40.292 --> 00:18:43.404
+and watch its error
+on a separate logarithmic scale.
+
+00:18:43.404 --> 00:18:46.640
 The geometric tail tends to zero uniformly.
 
-00:17:18.307 --> 00:17:24.168
-Completeness of the Legendre basis identifies the limit with our function on the interval.
+00:18:46.640 --> 00:18:48.723
+Completeness of the Legendre
 
-00:17:24.168 --> 00:17:26.277
+00:18:48.723 --> 00:18:52.631
+basis identifies the limit
+with our function on the interval.
+
+00:18:52.687 --> 00:18:55.782
+How do we know the sum
+equals the function everywhere?
+
+00:18:56.092 --> 00:18:59.523
+On the real interval
+the uniform limit is continuous,
+
+00:18:59.523 --> 00:19:02.451
+and completeness gives
+zero mean square error.
+
+00:19:02.621 --> 00:19:04.849
+With a nonzero error at one point,
+
+00:19:04.849 --> 00:19:08.383
+continuity would keep its size
+positive on a short interval.
+
+00:19:08.553 --> 00:19:11.474
+Squaring the error there
+would leave positive area,
+
+00:19:11.474 --> 00:19:13.697
+contradicting zero mean square error.
+
+00:19:13.867 --> 00:19:18.136
+So the sum agrees with the function
+at every point of the real interval.
+
+00:19:18.835 --> 00:19:20.944
 Which ellipse supplies each power?
 
-00:17:26.277 --> 00:17:31.177
-Choose the violet outer ellipse on which the function is bounded and holomorphic.
+00:19:20.944 --> 00:19:25.844
+Choose the violet outer ellipse on which
+the function is bounded and holomorphic.
 
-00:17:31.177 --> 00:17:36.014
-Its parameter rho is the radius of the circle before the Joukowski map.
+00:19:25.844 --> 00:19:30.681
+Its parameter rho is the radius
+of the circle before the Joukowski map.
 
-00:17:36.014 --> 00:17:42.564
-Choose a smaller gold target ellipse where we evaluate the reconstructed function, with circle radius r.
+00:19:30.681 --> 00:19:32.784
+Choose a smaller gold target ellipse
 
-00:17:42.564 --> 00:17:45.594
-The marks on the red interval are their common foci.
+00:19:32.784 --> 00:19:37.231
+where we evaluate the reconstructed
+function, with circle radius r.
 
-00:17:45.594 --> 00:17:47.636
+00:19:37.231 --> 00:19:40.261
+The marks on the red interval
+are their common foci.
+
+00:19:40.261 --> 00:19:42.303
 Follow the gold factor first.
 
-00:17:47.636 --> 00:17:57.919
-Lesson three, Bandtlow’s Lemma one point six, part a, bounds the size of each degree n basis polynomial throughout the gold target ellipse by r to the n.
+00:19:42.303 --> 00:19:45.360
+Lesson three, Bandtlow’s
+Lemma one point six,
 
-00:17:57.919 --> 00:17:59.982
+00:19:45.360 --> 00:19:48.880
+part a, bounds the size
+of each degree n basis
+
+00:19:48.880 --> 00:19:52.586
+polynomial throughout the gold
+target ellipse by r to the n.
+
+00:19:52.586 --> 00:19:54.649
 Now follow the violet factor.
 
-00:17:59.982 --> 00:18:06.766
-Lesson six, Lemma one point nine, contributes rho to the minus n from the outer coefficient estimate.
+00:19:54.649 --> 00:19:57.134
+Lesson six, Lemma one point nine,
 
-00:18:06.766 --> 00:18:10.821
-Its prefactor includes the fixed outer norm and perimeter constant.
+00:19:57.134 --> 00:20:01.433
+contributes rho to the minus n
+from the outer coefficient estimate.
 
-00:18:10.821 --> 00:18:19.077
-Multiply the gold mode growth by the violet coefficient decay to obtain the mint ratio, r over rho to the power n.
+00:20:01.433 --> 00:20:05.488
+Its prefactor includes the fixed
+outer norm and perimeter constant.
 
-00:18:19.077 --> 00:18:25.457
-For fixed nested ellipses this ratio is below one and the resulting upper bounds have a summable tail.
+00:20:05.488 --> 00:20:08.982
+Multiply the gold mode growth
+by the violet coefficient
 
-00:18:25.457 --> 00:18:30.236
-The uniform reconstruction estimate is a consequence of these two lemmas together.
+00:20:08.982 --> 00:20:13.744
+decay to obtain the mint ratio,
+r over rho to the power n.
 
-00:18:30.236 --> 00:18:34.134
-Lemma one point nine itself bounds a single coefficient.
+00:20:13.744 --> 00:20:16.944
+For fixed nested ellipses
+this ratio is below one
 
-00:18:34.134 --> 00:18:36.734
+00:20:16.944 --> 00:20:20.124
+and the resulting upper
+bounds have a summable tail.
+
+00:20:20.124 --> 00:20:24.903
+The uniform reconstruction estimate is
+a consequence of these two lemmas together.
+
+00:20:24.903 --> 00:20:28.801
+Lemma one point nine itself
+bounds a single coefficient.
+
+00:20:28.801 --> 00:20:31.401
 Move the gold ellipse, then hold it fixed.
 
-00:18:36.734 --> 00:18:41.165
-Keep the outer radius at two point one five and keep the same function.
+00:20:31.401 --> 00:20:35.832
+Keep the outer radius at two point one
+five and keep the same function.
 
-00:18:41.165 --> 00:18:44.081
-Begin with a gold radius of one point two nine.
+00:20:35.832 --> 00:20:38.748
+Begin with a gold radius
+of one point two nine.
 
-00:18:44.081 --> 00:18:45.760
+00:20:38.748 --> 00:20:40.427
 The ratio is six tenths.
 
-00:18:45.760 --> 00:18:48.527
+00:20:40.427 --> 00:20:43.194
 Move the gold rim closer to the violet rim.
 
-00:18:48.527 --> 00:18:52.979
-At a radius of one point nine three five, the ratio is nine tenths.
+00:20:43.194 --> 00:20:47.646
+At a radius of one point nine three
+five, the ratio is nine tenths.
 
-00:18:52.979 --> 00:18:56.471
-The coefficients stay the same because the function is fixed.
+00:20:47.646 --> 00:20:51.138
+The coefficients stay the same
+because the function is fixed.
 
-00:18:56.471 --> 00:18:59.771
-Each basis mode now has a larger allowed size.
+00:20:51.138 --> 00:20:54.438
+Each basis mode now has
+a larger allowed size.
 
-00:18:59.771 --> 00:19:04.777
-To guarantee the same accuracy on the larger ellipse, our bound needs more terms.
+00:20:54.438 --> 00:20:59.444
+To guarantee the same accuracy on the
+larger ellipse, our bound needs more terms.
 
-00:19:04.777 --> 00:19:11.641
-At the outer rim the ratio reaches one and this geometric estimate gives no decay guarantee.
+00:20:59.444 --> 00:21:02.607
+At the outer rim the ratio reaches one
 
-00:19:11.641 --> 00:19:15.136
-Keep the gold target and enlarge the violet ellipse.
+00:21:02.607 --> 00:21:06.308
+and this geometric estimate
+gives no decay guarantee.
 
-00:19:15.136 --> 00:19:17.946
-Hold the target radius at one point two nine.
+00:21:06.308 --> 00:21:09.803
+Keep the gold target and
+enlarge the violet ellipse.
 
-00:19:17.946 --> 00:19:20.756
-Start the outer radius at one point seven two.
+00:21:09.803 --> 00:21:12.613
+Hold the target radius
+at one point two nine.
 
-00:19:20.756 --> 00:19:24.205
-The target occupies three quarters of that circle radius.
+00:21:12.613 --> 00:21:15.423
+Start the outer radius
+at one point seven two.
 
-00:19:24.205 --> 00:19:28.380
-Now expand only the violet ellipse, up to two point one five.
+00:21:15.423 --> 00:21:18.872
+The target occupies three
+quarters of that circle radius.
 
-00:19:28.380 --> 00:19:33.835
-The ratio falls to six tenths, so the geometric factor decays faster with degree.
+00:21:18.872 --> 00:21:23.047
+Now expand only the violet ellipse,
+up to two point one five.
 
-00:19:33.835 --> 00:19:37.562
-The coefficients themselves are still those of the same function.
+00:21:23.047 --> 00:21:25.232
+The ratio falls to six tenths,
 
-00:19:37.562 --> 00:19:45.982
-Its supremum and the perimeter constant can change on a larger domain, so the full numerical bound also depends on its prefactor.
+00:21:25.232 --> 00:21:28.502
+so the geometric factor
+decays faster with degree.
 
-00:19:45.982 --> 00:19:52.013
-We can use a larger violet ellipse only while the function remains bounded and analytic throughout it.
+00:21:28.502 --> 00:21:32.229
+The coefficients themselves are
+still those of the same function.
 
-00:19:52.013 --> 00:19:56.658
-In this example the pole at two and a half limits how far we can go.
+00:21:32.229 --> 00:21:36.807
+Its supremum and the perimeter
+constant can change on a larger domain,
 
-00:19:56.658 --> 00:19:59.557
-Fix the violet outer ellipse for both curves.
+00:21:36.807 --> 00:21:40.649
+so the full numerical bound
+also depends on its prefactor.
 
-00:19:59.557 --> 00:20:02.686
-The violet outer ellipse is E two point one five.
+00:21:40.649 --> 00:21:43.014
+We can use a larger violet ellipse only
 
-00:20:02.686 --> 00:20:11.192
-It stays fixed for both curves and supplies the coefficient bound because the function is bounded and analytic throughout this outer ellipse.
+00:21:43.014 --> 00:21:46.680
+while the function remains bounded
+and analytic throughout it.
 
-00:20:11.192 --> 00:20:20.444
-The cyan curve gives an upper bound on the error throughout the smaller inner ellipse, E one point two nine, where r divided by rho is six tenths.
+00:21:46.680 --> 00:21:51.455
+In this example the pole at two
+and a half limits how far we can go.
 
-00:20:20.444 --> 00:20:28.373
-The pink curve gives the bound throughout the larger inner ellipse, E one point nine three five, where the ratio is nine tenths.
+00:21:51.520 --> 00:21:53.853
+How much difference can one radius make?
 
-00:20:28.373 --> 00:20:37.987
-Each bound holds throughout its target interior and, by continuity, on its boundary, since both closed targets lie inside the violet outer ellipse.
+00:21:54.163 --> 00:21:55.849
+Keep the outer ellipse fixed
 
-00:20:37.987 --> 00:20:42.952
-Keep all three ellipse sizes fixed and increase only N, the number of terms kept.
+00:21:55.849 --> 00:21:59.456
+and compare just the geometric
+factors for the two targets.
 
-00:20:42.952 --> 00:20:46.892
-The dashed line marks the absolute tolerance of one hundredth.
+00:21:59.626 --> 00:22:03.114
+At each step the cyan factor
+keeps six tenths of its length,
 
-00:20:46.892 --> 00:20:51.876
-Both curves use the same elementary perimeter estimate on the outer ellipse.
+00:22:03.114 --> 00:22:05.217
+and the pink one keeps nine tenths.
 
-00:20:51.876 --> 00:20:59.272
-On E one point two nine, nineteen terms first guarantee this accuracy everywhere on that target using our bound.
+00:22:05.387 --> 00:22:09.698
+After ten steps the pink factor is
+almost fifty-eight times as large.
 
-00:20:59.272 --> 00:21:05.302
-On E one point nine three five, the corresponding count is one hundred and twenty one terms.
+00:22:09.868 --> 00:22:12.649
+To guarantee an accuracy
+for the whole series,
 
-00:21:05.302 --> 00:21:10.117
-These are sufficient counts from the estimate, and the actual error can be smaller.
+00:22:12.649 --> 00:22:15.929
+we also need the prefactor
+and every omitted degree.
 
-00:21:10.117 --> 00:21:18.260
-On each fixed inner target, the upper bound for the whole tail tends to zero as N grows, because its ratio is strictly below one.
+00:22:16.658 --> 00:22:19.557
+Fix the violet outer
+ellipse for both curves.
 
-00:21:18.260 --> 00:21:25.080
-The identity theorem identifies each limit with the function that the series recovers on the real interval.
+00:22:19.557 --> 00:22:22.686
+The violet outer ellipse
+is E two point one five.
 
-00:21:25.080 --> 00:21:31.729
-For this rational function the finite partial sums have positive uniform error on each inner target.
+00:22:22.686 --> 00:22:26.715
+It stays fixed for both curves
+and supplies the coefficient bound
 
-00:21:31.729 --> 00:21:41.622
-At the violet outer radius itself, r would equal rho and the ratio would be one, so this estimate gives no uniform convergence guarantee there.
+00:22:26.715 --> 00:22:31.192
+because the function is bounded and
+analytic throughout this outer ellipse.
+
+00:22:31.192 --> 00:22:35.504
+The cyan curve gives an upper bound
+on the error throughout the smaller
+
+00:22:35.504 --> 00:22:40.444
+inner ellipse, E one point two nine,
+where r divided by rho is six tenths.
+
+00:22:40.444 --> 00:22:44.186
+The pink curve gives the bound
+throughout the larger inner ellipse,
+
+00:22:44.186 --> 00:22:48.373
+E one point nine three five,
+where the ratio is nine tenths.
+
+00:22:48.373 --> 00:22:52.732
+Each bound holds throughout its target
+interior and, by continuity,
+
+00:22:52.732 --> 00:22:57.987
+on its boundary, since both closed targets
+lie inside the violet outer ellipse.
+
+00:22:57.987 --> 00:23:02.952
+Keep all three ellipse sizes fixed and
+increase only N, the number of terms kept.
+
+00:23:02.952 --> 00:23:06.892
+The dashed line marks the absolute
+tolerance of one hundredth.
+
+00:23:06.892 --> 00:23:11.876
+Both curves use the same elementary
+perimeter estimate on the outer ellipse.
+
+00:23:11.876 --> 00:23:15.316
+On E one point two nine,
+nineteen terms first guarantee
+
+00:23:15.316 --> 00:23:19.272
+this accuracy everywhere
+on that target using our bound.
+
+00:23:19.272 --> 00:23:21.578
+On E one point nine three five,
+
+00:23:21.578 --> 00:23:25.302
+the corresponding count is one
+hundred and twenty one terms.
+
+00:23:25.302 --> 00:23:27.895
+These are sufficient
+counts from the estimate,
+
+00:23:27.895 --> 00:23:30.117
+and the actual error can be smaller.
+
+00:23:30.117 --> 00:23:33.935
+On each fixed inner target,
+the upper bound for the whole tail
+
+00:23:33.935 --> 00:23:38.260
+tends to zero as N grows, because
+its ratio is strictly below one.
+
+00:23:38.260 --> 00:23:42.002
+The identity theorem identifies
+each limit with the function
+
+00:23:42.002 --> 00:23:45.080
+that the series recovers
+on the real interval.
+
+00:23:45.080 --> 00:23:48.382
+For this rational function
+the finite partial
+
+00:23:48.382 --> 00:23:51.729
+sums have positive uniform
+error on each inner target.
+
+00:23:51.729 --> 00:23:54.214
+At the violet outer radius itself,
+
+00:23:54.214 --> 00:23:57.474
+r would equal rho and
+the ratio would be one,
+
+00:23:57.474 --> 00:24:01.752
+so this estimate gives no uniform
+convergence guarantee there.
 

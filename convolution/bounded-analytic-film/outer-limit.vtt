@@ -4,128 +4,260 @@ WEBVTT
 Move the inner contour outward.
 
 00:00:02.070 --> 00:00:06.821
-Fix rho at two point one five and keep the function and its outer norm fixed.
+Fix rho at two point one five and keep
+the function and its outer norm fixed.
 
 00:00:06.821 --> 00:00:10.250
-The amber ellipse starts at the inner radius from the lesson.
+The amber ellipse starts
+at the inner radius from the lesson.
 
 00:00:10.250 --> 00:00:14.958
-Its value is one point five four zero five before display rounding.
+Its value is one point five four
+zero five before display rounding.
 
 00:00:14.958 --> 00:00:17.085
 Expand it toward the violet rim.
 
-00:00:17.085 --> 00:00:22.732
-Along the way, the perimeter and the gap s minus its reciprocal both change continuously.
+00:00:17.085 --> 00:00:19.250
+Along the way, the perimeter
 
-00:00:22.732 --> 00:00:28.315
-Their quotient therefore tends to the outer perimeter constant, since rho is greater than one.
+00:00:19.250 --> 00:00:22.732
+and the gap s minus its reciprocal
+both change continuously.
+
+00:00:22.732 --> 00:00:26.321
+Their quotient therefore tends
+to the outer perimeter constant,
+
+00:00:26.321 --> 00:00:28.315
+since rho is greater than one.
 
 00:00:28.315 --> 00:00:31.359
-The coefficient stays on the left of every inequality.
+The coefficient stays
+on the left of every inequality.
 
-00:00:31.359 --> 00:00:40.569
-Taking the limit on the right gives the theorem without ever needing values of a general bounded holomorphic function on the outer boundary.
+00:00:31.359 --> 00:00:35.956
+Taking the limit on the right gives
+the theorem without ever needing
 
-00:00:40.569 --> 00:00:43.403
+00:00:35.956 --> 00:00:40.699
+values of a general bounded holomorphic
+function on the outer boundary.
+
+00:00:40.753 --> 00:00:42.954
+Why is the limiting number still a bound?
+
+00:00:43.264 --> 00:00:47.127
+Imagine the coefficient were
+a little larger than the violet limit.
+
+00:00:47.297 --> 00:00:48.685
+Move the contour out,
+
+00:00:48.685 --> 00:00:52.547
+and eventually the gold bound would
+fall below that imagined value.
+
+00:00:52.717 --> 00:00:57.263
+But every inner contour already gives
+a valid upper bound, so this is impossible.
+
+00:00:57.433 --> 00:01:01.680
+We took a limit of numbers and never
+needed a boundary value of the function.
+
+00:01:02.236 --> 00:01:05.070
 Read degree ten on the logarithmic scale.
 
-00:00:43.403 --> 00:00:47.131
-The cyan curve holds the coefficients of our fixed function.
+00:01:05.070 --> 00:01:08.798
+The cyan curve holds the coefficients
+of our fixed function.
 
-00:00:47.131 --> 00:00:49.685
+00:01:08.798 --> 00:01:11.352
 The amber curve gives the inner envelope.
 
-00:00:49.685 --> 00:00:51.982
+00:01:11.352 --> 00:01:13.649
 The violet curve gives its outer limit.
 
-00:00:51.982 --> 00:00:53.683
+00:01:13.649 --> 00:01:15.350
 Read all three at degree ten.
 
-00:00:53.683 --> 00:00:58.391
-The real coefficient is about three point eight times ten to the minus seven.
+00:01:15.350 --> 00:01:20.058
+The real coefficient is about three
+point eight times ten to the minus seven.
 
-00:00:58.391 --> 00:01:01.712
-The inner estimate is about zero point four two three.
+00:01:20.058 --> 00:01:23.379
+The inner estimate is about
+zero point four two three.
 
-00:01:01.712 --> 00:01:09.001
-As the amber contour approaches the violet one, the amber marker descends to about zero point zero one zero eight.
+00:01:23.379 --> 00:01:26.258
+As the amber contour
+approaches the violet one,
 
-00:01:09.001 --> 00:01:10.787
+00:01:26.258 --> 00:01:30.668
+the amber marker descends to about
+zero point zero one zero eight.
+
+00:01:30.668 --> 00:01:32.454
 The cyan marker stays put.
 
-00:01:10.787 --> 00:01:16.968
-Each step of four powers of ten on this vertical axis represents a factor of ten thousand.
+00:01:32.454 --> 00:01:35.899
+Each step of four powers
+of ten on this vertical
 
-00:01:16.968 --> 00:01:19.098
+00:01:35.899 --> 00:01:38.635
+axis represents a factor of ten thousand.
+
+00:01:38.635 --> 00:01:40.765
 Estimate the perimeter in two ways.
 
-00:01:19.098 --> 00:01:22.982
-On the outer ellipse the mint curve is the speed of the boundary point.
+00:01:40.765 --> 00:01:44.649
+On the outer ellipse the mint curve
+is the speed of the boundary point.
 
-00:01:22.982 --> 00:01:26.033
-Integrating the mint height in angle gives the perimeter.
+00:01:44.649 --> 00:01:47.700
+Integrating the mint height
+in angle gives the perimeter.
 
-00:01:26.033 --> 00:01:31.666
-Sample it at equally spaced angles and multiply the sum of the heights by the angular step.
+00:01:47.700 --> 00:01:49.790
+Sample it at equally spaced angles
 
-00:01:31.666 --> 00:01:35.229
-This quadrature gives a perimeter of about six point eight three.
+00:01:49.790 --> 00:01:53.333
+and multiply the sum
+of the heights by the angular step.
 
-00:01:35.229 --> 00:01:40.627
-For an analytic upper bound, consider the real and imaginary components of the tangent.
+00:01:53.333 --> 00:01:56.896
+This quadrature gives a perimeter
+of about six point eight three.
 
-00:01:40.627 --> 00:01:45.855
-The squared speed is a squared times sine squared plus b squared times cosine squared.
+00:01:56.896 --> 00:01:58.771
+For an analytic upper bound,
 
-00:01:45.855 --> 00:01:52.789
-Since b is at most a, the squared speed is at most a squared, so the gold horizontal line bounds every speed.
+00:01:58.771 --> 00:02:02.294
+consider the real and imaginary
+components of the tangent.
 
-00:01:52.789 --> 00:01:59.296
-The rectangle under that ceiling has width two pi and height a, hence the perimeter is at most two pi a.
+00:02:02.294 --> 00:02:05.396
+The squared speed is
+a squared times sine squared
 
-00:01:59.296 --> 00:02:06.508
-Divide this perimeter bound by pi times rho minus its reciprocal, the denominator inherited from the kernel.
+00:02:05.396 --> 00:02:07.522
+plus b squared times cosine squared.
 
-00:02:06.508 --> 00:02:12.396
-Substituting the horizontal semiaxis for a gives the displayed upper bound for C infinity.
+00:02:07.522 --> 00:02:11.448
+Since b is at most a, the squared
+speed is at most a squared,
 
-00:02:12.396 --> 00:02:20.141
-At degree ten, the mint perimeter calculation gives about zero point zero one zero eight for the coefficient envelope.
+00:02:11.448 --> 00:02:14.456
+so the gold horizontal
+line bounds every speed.
 
-00:02:20.141 --> 00:02:26.514
-The gold elementary estimate gives about zero point zero one three for the same envelope.
+00:02:14.456 --> 00:02:18.325
+The rectangle under that ceiling
+has width two pi and height a,
 
-00:02:26.514 --> 00:02:28.836
+00:02:18.325 --> 00:02:20.963
+hence the perimeter is at most two pi a.
+
+00:02:20.963 --> 00:02:25.394
+Divide this perimeter bound by pi
+times rho minus its reciprocal,
+
+00:02:25.394 --> 00:02:28.175
+the denominator inherited from the kernel.
+
+00:02:28.175 --> 00:02:30.179
+Substituting the horizontal
+
+00:02:30.179 --> 00:02:34.063
+semiaxis for a gives the displayed
+upper bound for C infinity.
+
+00:02:34.063 --> 00:02:38.108
+At degree ten, the mint
+perimeter calculation gives about
+
+00:02:38.108 --> 00:02:41.808
+zero point zero one zero eight
+for the coefficient envelope.
+
+00:02:41.808 --> 00:02:44.834
+The gold elementary
+estimate gives about zero
+
+00:02:44.834 --> 00:02:48.181
+point zero one three for the same envelope.
+
+00:02:48.181 --> 00:02:50.503
 Follow one coefficient through the proof.
 
-00:02:28.836 --> 00:02:33.978
-On this graph, cyan follows the actual Legendre coefficients of our fixed function.
+00:02:50.503 --> 00:02:53.553
+On this graph,
+cyan follows the actual Legendre
 
-00:02:33.978 --> 00:02:40.763
-At degree ten the contour integral gives the cyan point, independent of the chosen inner circle radius.
+00:02:53.553 --> 00:02:55.645
+coefficients of our fixed function.
 
-00:02:40.763 --> 00:02:46.801
-Taking absolute values and bounding the kernel gives the amber envelope on the same degree axis.
+00:02:55.645 --> 00:02:59.440
+At degree ten the contour
+integral gives the cyan point,
 
-00:02:46.801 --> 00:02:54.695
-Its factor s to the minus n comes from the first surviving negative power and the geometric sum on the pulled back circle.
+00:02:59.440 --> 00:03:02.430
+independent of the chosen
+inner circle radius.
 
-00:02:54.695 --> 00:02:58.216
-Let s increase to rho, the fixed outer circle radius.
+00:03:02.430 --> 00:03:05.325
+Taking absolute values
+and bounding the kernel
 
-00:02:58.216 --> 00:03:02.974
-The limiting envelope is violet, and the cyan coefficients still stay below it.
+00:03:05.325 --> 00:03:08.468
+gives the amber envelope
+on the same degree axis.
 
-00:03:02.974 --> 00:03:08.820
-To see why the violet curve eventually falls, compare the bounds at two consecutive degrees.
+00:03:08.468 --> 00:03:12.674
+Its factor s to the minus n
+comes from the first surviving
 
-00:03:08.820 --> 00:03:14.687
-Their ratio is two n plus three divided by two n plus one, times one over rho.
+00:03:12.674 --> 00:03:16.362
+negative power and the geometric
+sum on the pulled back circle.
 
-00:03:14.687 --> 00:03:21.258
-The first factor tends to one, leaving one over rho, about zero point four six five for this ellipse.
+00:03:16.362 --> 00:03:19.883
+Let s increase to rho,
+the fixed outer circle radius.
 
-00:03:21.258 --> 00:03:29.167
-This limiting contraction explains the geometric slope of the upper envelope and the guarantee of coefficient decay.
+00:03:19.883 --> 00:03:24.641
+The limiting envelope is violet, and
+the cyan coefficients still stay below it.
+
+00:03:24.641 --> 00:03:27.607
+To see why the violet
+curve eventually falls,
+
+00:03:27.607 --> 00:03:30.487
+compare the bounds at two
+consecutive degrees.
+
+00:03:30.487 --> 00:03:34.806
+Their ratio is two n plus three
+divided by two n plus one,
+
+00:03:34.806 --> 00:03:36.354
+times one over rho.
+
+00:03:36.354 --> 00:03:39.836
+The first factor tends to one,
+leaving one over rho,
+
+00:03:39.836 --> 00:03:42.925
+about zero point four six
+five for this ellipse.
+
+00:03:42.925 --> 00:03:46.501
+This limiting contraction
+explains the geometric slope
+
+00:03:46.501 --> 00:03:50.964
+of the upper envelope and
+the guarantee of coefficient decay.
 

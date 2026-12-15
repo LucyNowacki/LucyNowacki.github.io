@@ -41,20 +41,21 @@
     </section>
     <section class="ext-part">
       <h4>Reconstruct on a smaller ellipse</h4>
-      <p>Now take any input of unit Hardy norm on the fixed outer ellipse \(E_R\). Move the inner ellipse \(E_r\), then keep more Legendre terms. The outline of \(E_r\) shows where the error is controlled throughout its interior and up to its boundary.</p>
+      <p>Now take any input of unit Hardy norm on the fixed outer ellipse \(E_R\). Move the inner ellipse \(E_r\), then keep more Legendre terms. The outline of \(E_r\) shows where the error is controlled throughout its interior and up to its boundary. The red interval marks the limit at radius one. Its endpoints are the common foci in True scale.</p>
       <div class="ext-controls"><label for="ext-r">Inner target parameter \(r\) <output for="ext-r" id="ext-r-value"></output>
         <input id="ext-r" type="range" min="1.01" max="1.49" value="1.20" step="0.01"></label>
         <label for="ext-N">Terms kept \(N\) <output for="ext-N" id="ext-N-value"></output>
           <input id="ext-N" type="range" min="1" max="120" value="24" step="1"></label></div>
-      <div class="ext-row"><figure class="ext-chart"><figcaption>Two ellipses with common foci</figcaption>
-        <svg viewBox="0 0 360 158" role="img" aria-label="Outer and inner Bernstein ellipses with the same horizontal and vertical scale and foci at minus one and one">
-          <ellipse id="ext-outer" cx="180" cy="74" fill="#cdb0eb" fill-opacity=".07" stroke="#cdb0eb" stroke-width="2"/>
-          <ellipse id="ext-inner" cx="180" cy="74" fill="#ffd16e" fill-opacity=".08" stroke="#ffd16e" stroke-width="2"/>
-          <line x1="34" y1="74" x2="326" y2="74" stroke="#f386ce" stroke-width="2"/>
-          <circle cx="34" cy="74" r="3" fill="#f386ce"/><circle cx="326" cy="74" r="3" fill="#f386ce"/>
-          <g fill="#f9c3e5" text-anchor="middle"><text x="34" y="94">−1</text><text x="326" y="94">1</text></g>
+      <div class="ext-row"><figure class="ext-chart"><figcaption>Nested ellipses and their limiting interval</figcaption>
+        <label>Ellipse view <select data-confocal-size><option value="illustration">Short interval</option><option value="1">True scale</option><option value="2">True scale · half size</option><option value="3">True scale · one-third size</option></select></label>
+        <svg id="ext-confocal" viewBox="0 0 360 340" role="img" aria-label="Nested ellipse outlines and their marked real interval">
+          <g transform="translate(180 170)">
+            <ellipse id="ext-outer" fill="#cdb0eb" fill-opacity=".07" stroke="#cdb0eb" stroke-width="2"/>
+            <ellipse id="ext-inner" fill="#ffd16e" fill-opacity=".08" stroke="#ffd16e" stroke-width="2"/>
+            <g id="ext-foci"></g>
+          </g>
         </svg>
-        <div class="ext-legend"><span class="ext-lilac">Outer input \(R=1.50\)</span><span class="ext-amber">Inner target \(r=\)<b id="ext-inner-label"></b></span></div></figure>
+        <div class="ext-legend"><span class="ext-lilac">Outer input \(R=1.50\)</span><span class="ext-amber">Inner target \(r=\)<b id="ext-inner-label"></b></span><span>Real interval \([-1,1]\)</span></div></figure>
         <div class="ext-ledger"><h5 id="ext-first"></h5>
           <dl><div><dt class="ext-lilac">Lemma 1.10 · coefficient factor \(R^{-N}\)</dt><dd id="ext-decay"></dd></div>
             <div><dt class="ext-amber">Lemma 1.6(a) · basis growth bound \(r^N\)</dt><dd id="ext-growth"></dd></div>
@@ -88,17 +89,24 @@
     setText('ext-gap',format(epsilon * 2 / 3));
     setText('ext-gap-bound',format(5 * shape * radius ** -2 * distance));
   }
-  function setEllipse(id, r) {
-    const ellipse = byId(id);
-    ellipse.setAttribute('rx', 146 * (r + 1/r) / 2);
-    ellipse.setAttribute('ry', 146 * (r - 1/r) / 2);
+  function drawEllipses(inner) {
+    const [a,b]=window.ConfocalView.create({scale:1,mode:"1"}).axes(radius);
+    const view=window.ConfocalView.create({scale:Math.min(157/a,115/b)});
+    for (const [id,r] of [['ext-inner',inner],['ext-outer',radius]]) {
+      const [rx,ry]=view.axes(r);
+      byId(id).setAttribute('rx',rx);
+      byId(id).setAttribute('ry',ry);
+    }
+    const foci=byId('ext-foci');
+    foci.replaceChildren();
+    window.ConfocalView.drawFocalGuide(foci,{cx:0,cy:0,focal:view.focal},'#ff6678');
   }
   function showRestriction() {
     const inner = Number(byId('ext-r').value), kept = Number(byId('ext-N').value);
     const ratio = inner / radius;
     byId('ext-r-value').value = inner.toFixed(2);
     byId('ext-N-value').value = kept;
-    setEllipse('ext-inner', inner);
+    drawEllipses(inner);
     setText('ext-inner-label', inner.toFixed(2));
     setText('ext-first','First omitted degree N = ' + kept);
     setText('ext-decay', format(radius ** -kept));
@@ -107,7 +115,8 @@
     setText('ext-ratio', 'Each additional degree multiplies the geometric factor by ' + format(ratio) + '.');
     setText('ext-tail', format(shape * math.tailSeries(kept,ratio)));
   }
-  setEllipse('ext-outer', radius);
+  window.addEventListener('confocal-view-change',showRestriction);
+  panel.querySelector('[data-confocal-size]').value=String(window.ConfocalView.mode);
   byId('ext-m').addEventListener('input',showExtension);
   byId('ext-r').addEventListener('input',showRestriction);
   byId('ext-N').addEventListener('input',showRestriction);

@@ -22,6 +22,7 @@
     <div class="space-layout"><div class="space-stage"><svg class="space-scene" role="img" aria-label="An annulus with the outer coefficient contour and reciprocal circle above the image ellipse, with corresponding points and semiaxes"></svg>
     <div class="space-legend math-static"><span style="color:#65dfe5">● Coefficient contour \(|z|=\varrho\)</span><span style="color:#f9ad86">◌ Reciprocal circle \(|z|=1/\varrho\)</span><span style="color:#ded7ed">┄ Unit circle</span><span style="color:#ff718a">━ \([-1,1]\)</span></div></div>
     <div class="space-data"><h4>Circle and ellipse head-on</h4>
+    <label>Ellipse view <select data-confocal-size><option value="illustration">Short interval</option><option value="1">True scale</option><option value="2">True scale · half size</option><option value="3">True scale · one-third size</option></select></label>
     <div class="kw-controls" role="group" aria-label="Tangent comparison"><button type="button" data-inset="curves" aria-pressed="true">Trace the curves</button><button type="button" data-inset="vectors" aria-pressed="false">Align tangent tails</button></div>
     <svg class="space-inset" style="height:auto;aspect-ratio:280/200" role="img" aria-label="Front-on drawing of the source circle and its corresponding ellipse"></svg>
     <div class="space-legend"><span style="color:#65dfe5">● Circle</span><span style="color:#d0abff">● Ellipse</span></div>
@@ -32,8 +33,8 @@
     <article style="min-width:0"><h4>What sets the ellipse’s width and height?</h4>
     <div class="math-static">\[\Gamma_\varrho(\theta)=a\cos\theta+i\,b\sin\theta.\]
      \[\begin{aligned}a&=\tfrac12(\varrho+\varrho^{-1}),\\ b&=\tfrac12(\varrho-\varrho^{-1}).\end{aligned}\]</div>
-    <p class="math-static">The dashed radii on the ellipse reach its right-hand tip \(a\) and upper tip \(ib\). At \(\theta=0\) its speed is \(b\), and at \(\theta=\pi/2\) its speed is \(a\). Increase \(\varrho\) to watch the minor semiaxis open away from the interval.</p><output data-map-semiaxes></output></article></div>
-    `+cameraControls(-12,29)+String.raw`<p class="kw-disc-note">Drag to turn the camera. The two planes share a coordinate scale. Height separates the planes. The two gold tangents are drawn at 0.45 of their coordinate lengths.</p></section>`;
+    <p class="math-static">In True scale, the dashed radii on the ellipse reach its right-hand tip \(a\) and upper tip \(ib\). At \(\theta=0\) its speed is \(b\), and at \(\theta=\pi/2\) its speed is \(a\). Increase \(\varrho\) to watch the minor semiaxis open away from the interval.</p><output data-map-semiaxes></output></article></div>
+    `+cameraControls(-12,29)+String.raw`<p class="kw-disc-note">Drag to rotate and tilt the upper circle plane. The lower ellipse faces you so you can see its collapse onto the red interval. Gold arrows follow the displayed curves. In True scale, both planes use the same physical unit.</p></section>`;
   if (history) history.innerHTML = String.raw`<details class="kw-card space-card"><summary>Explore the last truncation discs in 3D</summary>
     <p class="math-static">Each horizontal slice is a complex plane. Increasing the retained count by one shifts its centre by the next arrow and multiplies its radius by \(\varrho^{-2}\). The highlighted top slice uses the current \(L\).</p>
     <div class="space-layout"><div class="space-stage"><svg class="space-scene" role="img" aria-label="Stacked remainder discs at successive retained counts"></svg></div>
@@ -83,9 +84,14 @@
       svg.attr('viewBox','0 0 '+w+' '+h);svg.selectAll('*').remove();
       const u=rad(+yaw.value), v=rad(+tilt.value);
       // Use the circular orbit envelope, so the scale is stable while rotating.
-      const scale=Math.min((w-34)/(2*box.radius),(h-44)/(2*box.radius*Math.sin(v)+box.gap*Math.cos(v)));
-      const P=(x,y,z)=>[w/2+scale*(x*Math.cos(u)+y*Math.sin(u)),
-        h/2-scale*((-x*Math.sin(u)+y*Math.cos(u))*Math.sin(v)+z*Math.cos(v))];
+      const isMap=section===map;
+      const scale=isMap ? Math.min((w-40)/(2*box.radius),(h*.245-10)/Math.max(1.1,box.radius*Math.sin(v)))
+        : Math.min((w-34)/(2*box.radius),(h-44)/(2*box.radius*Math.sin(v)+box.gap*Math.cos(v)));
+      function P(x,y,z) {
+        if (isMap && z<0) return [w/2+scale*x,h*.74-scale*y];
+        const depth=(-x*Math.sin(u)+y*Math.cos(u))*Math.sin(v);
+        return [w/2+scale*(x*Math.cos(u)+y*Math.sin(u)),isMap?h*.26-scale*depth:h/2-scale*(depth+z*Math.cos(v))];
+      }
       section.querySelector('[data-cam-read=yaw]').value=yaw.value+'°';
       section.querySelector('[data-cam-read=tilt]').value=tilt.value+'°';
       drawScene(svg,P,scale,w,h);
@@ -109,7 +115,7 @@
     return draw;
   }
   let insetView = 'curves';
-  function tangentInset(z,omega,tangent) {
+  function tangentInset(z,tangent) {
     const svg=d3.select(map.querySelector('.space-inset')).attr('viewBox','0 0 280 200');
     svg.selectAll('*').remove();
     const curveView=insetView==='curves', origin=[140,99], scale=(curveView?77:83)/state.rho;
@@ -118,29 +124,39 @@
     text(svg,[269,92],'Re',pale,'end');text(svg,[147,16],'Im',pale);
     const circleTangent=math.C(-z.im,z.re);
     if (curveView) {
-      const a=(state.rho+1/state.rho)/2,b=(state.rho-1/state.rho)/2;
+      const view=window.ConfocalView.create({scale});
+      const [rx,ry]=view.axes(state.rho), a=rx/scale, b=ry/scale;
       const trace=(major,minor,color)=>{
-        ring(svg,at,major,minor,0,color,'none',1.1).attr('opacity',.55);
+        svg.append('ellipse').attr('cx',origin[0]).attr('cy',origin[1])
+          .attr('rx',scale*major).attr('ry',scale*minor).attr('stroke',color)
+          .attr('stroke-width',1.1).attr('fill','none').attr('opacity',.55);
         const sweep=rad(state.theta),steps=Math.max(1,Math.ceil(state.theta/3));
         const points=Array.from({length:steps+1},(_,i)=>at(major*Math.cos(sweep*i/steps),minor*Math.sin(sweep*i/steps)));
         svg.append('path').attr('d','M'+points.join('L')).attr('stroke',color).attr('fill','none').attr('stroke-width',2.7);
       };
-      trace(state.rho,state.rho,cyan);trace(a,b,lilac);
+      const source=view.illustrated?1:view.focal/scale;
+      trace(source*state.rho,source*state.rho,cyan);trace(a,b,lilac);
       const realTip=at(a,0), imagTip=at(0,b);
       line(svg,origin,realTip,pale,1.5,'4 4');line(svg,origin,imagTip,pale,1.5,'4 4');
       text(svg,[realTip[0]+3,realTip[1]+14],'a',pale);
       text(svg,[imagTip[0]-5,imagTip[1]-5],'ib',pale,'end');
-      for (const [pos,vec,color] of [[z,circleTangent,cyan],[omega,tangent,lilac]]) {
-        const p=at(pos.re,pos.im);
-        arrow(svg,p,at(pos.re+.45*vec.re,pos.im+.45*vec.im),color);mark(svg,p,color,4.3);
+      const [x0,y0]=origin,f=view.focal;
+      window.ConfocalView.drawFocalGuide(svg.node(),{cx:x0,cy:y0,focal:f},'#ff7189');
+      const angle=rad(state.theta);
+      for(const [offset,vec,color] of [
+        [[source*scale*z.re,source*scale*z.im],[source*scale*circleTangent.re,source*scale*circleTangent.im],cyan],
+        [view.at(state.rho,angle),view.tangent(state.rho,angle),lilac]
+      ]) {
+        const p=[x0+offset[0],y0-offset[1]];
+        arrow(svg,p,[p[0]+.45*vec[0],p[1]-.45*vec[1]],color);mark(svg,p,color,4.3);
       }
     } else {
       arrow(svg,origin,at(circleTangent.re,circleTangent.im),cyan,5);
       arrow(svg,origin,at(tangent.re,tangent.im),lilac,3);mark(svg,origin,pale,3);
     }
     map.querySelector('[data-inset-explanation]').textContent=curveView
-      ? 'Move the point to trace both curves from their right tips. Each arrow begins at its own point. Both curves use the same real and imaginary axes.'
-      : 'Both tangent vectors now start at zero. Compare the ellipse tangent’s length and direction with the circle tangent at the same angle.';
+      ? 'Move the point to trace both curves from their right tips. Each arrow follows its curve at the marked point. Choose True scale to compare Euclidean lengths.'
+      : 'These are the physical tangent vectors on one Euclidean scale. Both start at zero so you can compare their lengths and directions.';
   }
   // A compound path leaves the inner sheet visible through the exterior annulus.
   function band(svg,P,outer,inner,height,color,opacity) {
@@ -148,22 +164,28 @@
     svg.append('path').attr('d','M'+circle(outer).join('L')+'ZM'+circle(inner).join('L')+'Z')
       .attr('fill',color).attr('fill-opacity',opacity).attr('fill-rule','evenodd');
   }
-  const drawMap=makeScene(map,{radius:1.42,gap:1.65},(svg,P,scale,w,h)=>{
+  const drawMap=makeScene(map,{radius:1.42,gap:1.65},(svg,project,scale,w,h)=>{
     const {rho,theta}=state, t=rad(theta), top=.825, bottom=-top;
-    const a=(1+rho**-2)/2,b=(1-rho**-2)/2;
+    // This scene measures plane offsets in units of the source radius.
+    const view=window.ConfocalView.create({scale:1/rho});
+    const source=view.illustrated?1:rho*view.focal;
+    const P=(x,y,z)=>project(z===top?x*source:x,z===top?y*source:y,z);
+    const [a,b]=view.axes(rho);
     function layer(z,tint) {
       const R=.97;
       const corner=(x,y)=>P(x*R,y*R,z);
       path(svg,[corner(-1,-1),corner(1,-1),corner(1,1),corner(-1,1)],tint,tint,1,.10);
-      for (const i of [-1,-.5,0,.5,1]) {
+      for (const i of (view.illustrated && z===bottom?[0]:[-1,-.5,0,.5,1])) {
         const sw=i===0?1.45:.7;
         line(svg,corner(i,-1),corner(i,1),tint,sw).attr('opacity',i===0?.48:.19);
         line(svg,corner(-1,i),corner(1,i),tint,sw).attr('opacity',i===0?.48:.19);
       }
     }
-    layer(bottom,lilac);ring(svg,P,a,b,bottom,lilac);
-    line(svg,P(-1/rho,0,bottom),P(1/rho,0,bottom),rose,3);
-    for (const sign of [-1,1]) mark(svg,P(sign/rho,0,bottom),rose,2.6);
+    layer(bottom,lilac);
+    const [cx,cy]=P(0,0,bottom);
+    svg.append('ellipse').attr('cx',cx).attr('cy',cy).attr('rx',scale*a).attr('ry',scale*b)
+      .attr('stroke',lilac).attr('stroke-width',2.8).attr('fill','none');
+    window.ConfocalView.drawFocalGuide(svg.node(),{cx,cy,focal:scale*view.focal},'#ff7189');
     for(const [x,y] of [[a,0],[0,b]]) {
       line(svg,P(0,0,bottom),P(x,y,bottom),pale,2,'4 5');mark(svg,P(x,y,bottom),pale,2.8);
     }
@@ -202,17 +224,18 @@
     arrow(svg,B,P(a*(c-.45*s),b*(s+.45*c),bottom),gold);
     mark(svg,A,cyan,5);mark(svg,B,lilac,5);
     const z=math.polar(rho,t), tangent=math.tangent(rho,t), j=math.joukowskiPrime(z);
-    const omega=math.joukowski(z), partner=math.polar(unit,-t);
-    tangentInset(z,omega,tangent);
+    const partner=math.polar(unit,-t);
+    tangentInset(z,tangent);
     map.querySelector('[data-map-preimages]').value=partnerOn
       ? 'Outer radius '+number(rho)+'   ·   reciprocal radius '+number(unit)+'   ·   z⁻¹ ≈ '+coordinate(partner)
       : 'Outer radius '+number(rho)+'   ·   evaluation at z ≈ '+coordinate(z);
-    map.querySelector('[data-map-semiaxes]').value='Real semiaxis a ≈ '+number(a*rho)+'   ·   imaginary semiaxis b ≈ '+number(b*rho);
+    map.querySelector('[data-map-semiaxes]').value='Real semiaxis a ≈ '+number((rho+1/rho)/2)+'   ·   imaginary semiaxis b ≈ '+number((rho-1/rho)/2);
     map.querySelector('[data-map-angle]').value=theta+'°'; map.querySelector('[data-map-theta]').value=theta;
     map.querySelector('[data-map-points]').value='z ≈ '+coordinate(z)+'   →   ω ≈ '+coordinate(math.joukowski(z));
     map.querySelector('[data-map-speeds]').value='Speed on circle '+number(rho)+'   ·   on ellipse '+number(math.abs(tangent));
     map.querySelector('[data-map-scale]').value='Tangent scale ×'+number(math.abs(j))+'   ·   turn '+number(Math.atan2(j.im,j.re)*180/Math.PI)+'°';
   });
+  window.addEventListener('confocal-view-change',drawMap);
   map.querySelector('[data-map-theta]').addEventListener('input',e=>{
     lab.dispatchEvent(new CustomEvent('kernel:set',{detail:{theta:+e.target.value}}));
   });

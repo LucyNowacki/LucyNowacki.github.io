@@ -1,0 +1,554 @@
+WEBVTT
+
+00:00:00.230 --> 00:00:02.526
+Choose the degree where the tail begins.
+
+00:00:02.566 --> 00:00:05.067
+Distilled Lemma three
+point twenty gives exact
+
+00:00:05.067 --> 00:00:09.513
+expressions for the retained sum,
+the omitted tail, and their total.
+
+00:00:09.553 --> 00:00:12.073
+Let capital R be the outer
+ellipse parameter,
+
+00:00:12.073 --> 00:00:14.259
+and let little r be the inner one.
+
+00:00:14.299 --> 00:00:15.529
+Both exceed one.
+
+00:00:15.569 --> 00:00:19.091
+Their ratio, q, lies strictly
+between zero and one.
+
+00:00:19.381 --> 00:00:21.933
+Degree n is the label on a single bar.
+
+00:00:21.973 --> 00:00:25.165
+Its height is two n plus one,
+times q to the n.
+
+00:00:25.205 --> 00:00:29.165
+Capital N is the number of degrees
+we retain, starting at zero.
+
+00:00:29.205 --> 00:00:33.250
+At N equal to two, the cyan
+bars have degrees zero and one.
+
+00:00:33.290 --> 00:00:37.217
+The violet tail begins at degree
+two and continues indefinitely.
+
+00:00:38.230 --> 00:00:40.910
+Turn a geometric term into a weighted term.
+
+00:00:40.950 --> 00:00:43.246
+Begin with the simple bar q to the n.
+
+00:00:43.286 --> 00:00:45.262
+Differentiate with respect to q.
+
+00:00:45.302 --> 00:00:48.771
+The exponent n comes down,
+and the power falls by one.
+
+00:00:48.811 --> 00:00:52.153
+Multiplying by q restores
+the original power.
+
+00:00:52.193 --> 00:00:55.325
+Multiplying by two and
+adding the original bar
+
+00:00:55.325 --> 00:00:58.701
+gives exactly two n
+plus one copies of that bar.
+
+00:00:58.991 --> 00:01:00.946
+Watch this happen to degree two.
+
+00:01:00.986 --> 00:01:04.733
+At q equal to one half,
+the original bar is one quarter.
+
+00:01:04.773 --> 00:01:08.370
+Twice q times the derivative
+contributes four more quarters.
+
+00:01:08.410 --> 00:01:10.173
+Together they make five quarters.
+
+00:01:10.213 --> 00:01:12.476
+The rule acts on every degree separately.
+
+00:01:13.230 --> 00:01:15.462
+Split the ordinary geometric series.
+
+00:01:15.502 --> 00:01:20.294
+Without the degree weights, the full
+row sums to one divided by one minus q.
+
+00:01:20.334 --> 00:01:24.422
+The tail beginning at degree capital N
+is a scaled copy of that row.
+
+00:01:24.462 --> 00:01:26.733
+Its first bar has height q to the N,
+
+00:01:26.733 --> 00:01:29.627
+and the ratio between neighbouring
+heights is still q.
+
+00:01:29.917 --> 00:01:32.789
+Subtract this geometric
+tail from the whole row.
+
+00:01:32.829 --> 00:01:38.154
+The first N bars have sum one minus q
+to the N, divided by one minus q.
+
+00:01:38.194 --> 00:01:39.902
+These are the three ordinary
+
+00:01:39.902 --> 00:01:43.423
+expressions to which we apply
+the same differential operator.
+
+00:01:43.713 --> 00:01:46.222
+Why may we differentiate the infinite sums?
+
+00:01:46.262 --> 00:01:48.772
+Fix any upper limit b strictly below one.
+
+00:01:48.812 --> 00:01:51.353
+Throughout the interval from zero to b,
+
+00:01:51.353 --> 00:01:56.121
+each derivative has size at most n
+times b to the power n minus one.
+
+00:01:56.161 --> 00:01:59.780
+These comparison terms are
+summable by the ratio test.
+
+00:01:59.820 --> 00:02:03.246
+Thus the derivative series
+converges uniformly there.
+
+00:02:03.286 --> 00:02:07.512
+Every q strictly inside the unit
+interval lies in such a window.
+
+00:02:08.012 --> 00:02:10.410
+Can one estimate cover all these slopes?
+
+00:02:10.720 --> 00:02:13.901
+Let the ratio move between zero
+and three quarters.
+
+00:02:14.071 --> 00:02:18.511
+For each degree, the slope of its power is
+largest at the right endpoint.
+
+00:02:18.681 --> 00:02:23.291
+From degree six onward, the next ceiling is
+at most seven eighths of the current one.
+
+00:02:23.461 --> 00:02:27.815
+A single geometric tail now controls
+the slopes throughout this window.
+
+00:02:28.897 --> 00:02:30.297
+Differentiate the tail.
+
+00:02:30.337 --> 00:02:32.484
+Its two factors have different jobs.
+
+00:02:32.524 --> 00:02:35.545
+The first factor, q to the N,
+locates the cutoff.
+
+00:02:35.585 --> 00:02:40.292
+The second factor, one over one minus q,
+sums all subsequent shifts.
+
+00:02:40.332 --> 00:02:43.662
+The product rule differentiates
+each factor in turn.
+
+00:02:43.952 --> 00:02:49.448
+Twice q times the first contribution
+gives two N copies of the geometric tail.
+
+00:02:49.488 --> 00:02:52.978
+Adding the original tail
+gives two N plus one copies.
+
+00:02:53.018 --> 00:02:57.810
+The second contribution comes
+from differentiating one over one minus q.
+
+00:02:57.850 --> 00:02:59.442
+Its denominator is squared.
+
+00:02:59.482 --> 00:03:00.882
+Look at an omitted bar.
+
+00:03:00.922 --> 00:03:06.162
+Its violet base carries two capital N
+plus one copies of the geometric bar.
+
+00:03:06.202 --> 00:03:10.364
+Its mint cap supplies two more copies
+for each degree past the cutoff.
+
+00:03:10.654 --> 00:03:13.143
+Put both terms over that
+squared denominator.
+
+00:03:13.183 --> 00:03:16.737
+Collect the powers q to the N
+and q to the N plus one.
+
+00:03:16.777 --> 00:03:19.489
+This is the exact violet
+tail in the thesis.
+
+00:03:20.345 --> 00:03:22.291
+Where does the minus sign come from?
+
+00:03:22.602 --> 00:03:26.911
+Start the tail at degree two. Both pieces
+from the product rule are positive.
+
+00:03:27.081 --> 00:03:32.075
+To square the first denominator, multiply
+its numerator by one minus the ratio.
+
+00:03:32.245 --> 00:03:36.198
+That gives five negative cubes.
+The second piece restores two of them.
+
+00:03:36.368 --> 00:03:39.136
+Three negative cubes
+remain in the numerator.
+
+00:03:39.136 --> 00:03:41.360
+The tail itself is still positive.
+
+00:03:42.563 --> 00:03:44.902
+Recover the total and the finite sum.
+
+00:03:44.942 --> 00:03:47.920
+Apply the same rule
+to one over one minus q.
+
+00:03:47.960 --> 00:03:51.451
+Its derivative is one
+over the square of one minus q.
+
+00:03:51.491 --> 00:03:54.873
+Multiplying by twice q
+and adding the original
+
+00:03:54.873 --> 00:03:57.530
+expression leaves one
+plus q in the numerator.
+
+00:03:57.820 --> 00:04:00.308
+Now subtract the weighted
+tail from that total.
+
+00:04:00.348 --> 00:04:04.436
+The weighted sum over degrees
+zero through N minus one remains.
+
+00:04:04.476 --> 00:04:09.631
+Subtracting the entire tail changes
+the signs of both of its numerator terms.
+
+00:04:09.671 --> 00:04:12.233
+This gives the finite
+sum in the stated form.
+
+00:04:12.523 --> 00:04:15.523
+The two answers partition
+the same positive series.
+
+00:04:15.563 --> 00:04:19.694
+The thesis also writes the tail
+with an explicit superscript tail.
+
+00:04:19.734 --> 00:04:22.979
+That symbol denotes the very
+same scalar function of q.
+
+00:04:24.563 --> 00:04:26.539
+Move one bar and check the result.
+
+00:04:26.579 --> 00:04:30.923
+Take the outer ellipse parameter three
+and the inner parameter one and a half.
+
+00:04:30.963 --> 00:04:32.619
+Their ratio is one half.
+
+00:04:32.659 --> 00:04:34.827
+The full weighted series sums to six.
+
+00:04:34.867 --> 00:04:36.032
+Keep two terms.
+
+00:04:36.072 --> 00:04:40.182
+Their heights are one and three halves,
+so the retained sum is five halves.
+
+00:04:40.222 --> 00:04:41.803
+The tail is seven halves.
+
+00:04:42.093 --> 00:04:43.450
+Keep one more degree.
+
+00:04:43.490 --> 00:04:47.578
+The cutoff passes the bar of degree two,
+whose height is five quarters.
+
+00:04:47.618 --> 00:04:50.277
+The retained sum rises to fifteen quarters.
+
+00:04:50.317 --> 00:04:52.165
+The tail falls to nine quarters.
+
+00:04:52.205 --> 00:04:53.700
+Their total stays six.
+
+00:04:53.990 --> 00:04:57.139
+What do the heights tell us
+about Legendre reconstruction?
+
+00:04:57.179 --> 00:05:00.797
+Each height accounts for the coefficient
+decay on the outer ellipse
+
+00:05:00.797 --> 00:05:03.742
+and the possible mode
+growth on the inner ellipse.
+
+00:05:03.782 --> 00:05:06.301
+After the appropriate
+coefficient prefactor,
+
+00:05:06.301 --> 00:05:08.787
+their tail bounds the omitted function.
+
+00:05:08.827 --> 00:05:11.422
+Complex terms can cancel in that function.
+
+00:05:11.462 --> 00:05:14.099
+The positive scalar sum itself is exact.
+
+00:05:14.139 --> 00:05:17.737
+Take P two minus P three,
+with both degrees omitted.
+
+00:05:17.777 --> 00:05:22.505
+At the real point one, the first arrow
+adds one, and the second subtracts one.
+
+00:05:22.545 --> 00:05:24.445
+The pointwise error is zero there.
+
+00:05:25.563 --> 00:05:27.688
+Watch the cut move on the ellipses.
+
+00:05:27.728 --> 00:05:30.878
+This example has forty-eight
+Legendre coefficients.
+
+00:05:30.918 --> 00:05:35.838
+At degree n, the coefficient is two
+n plus one, divided by two to the n.
+
+00:05:35.878 --> 00:05:38.664
+On the left we measure
+the retained polynomial.
+
+00:05:38.704 --> 00:05:41.747
+On the right we measure
+the sum of the omitted modes.
+
+00:05:41.787 --> 00:05:44.382
+The two drawings show
+the same pair of ellipses.
+
+00:05:44.422 --> 00:05:47.482
+The outer parameter R is two,
+the inner parameter
+
+00:05:47.482 --> 00:05:51.058
+r starts at one point two,
+and the cut is at degree two.
+
+00:05:51.348 --> 00:05:54.263
+Follow the same boundary
+angle on both drawings.
+
+00:05:54.303 --> 00:05:58.604
+The Hardy bars sample squared
+modulus in neighbouring angular bins.
+
+00:05:58.644 --> 00:06:01.922
+Their tapered outline makes
+the centre easy to follow.
+
+00:06:01.962 --> 00:06:04.857
+The Hardy norm takes
+the square root of the mean
+
+00:06:04.857 --> 00:06:07.309
+squared modulus around the entire rim.
+
+00:06:07.349 --> 00:06:10.242
+The inward cone reads the local modulus.
+
+00:06:10.282 --> 00:06:12.737
+Compare that reading
+with the peak over the rim.
+
+00:06:13.027 --> 00:06:17.734
+Enlarge the inner ellipse while keeping the
+outer ellipse and the coefficients fixed.
+
+00:06:17.774 --> 00:06:21.176
+Watch the probes stay
+at thirty degrees as the inner
+
+00:06:21.176 --> 00:06:24.337
+parameter grows from one
+point two to one point six.
+
+00:06:24.377 --> 00:06:27.852
+The two polynomials are now
+evaluated on a different rim,
+
+00:06:27.852 --> 00:06:29.809
+so their measured sizes change.
+
+00:06:29.849 --> 00:06:34.299
+The ratio r over R has risen
+from three fifths to four fifths.
+
+00:06:34.339 --> 00:06:37.348
+At this same cutoff
+the exact scalar tail has
+
+00:06:37.348 --> 00:06:40.805
+grown from seven point two
+to forty-one point six.
+
+00:06:41.095 --> 00:06:43.861
+Hold the inner ellipse fixed
+and admit degree two.
+
+00:06:43.901 --> 00:06:47.093
+Watch its bar cross from the tail
+to the retained sum.
+
+00:06:47.133 --> 00:06:51.076
+At four fifths, that bar has height
+five times four fifths squared,
+
+00:06:51.076 --> 00:06:52.330
+or three point two.
+
+00:06:52.370 --> 00:06:55.583
+The retained sum gains
+exactly what the tail loses.
+
+00:06:55.623 --> 00:06:58.949
+The two sets of instruments
+now measure the polynomials
+
+00:06:58.949 --> 00:07:02.217
+after adding and subtracting
+the same Legendre mode.
+
+00:07:02.507 --> 00:07:03.737
+Admit degree three.
+
+00:07:03.777 --> 00:07:07.587
+Its bar moves across when the cutoff
+advances from three to four.
+
+00:07:07.627 --> 00:07:11.331
+Its scalar contribution is
+seven times four fifths cubed.
+
+00:07:11.371 --> 00:07:13.918
+Each probe reads the new complex sum
+
+00:07:13.918 --> 00:07:17.368
+before its modulus or
+its squared modulus is taken.
+
+00:07:17.658 --> 00:07:18.823
+Admit degree four.
+
+00:07:18.863 --> 00:07:22.062
+This step carries nine
+times four fifths to the fourth
+
+00:07:22.062 --> 00:07:25.042
+power from the omitted
+sum into the retained sum.
+
+00:07:25.082 --> 00:07:29.234
+Degrees zero through four now
+belong to the retained polynomial.
+
+00:07:29.274 --> 00:07:32.125
+The remaining polynomial
+starts at degree five.
+
+00:07:32.165 --> 00:07:36.306
+Throughout these three transfers,
+the scalar total stays at forty-five.
+
+00:07:36.596 --> 00:07:38.742
+Read the two conclusions together.
+
+00:07:38.782 --> 00:07:41.804
+Lemma three point twenty
+gives an exact scalar
+
+00:07:41.804 --> 00:07:44.406
+tail extending through every higher degree.
+
+00:07:44.446 --> 00:07:45.946
+In this finite example
+
+00:07:45.946 --> 00:07:49.964
+that tail bounds the omitted
+polynomial on the inner ellipse.
+
+00:07:50.004 --> 00:07:53.744
+The actual boundary values come
+from adding the complex modes,
+
+00:07:53.744 --> 00:07:56.822
+so cancellation can make
+the observed error smaller.
+
+00:07:56.862 --> 00:08:00.133
+The positive scalar transfer
+at each step is exact even
+
+00:08:00.133 --> 00:08:03.222
+when the measured norms
+change by a different amount.
+

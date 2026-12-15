@@ -3,492 +3,856 @@ WEBVTT
 00:00:00.260 --> 00:00:02.141
 What does the boundary measure?
 
-00:00:02.141 --> 00:00:09.374
-In Lesson six, we bounded a Legendre coefficient using the largest magnitude of the function on the outer ellipse.
+00:00:02.141 --> 00:00:05.940
+Lesson six used
+the supremum inside the open
+
+00:00:05.940 --> 00:00:09.374
+outer ellipse to bound
+a Legendre coefficient.
 
 00:00:09.374 --> 00:00:13.684
-Now replace that measurement with the root mean square over a full turn.
+Now replace that measurement with the root
+mean square over a full turn.
 
 00:00:13.684 --> 00:00:17.589
-Follow the same function, omega squared, through both measurements.
+Follow the same function, omega squared,
+through both measurements.
 
 00:00:17.589 --> 00:00:22.383
-They lead to different constants and the same geometric decay with degree.
+They lead to different constants and
+the same geometric decay with degree.
 
 00:00:22.383 --> 00:00:24.435
 One angle locates two points.
 
 00:00:24.435 --> 00:00:27.380
-Choose the outer circle of radius one and a half.
+Choose the outer circle
+of radius one and a half.
 
 00:00:27.380 --> 00:00:29.663
 The cyan point is z on that circle.
 
-00:00:29.663 --> 00:00:35.466
-The Joukowski map sends it to the gold point omega on the boundary of the violet ellipse.
+00:00:29.663 --> 00:00:33.049
+The Joukowski map sends
+it to the gold point omega
+
+00:00:33.049 --> 00:00:35.466
+on the boundary of the violet ellipse.
 
 00:00:35.466 --> 00:00:38.347
-Move the two points by increasing the same angle.
+Move the two points
+by increasing the same angle.
 
 00:00:38.347 --> 00:00:42.252
-Equal steps on the circle cover different lengths along the ellipse.
+Equal steps on the circle cover
+different lengths along the ellipse.
 
-00:00:42.252 --> 00:00:46.555
-Each angular step still gets equal weight in the Hardy integral.
+00:00:42.252 --> 00:00:46.685
+Each angular step still gets equal
+weight in the Hardy integral.
 
-00:00:46.555 --> 00:00:48.586
+00:00:46.753 --> 00:00:49.144
+Do equal angles give equal energy?
+
+00:00:49.454 --> 00:00:53.232
+Take thirty degrees around the right tip,
+then thirty around the top.
+
+00:00:53.402 --> 00:00:55.814
+Each window takes up
+one twelfth of the turn.
+
+00:00:55.984 --> 00:01:00.125
+But our function squares the point,
+and the energy squares its length again.
+
+00:01:00.295 --> 00:01:04.905
+The taller strip near the tip contributes
+about thirty-four times as much energy.
+
+00:01:05.555 --> 00:01:07.586
 Each height contributes to the mean.
 
-00:00:48.586 --> 00:00:53.749
-Raise a cyan stem over the ellipse point by the squared magnitude of omega squared.
+00:01:07.586 --> 00:01:12.749
+Raise a cyan stem over the ellipse point
+by the squared magnitude of omega squared.
 
-00:00:53.749 --> 00:00:58.401
-As the point travels, the stem traces a ridge, tallest at the real tips.
+00:01:12.749 --> 00:01:17.401
+As the point travels, the stem traces
+a ridge, tallest at the real tips.
 
-00:00:58.401 --> 00:01:03.607
-The matching graph unwraps one circuit and shades the accumulated angular energy.
+00:01:17.401 --> 00:01:22.607
+The matching graph unwraps one circuit
+and shades the accumulated angular energy.
 
-00:01:03.607 --> 00:01:08.877
-Divide the full area by two pi to get the mean, about zero point five seven nine.
+00:01:22.607 --> 00:01:25.508
+Divide the full area
+by two pi to get the mean,
 
-00:01:08.877 --> 00:01:15.783
-Its square root, about zero point seven six one, is the Hardy norm of this function on the outer ellipse.
+00:01:25.508 --> 00:01:27.877
+about zero point five seven nine.
 
-00:01:16.593 --> 00:01:18.432
+00:01:27.877 --> 00:01:31.225
+Its square root, about
+zero point seven six one,
+
+00:01:31.225 --> 00:01:34.913
+is the Hardy norm of this function
+on the outer ellipse.
+
+00:01:35.593 --> 00:01:37.432
 How tall is one sample?
 
-00:01:18.432 --> 00:01:22.166
-Follow the gold point from the right tip to the top of the ellipse.
+00:01:37.432 --> 00:01:41.166
+Follow the gold point from the right
+tip to the top of the ellipse.
 
-00:01:22.166 --> 00:01:25.431
-The cyan stem stands perpendicular to the boundary.
+00:01:41.166 --> 00:01:44.431
+The cyan stem stands
+perpendicular to the boundary.
 
-00:01:25.431 --> 00:01:28.866
-Its length measures the squared magnitude of omega squared.
+00:01:44.431 --> 00:01:47.866
+Its length measures the squared
+magnitude of omega squared.
 
-00:01:28.866 --> 00:01:32.508
-The tapered sides help you follow that single measurement.
+00:01:47.866 --> 00:01:51.508
+The tapered sides help you follow
+that single measurement.
 
-00:01:32.508 --> 00:01:34.411
+00:01:51.508 --> 00:01:53.411
 Give two arcs the same angle.
 
-00:01:34.411 --> 00:01:38.657
-Advance fifteen degrees from the right tip, then fifteen degrees from the top.
+00:01:53.411 --> 00:01:57.657
+Advance fifteen degrees from the right tip,
+then fifteen degrees from the top.
 
-00:01:38.657 --> 00:01:42.647
-The second arc is longer because the boundary point moves faster there.
+00:01:57.657 --> 00:02:01.647
+The second arc is longer because
+the boundary point moves faster there.
 
-00:01:42.647 --> 00:01:46.417
-Both arcs receive one twenty-fourth of the angular measure.
+00:02:01.647 --> 00:02:05.417
+Both arcs receive one twenty-fourth
+of the angular measure.
 
-00:01:46.417 --> 00:01:47.893
+00:02:05.417 --> 00:02:06.893
 Unroll the full turn.
 
-00:01:47.893 --> 00:01:51.606
-Each gold point now sets the height of one vertical slice.
+00:02:06.893 --> 00:02:10.606
+Each gold point now sets
+the height of one vertical slice.
 
-00:01:51.606 --> 00:01:55.958
-Watch the shaded area grow as the angle runs through a full turn.
+00:02:10.606 --> 00:02:14.958
+Watch the shaded area grow
+as the angle runs through a full turn.
 
-00:01:55.958 --> 00:01:58.967
-Divide the area by two pi to get the mean square.
+00:02:14.958 --> 00:02:17.967
+Divide the area by two pi
+to get the mean square.
 
-00:01:58.967 --> 00:02:01.926
-Taking its square root gives the Hardy norm.
+00:02:17.967 --> 00:02:21.056
+Taking its square root
+gives the Hardy norm.
 
-00:02:02.760 --> 00:02:05.025
+00:02:21.760 --> 00:02:24.025
 Recover the same real coefficient.
 
-00:02:05.025 --> 00:02:11.981
-On the red interval, x squared is one third of the constant mode plus two thirds of the second Legendre polynomial.
+00:02:24.025 --> 00:02:27.729
+On the red interval, x squared
+is one third of the constant
 
-00:02:11.981 --> 00:02:14.925
-Our target coefficient is therefore two thirds.
+00:02:27.729 --> 00:02:30.981
+mode plus two thirds
+of the second Legendre polynomial.
 
-00:02:14.925 --> 00:02:22.990
-Lesson four, Bandtlow’s Lemma one point seven, recovers that same number by circling the violet ellipse once counterclockwise.
+00:02:30.981 --> 00:02:33.925
+Our target coefficient
+is therefore two thirds.
 
-00:02:22.990 --> 00:02:29.342
-The second kind kernel carries information about the degree two polynomial into the contour integral.
+00:02:33.925 --> 00:02:37.464
+Lesson four, Bandtlow’s Lemma
+one point seven, recovers
 
-00:02:29.342 --> 00:02:31.714
+00:02:37.464 --> 00:02:41.990
+that same number by circling the violet
+ellipse once counterclockwise.
+
+00:02:41.990 --> 00:02:44.748
+The second kind kernel
+carries information about
+
+00:02:44.748 --> 00:02:48.342
+the degree two polynomial
+into the contour integral.
+
+00:02:48.342 --> 00:02:50.714
 The moving tangent supplies direction.
 
-00:02:31.714 --> 00:02:34.765
-Follow the arrow attached to the gold boundary point.
+00:02:50.714 --> 00:02:53.765
+Follow the arrow attached
+to the gold boundary point.
 
-00:02:34.765 --> 00:02:39.608
-It is the derivative of omega with respect to angle, drawn with one fixed scale.
+00:02:53.765 --> 00:02:58.608
+It is the derivative of omega with respect
+to angle, drawn with one fixed scale.
 
-00:02:39.608 --> 00:02:43.833
-Multiply the function and kernel values by that complex tangent.
+00:02:58.608 --> 00:03:02.833
+Multiply the function and kernel
+values by that complex tangent.
 
-00:02:43.833 --> 00:02:49.914
-The curve on the right adds these directed contributions in order, including the contour prefactor.
+00:03:02.833 --> 00:03:06.974
+The curve on the right adds
+these directed contributions in order,
 
-00:02:49.914 --> 00:02:53.370
-The moving tip can leave the real axis during the circuit.
+00:03:06.974 --> 00:03:08.914
+including the contour prefactor.
 
-00:02:53.370 --> 00:02:57.588
-It returns to the real value two thirds when the circuit closes.
+00:03:08.914 --> 00:03:12.370
+The moving tip can leave
+the real axis during the circuit.
 
-00:02:57.588 --> 00:03:00.046
+00:03:12.370 --> 00:03:16.718
+It returns to the real value two
+thirds when the circuit closes.
+
+00:03:16.787 --> 00:03:18.790
+Why can the energy bound be loose?
+
+00:03:19.100 --> 00:03:22.046
+Try two equally weighted
+samples, three and one.
+
+00:03:22.216 --> 00:03:25.246
+Pair them with one and three.
+Both products are three.
+
+00:03:25.416 --> 00:03:30.002
+Swap the second row. Now the products
+are nine and one, averaging five.
+
+00:03:30.172 --> 00:03:32.369
+Both rows still have mean square five.
+
+00:03:32.369 --> 00:03:36.253
+Matching their shapes lets the average
+product reach that ceiling.
+
+00:03:36.921 --> 00:03:39.379
 Cauchy–Schwarz separates two energies.
 
-00:03:00.046 --> 00:03:03.716
-Read the first squared magnitude under the angular integral.
+00:03:39.379 --> 00:03:43.049
+Read the first squared magnitude
+under the angular integral.
 
-00:03:03.716 --> 00:03:05.359
+00:03:43.049 --> 00:03:44.692
 It measures the function alone.
 
-00:03:05.359 --> 00:03:10.800
-The other integral measures the squared magnitude of the kernel multiplied by the tangent.
+00:03:44.692 --> 00:03:46.366
+The other integral measures
 
-00:03:10.800 --> 00:03:16.113
-Their square roots bound the coefficient after multiplication by two n plus one.
+00:03:46.366 --> 00:03:50.133
+the squared magnitude of the kernel
+multiplied by the tangent.
 
-00:03:16.113 --> 00:03:19.463
-For this example the actual coefficient is two thirds.
+00:03:50.133 --> 00:03:55.446
+Their square roots bound the coefficient
+after multiplication by two n plus one.
 
-00:03:19.463 --> 00:03:22.855
-The energy estimate is about zero point nine three one.
+00:03:55.446 --> 00:03:58.796
+For this example the actual
+coefficient is two thirds.
 
-00:03:22.855 --> 00:03:28.908
-Replacing the kernel energy by a formula valid at every degree will give a looser bound.
+00:03:58.796 --> 00:04:02.188
+The energy estimate is about
+zero point nine three one.
 
-00:03:29.727 --> 00:03:31.715
+00:04:02.188 --> 00:04:05.374
+Replacing the kernel
+energy by a formula valid
+
+00:04:05.374 --> 00:04:08.371
+at every degree will give a looser bound.
+
+00:04:09.060 --> 00:04:11.048
 Where does a quarter turn take us?
 
-00:03:31.715 --> 00:03:35.427
-Follow the gold tangent around the first quarter of the ellipse.
+00:04:11.048 --> 00:04:14.760
+Follow the gold tangent around
+the first quarter of the ellipse.
 
-00:03:35.427 --> 00:03:42.361
-The cyan tip adds the function times the kernel times that oriented step, with the contour prefactor included.
+00:04:14.760 --> 00:04:19.443
+The cyan tip adds the function
+times the kernel times that oriented step,
 
-00:03:42.361 --> 00:03:46.238
-At the top, the sum has a negative imaginary part.
+00:04:19.443 --> 00:04:21.694
+with the contour prefactor included.
 
-00:03:46.238 --> 00:03:47.586
+00:04:21.694 --> 00:04:25.571
+At the top, the sum has
+a negative imaginary part.
+
+00:04:25.571 --> 00:04:26.919
 Complete the contour.
 
-00:03:47.586 --> 00:03:51.875
-At half a turn the cyan tip reaches one third on the real axis.
+00:04:26.919 --> 00:04:31.208
+At half a turn the cyan tip
+reaches one third on the real axis.
 
-00:03:51.875 --> 00:03:55.204
-Follow the second half from the left tip back to the right.
+00:04:31.208 --> 00:04:34.537
+Follow the second half
+from the left tip back to the right.
 
-00:03:55.204 --> 00:04:01.043
-The imaginary parts cancel, and the completed sum gives the coefficient, two thirds.
+00:04:34.537 --> 00:04:36.439
+The imaginary parts cancel,
 
-00:04:01.043 --> 00:04:02.732
+00:04:36.439 --> 00:04:40.376
+and the completed sum gives
+the coefficient, two thirds.
+
+00:04:40.376 --> 00:04:42.065
 Bound the sum as it grows.
 
-00:04:02.732 --> 00:04:09.730
-Over the arc already visited, collect the function energy in cyan and the tangent-weighted kernel energy in pink.
+00:04:42.065 --> 00:04:46.158
+Over the arc already visited,
+collect the function energy in cyan
 
-00:04:09.730 --> 00:04:14.403
-Five times the square root of their product bounds the magnitude of the running sum.
+00:04:46.158 --> 00:04:49.063
+and the tangent-weighted
+kernel energy in pink.
 
-00:04:14.403 --> 00:04:20.477
-At a full turn the bound is about zero point nine three one, while the coefficient is two thirds.
+00:04:49.063 --> 00:04:53.736
+Five times the square root of their product
+bounds the magnitude of the running sum.
 
-00:04:21.293 --> 00:04:23.217
+00:04:53.736 --> 00:04:57.310
+At a full turn the bound is
+about zero point nine three one,
+
+00:04:57.310 --> 00:04:59.940
+while the coefficient is two thirds.
+
+00:05:00.626 --> 00:05:02.550
 Build the kernel from three waves.
 
-00:04:23.217 --> 00:04:27.954
-Lesson five, Bandtlow’s Lemma one point eight, gives the one-sided ladder.
+00:05:02.550 --> 00:05:07.287
+Lesson five, Bandtlow’s Lemma one
+point eight, gives the one-sided ladder.
 
-00:04:27.954 --> 00:04:33.651
-For degree two, the first three frequencies are minus three, minus five, and minus seven.
+00:05:07.287 --> 00:05:10.799
+For degree two, the first three
+frequencies are minus three,
 
-00:04:33.651 --> 00:04:38.729
-Each coloured arrow turns clockwise and adds one term to the kernel approximation.
+00:05:10.799 --> 00:05:12.984
+minus five, and minus seven.
 
-00:04:38.729 --> 00:04:45.641
-Its length is the real coefficient sigma multiplied by the outer radius to the negative frequency index.
+00:05:12.984 --> 00:05:18.062
+Each coloured arrow turns clockwise and
+adds one term to the kernel approximation.
 
-00:04:45.641 --> 00:04:48.366
+00:05:18.062 --> 00:05:23.278
+For index k, divide the coefficient
+sigma by the outer radius raised to k.
+
+00:05:23.278 --> 00:05:24.974
+That gives the arrow length.
+
+00:05:24.974 --> 00:05:27.699
 The gold tip follows the finite sum.
 
-00:04:48.366 --> 00:04:50.205
+00:05:27.699 --> 00:05:29.538
 Select a pair of frequencies.
 
-00:04:50.205 --> 00:04:55.539
-Multiply the three-term sum by its complex conjugate and the squared boundary speed.
+00:05:29.538 --> 00:05:32.775
+Multiply the three-term sum
+by its complex conjugate
 
-00:04:55.539 --> 00:05:02.857
-Row three and column five select a product with amplitude c three times c five and phase twice the angle.
+00:05:32.775 --> 00:05:34.872
+and the squared boundary speed.
 
-00:05:02.857 --> 00:05:08.212
-The speed squared has a constant wave and two waves with frequencies plus and minus two.
+00:05:34.872 --> 00:05:38.826
+Row three and column five
+select a product with amplitude
 
-00:05:08.212 --> 00:05:10.688
-The minus two wave cancels this pair’s phase.
+00:05:38.826 --> 00:05:42.190
+c three times c five
+and phase twice the angle.
 
-00:05:10.688 --> 00:05:15.183
-Its constant contribution survives averaging over the full circuit.
+00:05:42.190 --> 00:05:44.428
+The speed squared has a constant wave
 
-00:05:15.183 --> 00:05:17.598
+00:05:44.428 --> 00:05:47.545
+and two waves with frequencies
+plus and minus two.
+
+00:05:47.545 --> 00:05:50.021
+The minus two wave
+cancels this pair’s phase.
+
+00:05:50.021 --> 00:05:54.516
+Its constant contribution survives
+averaging over the full circuit.
+
+00:05:54.516 --> 00:05:56.931
 Three diagonals survive a full turn.
 
-00:05:17.598 --> 00:05:22.591
-The main diagonal contributes a positive multiple of each squared amplitude.
+00:05:56.931 --> 00:06:01.924
+The main diagonal contributes a positive
+multiple of each squared amplitude.
 
-00:05:22.591 --> 00:05:27.221
-Each adjacent cell contributes minus one quarter of a neighbouring product.
+00:06:01.924 --> 00:06:06.554
+Each adjacent cell contributes minus one
+quarter of a neighbouring product.
 
-00:05:27.221 --> 00:05:29.696
+00:06:06.554 --> 00:06:09.029
 The reflected cell makes a second copy.
 
-00:05:29.696 --> 00:05:37.675
-For three terms, subtract about zero point zero one zero zero five from zero point zero six nine nine four.
+00:06:09.029 --> 00:06:12.690
+For three terms, subtract
+about zero point zero one
 
-00:05:37.675 --> 00:05:43.415
-The resulting zero point zero five nine eight nine is the energy of the three-term packet.
+00:06:12.690 --> 00:06:17.008
+zero zero five from zero
+point zero six nine nine four.
 
-00:05:43.415 --> 00:05:47.377
-Adding further kernel terms changes this finite energy.
+00:06:17.008 --> 00:06:19.705
+The resulting zero
+point zero five nine eight
 
-00:05:47.377 --> 00:05:49.770
+00:06:19.705 --> 00:06:22.748
+nine is the energy
+of the three-term packet.
+
+00:06:22.748 --> 00:06:26.840
+Adding further kernel terms
+changes this finite energy.
+
+00:06:26.887 --> 00:06:28.937
+Can another wave lower the energy?
+
+00:06:29.247 --> 00:06:31.859
+Add the wave that turns
+clockwise nine times.
+
+00:06:31.859 --> 00:06:35.711
+Its length includes the ninth
+reciprocal power of the radius.
+
+00:06:35.881 --> 00:06:38.336
+Its square adds a small positive entry.
+
+00:06:38.506 --> 00:06:42.903
+But nine also meets seven in both orders,
+giving two negative entries.
+
+00:06:43.073 --> 00:06:45.781
+Here the two subtractions
+outweigh the addition.
+
+00:06:45.781 --> 00:06:48.129
+The four-wave energy is slightly smaller.
+
+00:06:48.710 --> 00:06:51.103
 Turn the exact identity into a bound.
 
-00:05:49.770 --> 00:05:57.344
-For the full ladder, every surviving coefficient is nonnegative, so discarding the subtracted correction gives an upper bound.
+00:06:51.103 --> 00:06:55.028
+For the full ladder, every surviving
+coefficient is nonnegative,
 
-00:05:57.344 --> 00:05:58.966
+00:06:55.028 --> 00:06:58.677
+so discarding the subtracted
+correction gives an upper bound.
+
+00:06:58.677 --> 00:07:00.299
 Each sigma is at most two.
 
-00:05:58.966 --> 00:06:06.711
-Squaring the radial factors makes the remaining geometric sum decrease by a factor of R to the minus four at every step.
+00:07:00.299 --> 00:07:03.776
+Squaring the radial factors
+makes the remaining geometric
 
-00:06:06.711 --> 00:06:09.720
-Its sum gives the explicit constant C two of R.
+00:07:03.776 --> 00:07:08.044
+sum decrease by a factor of R
+to the minus four at every step.
 
-00:06:09.720 --> 00:06:14.172
-Bandtlow’s Lemma one point ten follows by taking the square root.
+00:07:08.044 --> 00:07:11.053
+Its sum gives the explicit
+constant C two of R.
 
-00:06:14.993 --> 00:06:16.939
+00:07:11.053 --> 00:07:15.635
+Bandtlow’s Lemma one point ten
+follows by taking the square root.
+
+00:07:16.326 --> 00:07:18.272
 How fast does a pair turn?
 
-00:06:16.939 --> 00:06:19.670
+00:07:18.272 --> 00:07:21.003
 Take degree two and radius one and a half.
 
-00:06:19.670 --> 00:06:21.591
+00:07:21.003 --> 00:07:22.924
 Pick row three and column five.
 
-00:06:21.591 --> 00:06:23.960
+00:07:22.924 --> 00:07:25.293
 The row arrow makes three clockwise turns.
 
-00:06:23.960 --> 00:06:28.910
-Conjugation reverses the column arrow, giving five counterclockwise turns.
+00:07:25.293 --> 00:07:30.243
+Conjugation reverses the column arrow,
+giving five counterclockwise turns.
 
-00:06:28.910 --> 00:06:34.493
-Multiplication adds the signed angles, so the product turns twice counterclockwise.
+00:07:30.243 --> 00:07:32.756
+Multiplication adds the signed angles,
 
-00:06:34.493 --> 00:06:36.588
+00:07:32.756 --> 00:07:35.826
+so the product turns
+twice counterclockwise.
+
+00:07:35.826 --> 00:07:37.921
 Which part of the speed survives?
 
-00:06:36.588 --> 00:06:39.191
-The squared boundary speed has three frequencies.
+00:07:37.921 --> 00:07:40.524
+The squared boundary speed
+has three frequencies.
 
-00:06:39.191 --> 00:06:41.090
+00:07:40.524 --> 00:07:42.423
 Combine each with our two turns.
 
-00:06:41.090 --> 00:06:44.675
-The results make two turns, four turns, and zero turns.
+00:07:42.423 --> 00:07:46.008
+The results make two turns,
+four turns, and zero turns.
 
-00:06:44.675 --> 00:06:49.412
-Each rotating arrow averages to zero because opposite directions cancel.
+00:07:46.008 --> 00:07:50.745
+Each rotating arrow averages to zero
+because opposite directions cancel.
 
-00:06:49.412 --> 00:06:53.380
-The stationary product keeps the minus one quarter from the speed.
+00:07:50.745 --> 00:07:54.713
+The stationary product keeps
+the minus one quarter from the speed.
 
-00:06:53.380 --> 00:07:00.180
-Multiplying by both amplitudes gives about minus zero point zero zero four seven six.
+00:07:54.713 --> 00:07:58.613
+Multiplying by both amplitudes
+gives about minus zero
 
-00:07:00.180 --> 00:07:02.509
+00:07:58.613 --> 00:08:01.513
+point zero zero four seven six.
+
+00:08:01.513 --> 00:08:03.842
 What changes across the matrix?
 
-00:07:02.509 --> 00:07:03.960
+00:08:03.842 --> 00:08:05.293
 Swap row and column.
 
-00:07:03.960 --> 00:07:08.697
-The pair now turns twice clockwise, so the opposite speed wave brings it to rest.
+00:08:05.293 --> 00:08:10.030
+The pair now turns twice clockwise, so
+the opposite speed wave brings it to rest.
 
-00:07:08.697 --> 00:07:11.919
-The reflected entry contributes the same amount again.
+00:08:10.030 --> 00:08:13.252
+The reflected entry contributes
+the same amount again.
 
-00:07:11.919 --> 00:07:13.456
+00:08:13.252 --> 00:08:14.789
 Now pair three with seven.
 
-00:07:13.456 --> 00:07:19.046
-Four turns survive even conjugation, and shifting by two cannot bring four to zero.
+00:08:14.789 --> 00:08:17.283
+Four turns survive even conjugation,
 
-00:07:19.046 --> 00:07:20.875
+00:08:17.283 --> 00:08:20.379
+and shifting by two
+cannot bring four to zero.
+
+00:08:20.379 --> 00:08:22.208
 That corner vanishes.
 
-00:07:20.875 --> 00:07:22.607
+00:08:22.208 --> 00:08:23.940
 Why does the bound shrink?
 
-00:07:22.607 --> 00:07:25.978
-Only equal frequencies and immediate neighbours survive.
+00:08:23.940 --> 00:08:27.311
+Only equal frequencies and
+immediate neighbours survive.
 
-00:07:25.978 --> 00:07:32.549
-The neighbour products are nonnegative and enter with a minus sign, so dropping them raises the estimate.
+00:08:27.311 --> 00:08:31.490
+The neighbour products are nonnegative
+and enter with a minus sign,
 
-00:07:32.549 --> 00:07:34.193
+00:08:31.490 --> 00:08:33.882
+so dropping them raises the estimate.
+
+00:08:33.882 --> 00:08:35.526
 Bound each sigma by two.
 
-00:07:34.193 --> 00:07:37.585
-Along the odd ladder, each step adds two to the frequency.
+00:08:35.526 --> 00:08:38.918
+Along the odd ladder,
+each step adds two to the frequency.
 
-00:07:37.585 --> 00:07:44.492
-Squaring the radial factor doubles that increment, so successive upper bars have ratio R to the minus four.
+00:08:38.918 --> 00:08:41.893
+Squaring the radial factor
+doubles that increment,
 
-00:07:45.327 --> 00:07:47.421
+00:08:41.893 --> 00:08:45.955
+so successive upper bars have
+ratio R to the minus four.
+
+00:08:46.660 --> 00:08:48.754
 Extend the estimate by density.
 
-00:07:47.421 --> 00:07:53.950
-We first wrote the contour formula for functions continuous up to the outer boundary and holomorphic inside.
+00:08:48.754 --> 00:08:51.384
+We first wrote the contour
+formula for functions
 
-00:07:53.950 --> 00:07:58.495
-Approximate a Hardy input in the outer Hardy norm by such functions.
+00:08:51.384 --> 00:08:55.283
+continuous up to the outer
+boundary and holomorphic inside.
 
-00:07:58.495 --> 00:08:02.805
-The coefficient bound makes their coefficient values a Cauchy sequence.
+00:08:55.283 --> 00:08:59.828
+Approximate a Hardy input in the outer
+Hardy norm by such functions.
 
-00:08:02.805 --> 00:08:07.307
-Its limit defines the coefficient continuously for every Hardy input.
+00:08:59.828 --> 00:09:04.138
+The coefficient bound makes their
+coefficient values a Cauchy sequence.
 
-00:08:07.307 --> 00:08:13.893
-For its holomorphic representative, this is the same coefficient that we recover from the red interval.
+00:09:04.138 --> 00:09:08.640
+Its limit defines the coefficient
+continuously for every Hardy input.
 
-00:08:13.893 --> 00:08:15.860
+00:09:08.640 --> 00:09:10.737
+For its holomorphic representative,
+
+00:09:10.737 --> 00:09:15.226
+this is the same coefficient that
+we recover from the red interval.
+
+00:09:15.226 --> 00:09:17.193
 Two ellipses supply two powers.
 
-00:08:15.860 --> 00:08:20.532
-Keep the violet outer analytic ellipse fixed at R equal to one and a half.
+00:09:17.193 --> 00:09:21.865
+Keep the violet outer analytic ellipse
+fixed at R equal to one and a half.
 
-00:08:20.532 --> 00:08:24.416
-Choose the gold target ellipse with r equal to one point two.
+00:09:21.865 --> 00:09:25.749
+Choose the gold target ellipse
+with r equal to one point two.
 
-00:08:24.416 --> 00:08:29.216
-The coefficient estimate supplies R to the minus n from the outer Hardy norm.
+00:09:25.749 --> 00:09:30.549
+The coefficient estimate supplies R
+to the minus n from the outer Hardy norm.
 
-00:08:29.216 --> 00:08:37.729
-Lesson three, Bandtlow’s Lemma one point six, bounds the magnitude of the basis polynomial by r to the n throughout the inner ellipse.
+00:09:30.549 --> 00:09:34.890
+Lesson three, Bandtlow’s Lemma one
+point six, bounds the magnitude
 
-00:08:37.729 --> 00:08:39.394
+00:09:34.890 --> 00:09:39.062
+of the basis polynomial by r to the n
+throughout the inner ellipse.
+
+00:09:39.062 --> 00:09:40.727
 Multiply the two powers.
 
-00:08:39.394 --> 00:08:43.569
-Each term now carries the ratio zero point eight to the n.
+00:09:40.727 --> 00:09:45.032
+Each term now carries the ratio
+zero point eight to the n.
 
-00:08:43.569 --> 00:08:45.578
+00:09:45.087 --> 00:09:47.101
+Why do the first few bars grow?
+
+00:09:47.411 --> 00:09:51.594
+At each step the radial power keeps
+four fifths of its previous value.
+
+00:09:51.764 --> 00:09:54.689
+But the degree factor grows
+from one to three to five.
+
+00:09:54.859 --> 00:09:58.146
+Together they give one,
+two point four, then three point two.
+
+00:09:58.316 --> 00:10:01.594
+Even while these bars grow,
+moving the cut past
+
+00:10:01.594 --> 00:10:05.230
+one of them reduces the remaining
+sum by exactly its height.
+
+00:10:05.902 --> 00:10:07.911
 Sum every discarded degree.
 
-00:08:45.578 --> 00:08:50.166
-Keep the real-line Legendre modes of degrees zero through N minus one.
+00:10:07.911 --> 00:10:12.499
+Keep the real-line Legendre modes
+of degrees zero through N minus one.
 
-00:08:50.166 --> 00:08:52.279
+00:10:12.499 --> 00:10:14.612
 The first omitted bar is degree N.
 
-00:08:52.279 --> 00:08:57.954
-Sum the upper envelopes from that bar onward, including the infinitely many bars beyond the chart.
+00:10:14.612 --> 00:10:17.321
+Sum the upper envelopes
+from that bar onward,
 
-00:08:57.954 --> 00:09:03.352
-Moving the cutoff to the right drives the bound to zero throughout the fixed closed inner ellipse.
+00:10:17.321 --> 00:10:20.287
+including the infinitely
+many bars beyond the chart.
 
-00:09:03.352 --> 00:09:08.686
-With omega squared as input, the actual error vanishes as soon as three modes are kept.
+00:10:20.287 --> 00:10:22.508
+Moving the cutoff
+to the right drives the bound
 
-00:09:08.686 --> 00:09:13.821
-The positive bound still applies to all inputs of the same outer Hardy norm.
+00:10:22.508 --> 00:10:25.685
+to zero throughout the fixed
+closed inner ellipse.
 
-00:09:13.821 --> 00:09:15.873
+00:10:25.685 --> 00:10:27.462
+With omega squared as input,
+
+00:10:27.462 --> 00:10:31.019
+the actual error vanishes
+as soon as three modes are kept.
+
+00:10:31.019 --> 00:10:36.154
+The positive bound still applies to all
+inputs of the same outer Hardy norm.
+
+00:10:36.154 --> 00:10:38.206
 Follow the two measurements together.
 
-00:09:15.873 --> 00:09:22.317
-On the outer ellipse, the rotating point measures the function energy and the tangent-weighted kernel energy.
+00:10:38.206 --> 00:10:42.399
+On the outer ellipse, the rotating
+point measures the function energy
 
-00:09:22.317 --> 00:09:25.411
-The three diagonals evaluate that kernel energy.
+00:10:42.399 --> 00:10:44.650
+and the tangent-weighted kernel energy.
 
-00:09:25.411 --> 00:09:29.678
-The resulting coefficient bound shrinks with degree on the outer circle.
+00:10:44.650 --> 00:10:47.744
+The three diagonals evaluate
+that kernel energy.
 
-00:09:29.678 --> 00:09:32.751
-On the smaller target ellipse the basis can grow.
+00:10:47.744 --> 00:10:52.011
+The resulting coefficient bound shrinks
+with degree on the outer circle.
 
-00:09:32.751 --> 00:09:36.101
-Their ratio controls the uniform reconstruction error.
+00:10:52.011 --> 00:10:55.084
+On the smaller target
+ellipse the basis can grow.
 
-00:09:36.101 --> 00:09:44.607
-If the two radii coincide, the ratio becomes one and this geometric tail argument no longer supplies convergence.
+00:10:55.084 --> 00:10:58.434
+Their ratio controls the uniform
+reconstruction error.
 
-00:09:45.427 --> 00:09:47.521
+00:10:58.434 --> 00:11:02.363
+If the two radii coincide,
+the ratio becomes one
+
+00:11:02.363 --> 00:11:07.070
+and this geometric tail argument
+no longer supplies convergence.
+
+00:11:07.760 --> 00:11:09.854
 Approach two thirds from both sides.
 
-00:09:47.521 --> 00:09:51.618
-Take the same quadratic and scale it down in cyan, or up in pink.
+00:11:09.854 --> 00:11:13.951
+Take the same quadratic and scale
+it down in cyan, or up in pink.
 
-00:09:51.618 --> 00:09:55.629
-At step one, the two degree-two coefficients are one third and one.
+00:11:13.951 --> 00:11:17.962
+At step one, the two degree-two
+coefficients are one third and one.
 
-00:09:55.629 --> 00:10:00.686
-Each step halves the Hardy distance to the quadratic, and halves each coefficient gap.
+00:11:17.962 --> 00:11:21.023
+Each step halves the Hardy
+distance to the quadratic,
 
-00:10:00.686 --> 00:10:03.667
+00:11:21.023 --> 00:11:23.019
+and halves each coefficient gap.
+
+00:11:23.019 --> 00:11:26.000
 Watch the bracket close around two thirds.
 
-00:10:03.667 --> 00:10:06.103
+00:11:26.000 --> 00:11:28.436
 Why do different approximations agree?
 
-00:10:06.103 --> 00:10:11.330
-Choose two sequences of analytic approximants approaching the same Hardy input.
+00:11:28.436 --> 00:11:31.298
+Choose two sequences
+of analytic approximants
 
-00:10:11.330 --> 00:10:13.955
-Apply the coefficient estimate to their difference.
+00:11:31.298 --> 00:11:33.663
+approaching the same Hardy input.
 
-00:10:13.955 --> 00:10:20.334
-Within one sequence the coefficients are Cauchy, and across the two sequences their difference tends to zero.
+00:11:33.663 --> 00:11:36.288
+Apply the coefficient
+estimate to their difference.
 
-00:10:20.334 --> 00:10:23.279
-The common limit therefore defines the coefficient.
+00:11:36.288 --> 00:11:39.081
+Within one sequence
+the coefficients are Cauchy,
 
-00:10:23.279 --> 00:10:29.502
-Uniform convergence on the real interval also recovers its usual Legendre integral.
+00:11:39.081 --> 00:11:42.667
+and across the two sequences
+their difference tends to zero.
 
-00:10:29.502 --> 00:10:31.149
+00:11:42.667 --> 00:11:45.612
+The common limit therefore
+defines the coefficient.
+
+00:11:45.612 --> 00:11:49.042
+Uniform convergence
+on the real interval also
+
+00:11:49.042 --> 00:11:51.835
+recovers its usual Legendre integral.
+
+00:11:51.835 --> 00:11:53.482
 Move the target ellipse.
 
-00:10:31.149 --> 00:10:36.312
-Fix the violet outer ellipse at one point five, and give the input unit Hardy norm.
+00:11:53.482 --> 00:11:56.395
+Fix the violet outer
+ellipse at one point five,
 
-00:10:36.312 --> 00:10:38.617
+00:11:56.395 --> 00:11:58.645
+and give the input unit Hardy norm.
+
+00:11:58.645 --> 00:12:00.950
 Keep degrees zero through twenty-three.
 
-00:10:38.617 --> 00:10:42.842
-On the smaller gold target the geometric ratio is point seven.
+00:12:00.950 --> 00:12:05.175
+On the smaller gold target
+the geometric ratio is point seven.
 
-00:10:42.842 --> 00:10:46.149
-Expand the target until the ratio reaches point eight.
+00:12:05.175 --> 00:12:08.482
+Expand the target until
+the ratio reaches point eight.
 
-00:10:46.149 --> 00:10:54.058
-Summing every omitted degree gives about point zero four two on the first target and one point six four four on the second.
+00:12:08.482 --> 00:12:11.826
+Summing every omitted degree
+gives about point zero four
 
-00:10:54.058 --> 00:10:56.814
-What error does the quadratic actually have?
+00:12:11.826 --> 00:12:16.391
+two on the first target and one
+point six four four on the second.
 
-00:10:56.814 --> 00:11:00.761
-Its only nonzero coefficients belong to degrees zero and two.
+00:12:16.391 --> 00:12:19.147
+What error does
+the quadratic actually have?
 
-00:11:00.761 --> 00:11:04.538
-Keeping three terms already gives zero error on either ellipse.
+00:12:19.147 --> 00:12:23.094
+Its only nonzero coefficients
+belong to degrees zero and two.
 
-00:11:04.538 --> 00:11:14.608
-For a general input, the outer energy controls each coefficient, inner growth supplies the ratio, and summing the omitted terms gives a uniform error bound.
+00:12:23.094 --> 00:12:26.871
+Keeping three terms already gives
+zero error on either ellipse.
 
-00:11:14.608 --> 00:11:19.829
-On each fixed smaller ellipse, that bound tends to zero as more terms are kept.
+00:12:26.871 --> 00:12:30.981
+For a general input, the outer
+energy controls each coefficient,
+
+00:12:30.981 --> 00:12:33.211
+inner growth supplies the ratio,
+
+00:12:33.211 --> 00:12:36.941
+and summing the omitted terms
+gives a uniform error bound.
+
+00:12:36.941 --> 00:12:38.949
+On each fixed smaller ellipse,
+
+00:12:38.949 --> 00:12:42.292
+that bound tends to zero
+as more terms are kept.
 

@@ -114,6 +114,7 @@
     function tick(time){if(!playing)return;if(lastTime){state.t+=Math.min(.08,(time-lastTime)/1000)*Math.PI/8;if(state.t>=2*Math.PI){state.t=2*Math.PI;pause();render();return;}}lastTime=time;render();frame=requestAnimationFrame(tick);}if(state.t>=2*Math.PI)state.t=0;frame=requestAnimationFrame(tick);
   });
   document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();});
+  window.addEventListener('confocal-view-change',render);
   new ResizeObserver(()=>{cancelAnimationFrame(resizeFrame);resizeFrame=requestAnimationFrame(render);}).observe(document.querySelector('.eg-content'));
   render();
 })();

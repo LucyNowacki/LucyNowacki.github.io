@@ -3,20 +3,23 @@ WEBVTT
 00:00:00.280 --> 00:00:02.036
 Give each phase point a mass.
 
-00:00:02.036 --> 00:00:04.762
-Their balance point gives the height of the graph.
+00:00:02.036 --> 00:00:04.892
+Their balance point gives
+the height of the graph.
 
 00:00:05.092 --> 00:00:07.018
 Degree two has three phases.
 
-00:00:07.018 --> 00:00:10.830
-Their angles are twice t, zero, and minus twice t.
+00:00:07.018 --> 00:00:10.960
+Their angles are twice t,
+zero, and minus twice t.
 
 00:00:11.160 --> 00:00:12.640
 The weights add to one.
 
-00:00:12.640 --> 00:00:17.007
-Three eighths, one quarter, and three eighths are all positive.
+00:00:12.640 --> 00:00:17.137
+Three eighths, one quarter,
+and three eighths are all positive.
 
 00:00:17.337 --> 00:00:19.024
 Set t to sixty degrees.
@@ -24,18 +27,39 @@ Set t to sixty degrees.
 00:00:19.024 --> 00:00:21.415
 The three phase points form a triangle.
 
-00:00:21.415 --> 00:00:23.634
+00:00:21.415 --> 00:00:23.764
 Their weighted mean is its balance point.
 
 00:00:23.964 --> 00:00:26.206
 The two mirror points have equal mass.
 
-00:00:26.206 --> 00:00:30.814
-Their imaginary parts cancel, so the balance point sits on the real axis.
+00:00:26.206 --> 00:00:30.944
+Their imaginary parts cancel,
+so the balance point sits on the real axis.
 
-00:00:31.144 --> 00:00:32.590
+00:00:31.187 --> 00:00:33.221
+Why is the balance point negative?
+
+00:00:33.531 --> 00:00:38.174
+Think of eight equal masses. Six have
+horizontal coordinate minus one half.
+
+00:00:38.174 --> 00:00:40.700
+Together they contribute
+minus three eighths.
+
+00:00:40.870 --> 00:00:43.837
+The other two sit at one,
+so they add back two eighths.
+
+00:00:44.007 --> 00:00:47.252
+That leaves the balance point one
+eighth to the left of zero.
+
+00:00:48.144 --> 00:00:49.590
 Read the balance point.
 
-00:00:32.590 --> 00:00:36.692
-At x equal to one half, P two takes the value minus one eighth.
+00:00:49.590 --> 00:00:53.822
+At x equal to one half, P two
+takes the value minus one eighth.
 
