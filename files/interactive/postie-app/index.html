@@ -41,6 +41,12 @@
 <symbol id="i-walk" viewBox="0 0 24 24"><path d="M15 4a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0ZM7 13l1-4 5-1 3 4h3m-6-4-2 6 4 3 1 5m-5-8-2 5-4 2"/></symbol>
 <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
 <symbol id="i-clock" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9-5v6l3 2"/></symbol>
+<symbol id="i-sound" viewBox="0 0 24 24"><path d="M11 4 5 9H2v6h3l6 5zM15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
+<symbol id="i-muted" viewBox="0 0 24 24"><path d="M11 4 5 9H2v6h3l6 5zM16 9l6 6m-6 0 6-6"/></symbol>
+<symbol id="i-straight" viewBox="0 0 24 24"><path d="M12 21V3m-7 7 7-7 7 7"/></symbol>
+<symbol id="i-turn-left" viewBox="0 0 24 24"><path d="M19 21v-9a4 4 0 0 0-4-4H3m6-6L3 8l6 6"/></symbol>
+<symbol id="i-turn-right" viewBox="0 0 24 24"><path d="M5 21v-9a4 4 0 0 1 4-4h12m-6-6 6 6-6 6"/></symbol>
+<symbol id="i-turn-back" viewBox="0 0 24 24"><path d="M18 21V9a6 6 0 0 0-12 0v9m-4-4 4 4 4-4"/></symbol>
 <symbol id="i-adjust" viewBox="0 0 24 24"><path d="M3 7h10m4 0h4M3 17h4m4 0h10M17 7a2 2 0 1 1-4 0 2 2 0 1 1 4 0ZM11 17a2 2 0 1 1-4 0 2 2 0 1 1 4 0Z"/></symbol></svg>
 <div id="app">
 <header class="top">
@@ -91,7 +97,7 @@
     </div>
     <div id="googleView" hidden>
       <div id="googleLoading" role="status">Loading the Debden map…</div>
-      <iframe title="Debden · Google My Maps" data-src="https://www.google.com/maps/d/embed?mid=1vdZnV6li9GaBCY2rLpjopnFb4mjS9o4&amp;ehbc=2E312F&amp;ll=51.65460%2C0.08302&amp;z=15" allowfullscreen referrerpolicy="no-referrer"></iframe>
+      <iframe title="Debden · Google My Maps" allow="geolocation 'none'" data-src="https://www.google.com/maps/d/embed?mid=1vdZnV6li9GaBCY2rLpjopnFb4mjS9o4&amp;ehbc=2E312F&amp;ll=51.65460%2C0.08302&amp;z=15" allowfullscreen referrerpolicy="no-referrer"></iframe>
       <div id="googleOffline" hidden>Google Maps needs a connection. Your frame map works offline. <button class="primary" id="offlineFrame">Show Frame order</button></div>
     </div>
     <button class="float icon" id="full" aria-label="Full screen map" title="Full screen"><svg class="ico" aria-hidden="true"><use href="#i-expand"/></svg></button>
@@ -103,6 +109,31 @@
   </section>
   <section class="sheet" aria-label="Delivery details" id="sheet">
     <button id="pull" class="clear" aria-expanded="false" aria-label="Expand delivery details"><i></i></button>
+    <section id="guidePanel" aria-label="Postie walking guidance" hidden>
+      <div class="guideTop">
+        <div id="guideInset" hidden>
+          <button id="insetOpen" aria-label="Expand Postie route map" title="Expand Postie route map"><svg class="ico" aria-hidden="true"><use href="#i-expand"/></svg></button>
+        </div>
+        <div class="guideContent">
+          <div class="guideDest"><span id="guideMode"></span><b id="guideAddress"></b></div>
+          <div class="guideTurn">
+            <span id="guideSymbol" aria-hidden="true"></span>
+            <div><strong id="guideInstruction" tabindex="-1" role="status" aria-atomic="true"></strong><div id="guideNext"></div></div>
+          </div>
+          <div id="guideMeta"></div>
+        </div>
+      </div>
+      <div class="guideTools">
+        <button class="outline" id="guideSteps"><svg class="ico" aria-hidden="true"><use href="#i-list"/></svg>Steps</button>
+        <button class="outline" id="guideFlip"></button>
+        <button class="icon outline" id="guideVoice" aria-label="Spoken directions" title="Spoken directions" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="#i-muted"/></svg></button>
+        <button class="red" id="guideStop" aria-label="End guidance">End</button>
+      </div>
+      <div class="guideRecovery" hidden id="guideRecovery">
+        <button class="primary" id="guideRetry">Use GPS</button>
+        <button class="outline" id="guideDemo">Preview route</button>
+      </div>
+    </section>
     <div id="walkInfo">
       <div class="browse">
         <button id="browse" class="outline"><svg class="ico" aria-hidden="true"><use href="#i-list"/></svg><span id="frameText">Both frames</span><svg class="ico" aria-hidden="true"><use href="#i-down"/></svg></button>
@@ -132,7 +163,7 @@
       <h2>Google map</h2>
       <button class="primary" id="googleFind"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg>Find a house</button>
       <a id="openGoogle" href="https://www.google.com/maps/d/viewer?mid=1vdZnV6li9GaBCY2rLpjopnFb4mjS9o4&amp;ll=51.65460%2C0.08302&amp;z=15" rel="noopener noreferrer" target="_blank">Open in Google Maps <svg class="ico" aria-hidden="true"><use href="#i-external"/></svg></a>
-      <p>Tap a coloured line for delivery details. For walking directions, choose <b>Find a house</b>.</p>
+      <p>Tap a coloured line for delivery details. Choose <b>Find a house</b>, then <b>Guide me in Postie</b> for live directions here.</p>
       <p>To hide blue labels here or in Google Maps, open the map legend and untick <b>Street names in DodgerBlue</b>.</p>
       <button class="outline" id="showFrame"><svg class="ico" aria-hidden="true"><use href="#i-route"/></svg>Show my position in Frame order</button>
     </div>
@@ -164,7 +195,7 @@
   <p id="recDate"></p><div class="metrics"><div><b id="fixCount">0</b>GPS points</div><div><b id="recTime">–</b>Elapsed</div><div><b id="recGaps">0</b>Gaps</div></div>
   <p id="recSignal"></p>
   <p id="wakeState"></p>
-  <p class="secondary">Keep this page visible on your Galaxy. If you open Google Maps, use split screen where possible. Screen lock and background apps can interrupt GPS.</p>
+  <p class="secondary">Use Guide me in Postie to keep recording while you walk. Keep the screen unlocked and Postie visible. Background apps can interrupt GPS.</p>
   <div class="actions"><button class="outline" id="recPause">Pause</button><button class="red" id="recFinish"><svg class="ico" aria-hidden="true"><use href="#i-stop"/></svg>Finish shift</button></div>
 </dialog>
 <dialog id="saveDialog" aria-labelledby="finishTitle">
@@ -205,9 +236,22 @@
   <label class="field"><span class="visuallyHidden">Find a street or section</span><input id="sectionQuery" type="search" placeholder="Street name or section, e.g. R01" autocomplete="off"></label>
   <div id="sectionList" class="listbox"></div>
 </dialog>
+<dialog id="stepsDialog" aria-labelledby="guideTitle">
+  <div class="dialogHead"><h2 id="guideTitle">Walking route</h2><button type="button" class="icon close" aria-label="Close" data-close><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+  <p id="stepsTo"></p>
+  <p class="secondary" id="stepsStatus"></p>
+  <div id="previewStarts" class="filters" aria-label="Preview starting point" role="group" hidden>
+    <button id="previewR" aria-pressed="true">Rookwood start</button>
+    <button id="previewH" aria-pressed="false">Hanson start</button>
+  </div>
+  <ol id="directionList"></ol>
+  <p id="approachNote"></p>
+  <button type="button" class="primary wide" id="guideOverview">Show full route</button>
+  <button type="button" class="outline wide" id="guideChange">Change destination</button>
+</dialog>
 <dialog id="navDialog" aria-labelledby="navTitle">
   <div class="dialogHead"><h2 id="navTitle">Walking directions</h2><button class="icon close" type="button" aria-label="Close" data-close><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button></div>
-  <form id="navForm" action="https://www.google.com/maps/dir/" method="get" target="_blank" rel="noopener noreferrer">
+  <form id="navForm" method="dialog" rel="noopener noreferrer">
     <input type="hidden" name="api" value="1"><input type="hidden" id="dest" name="destination">
     <input type="hidden" name="travelmode" value="walking"><input type="hidden" name="dir_action" value="navigate">
     <label class="field">Street or named stop<select id="navStreet"></select></label>
@@ -216,8 +260,12 @@
     <div id="navResult" role="status"></div>
     <div class="numberRail" id="quickNumbers"></div>
     <p class="warn" id="navWarning" hidden></p>
-    <p id="navHelp">Check the destination pin in Google Maps. Walking guidance depends on the address and the phone’s location.</p>
-    <button class="primary wide" type="submit" id="go"><svg class="ico" aria-hidden="true"><use href="#i-navigate"/></svg>Walk with Google Maps <svg class="ico" aria-hidden="true"><use href="#i-external"/></svg></button>
+    <p id="navHelp">Postie follows your GPS to an estimated position on the round.</p>
+    <button class="primary wide" type="submit" id="startGuide" disabled><svg class="ico" aria-hidden="true"><use href="#i-navigate"/></svg>Guide me in Postie</button>
+    <div id="navOptions">
+      <button class="outline" type="button" id="previewGuide" disabled>Preview route</button>
+      <button class="outline" type="submit" id="go" formmethod="get" formaction="https://www.google.com/maps/dir/" formtarget="_blank" disabled>Google Maps <svg class="ico" aria-hidden="true"><use href="#i-external"/></svg></button>
+    </div>
   </form>
 </dialog>
 <dialog id="helpDialog" aria-labelledby="helpTitle">
@@ -226,13 +274,14 @@
   <p>Choose a frame or tap a coloured section. The arrows follow the label order. R marks Rookwood, H marks Hanson. Green pins start each frame and burgundy pins end it.</p>
   <p>GPS highlights the likely section. On shared paths, walk a little farther to identify the pass. Tap the target button to follow again after browsing.</p>
   <h3>Find the next house</h3>
-  <p>Tap a street or a number for walking directions. In the Google view, use Find a house. The photographed labels have some gaps. The map estimates walking order and does not locate individual doors.</p>
+  <p>Tap a street or a number, or choose Find a house on the Google map. Select Guide me in Postie for live walking directions. The inset is Postie’s route map. Tap it to expand. Preview route starts from a frame and never simulates your position.</p>
+  <p>Follow the blue route and check signs and house numbers as you walk. The flag is an estimated approach. Some homes share a path. Follow local access and crossing signs. Steps shows the route and lets you change the destination. The speaker uses an installed English voice when available. End stops guidance and leaves recording alone.</p>
   <h3>Record and keep a walk</h3>
   <p>Set your date and hours, then choose Record walk. Keep this tab visible and unlocked. Pause for breaks. Each GPS fix is saved in this browser. Finish saves the walk to your history. Export GPS downloads a GeoJSON file containing your locations and times.</p>
-  <p>On a Galaxy, choose precise location and keep Postie visible. For turn-by-turn guidance try split screen with Maps. When Postie is hidden it stops receiving updates and marks a gap. Reopen the app after a closure to resume or finish an interrupted shift.</p>
+  <p>On a Galaxy, choose precise location and keep Postie visible. You can use Postie guidance and recording together. When Postie is hidden it stops receiving updates and marks a gap. Reopen the app after a closure to resume or finish an interrupted shift.</p>
   <p id="offlineStatus"></p>
-  <p>Google receives the destination when you request directions. The Google map needs an internet connection. Your recorded GPS history stays in this browser unless you export it.</p>
-  <footer>Contains OS data © Crown copyright and database right 2026. Paths and background street names © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>.</footer>
+  <p>Postie calculates routes on your device. Google receives the destination only if you choose the external Google Maps button. The Google map needs an internet connection. Your recorded GPS history stays in this browser unless you export it.</p>
+  <footer>Contains OS data © Crown copyright and database right 2026. Paths and background street names © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>. <a href="walking-network.js" download>Walking network</a> under the <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL</a>.</footer>
   <div class="actions"><a class="outline" href="/categories/machine-learning/">AI Solutions <svg class="ico" aria-hidden="true"><use href="#i-external"/></svg></a><button class="primary" data-close>Done</button></div>
 </dialog>
 <div id="toast" role="status" hidden></div>
@@ -241,6 +290,8 @@
 <script src="route-matching.js"></script>
 <script src="round-map.js"></script>
 <script src="walk-store.js"></script>
+<script src="walking-network.js"></script>
+<script src="walking-guide.js"></script>
 <script src="postie.js"></script>
 </body>
 </html>

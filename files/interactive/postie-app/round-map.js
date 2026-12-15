@@ -87,6 +87,66 @@
     });
     const track=add(svg,'g',{id:'recordedPath','pointer-events':'none'});
     svg.insertBefore(track,$('locationMarker'));
+    // This map also serves as the inset beside Google My Maps. It has its own
+    // camera and never assumes the cross-origin frame's zoom or centre.
+    const guidance=add(svg,'g',{id:'walkingLine','pointer-events':'none'});
+    svg.insertBefore(guidance,$('locationMarker'));
+    const casing=add(guidance,'path',{class:'guideCasing'});
+    const line=add(guidance,'path',{class:'guideStroke'});
+    const ticks=add(guidance,'g',{class:'guideTicks'});
+    const origin=add(guidance,'g',{class:'guideOrigin'});
+    add(origin,'circle',{r:6,fill:'#137462',stroke:'white','stroke-width':2});
+    const finishFlag=add(guidance,'g',{class:'guideFinish'});
+    add(finishFlag,'circle',{r:5,fill:'#c33745',stroke:'white','stroke-width':2});
+    add(finishFlag,'path',{d:'M0 0V-25',stroke:'#182e3e','stroke-width':3});
+    add(finishFlag,'path',{d:'M0-26H19L14-19 19-12H0Z',fill:'#c33745',stroke:'white','stroke-width':1.8});
+    let guide=null;
+    function setGuide(state,overview=false){
+      guide=state;
+      svg.classList.toggle('navigating',!!guide);
+      show(guidance,!!guide);
+      if(!guide){
+        if(fit==='guide')fit='';
+        casing.removeAttribute('d');line.removeAttribute('d');ticks.replaceChildren();
+        refresh();return;
+      }
+      const path=guide.points.length>1?'M'+guide.points.map(p=>p.x+' '+p.y).join('L'):'';
+      line.setAttribute('d',path);casing.setAttribute('d',path);
+      if(overview)fit='guide';
+      if(fit==='guide')applyFit();
+      refresh();
+    }
+    show(guidance,false);
+    function drawGuide(blocked,mark,mini){
+      if(!guide)return;
+      const factor=(mini ? .71 : 1)/zoom;
+      function badge(node,p,w,h){
+        node.setAttribute('transform','translate('+p.x+' '+p.y+') scale('+factor+')');
+        const q=screen(p);
+        blocked.push(rect(q.x+5,q.y-10,w,h));
+      }
+      badge(finishFlag,guide.end,36,42);
+      const markStart=(guide.preview||guide.join)&&!!guide.points.length;
+      show(origin,markStart);
+      if(markStart)badge(origin,guide.points[0],20,20);
+      ticks.replaceChildren();
+      let space=mini?23:38;
+      for(let k=1;k<guide.points.length;k++){
+        const a=screen(guide.points[k-1]),b=screen(guide.points[k]),len=dist(a,b);
+        if(!len)continue;
+        const dx=(b.x-a.x)/len,dy=(b.y-a.y)/len;
+        const at=d=>XY(a.x+dx*d,a.y+dy*d);
+        for(let d=0;d<=len;d+=5)mark(at(d));
+        for(;space<len;space+=mini?48:63){
+          const xy=at(space);
+          if(!inside(xy,rect(width/2,height/2,width,height))||dist(xy,screen(guide.end))<16)continue;
+          const pt=world(xy),ang=Math.atan2(dy,dx)*180/Math.PI;
+          add(ticks,'path',{d:'M-2.2 -2.8L1.4 0 -2.2 2.8',
+            transform:'translate('+pt.x+' '+pt.y+') rotate('+ang+') scale('+factor+')'});
+        }
+        space-=len;
+      }
+    }
     const context=document.createElement('canvas').getContext('2d');
     let trackPoints=[],chunk=null,path='',isolated=null,previous=null,trackStart=null,trackEnd=null;
     function append(p) {
@@ -121,8 +181,17 @@
     function applyFit() {
       if (!width||!height||!fit) return;
       const selection=streets.find(s=>s.r.id===lastFocus);
-      const bounds = fit==='track'&&trackPoints.length?box(trackPoints):
+      const bounds = fit==='guide'&&guide?box([...guide.points,guide.end]):fit==='track'&&trackPoints.length?box(trackPoints):
         fit==='section'&&selection?selection.b:box(streets.filter(s=>visible(s.r)).flatMap(s=>s.points));
+      if(fit==='guide'&&guide){
+        const mini=!!canvas.closest('#guideInset');
+        const left=mini?8:20,right=mini?22:70,top=mini?28:76,bottom=mini?22:64;
+        const sx=Math.max(52,width-left-right),sy=Math.max(42,height-top-bottom);
+        zoom=clamp(Math.min(sx/Math.max(85,bounds.maxX-bounds.minX),sy/Math.max(80,bounds.maxY-bounds.minY))*.92,.03,4);
+        cx=(bounds.minX+bounds.maxX)/2+(right-left)/(2*zoom);
+        cy=(bounds.minY+bounds.maxY)/2+(bottom-top)/(2*zoom);
+        return;
+      }
       const single=fit==='section' || fit==='track';
       const phone=width<640, compact=height<290;
       const left=phone?18:44, right=phone?56:82;
@@ -162,12 +231,14 @@
       function hasRoom(b) {
         return b.left>=3 && b.top>=3 && b.right<=width-3 && b.bottom<=height-3 && !blocked.some(o=>collides(b,o));
       }
-      if (dot && !review) {
+      const mini=!!canvas.closest('#guideInset');
+      const showDot=!!dot&&!review&&!guide?.preview;
+      if (showDot) {
         const p=screen(dot);
         blocked.push(rect(p.x,p.y,26,26));
-        $('locationDot').setAttribute('r',7.5/zoom);
+        $('locationDot').setAttribute('r',(mini?5.6:7.5)/zoom);
       }
-      $('locationMarker').setAttribute('display',dot&&!review?'inline':'none');
+      $('locationMarker').setAttribute('display',showDot?'inline':'none');
       const drawn=allLines.filter(l=>visible(l.r)).map(l=>({r:l.r,a:screen(l.a),b:screen(l.b)}))
         .filter(l=>Math.max(l.a.x,l.b.x)>-100&&Math.max(l.a.y,l.b.y)>-100&&Math.min(l.a.x,l.b.x)<width+100&&Math.min(l.a.y,l.b.y)<height+100);
       // Keep the purple walk legible too. A sparse screen grid avoids testing
@@ -177,6 +248,7 @@
         if(p.x>=-8&&p.x<=width+8&&p.y>=-8&&p.y<=height+8)
           ink.add(Math.floor(p.x/8)+cols*Math.floor(p.y/8));
       }
+      drawGuide(blocked,mark,mini);
       if((review||layers.trace)&&trackPoints.length) {
         let prev;
         for(const point of trackPoints) {
@@ -199,7 +271,7 @@
       const pinLocations=ends.filter(f=>visible(f.el.dataset)).map(screen);
       for (const f of ends) {
         const {el,x,y}=f, p=screen(f);
-        const on=layers.pins && !review && visible(el.dataset) && inside(p,rect(width/2,height/2,width+20,height+20));
+        const on=layers.pins && !review && !guide && visible(el.dataset) && inside(p,rect(width/2,height/2,width+20,height+20));
         show(el,on);if(!on)continue;
         el.setAttribute('transform','translate('+x+' '+y+') scale('+1/zoom+')');
         blocked.push(rect(p.x,p.y,17,17));
@@ -240,6 +312,7 @@
       for(const label of order) {
         const {el,name,sections}=label, chosen=!!name&&name===current?.name;
         show(el,false);
+        if (mini)continue;
         if (name && (!layers.blue || !sections.some(s=>visible(s.r)))) continue;
         if (review && zoom<.8 || (!name && zoom<.38)) continue;
         const font=(name?(chosen&&zoom>.4?14:zoom>.6?13:zoom<.31?11.5:12):11);
@@ -300,7 +373,7 @@
       for (const {el,p} of arrows) {
         const pt=screen(p),selected=el.dataset.id===active;
         const scale=(selected?1.14:zoom<.5?.80:1)/zoom;
-        const on=layers.arrows && !review && visible(el.dataset) && hasRoom(rect(pt.x,pt.y,12,12))
+        const on=layers.arrows && !review && !guide && visible(el.dataset) && hasRoom(rect(pt.x,pt.y,12,12))
           && (!used.some(a=>dist(a,pt)<(selected?14:zoom<.45?32:22)));
         show(el,on);if(!on)continue;
         used.push(pt);
@@ -338,7 +411,7 @@
       if (fix&&!review) {
         $('locationMarker').setAttribute('transform','translate('+dot.x+' '+dot.y+')');
         $('locationAccuracy').setAttribute('r',dot.accuracy);
-        if(follow) {
+        if(follow&&!guide?.preview) {
           fit='';
           if(force || zoom<1) zoom=clamp(Math.min(width,height)/185,1.4,3.2);
           cx=dot.x;cy=dot.y;
@@ -353,7 +426,7 @@
       cx=old.x-(p.x-width/2)/zoom;cy=old.y-(p.y-height/2)/zoom;refresh();
     }
     function reset() {
-      manual();fit=review?'track':'area';applyFit();refresh();
+      manual();fit=review?'track':guide?'guide':'area';applyFit();refresh();
     }
     function hit(pt,target) {
       if (review) return;
@@ -428,7 +501,7 @@
     $('zout').onclick=()=>panZoom(1/1.45);
     $('reset').onclick=reset;
     new ResizeObserver(size).observe(canvas);size();
-    return {select,filter,locate,reset,size,project,setTrack,append,refresh,
+    return {select,filter,locate,reset,size,project,setTrack,append,refresh,setGuide,
       setLayers(o){Object.assign(layers,o);show($('links'),layers.links);refresh();}};
   }
   window.makeRoundMap=create;

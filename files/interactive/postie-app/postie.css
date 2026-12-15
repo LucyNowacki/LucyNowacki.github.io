@@ -430,11 +430,21 @@ dialog .wide {margin-top:13px;min-height:50px}
   #navHelp {font-size:13px;line-height:1.3;margin:5px 0}
   #navSection {font-size:13px;margin-top:4px}
   #navResult {margin:6px 0}
-  #go {margin-top:6px}
-  #navDialog:has(#house:focus) #navHelp {display:none}
+  #go {margin-top:0}
 }
-@media (max-height:395px) {
-  #navDialog:has(#house:focus) #quickNumbers {display:none}
+@media (max-height:480px) {
+  /* A tap blurs the input before click. Keep the controls in their places. */
+  #navDialog #quickNumbers {display:none}
+  #navDialog #navHelp {font-size:12px;line-height:1.2;margin:5px 0 0}
+  #navDialog .field {margin-top:4px}
+  #navDialog .dialogHead {margin-bottom:3px}
+  #navDialog {padding-block:6px 8px}
+  #navDialog #navResult {font-size:14px;margin:4px 0 0}
+}
+@media (max-height:390px) {
+  #navDialog .field {display:grid;grid-template-columns:83px minmax(0,1fr);align-items:center;gap:6px;font-size:13px}
+  #navDialog #navSection {font-size:12px}
+  #navDialog #navOptions button {font-size:13px}
 }
 @media (prefers-color-scheme:dark) {
   :root {color-scheme:dark;--ink:#edf8f8;--text:#d5e3e4;--muted:#afc3ca;--paper:#132c34;--panel:#203f48;--edge:#34515b;--light:#164c49;--green:#85e3cf;--red:#bc3041}
@@ -446,4 +456,139 @@ dialog .wide {margin-top:13px;min-height:50px}
   .swatch {border-color:#fff5}
   .notice,.warn {background:#533e20;color:#ffedc6}
   .pastWalk button.icon {color:#ff9fa7}
+}
+
+/* In-app walking directions. Keep the steps visible beside either map.
+   Turn arrows belong to the active walk. Frame arrows return when it ends. */
+#navOptions {display:flex;gap:9px;margin-top:9px}
+#navOptions button {flex:1;min-height:46px;padding:0 6px;font-size:14px;gap:5px}
+#navOptions button:disabled {opacity:.55}
+#navForm #startGuide {margin-top:12px;font-size:16px}
+#navHelp {line-height:1.4}
+#stepsTo {font-size:18px;color:var(--green);font-weight:700;margin-bottom:0}
+#stepsStatus {margin-top:4px}
+#previewStarts button {flex:1;padding:0 5px;font-size:14px}
+#directionList {list-style:none;margin:13px 0;padding:0}
+#directionList li {display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;border-bottom:1px solid var(--edge);padding:12px 0;font-weight:550;color:var(--ink)}
+#directionList .ico {color:var(--green);stroke-width:2.2}
+#directionList small {font-variant-numeric:tabular-nums;white-space:nowrap}
+#approachNote {color:var(--text);font-size:14px;margin:12px 0 0}
+.navigating #routes {opacity:.49}
+.navigating #selection {opacity:.62}
+.navigating #links {opacity:.22}
+.navigating #names {opacity:.92}
+#walkingLine .guideCasing,#walkingLine .guideStroke {fill:none;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round}
+#walkingLine .guideCasing {stroke:white;stroke-width:11.5px}
+#walkingLine .guideStroke {stroke:#1654c4;stroke-width:7.5px}
+#walkingLine .guideTicks path {fill:none;stroke:white;stroke-width:1.8;vector-effect:none}
+#walkingLine .guideFinish path {vector-effect:none}
+#walkingLine .guideFinish path:last-child {fill:#c83245;stroke:white}
+#walkingLine .guideFinish path:first-of-type {stroke:#172939}
+#guidePanel {margin-bottom:18px;container-type:inline-size}
+.guideTop {display:flex;align-items:stretch;gap:10px}
+.guideContent {flex:1;min-width:0;border-radius:16px;background:#07514d;color:#fff;padding:14px 15px}
+.guideDest {display:flex;gap:7px;align-items:baseline;line-height:1.26;font-size:15px;color:#bcf7eb}
+#guideMode {font-size:11px;letter-spacing:.06em;font-weight:750;text-transform:uppercase}
+#guideAddress {overflow-wrap:anywhere}
+.guideTurn {display:flex;align-items:center;gap:12px;margin:14px 0 10px}
+#guideSymbol {flex:none;display:grid;place-items:center;color:#fff}
+#guideSymbol .ico {width:34px;height:34px;stroke-width:2.45}
+#guideInstruction {display:block;font-size:21px;font-weight:750;letter-spacing:-.02em;line-height:1.15;overflow-wrap:anywhere}
+#guideInstruction:focus {outline:none}
+#guideNext {font-size:14px;line-height:1.3;margin-top:5px;color:#f0fffc}
+#guideMeta {font-size:13px;line-height:1.3;font-weight:550;color:#bef0e5;font-variant-numeric:tabular-nums}
+#guidePanel:not([data-state=live],[data-state=near]) .guideContent {background:#23465d}
+#guidePanel:not([data-state=live],[data-state=near]) :is(.guideDest,#guideMeta) {color:#cfebff}
+#guideInset {min-height:156px;position:relative;overflow:hidden;border-radius:14px;background:var(--map);outline:1px solid var(--edge);isolation:isolate;flex:0 0 34%}
+#guideInset .mapButtons,#guideInset .mapStatus,#guideInset .mapOptions,#guideInset #scale {display:none}
+#guideInset .credits {position:absolute;bottom:0;left:0;width:100%;text-align:center;font-size:0;line-height:1.3;padding:1px 0;pointer-events:none}
+#guideInset .credits::before {content:'© OpenStreetMap';font-size:10px}
+#guideInset .guideCasing {stroke-width:8px}
+#guideInset .guideStroke {stroke-width:5px}
+#guideInset .base {stroke-width:4px}
+#guideInset #routes,#guideInset #selection {opacity:.25}
+#insetOpen {position:absolute;inset:0;z-index:3;display:flex;align-items:flex-start;justify-content:flex-end;background:transparent;padding:6px 6px 0 0;border-radius:0;border:0}
+#insetOpen:focus-visible {outline-offset:-4px}
+#insetOpen .ico {width:26px;height:26px;color:var(--ink);background:var(--paper);box-shadow:var(--shadow);padding:5px;border-radius:7px}
+.guideTools,.guideRecovery {margin-top:9px;display:flex;gap:7px}
+.guideTools button,.guideRecovery button {font-size:14px;min-height:45px;padding:0 10px;gap:5px;border-radius:12px;white-space:nowrap}
+#guideVoice {min-width:45px;padding:0}
+#guideVoice[aria-pressed=true] {background:var(--light);color:var(--green);border-color:var(--green)}
+#guideFlip,#guideSteps,.guideRecovery button {flex:auto}
+#guideFlip .ico {width:17px}
+#guideStop {min-width:52px}
+.guiding #googleInfo h2 {display:none}
+.guiding #googleInfo p {font-size:14px}
+.guiding #showFrame {display:none}
+.previewing .mapStatus,.previewing #locateMe {display:none}
+.guiding .sheet {scroll-padding-top:18px}
+.guiding.full main {display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;grid-template-areas:"map" "info"}
+.guiding.full .stage {position:relative;inset:auto}
+.guiding.full .sheet {position:static;transform:none;border-radius:0;width:100%;margin:0;padding:9px max(var(--side),calc((100% - 640px)/2)) 10px;max-height:48dvh}
+.guiding.full #guidePanel {margin:0}
+.guiding.full .sheet #walkInfo,.guiding.full .sheet #googleInfo {display:none}
+.guiding.full .guideTurn {margin:6px 0}
+.guiding.full .guideContent {padding:10px 13px}
+@media (prefers-color-scheme:dark){
+  .guideContent {background:#15534f}
+  #guidePanel:not([data-state=live],[data-state=near]) .guideContent {background:#203f55}
+}
+@media (min-width:801px) and (min-height:541px) {
+  .guiding:not(.full).google .guideTop {flex-direction:column-reverse}
+  .guiding:not(.full) #guideInset {min-height:clamp(134px,22dvh,245px)}
+  .guiding:not(.full).google #guideInset .credits {font-size:11px}
+  .guiding:not(.full).google #guideInset .credits::before {content:''}
+}
+@media (max-width:800px) and (min-height:541px),(max-width:549px) {
+  .guiding .sheet:not(.expanded) #walkInfo,.guiding .sheet:not(.expanded) #googleInfo {display:none}
+  .guiding #guidePanel {margin:0}
+  .guiding .sheet.expanded #guidePanel {margin-bottom:15px}
+  .guiding .sheet:not(.expanded) {max-height:51dvh}
+  .guideContent {padding:11px 13px}
+  .guideTurn {margin:7px 0}
+  .guideTop {gap:8px}
+  #guideInstruction {font-size:19px}
+  #guideInset {min-height:116px;flex-basis:30%}
+  .guideTools,.guideRecovery {margin-top:8px}
+  .guiding .sheet:not(.expanded) #guidePanel {margin:0}
+  .guiding .mapButtons .zoom {display:none}
+}
+@container (width < 355px){
+  .guideTools button {font-size:14px;padding:0 7px}
+  #guideFlip .ico {display:none}
+}
+@container (width < 320px){
+  .guideTools {gap:5px}
+  #guideSteps .ico {display:none}
+  .guideTools button {font-size:13.5px;padding:0 5px}
+  #guideStop {min-width:46px}
+}
+@media (max-width:800px),(max-height:540px), (display-mode:fullscreen){
+  .google .guideContent {padding:10px 11px}
+  .google .guideTurn {align-items:start;gap:7px;margin:8px 0}
+  .google #guideInstruction {font-size:17px}
+  .google #guideNext {font-size:13px}
+  .google #guideSymbol .ico {width:23px;height:23px}
+  .google .guideDest {font-size:14px}
+  .google #guideMeta {font-size:12.5px}
+}
+@media (max-height:540px) and (min-width:550px) {
+  .guiding.full main {grid-template-columns:300px minmax(0,1fr);grid-template-rows:minmax(0,1fr);grid-template-areas:"info map"}
+  .guiding.full .sheet {max-height:100dvh;padding:10px}
+  .guiding .guideContent {padding:10px}
+  .guiding .guideTurn {margin:8px 0}
+  .guiding #guideInstruction {font-size:17px}
+  .guiding #guidePanel {margin-bottom:12px}
+  .guiding #guideInset {flex-basis:29%;min-height:110px}
+}
+@media (max-height:540px) and (max-width:549px){
+  .guiding #guideInstruction {font-size:16px}
+  .guiding .guideTurn {margin-block:5px}
+  .guiding .guideContent {padding:8px}
+  .guiding #guideInset {min-height:96px}
+  .guiding .sheet:not(.expanded) {max-height:55dvh}
+}
+@media (max-height:610px) {
+  #navOptions {margin-top:6px}
+  #navForm #startGuide {margin-top:6px;min-height:45px}
 }
