@@ -70,7 +70,7 @@
 
     const unit=window.ConfocalView.create({scale:1,compact:false});
     const [outerA,outerB]=unit.axes(rho);
-    const view=window.ConfocalView.create({scale:Math.min(110/outerA,65/outerB),transitionRadius:r});
+    const view=window.ConfocalView.create({scale:Math.min(110/outerA,65/outerB),transitionRadius:rho,radii:[s,r,rho]});
     const geometry=explorer.querySelector('.gap-ellipses');
     geometry.dataset.leg=leg;
     for (const [boundary,parameter] of [['outer',rho],['hardy',r],['image',s]]) {

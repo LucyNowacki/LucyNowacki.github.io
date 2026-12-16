@@ -71,8 +71,8 @@
   }
   function marker(defs, id, fill) {
     const mark = node(defs, 'marker', {
-      id, viewBox: '0 0 10 10', refX: 8, refY: 5,
-      markerWidth: 6, markerHeight: 6, orient: 'auto', markerUnits: 'userSpaceOnUse'
+      id, viewBox: '0 0 10 10', refX: 10, refY: 5,
+      markerWidth: 9, markerHeight: 8, orient: 'auto', markerUnits: 'userSpaceOnUse'
     });
     node(mark, 'path', {d: 'M0,0 L10,5 L0,10 Z', fill});
     return `url(#${id})`;
@@ -163,7 +163,7 @@
     const a = (outer + 1 / outer) / 2, b = (outer - 1 / outer) / 2;
     const baseScale = Math.min(rx / a, b > 0 ? ry / b : Infinity);
     const compact = options.compact;
-    const view = global.ConfocalView.create({scale: baseScale * (drawingScale ?? 1), compact, mode:options.mode, transitionRadius:radii[1]});
+    const view = global.ConfocalView.create({scale: baseScale * (drawingScale ?? 1), compact, mode:options.mode, transitionRadius:outerRadius, radii});
     const axes = view.axes;
     // Keep the full outer rim and room for the outward meter at every zoom.
     const frameRy = Math.max(axes(outerRadius)[1] / (drawingScale || 1), drawingScale === undefined ? ry : 0);
@@ -298,7 +298,7 @@
     node(svg, 'title', {}, 'Linked boundary gauges on nested ellipses');
     const motion = model.numerical?.phaseChangesFunction ? 'In this synthesis example the angle also changes the polynomial coefficients, so whole norms may change.' : 'Moving the probe alone leaves whole norms fixed.';
     const branchDescription = model.branches?.length ? 'The two thin closed paths show where the inverse branches send the outer boundary. Both targets stay strictly inside the inner ellipse. ' : '';
-    node(svg, 'desc', {}, `The ring marks the selected boundary probe. ${global.HardyMapArt ? 'Equal angular divisions rise perpendicular to the ellipse. Each bar rises with squared modulus at its own angle, with a bell-shaped taper away from the centre. The unweighted centre and the dashed mean tick use the same fixed, compressed value scale. A neon cross marks the sampled point and the inward cone shows its modulus.' : 'Hardy humps show local boundary energy. Inward cones show local modulus. Each local reading and whole-boundary tick uses the same fixed, compressed value scale.'} One numerical unit fills half the available height. The inward scale fits the space inside its rim. Dashed guides mark the whole-boundary reference. Dashed arrows map functions. ${branchDescription}${geo.illustrated ? "Short interval view compresses the drawing near the real interval." : "The foci and boundaries share one Euclidean scale."} ${motion} Use the page angle slider for keyboard control.`);
+    node(svg, 'desc', {}, `The ring marks the selected boundary probe. ${global.HardyMapArt ? 'Equal angular divisions rise perpendicular to the ellipse. Each bar rises with squared modulus at its own angle, with a bell-shaped taper away from the centre. The unweighted centre and the dashed mean tick use the same fixed, compressed value scale. A neon cross marks the sampled point and the inward cone shows its modulus.' : 'Hardy humps show local boundary energy. Inward cones show local modulus. Each local reading and whole-boundary tick uses the same fixed, compressed value scale.'} One numerical unit fills half the available height. The inward scale fits the space inside its rim. Dashed guides mark the whole-boundary reference. Dashed arrows map functions. ${branchDescription}${geo.illustrated ? "The illustration separates close contours and shortens the marked interval. The calculations use the labelled radii." : "The foci and boundaries share one Euclidean scale."} ${motion} Use the page angle slider for keyboard control.`);
     const defs = node(svg, 'defs');
     const boundaries = node(svg, 'g', {'data-layer': 'boundaries'});
     const focusedRadius = options.focus && gauges.find(g => g.key === options.focus)?.radius;
@@ -326,19 +326,12 @@
     const operatorLayer = node(svg, 'g', {'data-layer': 'operators'});
     const specs = operatorSpecs(model);
     specs.forEach((op, index) => {
-      const start = geo.axes(op.from.radius), end = geo.axes(op.to.radius);
-      const a = op.from.angle, delta = Math.atan2(Math.sin(op.to.angle - a), Math.cos(op.to.angle - a));
-      const points = Array.from({length: 72}, (_, j) => {
-        const u = 0.035 + 0.93 * j / 71;
-        const t = a + delta * u + (op.key === 'core' ? 0.16 * Math.sin(Math.PI * u) : 0);
-        const ab = start.map((value, k) => value + u * (end[k] - value));
-        return [geo.cx + ab[0] * Math.cos(t), geo.cy - ab[1] * Math.sin(t)];
-      });
+      const points = global.ConfocalView.operatorPath(geo, op.from, op.to, op.key === 'core' ? .16 : 0);
       const focused = !options.focus || [op.from.key, op.to.key].includes(options.focus);
       const staged = !Number.isInteger(options.stage) || specs.length === 1 || options.stage === index;
       path(operatorLayer, points, {stroke: op.color, 'stroke-width': staged ? 1.3 : 1.05,
         opacity: focused && staged ? 0.95 : 0.64, 'stroke-dasharray': '7 5',
-        'marker-end': marker(defs, `${ctx.id}-arrow-${op.key}`, op.color), 'data-operator': op.key});
+        'marker-end': marker(defs, `${ctx.id}-arrow-${op.key}`, op.color), 'data-operator': op.key, 'data-from': op.from.key, 'data-to': op.to.key});
     });
     const interval = node(svg, 'g', {'data-layer': 'interval'});
     global.ConfocalView.drawFocalGuide(interval, geo, colors.interval);

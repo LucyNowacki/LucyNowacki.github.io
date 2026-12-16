@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="intro.css?v=0279fda839f9">
 <link rel="stylesheet" href="../hardy-embeddings/chapter.css?v=deb6b4f7541f">
 <script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'none'},startup:{typeset:false},options:{enableMenu:false}};</script>
-<script defer src="../confocal-view.js?v=111adca21a74"></script>
+<script defer src="../confocal-view.js?v=2e506462dfc3"></script>
 <script defer src="../../vendor/tex-svg.js?v=d4295dc33744"></script>
 <script defer src="../lesson-navigation.js?v=bb9ff39db220"></script>
 <link rel="stylesheet" href="../lesson-sliders.css?v=433f7594c388"><script defer src="../lesson-sliders.js?v=1ca6bbc5eb78"></script>
@@ -16,8 +16,8 @@
 <link rel="stylesheet" href="../hardy-embeddings/factorisation-radii.css?v=09a65c5194a4">
 <script defer src="../hardy-embeddings/math.js?v=d7670104bd91"></script>
 <script defer src="../hardy-embeddings/factorisation-radii.js?v=a5db816799d3"></script>
-<script defer src="../hardy-embeddings/mapping-art.js?v=495b2ef5a1a3"></script>
-<script defer src="lesson.js?v=855687f652cc"></script>
+<script defer src="../hardy-embeddings/mapping-art.js?v=dc1349bb86e6"></script>
+<script defer src="lesson.js?v=1e3459abea7c"></script>
 <link rel="stylesheet" href="../home-palette.css?v=7aed544b8fa9">
 </head>
 <body class="factorisation-page">
@@ -28,7 +28,7 @@
 <p class="eyebrow">08 · Factorisation and embeddings</p>
 <h1>One function, three operations, the same Hardy space</h1>
 <p class="factor-lead">Restrict \(f\) to the inner ellipse. Its values at the inverse-branch images enter a weighted sum that defines the outer response \(h\). Back on \(E_r\), the input \(f\) and output \(h|_{E_r}\) share a Hardy space and can have different values.</p>
-<a class="factor-film-link" href="../../factorisation-film/index.html?v=c7092cbbc754"><span aria-hidden="true">▶</span> Watch the narrated lesson · 7:03</a>
+<a class="factor-film-link" href="../../factorisation-film/index.html?v=e1cf0dda8aca"><span aria-hidden="true">▶</span> Watch the narrated lesson · 7:03</a>
 <figure class="factor-flow" aria-label="Four stages of the fixed-space factorisation">
 <div class="factor-flow-path" role="group" aria-label="Input, restriction, transfer and return">
   <div class="factor-space factor-input"><span>Hardy input</span><strong>\(f\in X\)</strong></div>
@@ -102,7 +102,7 @@
 <p class="math">For \(\rho&gt;1\), write \(a_\rho=(\rho+\rho^{-1})/2\). The rightmost outer point maps under \(\tau_+\) to \((a_\rho+1)/2\), and the leftmost point maps under \(\tau_-\) to its negative. A confocal ellipse through these two vertices encloses both branch images. For the selected outer radius its parameter is approximately <span data-image-threshold>1</span>. The inner radius stays above this threshold while \(r_\tau(\rho)&lt;r&lt;\rho\).</p>
 <p class="math">At radius 1 the horizontal semiaxis equals 1 and the vertical semiaxis is zero. The trace \(\Gamma_1(t)=\cos t\) covers \([-1,1]\). This limiting segment has empty interior, so strict containment resumes only when the radii rise above 1.</p>
 </details></fieldset>
-  <label class="form-check">Ellipse view <select data-confocal-size><option value="illustration" selected>Short interval</option><option value="1">True scale</option><option value="2">True scale · half size</option><option value="3">True scale · one-third size</option></select></label>
+  <label class="form-check">Ellipse view <select data-confocal-size><option value="illustration" selected>Wider gaps</option><option value="1">True scale</option><option value="2">True scale · half size</option><option value="3">True scale · one-third size</option></select></label>
   <label class="diagram-scale" for="hm-drawing-scale">Drawing scale <output id="hm-drawing-scale-out" for="hm-drawing-scale">85%</output>
     <input id="hm-drawing-scale" type="range" min="65" max="100" step="1" value="85"></label>
   <div id="hm-scene"></div>
@@ -179,7 +179,7 @@
     <div class="text-small hm-note">With the position option enabled, α is the selected input angle and is held fixed throughout each boundary integral or maximum. This illustrative family changes the entire input function. Disabling it restores A Pₙ and fixed full norms.</div>
     <div class="math hm-note">\(h(w)=\tfrac12 f\!\left(\tfrac{w-1}{2}\right)+\tfrac12 f\!\left(\tfrac{w+1}{2}\right)\)</div>
     <div class="text-small hm-note">The reset selects the radii used in the film. The inner radius can reach 1 to display the real-line limit. Boundary readings use 4,096 angles to estimate the mean and maximum. For these polynomials the boundary maximum equals the supremum over the ellipse.</div>
-    <div class="text-small hm-note">Bar heights and cone depths use a fixed, compressed scale. A dashed tick uses the same scale as its probe. When two boundaries get close, the cone uses the space available between them. The numerical energy readings scale with the square of the amplitude, and the moduli scale with the amplitude itself. For a fixed function, moving the probe preserves its whole-boundary norm. Short interval view compresses the picture near [−1, 1]. Each contour keeps its aspect ratio. Branch points and interval endpoints follow the same display map. True scale shows the geometry in which the norms and distances are evaluated.</div>
+    <div class="text-small hm-note">Bar heights and cone depths use a fixed, compressed scale. A dashed tick uses the same scale as its probe. When two boundaries get close, the cone uses the space available between them. The numerical energy readings scale with the square of the amplitude, and the moduli scale with the amplitude itself. For a fixed function, moving the probe preserves its whole-boundary norm. The wider view separates close boundaries and shortens [−1, 1] in the drawing. Each contour keeps its aspect ratio. Branch points and interval endpoints follow the same display map. True scale shows the geometry in which the norms and distances are evaluated.</div>
   </details>
 
 </div>

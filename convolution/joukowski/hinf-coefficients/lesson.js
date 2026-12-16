@@ -7,14 +7,14 @@ function constant(r){return state.constant==='fallback'?(r+1/r)/(r-1/r):M.consta
 function datasets(){const R=state.r,S=s(),norm=1/(2.5-a(R)),cs=constant(S),cr=constant(R);return{R,S,norm,cs,cr,values:Array.from({length:25},(_,n)=>({n,v:[coefficients[n],(2*n+1)*cs*norm*S**(-n),(2*n+1)*cr*norm*R**(-n)]}))};}
 function geometry(d){const el=$('geometry'),W=el.getBoundingClientRect().width,l=64,r=W-24,u=20;
  const major=a(d.R),minor=(d.R-1/d.R)/2,sc=Math.min((r-l)/((2.5+major)*1.25),230/(Math.max(.2,2*minor)*1.4));
- const cc=window.ConfocalView,view=cc.create({scale:sc}),outer=view.axes(d.R),inner=view.axes(d.S),pole=view.point(2.5,0)[0];
+ const cc=window.ConfocalView,view=cc.create({scale:sc,radii:[d.S,d.R]}),outer=view.axes(d.R),inner=view.axes(d.S),pole=view.point(2.5,0)[0];
  const H=Math.max(300,Math.ceil(70+2.2*outer[1])),b=H-50,svg=d3.select(el).attr('viewBox',`0 0 ${W} ${H}`).style('height',H+'px');svg.selectAll('*').remove();
  const cx=(2.5-major)/2,x=v=>(l+r)/2+(v-cx)*sc,y=v=>(u+b)/2-v*sc;
  svg.append('rect').attr('data-chart-frame','').attr('x',l).attr('y',u).attr('width',r-l).attr('height',b-u).attr('fill','none').attr('stroke','var(--border)');
  const xd=[cx-(r-l)/(2*sc),cx+(r-l)/(2*sc)],yd=[-(b-u)/(2*sc),(b-u)/(2*sc)];
  if(!view.illustrated && view.focal===sc){svg.append('g').attr('transform',`translate(0,${b})`).call(d3.axisBottom(d3.scaleLinear(xd,[l,r])).ticks(3));svg.append('g').attr('transform',`translate(${l},0)`).call(d3.axisLeft(d3.scaleLinear(yd,[b,u])).ticks(3));svg.selectAll('.domain,.tick line').attr('stroke','var(--border)');}
- cc.drawFocalGuide(svg.node(),{cx:x(0),cy:y(0),focal:view.focal},'#ff7189');
  for(const [axes,c,width]of[[outer,colors[2],2],[inner,colors[1],3]])svg.append('ellipse').attr('cx',x(0)).attr('cy',y(0)).attr('rx',axes[0]).attr('ry',axes[1]).attr('stroke',c).attr('stroke-width',width).attr('fill','none');
+ cc.drawFocalGuide(svg.node(),{cx:x(0),cy:y(0),focal:view.focal},'#ff7189');
  svg.append('path').attr('d',`M${x(0)+pole-5},${y(0)-5}l10,10m-10,0l10,-10`).attr('stroke','var(--foreground)').attr('stroke-width',2);
  svg.append('text').attr('x',x(0)+pole).attr('y',y(0)-12).attr('text-anchor','end').text('Pole 2.5');
  svg.append('text').attr('class','axis-title').attr('data-axis','x').attr('x',r).attr('y',H-8).attr('text-anchor','end').text('Real part');svg.append('text').attr('class','axis-title').attr('data-axis','y').attr('x',5).attr('y',12).text('Imaginary part');
@@ -140,7 +140,7 @@ for(const id of ['r','fraction','n','constant'])$(id).addEventListener('input',(
     for (const button of panel.querySelectorAll('[data-target-radius]')) {
       button.disabled = Number(button.dataset.targetRadius) > rho;
     }
-    const view=window.ConfocalView.create({scale:116}),outer=view.axes(rho);
+    const view=window.ConfocalView.create({scale:116,radii:[r,rho]}),outer=view.axes(rho);
     const halfHeight=Math.max(115,Math.ceil(outer[1]+10));
     field('target-plot').setAttribute('viewBox',`0 ${115-halfHeight} 420 ${2*halfHeight+5}`);
     ellipse('domain-outer',outer);

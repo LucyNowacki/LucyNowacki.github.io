@@ -215,7 +215,7 @@
     const commonValue = math.evaluate(original.coefficients, [0, 0])[0];
     panel.querySelector('[data-fixed-value]').textContent = 'For this input, A = ' + rounded(state.amplitude) +
       ' and f(0) ≈ ' + rounded(commonValue) + '. Switching lessons preserves every coefficient.';
-    scenes.render(diagram, model, {mode: '1', drawingScale: .92, labels: false, onAngle: value => setControl('angle', Math.round(value))});
+    scenes.render(diagram, model, {drawingScale: .92, labels: false, onAngle: value => setControl('angle', Math.round(value))});
     diagram.setAttribute('aria-label', (mode === 'j2' ? 'Lesson 10. Outer Hardy hump and inner supremum cone.' :
       'Lesson 11. Outer supremum cone and inner Hardy hump.') + ' The inner gauge measures the ' +
       {full: 'full restriction', prefix: 'retained polynomial', tail: 'omitted tail'}[state.part] + '.');

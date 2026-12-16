@@ -166,7 +166,7 @@
     svg.querySelector('[data-map-labels]')?.remove();
     const layer=el(svg,'g',{'data-map-labels':'','pointer-events':'none'});
     const occupied=[], small=width<540;
-    const rim=small ? svg.querySelector('ellipse[data-boundary]')?.getBBox() : null;
+    const rim=svg.querySelector('ellipse[data-boundary]')?.getBBox();
     const bkg='var(--bg, var(--background, #120d20))';
     const obstacles=[...svg.querySelectorAll('[data-instrument],[data-branch-point]')].map(e=>e.getBBox());
     const overlap=(a,b)=>Math.max(0,Math.min(a.x+a.width,b.x+b.width)-Math.max(a.x,b.x))*
@@ -205,7 +205,7 @@
         [-1.6,-1.6],[1.6,-1.6],[-2.4,-2.4],[2.4,-2.4],[0,-3.2],[-2.2,1.4],[2.2,1.4]]
         .map(([ox,oy])=>[anchor.x+xdist*ox,anchor.y+ydist*oy]);
       if(rim) {
-        // Use the margins for labels on a phone so the complete rims and both foci remain visible.
+        // Keep labels off the boundaries and the moving dashed arrows at every width.
         for(const edge of [rim.x-w/2-6,rim.x+rim.width+w/2+6]) {
           for(const shift of [-h-4,0,h+4]) candidates.push([edge,anchor.y+shift]);
         }

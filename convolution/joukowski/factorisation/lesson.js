@@ -53,15 +53,14 @@ function displayPoint(z){
 }
 function operatorMaps(){
  const t=probeAngles(),defs=node('defs');
- for(const[key,color]of[['j2',C.r],['core',C.rho],['jinf',C.out]]){const m=node('marker',{id:'hm-arrow-'+key,viewBox:'0 0 10 10',refX:8,refY:5,markerWidth:5.8,markerHeight:5.8,orient:'auto','markerUnits':'userSpaceOnUse'},defs);node('path',{d:'M0,0 L10,5 L0,10 Z',fill:color},m);}
- const mix=(a,b,u)=>a.map((v,i)=>v+(b[i]-v)*u),polar=(axes,angle)=>[geo.cx+axes[0]*Math.cos(angle),geo.cy-axes[1]*Math.sin(angle)];
- const inner=geo.axes(s),middle=geo.axes(r),outer=geo.axes(rho);
- const specs=[
-  {key:'j2',color:C.r,label:'J₂',at:u=>polar(mix(middle,inner,u),t.a+(t.c-t.a)*u)},
-  {key:'core',color:C.rho,label:'L̃',at:u=>polar(mix(inner,outer,u),t.c+(t.d-t.c)*u+.16*Math.sin(Math.PI*u))},
-  {key:'jinf',color:C.out,label:'J∞',at:u=>polar(mix(outer,middle,u),t.d+(t.b-t.d)*u)}
- ];
- for(const q of specs){const points=Array.from({length:75},(_,i)=>q.at(.03+.94*i/74));path(points,{stroke:q.color,'stroke-width':1.1,'stroke-dasharray':'6 5','stroke-opacity':.8,'marker-end':'url(#hm-arrow-'+q.key+')','data-operator':q.key});}
+ for(const[key,color]of[['j2',C.r],['core',C.rho],['jinf',C.out]]){const m=node('marker',{id:'hm-arrow-'+key,viewBox:'0 0 10 10',refX:10,refY:5,markerWidth:9,markerHeight:8,orient:'auto','markerUnits':'userSpaceOnUse'},defs);node('path',{d:'M0,0 L10,5 L0,10 Z',fill:color},m);}
+ const probes={a:{radius:r,angle:t.a}, c:{radius:s,angle:t.c},
+               d:{radius:rho,angle:t.d}, b:{radius:r,angle:t.b}};
+ for(const [key,color,from,to] of [['j2',C.r,'a','c'],['core',C.rho,'c','d'],['jinf',C.out,'d','b']]){
+  const points=window.ConfocalView.operatorPath(geo,probes[from],probes[to],key === 'core' ? .16 : 0);
+  path(points,{stroke:color,'stroke-width':1.1,'stroke-dasharray':'6 5','stroke-opacity':.8,
+    'marker-end':'url(#hm-arrow-'+key+')','data-operator':key,'data-from':from,'data-to':to});
+ }
 }
 function branchMaps(){
  const theta=probeAngles().d,omega=gamma(rho,theta),start=geo.at(rho,theta);
@@ -106,7 +105,7 @@ function draw(){
  const pad=small?36:80, rx=Math.min(360,(w-2*pad)/2), surface=outerLimit;
  const unitScale=rx/((surface+1/surface)/2);
  const zoom=Number($('#hm-drawing-scale').value)/100;
- const view=window.ConfocalView.create({scale:unitScale*zoom,transitionRadius:r});
+ const view=window.ConfocalView.create({scale:unitScale*zoom,transitionRadius:rho,radii:[s,r,rho]});
  const axes=view.axes;
  const ry=axes(rho)[1]/zoom, h=2*(ry+(small?58:90)), cx=w/2, cy=h/2;
  geo={w,h,cx,cy,focal:view.focal,view,small,axes,at:(R,t)=>{const [x,y]=view.at(R,t);return[cx+x,cy-y];}};
@@ -126,7 +125,7 @@ function draw(){
   return;
  }
  node('title').textContent='Two striped Hardy humps and two supremum cones';
- node('desc').textContent='Three nested ellipses. Start marks the input f and End marks the output L f on the middle ellipse. Dashed arrows carry the functions f to g to h to L f. Each hump division rises perpendicular to its own point on the ellipse. Two solid arrows start at the neon cross at the outer point omega and point to the two inverse-branch images. Both inverse branches map the closed outer ellipse strictly inside the mint ellipse. '+(view.illustrated?'The short view compresses the drawing near the real interval.':'Both axes use the same Euclidean scale for every point and boundary.');
+ node('desc').textContent='Three nested ellipses. Start marks the input f and End marks the output L f on the middle ellipse. Dashed arrows carry the functions f to g to h to L f. Each hump division rises perpendicular to its own point on the ellipse. Two solid arrows start at the neon cross at the outer point omega and point to the two inverse-branch images. Both inverse branches map the closed outer ellipse strictly inside the mint ellipse. '+(view.illustrated?'The drawing separates close ellipses and shortens the marked interval. The radii keep their stated values.':'Both axes use the same Euclidean scale for every point and boundary.');
  for(const[R,c,key]of[[rho,C.rho,'rho'],[r,C.r,'r'],[s,C.s,'s']])node('ellipse',{cx,cy,rx:axes(R)[0],ry:axes(R)[1],fill:'none',stroke:c,'stroke-width':1.6,'data-boundary':key,'data-radius':R});
  window.ConfocalView.drawBranchLoci(svg,rho,displayPoint,C.r,C.rho);
  const omega=gamma(rho,probeAngles().d);

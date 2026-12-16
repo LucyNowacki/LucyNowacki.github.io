@@ -47,7 +47,7 @@
         <label for="ext-N">Terms kept \(N\) <output for="ext-N" id="ext-N-value"></output>
           <input id="ext-N" type="range" min="1" max="120" value="24" step="1"></label></div>
       <div class="ext-row"><figure class="ext-chart"><figcaption>Nested ellipses and their limiting interval</figcaption>
-        <label>Ellipse view <select data-confocal-size><option value="illustration">Short interval</option><option value="1">True scale</option><option value="2">True scale · half size</option><option value="3">True scale · one-third size</option></select></label>
+        <label>Ellipse view <select data-confocal-size><option value="illustration">Wider gaps</option><option value="1">True scale</option><option value="2">True scale · half size</option><option value="3">True scale · one-third size</option></select></label>
         <svg id="ext-confocal" viewBox="0 0 360 340" role="img" aria-label="Nested ellipse outlines and their marked real interval">
           <g transform="translate(180 170)">
             <ellipse id="ext-outer" fill="#cdb0eb" fill-opacity=".07" stroke="#cdb0eb" stroke-width="2"/>
@@ -91,7 +91,7 @@
   }
   function drawEllipses(inner) {
     const [a,b]=window.ConfocalView.create({scale:1,mode:"1"}).axes(radius);
-    const view=window.ConfocalView.create({scale:Math.min(157/a,115/b)});
+    const view=window.ConfocalView.create({scale:Math.min(157/a,115/b),radii:[inner,radius]});
     for (const [id,r] of [['ext-inner',inner],['ext-outer',radius]]) {
       const [rx,ry]=view.axes(r);
       byId(id).setAttribute('rx',rx);

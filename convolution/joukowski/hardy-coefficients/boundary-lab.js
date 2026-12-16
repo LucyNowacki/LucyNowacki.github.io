@@ -36,10 +36,10 @@
     const scale = pixels/M.abs(tangent);
     return arrow(p,[p[0]+scale*tangent.re,p[1]-scale*tangent.im],colour);
   }
-  // Fit the outer rim while keeping a single focal distance for both ellipses.
-  function fitView(outer, maxX, maxY) {
+  // Use one display map for the two rims and the endpoints of their connector.
+  function fitView(outer, maxX, maxY, inner) {
     const [a,b]=window.ConfocalView.create({scale:1,mode:"1"}).axes(outer);
-    return window.ConfocalView.create({scale:Math.min(maxX/a,maxY/b)});
+    return window.ConfocalView.create({scale:Math.min(maxX/a,maxY/b),radii:inner ? [inner,outer] : undefined});
   }
   function onRim(o, view, R, t) {
     const [x,y]=view.at(R,t);
@@ -125,7 +125,7 @@
       label([x0-5,base+4],'0',ink.faint,'end');
   }
   function tailDiagram(R,r,t,N) {
-    const o=pt(220,179), view=fitView(R, 167, 112);
+    const o=pt(220,179), view=fitView(R, 167, 112, r);
     const out=onRim(o,view,R,t), inner=onRim(o,view,r,t);
     id('nested').innerHTML=rim(o,view,R,ink.outer)+rim(o,view,r,ink.target)+'<g data-foci></g>'
       +shape([out,inner],ink.circle,2,'none','stroke-dasharray="3 3"')+dot(out,ink.outer)+dot(inner,ink.target)

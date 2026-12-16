@@ -10,10 +10,49 @@
   let drawingMode = typeof document !== 'undefined' &&
     document.documentElement.hasAttribute('data-ellipse-illustration') ? 'illustration' : '1';
 
-  function create({scale, compact, mode = drawingMode, transitionRadius = 1.5}) {
+  // A comparison has either two or three nested rims. Distribute the extra
+  // space by the log gaps. At contact the extra space vanishes continuously.
+  // Once a gap is open its own allowance stays fixed, so moving a different
+  // slider cannot rescale a stationary cone on the opposite rim.
+  function gapProfile(radii) {
+    if (!radii || radii.length < 2) return null;
+    const levels = [...new Set(radii)].sort((a, b) => a - b);
+    if (levels.length < 2) return null;
+    const ease = x => 1 - (1 - Math.min(1, x)) ** 3;
+    // In a three-rim diagram either legal gap can be as small as 0.001
+    // in the radius parameter. Give it room even beside a very wide gap.
+    // Both parts of the easing vanish at contact and level off smoothly.
+    const opening = levels.length > 2
+      ? width => .68 * ease(width / .001) + .32 * ease(width / .025)
+      : width => ease(width / .025);
+    const spans = levels.slice(1).map((outer, i) => {
+      const inner = levels[i], width = Math.log(outer / inner);
+      return {inner, outer, width, share: opening(width)};
+    });
+    const total = spans.reduce((sum, gap) => sum + gap.share, 0);
+    const extent = Math.log(levels.at(-1) / levels[0]);
+    const depth = (spans.length > 1 ? .74 : .54) * opening(extent);
+    return radius => {
+      let offset = 0;
+      for (const {inner, outer, width, share} of spans) {
+        if (radius >= outer) continue;
+        if (radius <= inner) offset += share;
+        else {
+          // As in the films, interpolate on the log-radius scale with a
+          // strictly increasing odd cubic through both ends and the midpoint.
+          const d = 2 * Math.log(radius / inner) / width - 1;
+          offset += share * (.5 - .19*d - .31*d*d*d);
+        }
+      }
+      return 1 - depth * offset / total;
+    };
+  }
+
+  function create({scale, compact, mode = drawingMode, transitionRadius = 1.5, radii}) {
     const selected = compact === undefined ? String(mode) : (compact ? '3' : '1');
     const illustrated = selected === 'illustration';
     const referenceScale = scale / (illustrated ? 1 : Number(selected));
+    const gaps = illustrated && gapProfile(radii);
     // A positive transition width keeps the schematic focal segment continuous at radius one.
     const cutoff = Math.max(1.15, Math.min(1.5, transitionRadius));
 
@@ -21,7 +60,10 @@
       if (!illustrated) return referenceScale;
       const exterior = Math.max(radius, 1 / radius);
       const t = Math.min(1, (exterior - 1) / (cutoff - 1));
-      return referenceScale * (0.5 + 0.5 * t * t * (3 - 2 * t));
+      const smooth = t * t * (3 - 2 * t);
+      // The same multiplier acts on both axes, the tangent, the probes
+      // and all interior images. Radius one always gives the same segment.
+      return referenceScale * (0.5 + 0.5 * smooth * (gaps ? gaps(exterior) : 1));
     }
 
     function axes(radius) {
@@ -46,6 +88,23 @@
       return [unit * x, unit * y];
     }
     return {focal: scaleOnRim(1), referenceScale, illustrated, axes, at, tangent, point};
+  }
+
+  // Connect the two displayed probes themselves, even as a turn crosses
+  // zero or the active radius changes. The bend belongs only to the path.
+  function operatorPath(geo, from, to, bend = 0) {
+    const start = geo.axes(from.radius), end = geo.axes(to.radius);
+    const delta = to.angle - from.angle;
+    const turn = Math.atan2(Math.sin(delta), Math.cos(delta));
+    return Array.from({length: 89}, (_, i) => {
+      if (i === 0) return geo.at(from.radius, from.angle);
+      if (i === 88) return geo.at(to.radius, to.angle);
+      const u = i / 88;
+      const t = from.angle + u * turn + bend * Math.sin(Math.PI * u);
+      const a = start[0] + u * (end[0] - start[0]);
+      const b = start[1] + u * (end[1] - start[1]);
+      return [geo.cx + a * Math.cos(t), geo.cy - b * Math.sin(t)];
+    });
   }
 
   // A schematic meter. Its central bar is the measured value at the probe.
@@ -226,7 +285,8 @@
     for (const [x, endpoint] of [[left, -1], [right, 1]]) {
       mark('circle', {cx: x, cy, r: 2.3, fill: color, 'data-interval-end': endpoint});
       mark('text', {x, y: cy + 13, fill: color, 'text-anchor': 'middle',
-        'font-size': 10, 'data-interval-label': endpoint}, endpoint < 0 ? '−1' : '1');
+        'font-size': 10, 'paint-order': 'stroke', 'stroke-width': 3, 'stroke-linejoin': 'round',
+        stroke: 'var(--panel, #21152e)', 'data-interval-label': endpoint}, endpoint < 0 ? '−1' : '1');
     }
   }
 
@@ -261,7 +321,7 @@
       }
     }).observe(document.documentElement, {childList: true, subtree: true});
   }
-  return {create, coneCapacity, coneClip, drawFocalGuide, drawAffineIntervalLimit, drawBranchLoci, drawBranchLanding, hardyBars, drawHardyBars,
+  return {create, operatorPath, coneCapacity, coneClip, drawFocalGuide, drawAffineIntervalLimit, drawBranchLoci, drawBranchLanding, hardyBars, drawHardyBars,
     get mode() { return drawingMode; },
     get divisor() { return drawingMode === 'illustration' ? 1 : Number(drawingMode); },
     get compact() { return drawingMode === '3'; }};

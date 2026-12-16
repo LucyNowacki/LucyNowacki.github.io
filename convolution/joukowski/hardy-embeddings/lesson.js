@@ -79,7 +79,7 @@ function setup(){
  if(kind==='transfer')caption.insertAdjacentHTML('beforeend','<span><i class="line-dash"></i>Function maps</span><span><i class="line-solid"></i>Inverse-branch point maps</span>');
  const scaleControl = document.createElement('div');
  scaleControl.className = 'hardy-geometry-scale';
- scaleControl.innerHTML = '<label>Ellipse view <select data-confocal-size><option value="illustration" selected>Short interval</option><option value="1">True scale</option><option value="2">True scale · half size</option><option value="3">True scale · one-third size</option></select></label><span>The short view compresses the drawing near [−1, 1]. Choose True scale to measure distances.</span>';
+ scaleControl.innerHTML = '<label>Ellipse view <select data-confocal-size><option value="illustration" selected>Wider gaps</option><option value="1">True scale</option><option value="2">True scale · half size</option><option value="3">True scale · one-third size</option></select></label><span>The drawing widens the gaps and shortens [−1, 1]. Choose True scale to measure distances.</span>';
  scaleControl.querySelector('select').value=window.ConfocalView.mode;
  caption.before(scaleControl);
  drawSpacing = window.HardySpacing.mount(scaleControl, kind === 'transfer', draw);
