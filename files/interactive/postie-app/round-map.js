@@ -232,7 +232,7 @@
         return b.left>=3 && b.top>=3 && b.right<=width-3 && b.bottom<=height-3 && !blocked.some(o=>collides(b,o));
       }
       const mini=!!canvas.closest('#guideInset');
-      const showDot=!!dot&&!review&&!guide?.preview;
+      const showDot=!!dot;
       if (showDot) {
         const p=screen(dot);
         blocked.push(rect(p.x,p.y,26,26));
@@ -408,10 +408,10 @@
     }
     function locate(fix,follow=false,force=false) {
       dot=fix;
-      if (fix&&!review) {
+      if (fix) {
         $('locationMarker').setAttribute('transform','translate('+dot.x+' '+dot.y+')');
         $('locationAccuracy').setAttribute('r',dot.accuracy);
-        if(follow&&!guide?.preview) {
+        if(follow) {
           fit='';
           if(force || zoom<1) zoom=clamp(Math.min(width,height)/185,1.4,3.2);
           cx=dot.x;cy=dot.y;

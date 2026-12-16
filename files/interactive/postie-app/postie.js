@@ -79,7 +79,7 @@
     explore(r,false);directions(r);
   },()=>{
     following=false;flag('following',false);
-    if(lastFix)gpsStatus('GPS · browsing','Tap Recenter to follow your position.');
+    if(lastFix)gpsStatus('GPS · browsing','Tap Show my position to follow your position.');
   });
   const items=()=>sections.filter(r=>!frame||r.id[0]===frame);
   function numberChip(r,n,choose) {
@@ -133,7 +133,7 @@
     browsing=true;following=false;flag('following',false);
     expand(false);
     card(r,'manual');
-    if(lastFix)gpsStatus('GPS · browsing','Following paused while you explore. Recenter to resume.');
+    if(lastFix)gpsStatus('GPS · browsing','Following paused while you explore. Tap Show my position to resume.');
     map.select(r.id,focus);
   }
   $('prev').onclick=()=>explore(items()[items().indexOf(current)-1],true);
@@ -198,14 +198,19 @@
   $('navStreet').add(chooseStreet);
   for(const name of [...destinations.keys()].sort((a,b)=>a.localeCompare(b,'en-GB'))) $('navStreet').add(new Option(name,name));
   let navBase=null;
+  const byNumber=new Intl.Collator('en-GB',{numeric:true});
+  const catalogue=new Map([...destinations].map(([name,rows])=>[name,
+    [...new Set(rows.flatMap(r=>r.numbers.filter(isNumber)))].sort(byNumber.compare)]));
   const navIsNamed=name=>!destinations.get(name).some(r=>r.name===name&&r.numbers.some(isNumber));
+  const numberValue=()=>$('numberList').value||$('house').value.toUpperCase().trim().replace(/\s+/g,'');
   function navInput() {
     navChoice=null;navTitle='';
     $('startGuide').disabled=$('previewGuide').disabled=true;
     if(!$('navStreet').value){$('dest').value='';$('go').disabled=true;return;}
     const name=$('navStreet').value,rows=destinations.get(name),named=navIsNamed(name);
-    const n=$('house').value.toUpperCase().trim().replace(/\s+/g,'');
+    const n=numberValue();
     const found=named?rows[0]:rows.find(r=>r.numbers.includes(n));
+    $('house').placeholder=$('numberList').value?'':'e.g. 2A';
     const valid=named||isNumber(n);
     const flat=name==='Middleton Court';
     let addr=named?name:flat?'Flat '+n+', Middleton Court, Willingale Road':n+' '+name;
@@ -218,49 +223,48 @@
     text('navResult',valid?addr+', Loughton':n?'Enter a house number such as 48 or 2A.':'');
     show('navResult',!!$('navResult').textContent);
     const row=found||navBase||rows[0];
-    text('navSection',valid&&!found?'Number outside the visible labels':
+    text('navSection',valid&&!found?'Number outside the visible labels':!n&&!named?
+      catalogue.get(name).length+' listed numbers · Choose one or type it above':
       row.id+' · '+frameName(row.id)+' · '+shelf(row)+' · '+row.parity);
     const flags=[];
-    if(valid && !found)flags.push('This number is missing from the labels. Check the address in Maps.');
+    if(valid && !found)flags.push('This number is missing from the labels. Choose a listed number for in-app navigation.');
     navChoice=valid&&found&&router?router.destination(found,named?name:n):null;
     navTitle=valid?(named?name:flat?'Flat '+n+' · Middleton Court':n+' '+name):'';
     $('startGuide').disabled=$('previewGuide').disabled=!navChoice;
     if(valid&&found&&!navChoice)flags.push('Local routing unavailable for this stop. Check the address in Google Maps.');
-    text('navHelp',navChoice?navChoice.note:valid?'Google Maps opens separately.':'Postie uses your GPS and stays on this screen.');
+    text('navHelp',navChoice?navChoice.note:valid?'Google Maps opens separately.':'');
     text('navWarning',flags.join(' '));show('navWarning',!!flags.length);
-    for(const b of $('quickNumbers').children)b.setAttribute('aria-pressed',String(b.textContent===n));
   }
   function prepareNav(r,n='') {
-    const name=$('navStreet').value,rows=destinations.get(name),named=navIsNamed(name);
-    navBase=rows.includes(r)?r:rows[0];
+    const name=$('navStreet').value,rows=destinations.get(name);
+    const named=!!rows&&navIsNamed(name),numbers=catalogue.get(name)||[];
+    navBase=rows?.includes(r)?r:rows?.[0];
     show('numberField',!named);
-    $('house').disabled=named;$('house').required=!named;
-    $('house').value=named?'':n;
-    $('house').placeholder=name==='Middleton Court'?'Flat number':'House number, e.g. 48 or 2A';
-    const rail=$('quickNumbers');rail.replaceChildren();show('quickNumbers',!named);
-    const unique=new Set();
-    for(const row of [navBase,...rows]) {
-      if(named)break;
-      for (const val of row.numbers) {
-        if(!isNumber(val)||unique.has(val))continue;
-        unique.add(val);
-        const b=btn('number',val,()=>{$('house').value=val;navInput();});
-        b.setAttribute('aria-label','Use number '+val);rail.append(b);
-      }
+    text('numberLabel',name==='Middleton Court'?'Flat number':'House number');
+    const list=$('numberList'),house=$('house');
+    list.disabled=house.disabled=!rows||named;
+    house.value='';house.setCustomValidity('');house.placeholder='e.g. 2A';
+    list.replaceChildren(new Option('Choose number',''));
+    if(!list.disabled)for(const value of numbers)list.add(new Option(value,value));
+    if(numbers.includes(n))list.value=n;
+    if(!rows){
+      text('navSection','Choose a street, then a number. Named stops need no number.');
+      text('navHelp','');
+      show('navResult',false);show('navWarning',false);
     }
-    rail.scrollLeft=0;
     navInput();
   }
-  function directions(r,n='') {
-    r=r||items()[0];
-    $('navStreet').value=n&&!isNumber(n)&&!fixed(n)?n:r.name;
+  // The permanent shortcut always opens both frames. Only explicit taps on
+  // a street or number preselect an address. Cancelling keeps the old route.
+  function directions(r=null,n='') {
+    $('navStreet').value=n&&!isNumber(n)&&!fixed(n)?n:r?.name||'';
     prepareNav(r,n);
-    dialog('navDialog',$('house').disabled||n?(navChoice?'startGuide':'go'):'house');
-    $('quickNumbers').querySelector('[aria-pressed=true]')?.scrollIntoView({block:'nearest',inline:'center'});
+    dialog('navDialog',!r?'navStreet':navChoice?'previewGuide':'numberList');
   }
-  $('navStreet').onchange=()=>{prepareNav(null);if(!$('house').disabled)$('house').focus();};
-  $('house').oninput=navInput;
-  $('previewGuide').onclick=()=>{navInput();beginGuide(navChoice,navTitle,'R');};
+  $('navStreet').onchange=()=>prepareNav(null);
+  $('numberList').onchange=()=>{$('house').value='';navInput();};
+  $('house').oninput=()=>{$('numberList').value='';navInput();};
+  $('previewGuide').onclick=()=>{navInput();beginGuide(navChoice,navTitle,'auto');};
   $('navForm').onsubmit=e=>{
     navInput();
     if(e.submitter!==$('go')){
@@ -269,31 +273,36 @@
       return;
     }
     if(!$('dest').value){e.preventDefault();return;}
-    const n=$('house').value.toUpperCase().trim().replace(/\s+/g,'');
+    const n=numberValue();
     const row=destinations.get($('navStreet').value).find(r=>r.numbers.includes(n))||navBase;
-    if(!google&&row) {
+    if(!google&&row&&!reviewing&&!guide) {
       if(frame && row.id[0]!==frame)setFrame(row.id[0]);
       explore(row,true);
     }
     setTimeout(close,0);
   };
-  $('find').onclick=()=>directions(current);
-  $('googleFind').onclick=()=>{
-    // The embedded My Maps selection belongs to another origin. Never assume
-    // the last Frame order street is the one visible in the Google panel.
-    $('navStreet').value='';$('dest').value='';$('house').value='';$('house').disabled=true;
-    for(const id of ['numberField','quickNumbers','navWarning','navResult'])show(id,false);
-    text('navSection','Select the street you see on the Google map.');
-    text('navHelp','Start here to see directions alongside your Google map.');
-    navInput();dialog('navDialog','navStreet');
-  };
+  $('find').onclick=()=>directions();
 
   // The same GPS watch drives guidance, section matching and optional recording.
   // Route estimates never go into WalkStore or the external directions form.
   const distanceText=d=>d>=1000?(d/1000).toFixed(1)+' km':d<5?'<5 m':Math.round(d/5)*5+' m';
   const guideLive=()=>!!guide&&!guide.preview;
+  // The Google embed cannot draw our GPS marker. Use the same Postie inset
+  // for a position check or for directions. A check never starts navigation.
+  let positionOverlay=false,explicitLocation=false;
+  function clearPositionOverlay(){
+    positionOverlay=false;explicitLocation=false;
+    flag('showPosition',false);
+  }
+  const freshFix=()=>lastFix&&Date.now()-lastFix.timestamp<=20000;
+  const showDot=()=>positionOverlay||(!reviewing&&!guide?.preview);
   function mountGuide(){
-    const inset=!!guide&&google,view=$('frameView'),small=$('guideInset');
+    const positionOnly=google&&!guide&&positionOverlay;
+    const inset=!!guide&&google||positionOnly,view=$('frameView'),small=$('guideInset');
+    flag('positionOnly',positionOnly);
+    show('positionPanel',positionOnly);
+    const parent=positionOnly?$('positionPanel'):$('guidePanel').querySelector('.guideTop');
+    if(small.parentElement!==parent)parent.prepend(small);
     flag('guiding',!!guide);flag('previewing',!!guide?.preview);
     show('guidePanel',!!guide);show('guideInset',inset);
     // Only Postie's SVG moves. The Google frame keeps its own pan and zoom.
@@ -343,9 +352,10 @@
     $('guideVoice').title='Mute spoken directions';
     speak(guide.sayKey,guide.words);
   };
+  const previewOrigin=key=>key==='GPS'?'your GPS position':key==='R'?'Rookwood':'Hanson';
   function guidanceText(result){
     const {state,steps=[],distance=0}=result;
-    const from=guide.preview==='R'?'Rookwood':'Hanson';
+    const from=previewOrigin(guide.preview);
     const meta=guide.preview?'Preview from '+from+' · '+distanceText(distance):
       distanceText(distance)+' left · '+guide.choice.row.id+' · Estimated';
     const stop=guide.choice.row.name==='Middleton Court'?'Check the flat entrance':
@@ -395,7 +405,7 @@
     if($('guideInstruction').textContent!==cue.title)text('guideInstruction',cue.title);
     text('guideNext',cue.detail);text('guideMeta',cue.meta);
     show('guideRecovery',paused||preview);show('guideDemo',paused);
-    text('guideRetry',preview?'Start live guidance':'Retry GPS');
+    text('guideRetry',preview?'Start navigation':'Retry GPS');
     $('guideSteps').disabled=paused;
     show('guideVoice',!preview);
     const overviewNow=overview||(paused&&!prev);
@@ -415,7 +425,7 @@
   function refreshGuide(){
     if(!guideLive())return;
     if(!enabled){suspendGuide('denied');return;}
-    if(!lastFix||Date.now()-lastFix.timestamp>20000){
+    if(!freshFix()){
       suspendGuide(lost||lastFix?'lost':'waiting');return;
     }
     renderGuide(guide.plan.route(lastFix));
@@ -424,8 +434,17 @@
     if(!choice)return;
     close();mute();
     const oldEnabled=guide?.oldEnabled??enabled;
-    if(reviewing)endReview();
-    guide={choice,title,preview,plan:router.plan(choice),oldEnabled};
+    if(reviewing)endReview(false);
+    const plan=router.plan(choice);
+    // A preview is a snapshot. Don't ask for GPS just to see a route.
+    // Only use a fresh, accurate start close to a real walking path.
+    let route=null;
+    if(preview==='auto'){
+      if(freshFix()&&lastFix.accuracy<=30)route=plan.route(lastFix,true);
+      preview=route?.points&&route.offset<=15?'GPS':'R';
+    }
+    clearPositionOverlay();
+    guide={choice,title,preview,plan,oldEnabled};
     if(frame && choice.row.id[0]!==frame)setFrame('');
     expand(false);browsing=false;showOutside=false;following=!preview;
     if(!preview){
@@ -436,7 +455,8 @@
     mountGuide();
     map.size();
     if(preview){
-      renderGuide(guide.plan.route(router.frameStart(preview),true),true);
+      map.locate(null);
+      renderGuide(preview==='GPS'?route:plan.route(router.frameStart(preview),true),true);
     }else{
       // Position the camera at the approach first if the previous camera
       // belonged to a different walk, then follow the first reliable fix.
@@ -454,9 +474,9 @@
     if($('stepsDialog').open)close();
     const wasPreview=!!guide.preview;
     if(!running&&!guide.oldEnabled)enabled=false;
-    guide=null;map.setGuide(null);mountGuide();expand(false);
+    clearPositionOverlay();guide=null;map.setGuide(null);mountGuide();expand(false);
     if(sync)syncWatch();
-    if(sync&&restoreFocus)$(google?'googleFind':'find').focus({preventScroll:true});
+    if(sync&&restoreFocus)$('find').focus({preventScroll:true});
     if(!google){
       if(lastFix&&!outside&&enabled){
         following=true;browsing=false;map.locate(lastFix,true,true);updateMatch(lastFix);
@@ -466,7 +486,7 @@
   function fillSteps(){
     const {choice,result,preview}=guide;
     text('stepsTo',guide.title+' · '+choice.row.id);
-    const origin=preview?'Preview':result.state==='join'?'From the nearest path':'From your location';
+    const origin=preview?'Preview from '+previewOrigin(preview):result.state==='join'?'From the nearest path':'From your location';
     text('stepsStatus',result.points?origin+' · '+distanceText(result.distance):$('guideInstruction').textContent);
     text('approachNote',choice.note);
     show('previewStarts',!!preview);
@@ -485,16 +505,15 @@
   $('guideSteps').onclick=()=>{fillSteps();dialog('stepsDialog');};
   $('guideStop').onclick=()=>endGuide();
   $('guideFlip').onclick=()=>mode(!google);
-  $('insetOpen').onclick=()=>mode(false);
+  $('insetOpen').onclick=()=>{mode(false);if(!guide)recenter();};
   $('guideOverview').onclick=()=>{close();if(google)mode(false);map.reset();};
-  $('guideChange').onclick=()=>directions(guide.choice.row,guide.choice.value);
   $('guideDemo').onclick=()=>beginGuide(guide.choice,guide.title,'R');
   $('guideRetry').onclick=()=>{
     if(!running&&!guide.preview)stopWatch();
     beginGuide(guide.choice,guide.title);
   };
   for(const key of ['R','H'])$('preview'+key).onclick=()=>{
-    guide.preview=key;
+    guide.preview=key;following=false;
     renderGuide(guide.plan.route(router.frameStart(key),true),true);
   };
 
@@ -529,7 +548,8 @@
   window.addEventListener('online',onlineStatus);
   window.addEventListener('offline',onlineStatus);
   function mode(isGoogle,updateUrl=true) {
-    if(isGoogle && reviewing)endReview();
+    if(isGoogle && reviewing)endReview(false);
+    if(!guide&&!reviewing&&isGoogle!==google)clearPositionOverlay();
     google=isGoogle;flag('google',google);expand(false);
     toggle('frameSwitch',!google);toggle('mapSwitch',google);
     show('googleView',google);mountGuide();
@@ -538,7 +558,7 @@
     onlineStatus();syncWatch();
     if(guide){
       map.size();
-      if(guideLive()&&lastFix&&!outside&&guide.result?.points){
+      if(guideLive()&&freshFix()&&!outside&&guide.result?.points){
         if(google){following=true;browsing=false;flag('following',true);}
         if(following)map.locate(lastFix,true,true);
       }
@@ -548,7 +568,7 @@
       requestAnimationFrame(map.size);
     }
   }
-  $('frameSwitch').onclick=$('showFrame').onclick=$('offlineFrame').onclick=()=>mode(false);
+  $('frameSwitch').onclick=$('offlineFrame').onclick=()=>mode(false);
   $('mapSwitch').onclick=()=>mode(true);
   window.addEventListener('hashchange',()=>mode(location.hash==='#google-map',false));
 
@@ -557,10 +577,12 @@
   function gpsStatus(short,detail) {
     currentLocation=short;detailLocation=detail;
     text('gpsText',short);text('locationStatus',detail);
+    text('positionStatus',short);
+    $('locateMe').title=short+' · '+detail;
     flag('tracking',!!lastFix);flag('following',following&&!!lastFix);
-    text('locationToggle',watch!==null?'Stop location':'Try location');
+    show('locationToggle',watch!==null);
     $('locationToggle').disabled=running;
-    text('gpsAdvice',running?'Pause recording to switch off location.':'After browsing, tap Recenter to follow your walk again.');
+    text('gpsAdvice',running?'Pause recording to switch off location.':'After browsing, tap Show my position to follow your walk again.');
     text('recSignal',detail);
   }
   function updateMatch(fix) {
@@ -587,6 +609,7 @@
     if (running && walk && Date.now()>=walk.day.until) { finish(true);return; }
     if (running && walk) savePoint(sample);
     if (lastFix && sample.time<=lastFix.timestamp)return;
+    if (Date.now()-sample.time>20000)return;
     lost=false;lastReceived=Date.now();
     const p=map.project(sample),first=!lastFix||outside;
     lastFix={...p,timestamp:sample.time,accuracy:sample.accuracy};
@@ -596,14 +619,14 @@
       matcher.reset();live=null;
       // Leave the Debden overview on screen until the walker elects to
       // centre on an out-of-area position (such as a practice walk).
-      map.locate(lastFix,following&&showOutside,first);
+      if(showDot())map.locate(lastFix,following&&showOutside,first);
       if(!browsing&&!reviewing&&!google&&!current)card(items()[0],'first');
       if(!browsing&&!reviewing&&!google&&cardSource==='gps')card(items()[0],'first');
-      gpsStatus('Outside Debden','Your position is outside the illustrated map ('+accuracy+'). Tap Recenter to see your dot on the grid. Recording also works outside the round.');
+      gpsStatus('Outside Debden','Your position is outside the illustrated map ('+accuracy+'). Tap Show my position to see your dot on the grid. Recording also works outside the round.');
     } else {
-      map.locate(lastFix,following,first);
+      if(showDot())map.locate(lastFix,following,first);
       updateMatch(lastFix);
-      gpsStatus((following?'GPS ':'Browsing · ')+accuracy,'Live position · '+accuracy+(following?' · following your location.':' · tap Recenter to follow.'));
+      gpsStatus((following?'GPS ':'Browsing · ')+accuracy,'Live position · '+accuracy+(following?' · following your location.':' · tap Show my position to follow.'));
     }
     refreshGuide();
     if(running)notice();
@@ -632,6 +655,7 @@
     enabled=false;stopWatch();
     gpsStatus(unavailable?'GPS unavailable':'Allow location',msg);
     suspendGuide(unavailable?'unavailable':'denied');
+    if(positionOverlay||explicitLocation)toast(unavailable?'Location unavailable. Use the HTTPS version.':'Allow precise location in your browser, then tap Show my position.');
     if(running&&walk)pause('pause',msg);
   }
   function watchError(err) {
@@ -646,7 +670,8 @@
     },err.code===3?0:1500);
   }
   function syncWatch() {
-    const need=!document.hidden && (running || (enabled&&!reviewing&&(guide?guideLive():!google)));
+    const need=!document.hidden && (running || (enabled&&(positionOverlay ||
+      (!reviewing&&(guide?guideLive():!google)))));
     if(!need){if(watch!==null)stopWatch();return;}
     if(watch!==null)return;
     if(!window.isSecureContext||!navigator.geolocation){denied(true);return;}
@@ -662,23 +687,51 @@
     } catch{denied(true);}
   }
   function recenter(){
-    if(guide?.preview){beginGuide(guide.choice,guide.title);return;}
-    close();browsing=false;following=true;showOutside=!guide;enabled=true;syncWatch();
-    if(lastFix){
+    close();expand(false);
+    browsing=false;following=true;showOutside=true;enabled=true;
+    explicitLocation=true;
+    positionOverlay=!!(reviewing||guide?.preview||(google&&!guide));
+    flag('showPosition',positionOverlay);
+    mountGuide();
+    map.size();
+    syncWatch();
+    if(freshFix()){
       map.locate(lastFix,true,true);
-      if(!outside)updateMatch(lastFix);
-      gpsStatus((outside?'Off map · ':'GPS ')+'±'+Math.round(lastFix.accuracy)+' m',outside?'Your blue dot is outside the Debden artwork. Use Whole area to return.':'Following your position.');
+      if(!outside&&!reviewing&&!guide?.preview)updateMatch(lastFix);
+      gpsStatus((outside?'Off map · ':'GPS ')+'±'+Math.round(lastFix.accuracy)+' m',
+        outside?'Your blue dot is outside the Debden artwork. Use Whole area to return.':'Following your position.');
+    }else if(watch!==null){
+      map.locate(null);
+      gpsStatus('Finding GPS…','Waiting for a new location from your phone.');
     }
+    if(guideLive()&&enabled)refreshGuide();
+    if(guide?.preview&&enabled)toast('Preview unchanged. Tap Start navigation for directions from your position.');
+    else if(reviewing&&enabled)toast('Your blue dot is separate from the saved walk.');
   }
-  $('locateMe').onclick=$('recenter').onclick=recenter;
+  $('locateMe').onclick=recenter;
+  $('positionExpand').onclick=$('insetOpen').onclick;
+  $('hidePosition').onclick=()=>{
+    clearPositionOverlay();mountGuide();syncWatch();
+    $('locateMe').focus({preventScroll:true});
+  };
   $('gps').onclick=()=>{
     gpsStatus(currentLocation,detailLocation);dialog('locationDialog');
   };
   $('locationToggle').onclick=()=>{
     if(running)return;
-    if(watch!==null) {enabled=false;stopWatch();close();}
-    else recenter();
+    if(watch!==null) {enabled=false;stopWatch();clearPositionOverlay();mountGuide();close();}
   };
+  // A modal makes the map behind it inert. Keep the same shortcuts on
+  // browsing panels, leaving edit forms and confirmations undisturbed.
+  for(const id of ['sectionsDialog','stepsDialog','historyDialog','recordDialog','layersDialog','helpDialog','locationDialog']){
+    const bar=$('mapActions').cloneNode(true);
+    bar.removeAttribute('id');
+    const [locate,find]=bar.querySelectorAll('button');
+    locate.removeAttribute('id');find.removeAttribute('id');
+    locate.onclick=recenter;
+    find.onclick=()=>directions();
+    $(id).querySelector('.dialogHead').after(bar);
+  }
 
   const pad=x=>String(x).padStart(2,'0');
   const dayKey='postie.workingDay.v1', wakeKey='postie.wakeScreen';
@@ -905,6 +958,7 @@
   function completed(done) {
     if(walk && done.id!==walk.id)return;
     endGuide(false);
+    clearPositionOverlay();mountGuide();
     walk=null;running=false;enabled=false;sleeping=false;previousState='';
     activeButtons();notice();
     if(!reviewing)map.setTrack([]);
@@ -976,8 +1030,13 @@
     }
     if(watch!==null && !lost && lastReceived && Date.now()-lastReceived>45000)
       losePosition('No recent GPS reading. Waiting for your phone.');
-    if(guideLive()&&lastFix&&Date.now()-lastFix.timestamp>20000&&guide.result?.state!=='lost')
+    if(lastFix&&!freshFix()){
+      lastFix=null;live=null;matcher.reset();
+      if(!browsing&&!reviewing&&!google&&cardSource==='gps')card(null,'uncertain','Waiting for a fresh position.');
+      map.locate(null);
+      gpsStatus('Waiting for GPS','Waiting for a new position from your phone.');
       suspendGuide('lost');
+    }
     if($('dayDialog').open)dayChanged();
   },1000);
   const gapsLabel=w=>w.gaps+(w.gaps===1?' gap':' gaps');
@@ -986,7 +1045,8 @@
     try{
       const pts=await db.points(entry.id);
       if(!pts.length)throw Error('This saved walk could not be found.');
-      close();endGuide(false);mode(false);reviewing=entry;
+      close();endGuide(false);reviewing=entry;clearPositionOverlay();mode(false);
+      map.locate(null);following=false;
       flag('reviewing',true);show('walkInfo',false);show('reviewInfo');show('trackBanner');
       text('trackTitle',pretty(entry.day.date,true));
       text('trackSummary',pointsLabel(entry)+' · '+gapsLabel(entry));
@@ -996,11 +1056,14 @@
       syncWatch();map.setTrack(pts,true);map.size();
     }catch(err){close();toast(faultMessage(err));}
   }
-  function endReview() {
-    reviewing=null;flag('reviewing',false);show('reviewInfo',false);show('trackBanner',false);show('walkInfo',!google);
+  function endReview(sync=true) {
+    clearPositionOverlay();reviewing=null;flag('reviewing',false);show('reviewInfo',false);show('trackBanner',false);show('walkInfo',!google);
     show('miniShift',app.classList.contains('full'));
-    map.setTrack(realPoints);map.reset();syncWatch();
-    if(lastFix&&!outside)recenter();
+    map.setTrack(realPoints);map.reset();
+    if(sync){
+      syncWatch();
+      if(freshFix()&&!outside)recenter();
+    }
   }
   $('backToWalk').onclick=$('closeTrack').onclick=endReview;
   async function exportWalk(entry) {

@@ -86,7 +86,6 @@
       <div class="mapButtons">
         <div class="float zoom"><button id="zin" aria-label="Zoom in"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></button><button id="zout" aria-label="Zoom out"><svg class="ico" aria-hidden="true"><use href="#i-minus"/></svg></button></div>
         <button class="float icon" id="reset" aria-label="Show the whole area" title="Whole area"><svg class="ico" aria-hidden="true"><use href="#i-whole"/></svg></button>
-        <button class="float icon" id="locateMe" aria-label="Recenter on my location" title="Recenter"><svg class="ico" aria-hidden="true"><use href="#i-gps"/></svg></button>
       </div>
       <div class="mapOptions float">
         <button id="layers" title="Map settings" aria-label="Map settings"><svg class="ico" aria-hidden="true"><use href="#i-layers"/></svg><span>Layers</span></button>
@@ -109,6 +108,14 @@
   </section>
   <section class="sheet" aria-label="Delivery details" id="sheet">
     <button id="pull" class="clear" aria-expanded="false" aria-label="Expand delivery details"><i></i></button>
+    <section id="positionPanel" aria-label="My position on the Postie map" hidden>
+      <div>
+        <strong>My position</strong>
+        <span id="positionStatus" role="status"></span>
+        <button class="outline" id="positionExpand">Expand map</button>
+      </div>
+      <button class="icon" id="hidePosition" aria-label="Close position map"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </section>
     <section id="guidePanel" aria-label="Postie walking guidance" hidden>
       <div class="guideTop">
         <div id="guideInset" hidden>
@@ -137,7 +144,6 @@
     <div id="walkInfo">
       <div class="browse">
         <button id="browse" class="outline"><svg class="ico" aria-hidden="true"><use href="#i-list"/></svg><span id="frameText">Both frames</span><svg class="ico" aria-hidden="true"><use href="#i-down"/></svg></button>
-        <button id="find" class="primary"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg>Find a house</button>
       </div>
       <div class="current">
         <div class="eyeline"><span id="context">Walking section</span><span id="position"></span></div>
@@ -161,11 +167,9 @@
     </div>
     <div id="googleInfo" hidden>
       <h2>Google map</h2>
-      <button class="primary" id="googleFind"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg>Find a house</button>
       <a id="openGoogle" href="https://www.google.com/maps/d/viewer?mid=1vdZnV6li9GaBCY2rLpjopnFb4mjS9o4&amp;ll=51.65460%2C0.08302&amp;z=15" rel="noopener noreferrer" target="_blank">Open in Google Maps <svg class="ico" aria-hidden="true"><use href="#i-external"/></svg></a>
-      <p>Tap a coloured line for delivery details. Choose <b>Find a house</b>, then <b>Guide me in Postie</b> for live directions here.</p>
+      <p>Tap a coloured line for delivery details. For walking directions, choose <b>Street &amp; number</b>, then <b>Show route</b>.</p>
       <p>To hide blue labels here or in Google Maps, open the map legend and untick <b>Street names in DodgerBlue</b>.</p>
-      <button class="outline" id="showFrame"><svg class="ico" aria-hidden="true"><use href="#i-route"/></svg>Show my position in Frame order</button>
     </div>
     <div id="reviewInfo" hidden>
       <div class="eyeline">Saved walk</div>
@@ -174,6 +178,10 @@
       <div class="actions"><button id="exportTrack" class="primary"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>Export GPS</button><button id="backToWalk" class="outline">Back to round</button></div>
     </div>
   </section>
+  <nav id="mapActions" class="mapActions" aria-label="Walking shortcuts">
+    <button type="button" class="outline" id="locateMe"><svg class="ico" aria-hidden="true"><use href="#i-gps"/></svg>Show my position</button>
+    <button type="button" class="primary" id="find" aria-haspopup="dialog" aria-controls="navDialog"><svg class="ico" aria-hidden="true"><use href="#i-navigate"/></svg>Street &amp; number</button>
+  </nav>
 </main>
 <dialog id="dayDialog" aria-labelledby="dayTitle">
   <form id="dayForm">
@@ -195,7 +203,7 @@
   <p id="recDate"></p><div class="metrics"><div><b id="fixCount">0</b>GPS points</div><div><b id="recTime">–</b>Elapsed</div><div><b id="recGaps">0</b>Gaps</div></div>
   <p id="recSignal"></p>
   <p id="wakeState"></p>
-  <p class="secondary">Use Guide me in Postie to keep recording while you walk. Keep the screen unlocked and Postie visible. Background apps can interrupt GPS.</p>
+  <p class="secondary">Use Street &amp; number to navigate while recording. Keep the screen unlocked and Postie visible. Background apps can interrupt GPS.</p>
   <div class="actions"><button class="outline" id="recPause">Pause</button><button class="red" id="recFinish"><svg class="ico" aria-hidden="true"><use href="#i-stop"/></svg>Finish shift</button></div>
 </dialog>
 <dialog id="saveDialog" aria-labelledby="finishTitle">
@@ -217,8 +225,8 @@
   <div class="dialogHead"><h2 id="locationTitle">My location</h2><button class="icon close" type="button" aria-label="Close" data-close><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button></div>
   <p id="locationStatus"></p>
   <p>Allow precise location on your phone. A blue dot shows your position. Its circle represents the accuracy reported by your device.</p>
-  <p class="secondary" id="gpsAdvice">Select Recenter after exploring to follow your walk again.</p>
-  <div class="actions"><button id="locationToggle" class="outline">Stop location</button><button class="primary" id="recenter"><svg class="ico" aria-hidden="true"><use href="#i-gps"/></svg>Recenter</button></div>
+  <p class="secondary" id="gpsAdvice">Choose Show my position to follow your walk again.</p>
+  <button id="locationToggle" class="outline wide">Stop location</button>
 </dialog>
 <dialog id="layersDialog" aria-labelledby="layersTitle">
   <div class="dialogHead"><h2 id="layersTitle">Map layers</h2><button class="icon close" type="button" aria-label="Close" data-close><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button></div>
@@ -247,35 +255,36 @@
   <ol id="directionList"></ol>
   <p id="approachNote"></p>
   <button type="button" class="primary wide" id="guideOverview">Show full route</button>
-  <button type="button" class="outline wide" id="guideChange">Change destination</button>
 </dialog>
 <dialog id="navDialog" aria-labelledby="navTitle">
   <div class="dialogHead"><h2 id="navTitle">Walking directions</h2><button class="icon close" type="button" aria-label="Close" data-close><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button></div>
   <form id="navForm" method="dialog" rel="noopener noreferrer">
     <input type="hidden" name="api" value="1"><input type="hidden" id="dest" name="destination">
     <input type="hidden" name="travelmode" value="walking"><input type="hidden" name="dir_action" value="navigate">
-    <label class="field">Street or named stop<select id="navStreet"></select></label>
-    <div id="navSection"></div>
-    <label class="field" id="numberField">Put number<input type="text" maxlength="6" autocomplete="off" autocapitalize="characters" enterkeyhint="go" id="house" placeholder="House number, e.g. 48 or 2A"></label>
-    <div id="navResult" role="status"></div>
-    <div class="numberRail" id="quickNumbers"></div>
-    <p class="warn" id="navWarning" hidden></p>
-    <p id="navHelp">Postie follows your GPS to an estimated position on the round.</p>
-    <button class="primary wide" type="submit" id="startGuide" disabled><svg class="ico" aria-hidden="true"><use href="#i-navigate"/></svg>Guide me in Postie</button>
-    <div id="navOptions">
-      <button class="outline" type="button" id="previewGuide" disabled>Preview route</button>
-      <button class="outline" type="submit" id="go" formmethod="get" formaction="https://www.google.com/maps/dir/" formtarget="_blank" disabled>Google Maps <svg class="ico" aria-hidden="true"><use href="#i-external"/></svg></button>
+    <label class="field">Street or named stop<select id="navStreet" required></select></label>
+    <div class="fieldPair" id="numberField">
+      <label class="field"><span id="numberLabel">House number</span><select id="numberList" disabled><option value="">Choose number</option></select></label>
+      <label class="field">Or type it<input type="text" maxlength="6" autocomplete="off" autocapitalize="characters" enterkeyhint="go" id="house" placeholder="e.g. 2A" disabled></label>
     </div>
+    <div id="navResult" role="status"></div>
+    <div id="navSection"></div>
+    <p class="warn" id="navWarning" hidden></p>
+    <p id="navHelp"></p>
+    <div id="navOptions">
+      <button class="outline" type="button" id="previewGuide" disabled><svg class="ico" aria-hidden="true"><use href="#i-route"/></svg>Show route</button>
+      <button class="primary" type="submit" id="startGuide" disabled><svg class="ico" aria-hidden="true"><use href="#i-navigate"/></svg>Start navigation</button>
+    </div>
+    <button class="textButton wide" type="submit" id="go" formmethod="get" formaction="https://www.google.com/maps/dir/" formtarget="_blank" disabled>Open in Google Maps <svg class="ico" aria-hidden="true"><use href="#i-external"/></svg></button>
   </form>
 </dialog>
 <dialog id="helpDialog" aria-labelledby="helpTitle">
   <div class="dialogHead"><h2 id="helpTitle">Your Debden round</h2><button class="icon close" type="button" aria-label="Close" data-close><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button></div>
   <h3>Follow the frame</h3>
   <p>Choose a frame or tap a coloured section. The arrows follow the label order. R marks Rookwood, H marks Hanson. Green pins start each frame and burgundy pins end it.</p>
-  <p>GPS highlights the likely section. On shared paths, walk a little farther to identify the pass. Tap the target button to follow again after browsing.</p>
+  <p>GPS highlights the likely section. On shared paths, walk a little farther to identify the pass. Tap <b>Show my position</b> to follow your blue dot again. On the Google tab the dot appears in Postie’s own map beside the Google map.</p>
   <h3>Find the next house</h3>
-  <p>Tap a street or a number, or choose Find a house on the Google map. Select Guide me in Postie for live walking directions. The inset is Postie’s route map. Tap it to expand. Preview route starts from a frame and never simulates your position.</p>
-  <p>Follow the blue route and check signs and house numbers as you walk. The flag is an estimated approach. Some homes share a path. Follow local access and crossing signs. Steps shows the route and lets you change the destination. The speaker uses an installed English voice when available. End stops guidance and leaves recording alone.</p>
+  <p>Choose <b>Street &amp; number</b> on either map. Select your street, then pick a listed number or type it. Named stops need no number. <b>Show route</b> previews the walk from a recent nearby GPS position or the Rookwood start. Check the starting point shown in the preview. Tap <b>Start navigation</b> for live directions from your phone.</p>
+  <p>Follow the blue route and check signs and house numbers as you walk. The flag is an estimated approach. Some homes share a path. Follow local access and crossing signs. Tap the small map to expand it. Steps lists the turns. Use Street &amp; number again to change the destination. The speaker uses an installed English voice when available. End stops guidance and leaves recording alone.</p>
   <h3>Record and keep a walk</h3>
   <p>Set your date and hours, then choose Record walk. Keep this tab visible and unlocked. Pause for breaks. Each GPS fix is saved in this browser. Finish saves the walk to your history. Export GPS downloads a GeoJSON file containing your locations and times.</p>
   <p>On a Galaxy, choose precise location and keep Postie visible. You can use Postie guidance and recording together. When Postie is hidden it stops receiving updates and marks a gap. Reopen the app after a closure to resume or finish an interrupted shift.</p>

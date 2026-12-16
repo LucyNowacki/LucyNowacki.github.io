@@ -49,7 +49,7 @@ button.icon {min-width:var(--unit);flex-shrink:0}
 .headerActions {display:flex;align-items:center;justify-content:flex-end;gap:13px}
 #history {padding:0 10px}
 #help {color:var(--muted);min-width:40px}
-main {display:grid;grid-template-columns:clamp(355px,29vw,410px) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);grid-template-areas:"shift map" "info map";flex:1;min-height:0;position:relative}
+main {display:grid;grid-template-columns:clamp(355px,29vw,410px) minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr);grid-template-areas:"shift map" "shortcuts map" "info map";flex:1;min-height:0;position:relative}
 .shift {grid-area:shift;padding:var(--side);padding-bottom:0;z-index:2;background:var(--paper);border-right:1px solid var(--edge)}
 .area {display:flex;align-items:center;justify-content:space-between;margin:0 0 18px}
 .area span {display:flex;align-items:center;gap:4px;color:var(--muted);font-size:14px;font-weight:500}
@@ -95,15 +95,14 @@ main {display:grid;grid-template-columns:clamp(355px,29vw,410px) minmax(0,1fr);g
 .orderHead b {font-size:16px;letter-spacing:-.01em}
 #orderToggle {display:none}
 #parity {font-size:13px;font-weight:650;color:var(--green);background:var(--light);border-radius:8px;padding:4px 9px}
-#num,.numberRail {display:flex;gap:6px;flex-wrap:wrap;align-items:stretch;font-variant-numeric:tabular-nums}
+#num {display:flex;gap:6px;flex-wrap:wrap;align-items:stretch;font-variant-numeric:tabular-nums}
 .number {display:inline-flex;flex-shrink:0;min-width:45px;min-height:44px;align-items:center;justify-content:center;padding:0 8px;color:var(--text);background:var(--panel);border:1px solid transparent;font-size:16px;border-radius:10px;font-weight:650}
 .number.first,.number[aria-pressed=true] {background:var(--green);color:white}
 .number.unknown {font-size:14px;font-weight:500;color:var(--muted)}
 #uncertainty,#hint,#googleInfo p {font-size:14px;color:var(--muted);margin-top:14px}
 #googleInfo h2 {margin:12px 0 18px}
-#googleFind,#showFrame,#openGoogle {width:100%}
+#openGoogle {width:100%}
 #openGoogle {color:var(--green);margin-top:7px}
-#showFrame {margin-top:5px}
 #reviewInfo h2 {margin:12px 0}
 .stage {grid-area:map;position:relative;background-color:var(--map);min-width:0;min-height:0;overflow:hidden;isolation:isolate}
 #frameView,#googleView,.mapCanvas,#googleView iframe {position:absolute;inset:0;width:100%;height:100%;border:none}
@@ -165,15 +164,14 @@ input[type=checkbox] {width:19px;height:19px;margin:0;accent-color:var(--green);
 #miniShift .recDot {color:var(--red);box-shadow:inset 0 0 0 2px var(--paper)}
 #trackBanner {top:var(--pad);left:var(--pad);padding:6px 5px 6px 13px;display:flex;gap:8px;align-items:center;max-width:calc(100% - 88px)}
 #trackBanner b,#trackBanner small {display:block}
-.reviewing .mapStatus,.reviewing #locateMe,.reviewing #miniShift {display:none}
+.reviewing:not(.showPosition) .mapStatus,.reviewing #miniShift {display:none}
 #app.full {position:fixed;inset:0;z-index:99}
 .full .top,.full .shift {display:none}
-.full main {display:block;width:100%;height:100%}
-.full .stage {position:absolute;inset:0}
+.full main {display:grid;width:100%;height:100%;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;grid-template-areas:"map" "shortcuts"}
+.full .stage {position:relative;inset:auto}
 .full .sheet {position:absolute;bottom:16px;left:50%;transform:translateX(-50%);width:max-content;border:0;padding:0;border-radius:14px;box-shadow:var(--shadow);background:var(--paper)}
-.full .sheet .browse #browse,.full .sheet .current,.full #pull,.full .sheet #googleInfo>*:not(#googleFind),.full #reviewInfo {display:none}
+.full:not(.guiding):not(.positionOnly) .sheet,.full #pull,.full #reviewInfo {display:none}
 .full .browse {margin:0}
-.full #googleFind,.full #find {width:auto;padding:0 15px}
 .full #scale {display:none}
 .full.google #miniShift {left:10px;right:auto;top:65px}
 #toast {position:fixed;z-index:110;color:white;background:#103c45;padding:11px 16px;box-shadow:0 4px 20px #0e35333b;bottom:max(76px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);border-radius:14px;font-size:14px;font-weight:550;line-height:1.45;max-width:92vw;width:max-content;pointer-events:none}
@@ -199,7 +197,6 @@ dialog .wide {margin-top:13px;min-height:50px}
 #duration {font-variant-numeric:tabular-nums}
 #navSection {margin-top:8px;color:var(--muted);font-size:14px}
 #navResult {font-weight:650;font-size:15px;color:var(--green);margin:10px 0}
-.numberRail {flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;padding:3px 0 5px}
 #navHelp {font-size:14px;margin-bottom:0}
 #go .ico:last-child {width:17px}
 #helpDialog footer {color:var(--muted);font-size:13px;border-top:1px solid var(--edge);padding-top:12px;margin-top:18px}
@@ -242,7 +239,7 @@ dialog .wide {margin-top:13px;min-height:50px}
   .headerActions {gap:2px}
   #history,#help {padding:0;min-width:40px}
   #history span,.appWord,.area,.deskLabel,#layers::after {display:none}
-  main {grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"shift" "map" "info"}
+  main {grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto auto;grid-template-areas:"shift" "map" "info" "shortcuts"}
   .shift {padding:0 var(--side) 10px;border:0;border-bottom:1px solid var(--edge)}
   .top {border-bottom:none}
   .dayActions,.hasWalk .dayActions {gap:7px;padding:0;background:none}
@@ -254,7 +251,7 @@ dialog .wide {margin-top:13px;min-height:50px}
   #record {min-width:131px}
   .notice {font-size:13px;margin-top:7px;padding:6px 9px;max-height:66px;overflow:auto}
   .sheet {position:relative;z-index:3;padding:0 var(--side) 12px;border:0;box-shadow:0 -2px 9px #1634380f;border-radius:18px 18px 0 0;max-height:43dvh;margin-top:-3px}
-  #app:not(.full) .sheet.expanded {position:absolute;left:0;right:0;bottom:0;max-height:85dvh;box-shadow:0 -12px 60px #082d4240;padding-bottom:20px}
+  #app:not(.full) .sheet.expanded {position:absolute;left:0;right:0;bottom:var(--action-height);max-height:calc(100% - var(--action-height));box-shadow:0 -12px 60px #082d4240;padding-bottom:20px}
   #pull {display:flex;width:100%;min-height:17px;position:sticky;top:0;z-index:1;background:var(--paper)}
   #pull i {display:block;width:37px;height:4px;border-radius:5px;background:#b8c9cc}
   #walkInfo {display:flex;flex-flow:column}
@@ -273,14 +270,13 @@ dialog .wide {margin-top:13px;min-height:50px}
   .expanded #num {flex-wrap:wrap;overflow:visible}
   .sheet:not(.expanded) #uncertainty,.sheet:not(.expanded) #hint {display:none}
   #match {margin:6px 0;font-size:13px;padding:6px 9px}
-  #googleInfo {display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:center}
+  #googleInfo {display:grid;grid-template-columns:1fr;gap:8px;align-items:center}
   #googleInfo h2 {display:none}
-  #googleInfo p,#showFrame {grid-column:1/-1;margin:0}
-  .sheet:not(.expanded) #googleInfo #showFrame,.sheet:not(.expanded) #googleInfo p:first-of-type {display:none}
-  #openGoogle,#googleFind {padding:0 5px;font-size:14px;margin-top:0;gap:5px}
+  #googleInfo p {grid-column:1/-1;margin:0}
+  .sheet:not(.expanded) #googleInfo p:first-of-type {display:none}
+  #openGoogle {padding:0 5px;font-size:14px;margin-top:0;gap:5px}
   #googleInfo p {font-size:13px}
   .full #googleInfo {display:flex}
-  .full #googleFind {font-size:14px;padding:0 14px}
   .full #walkInfo .browse {margin:0}
   .full .sheet {max-height:none;margin:0;padding:0;bottom:21px}
   .full .mapStatus {max-width:calc(100% - 222px)}
@@ -327,7 +323,7 @@ dialog .wide {margin-top:13px;min-height:50px}
   #pause,#finish {padding:0 8px}
   #heading {font-size:20px}
   .browse button,.filters button {font-size:14px;gap:6px;padding:0 7px}
-  #openGoogle,#googleFind {font-size:13px}
+  #openGoogle {font-size:13px}
   .actions {gap:6px}
   .actions>* {padding:0 6px}
   #dayOpen {gap:6px}
@@ -360,7 +356,7 @@ dialog .wide {margin-top:13px;min-height:50px}
   :root {--side:12px;--pad:8px;--unit:44px}
   .top {padding:3px var(--side);border-bottom:1px solid var(--edge);display:flex;justify-content:space-between}
   .modes button {min-height:38px;font-size:14px}
-  main {grid-template-columns:310px minmax(0,1fr);grid-template-areas:"shift map" "info map";grid-template-rows:auto minmax(0,1fr)}
+  main {grid-template-columns:310px minmax(0,1fr);grid-template-areas:"shift map" "shortcuts map" "info map";grid-template-rows:auto auto minmax(0,1fr)}
   .area,.stamp,.dayActions .ico+span+.ico,.deskLabel,#layers::after,#pull,.mapButtons .zoom {display:none}
   .shift {padding:6px var(--side);border-bottom:1px solid var(--edge)}
   .dayActions,.hasWalk .dayActions {padding:0;gap:4px;background:none}
@@ -384,7 +380,6 @@ dialog .wide {margin-top:13px;min-height:50px}
   .listbox {max-height:43dvh}
   #googleInfo {display:block}
   #googleInfo h2 {display:none}
-  #googleInfo #showFrame {margin-top:8px}
   .sheet:not(.expanded) #googleInfo p:first-of-type {display:block;margin:5px 0}
 }
 @media (max-height:310px) {
@@ -415,7 +410,6 @@ dialog .wide {margin-top:13px;min-height:50px}
   #scale {display:none}
   .mapOptions {bottom:20px}
   .full .mapButtons {flex-direction:column}
-  .full #find {font-size:13px;padding:0 10px}
 }
 @media (max-width:549px) and (max-height:380px) {
   #app:not(.full) .sheet:not(.expanded) .browse {display:none}
@@ -434,7 +428,6 @@ dialog .wide {margin-top:13px;min-height:50px}
 }
 @media (max-height:480px) {
   /* A tap blurs the input before click. Keep the controls in their places. */
-  #navDialog #quickNumbers {display:none}
   #navDialog #navHelp {font-size:12px;line-height:1.2;margin:5px 0 0}
   #navDialog .field {margin-top:4px}
   #navDialog .dialogHead {margin-bottom:3px}
@@ -442,7 +435,7 @@ dialog .wide {margin-top:13px;min-height:50px}
   #navDialog #navResult {font-size:14px;margin:4px 0 0}
 }
 @media (max-height:390px) {
-  #navDialog .field {display:grid;grid-template-columns:83px minmax(0,1fr);align-items:center;gap:6px;font-size:13px}
+  #navDialog #navForm>.field {display:grid;grid-template-columns:83px minmax(0,1fr);align-items:center;gap:6px;font-size:13px}
   #navDialog #navSection {font-size:12px}
   #navDialog #navOptions button {font-size:13px}
 }
@@ -463,7 +456,6 @@ dialog .wide {margin-top:13px;min-height:50px}
 #navOptions {display:flex;gap:9px;margin-top:9px}
 #navOptions button {flex:1;min-height:46px;padding:0 6px;font-size:14px;gap:5px}
 #navOptions button:disabled {opacity:.55}
-#navForm #startGuide {margin-top:12px;font-size:16px}
 #navHelp {line-height:1.4}
 #stepsTo {font-size:18px;color:var(--green);font-weight:700;margin-bottom:0}
 #stepsStatus {margin-top:4px}
@@ -519,10 +511,9 @@ dialog .wide {margin-top:13px;min-height:50px}
 #guideStop {min-width:52px}
 .guiding #googleInfo h2 {display:none}
 .guiding #googleInfo p {font-size:14px}
-.guiding #showFrame {display:none}
-.previewing .mapStatus,.previewing #locateMe {display:none}
+.previewing:not(.showPosition) .mapStatus {display:none}
 .guiding .sheet {scroll-padding-top:18px}
-.guiding.full main {display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;grid-template-areas:"map" "info"}
+.guiding.full main {display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto auto;grid-template-areas:"map" "info" "shortcuts"}
 .guiding.full .stage {position:relative;inset:auto}
 .guiding.full .sheet {position:static;transform:none;border-radius:0;width:100%;margin:0;padding:9px max(var(--side),calc((100% - 640px)/2)) 10px;max-height:48dvh}
 .guiding.full #guidePanel {margin:0}
@@ -573,7 +564,7 @@ dialog .wide {margin-top:13px;min-height:50px}
   .google #guideMeta {font-size:12.5px}
 }
 @media (max-height:540px) and (min-width:550px) {
-  .guiding.full main {grid-template-columns:300px minmax(0,1fr);grid-template-rows:minmax(0,1fr);grid-template-areas:"info map"}
+  .guiding.full main {grid-template-columns:312px minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;grid-template-areas:"info map" "shortcuts map"}
   .guiding.full .sheet {max-height:100dvh;padding:10px}
   .guiding .guideContent {padding:10px}
   .guiding .guideTurn {margin:8px 0}
@@ -590,5 +581,133 @@ dialog .wide {margin-top:13px;min-height:50px}
 }
 @media (max-height:610px) {
   #navOptions {margin-top:6px}
-  #navForm #startGuide {margin-top:6px;min-height:45px}
+}
+
+/* The two main actions sit outside the scrolling delivery details.
+   On a phone they stay within reach, including in full screen. */
+.mapActions {
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;
+  container-type:inline-size;background:var(--paper)
+}
+#mapActions {
+  grid-area:shortcuts;z-index:4;padding:14px var(--side) 0;
+  border-right:1px solid var(--edge)
+}
+.mapActions button {font-size:15px;padding:0 4px;gap:6px;min-height:48px;letter-spacing:-.015em}
+.mapActions button:first-child {color:var(--green);border-color:var(--green)}
+.mapActions .ico {width:19px;height:19px}
+.following.tracking #locateMe {background:var(--light);color:var(--green)}
+.following.tracking #locateMe .ico {color:#176cc9;stroke-width:2.4}
+dialog .mapActions {margin:0 0 14px}
+@container (width < 360px) {
+  .mapActions button {font-size:14px;gap:4px}
+  .mapActions .ico {width:17px;height:17px}
+}
+@container (width < 315px) {
+  .mapActions button {font-size:13.5px}
+  .mapActions .ico {display:none}
+}
+#app {--action-height:64px}
+.full #mapActions,.positionOnly.full .sheet {
+  padding:8px max(var(--side),calc((100% - 640px)/2));border:0
+}
+#app.full #mapActions {border-top:1px solid var(--edge)}
+#numberField {grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:10px}
+#numberList,#house {padding-inline:9px}
+#navForm #navOptions {margin-top:14px}
+#navOptions button {min-height:49px;letter-spacing:-.01em}
+#navOptions #previewGuide {border-color:var(--green);color:var(--green)}
+#navOptions .ico {width:17px}
+#navHelp:empty {display:none}
+#navResult {font-size:17px;line-height:1.3;margin:14px 0 0}
+#navSection {margin-top:6px}
+#navDialog #go {margin-top:4px;min-height:44px;font-size:14px}
+#navDialog {padding-bottom:max(8px,env(safe-area-inset-bottom))}
+#positionPanel {display:flex;align-items:center;gap:12px;margin:0 0 10px}
+#positionPanel #guideInset {min-height:114px;flex:0 0 36%}
+#positionPanel strong,#positionStatus {display:block}
+#positionStatus {color:var(--muted);font-size:14px;margin:2px 0 7px}
+#positionExpand {padding:0 8px;font-size:14px}
+#hidePosition {align-self:flex-start;margin-left:auto;background:var(--panel)}
+.positionOnly.full main {grid-template-rows:minmax(0,1fr) auto auto;grid-template-areas:"map" "info" "shortcuts"}
+.positionOnly.full .sheet {position:static;transform:none;width:100%;border-radius:0;max-height:46dvh}
+.positionOnly.full #googleInfo,.positionOnly .sheet:not(.expanded) #googleInfo {display:none}
+.positionOnly.full #positionPanel {margin:0}
+.reviewing.showPosition #trackBanner {top:calc(var(--pad) + 52px)}
+@media (prefers-color-scheme:dark){
+  .following.tracking #locateMe .ico {color:#89caff}
+}
+@media (max-width:800px) and (min-height:541px),(max-width:549px){
+  #mapActions {padding:8px var(--side);border:0;border-top:1px solid var(--edge)}
+  .sheet {padding-bottom:8px}
+  .sheet:not(.expanded) {max-height:40dvh}
+  .guiding .sheet:not(.expanded) {max-height:47dvh}
+  .positionOnly #positionPanel {margin:0;gap:9px}
+  .positionOnly #positionPanel #guideInset {min-height:110px}
+  .positionOnly #googleInfo {margin-top:10px}
+  .browse {order:0;margin:0 0 7px}
+  .sheet.expanded .browse {margin-top:0}
+  #walkInfo {position:relative}
+  #browse {max-width:50%;min-height:42px}
+  .eyeline {position:absolute;right:0;top:0;min-height:42px;align-items:flex-end;flex-direction:column;gap:2px;justify-content:center}
+  .reviewing .eyeline {position:static}
+  #googleInfo p {margin-bottom:3px}
+  #openGoogle {min-height:42px}
+  #app:not(.full) .sheet.expanded {grid-area:auto;bottom:var(--action-height)}
+}
+@media (max-width:549px) and (max-height:630px){
+  .sheet:not(.expanded) {max-height:38dvh}
+  .guiding .sheet:not(.expanded) {max-height:46dvh}
+  .browse {margin-bottom:3px}
+  .guideTools,.guideRecovery {margin-top:5px}
+  .guideContent {padding:8px 10px}
+  .guideTurn {margin:4px 0}
+  #guideInstruction {font-size:17px}
+  .guiding.google .guideContent {padding:7px 8px}
+  .guiding.google .guideTurn {margin:4px 0}
+  .guiding.google #guideInstruction {font-size:16px}
+  .guiding .sheet {padding-bottom:5px}
+}
+@media (max-height:540px) and (min-width:550px){
+  #app:not(.full) #mapActions {padding:6px var(--side);border-bottom:1px solid var(--edge)}
+  .guiding.full #mapActions {padding:6px 10px}
+  .guiding.full .sheet {grid-area:info}
+  #positionPanel {gap:6px}
+  .top .brand>span,#history span {display:none}
+}
+@media (max-width:380px) {
+  #navOptions .ico {display:none}
+  #numberList {font-size:16px;padding-inline:6px}
+  #positionPanel {gap:6px}
+  #positionPanel #guideInset {flex-basis:33%}
+}
+@media (max-height:610px) {
+  #navForm #navOptions {margin-top:7px}
+  #navOptions button {min-height:44px}
+  #navDialog #go {margin-top:1px}
+  #navResult {font-size:15px;margin-top:6px}
+  #navSection {margin-top:3px}
+}
+
+@media (max-width:549px) and (max-height:740px) {
+  .guiding:not(.full) .sheet:not(.expanded) {max-height:calc(100dvh - 328px)}
+  .guiding:not(.full).previewing .guideTurn {margin-block:4px}
+  .guiding:not(.full).previewing #guideNext {display:none}
+  .guiding:not(.full).previewing #guideInset {min-height:95px}
+}
+@media (max-height:540px) and (max-width:549px){
+  .guiding:not(.full) .sheet:not(.expanded) {max-height:46dvh}
+}
+@media (max-height:540px) and (min-width:550px) {
+  /* On short landscape screens the action to start a walk must be
+     visible before the additional route tools in the scrollable rail. */
+  .guiding:not(.full) #guidePanel {display:flex;flex-direction:column}
+  .guiding:not(.full) .guideRecovery {order:-1;margin:0 0 6px}
+  .guiding:not(.full) .guideTop {gap:6px}
+  .guiding:not(.full) .guideTools {margin-top:5px}
+  .guiding:not(.full) .guideContent {padding:6px 8px}
+  .guiding:not(.full) .guideTurn {margin-block:4px}
+  .guiding:not(.full) #guideInstruction {font-size:16px}
+  .guiding:not(.full) #guideInset {min-height:78px}
+  .guiding:not(.full) #guidePanel:has(.guideRecovery:not([hidden])) #guideNext {display:none}
 }

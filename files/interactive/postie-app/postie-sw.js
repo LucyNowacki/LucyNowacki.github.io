@@ -2,7 +2,7 @@
    No external requests, query strings, or other pages on the blog are cached. */
 'use strict';
 const prefix='postie-round-';
-const cacheName=prefix+'20261215.1';
+const cacheName=prefix+'20261216.1';
 const assets=['index.html','route-matching.js','round-map.js','walk-store.js','walking-network.js','walking-guide.js','postie.js',
   'postie.css','postie.webmanifest','marker.svg','postie-192.png','postie-512.png'];
 const scope=self.registration.scope;
