@@ -208,7 +208,9 @@ dialog .wide {margin-top:13px;min-height:50px}
 .sectionItem {width:100%;text-align:left;justify-content:flex-start;padding:10px 8px;gap:10px}
 .sectionItem[aria-pressed=true] {background:var(--light)}
 .sectionItem small {display:block;font-weight:500;margin-top:4px;font-size:13px}
-.sectionItem .ico {margin-left:auto;width:17px}
+.sectionPair {display:grid;grid-template-columns:minmax(0,1fr) 86px;gap:6px;align-items:center;padding:5px 0;border-bottom:1px solid var(--edge)}
+.sectionPair .sectionItem {padding-inline:5px;gap:6px;overflow-wrap:anywhere}
+.sectionAddress {min-height:46px;font-size:14px;padding:4px;color:var(--green);border-color:var(--green)}
 .pastWalk {padding:14px 0;border-top:1px solid var(--edge)}
 .pastWalk p {margin:3px 0 6px;font-size:14px;color:var(--muted)}
 .pastWalk .actions {margin-top:10px}
@@ -273,7 +275,7 @@ dialog .wide {margin-top:13px;min-height:50px}
   #googleInfo {display:grid;grid-template-columns:1fr;gap:8px;align-items:center}
   #googleInfo h2 {display:none}
   #googleInfo p {grid-column:1/-1;margin:0}
-  .sheet:not(.expanded) #googleInfo p:first-of-type {display:none}
+  .sheet:not(.expanded) #googleInfo p:last-of-type {display:none}
   #openGoogle {padding:0 5px;font-size:14px;margin-top:0;gap:5px}
   #googleInfo p {font-size:13px}
   .full #googleInfo {display:flex}
@@ -593,12 +595,15 @@ dialog .wide {margin-top:13px;min-height:50px}
   grid-area:shortcuts;z-index:4;padding:14px var(--side) 0;
   border-right:1px solid var(--edge)
 }
-.mapActions button {font-size:15px;padding:0 4px;gap:6px;min-height:48px;letter-spacing:-.015em}
+.mapActions button {font-size:15px;padding:2px 4px;gap:6px;min-height:48px;letter-spacing:-.015em}
+.mapActions small {display:block;font-size:12px;font-weight:500;color:inherit;letter-spacing:0;margin-top:2px}
 .mapActions button:first-child {color:var(--green);border-color:var(--green)}
 .mapActions .ico {width:19px;height:19px}
 .following.tracking #locateMe {background:var(--light);color:var(--green)}
 .following.tracking #locateMe .ico {color:#176cc9;stroke-width:2.4}
-dialog .mapActions {margin:0 0 14px}
+dialog .mapActions {position:sticky;top:0;margin:0 0 10px;padding-block:4px;z-index:3;box-shadow:0 -24px 0 var(--paper)}
+dialog:not(#navDialog) {scroll-padding-top:58px}
+dialog .dialogHead {scroll-margin-top:0}
 @container (width < 360px) {
   .mapActions button {font-size:14px;gap:4px}
   .mapActions .ico {width:17px;height:17px}
@@ -710,4 +715,37 @@ dialog .mapActions {margin:0 0 14px}
   .guiding:not(.full) #guideInstruction {font-size:16px}
   .guiding:not(.full) #guideInset {min-height:78px}
   .guiding:not(.full) #guidePanel:has(.guideRecovery:not([hidden])) #guideNext {display:none}
+}
+
+/* Keep the route actions visible above the phone keyboard. */
+#navDialog {
+  max-height:min(98dvh,calc(var(--visible-height,100dvh) - 4px));
+  scroll-padding-bottom:68px;
+}
+@media (max-width:580px), (max-height:540px) {
+  #navDialog {margin-bottom:var(--keyboard,0px)}
+}
+#navForm #navOptions {
+  position:sticky;bottom:0;background:var(--paper);padding-block:5px;
+  box-shadow:0 12px 0 var(--paper);margin-top:8px;
+}
+#resumeAddress {min-height:44px;margin-top:8px;color:var(--green)}
+#guidePanel {display:flex;flex-direction:column}
+#guideRecovery {
+  order:-1;position:sticky;top:0;z-index:2;
+  background:var(--paper);margin:0;padding-bottom:6px;
+}
+.previewing .sheet {scroll-padding-top:58px}
+#stepsStart {margin:0 0 10px}
+#walkingLine .guideReference {
+  fill:none;stroke:#475a78;stroke-dasharray:6 6;stroke-width:4.5;
+  vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round;
+}
+#app.uncertainFix #locationDot {fill:#596b7c}
+#app.uncertainFix #locationAccuracy {fill:#6b778c24;stroke:#596b7c}
+#app.approximate #locationDot {display:none}
+#app.approximate #locationAccuracy {fill:#d68a151c;stroke:#a75505;stroke-width:2;stroke-dasharray:6 5}
+@media (max-height:480px) {
+  #navDialog .field input,#navDialog .field select {font-size:16px}
+  #navForm #navOptions {margin-top:4px}
 }

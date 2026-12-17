@@ -2,7 +2,7 @@
    No external requests, query strings, or other pages on the blog are cached. */
 'use strict';
 const prefix='postie-round-';
-const cacheName=prefix+'20261216.1';
+const cacheName=prefix+'20261217.1';
 const assets=['index.html','route-matching.js','round-map.js','walk-store.js','walking-network.js','walking-guide.js','postie.js',
   'postie.css','postie.webmanifest','marker.svg','postie-192.png','postie-512.png'];
 const scope=self.registration.scope;
@@ -23,15 +23,8 @@ self.addEventListener('fetch',e=>{
   if(!urls.has(key))return;
   e.respondWith((async()=>{
     const cache=await caches.open(cacheName);
-    // Prefer the published version online. Use the stored copy when a link drops.
-    try {
-      const res=await fetch(e.request);
-      if(res.ok && !res.redirected)return res;
-      return await cache.match(key)||res;
-    }catch(err){
-      const saved=await cache.match(key);
-      if(saved)return saved;
-      throw err;
-    }
+    // Use a single installed release for the whole shift, even on a flaky
+    // connection. An updated worker takes over after the old tabs close.
+    return await cache.match(key)||fetch(e.request);
   })());
 });

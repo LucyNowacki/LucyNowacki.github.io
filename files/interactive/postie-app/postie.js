@@ -79,7 +79,7 @@
     explore(r,false);directions(r);
   },()=>{
     following=false;flag('following',false);
-    if(lastFix)gpsStatus('GPS · browsing','Tap Show my position to follow your position.');
+    if(usableFix())gpsStatus('GPS · browsing','Tap Show my position to follow your position.');
   });
   const items=()=>sections.filter(r=>!frame||r.id[0]===frame);
   function numberChip(r,n,choose) {
@@ -133,7 +133,7 @@
     browsing=true;following=false;flag('following',false);
     expand(false);
     card(r,'manual');
-    if(lastFix)gpsStatus('GPS · browsing','Following paused while you explore. Tap Show my position to resume.');
+    if(usableFix())gpsStatus('GPS · browsing','Following paused while you explore. Tap Show my position to resume.');
     map.select(r.id,focus);
   }
   $('prev').onclick=()=>explore(items()[items().indexOf(current)-1],true);
@@ -146,7 +146,7 @@
     if(!items().includes(current))card(items()[0],'first');
     else card(current,'manual');
     map.reset();
-    if(lastFix && !browsing) updateMatch(lastFix);
+    if(usableFix()&&!browsing)updateMatch(lastFix);
   }
   function sectionList() {
     const str=$('sectionQuery').value.toLowerCase().trim();
@@ -158,7 +158,11 @@
       row.setAttribute('aria-pressed',String(r.id===current?.id));
       const name=el('span','',r.id+' · '+r.name);
       name.append(el('small','',shelf(r)+' · '+r.parity+' · '+r.colour));
-      row.append(sw,name,icon('right'));list.append(row);
+      row.append(sw,name);
+      const open=btn('sectionAddress outline',r.numbers.some(isNumber)?'Choose number':'Directions',()=>directions(r));
+      open.setAttribute('aria-label',open.textContent+' · '+r.name+' · '+r.id);
+      const pair=el('div','sectionPair');
+      pair.append(row,open);list.append(pair);
     }
     if(!list.children.length)list.append(el('p','','No matching section in this frame.'));
   }
@@ -197,7 +201,7 @@
   const chooseStreet=new Option('Choose a street','');chooseStreet.disabled=true;
   $('navStreet').add(chooseStreet);
   for(const name of [...destinations.keys()].sort((a,b)=>a.localeCompare(b,'en-GB'))) $('navStreet').add(new Option(name,name));
-  let navBase=null;
+  let navBase=null,previousAddress=null;
   const byNumber=new Intl.Collator('en-GB',{numeric:true});
   const catalogue=new Map([...destinations].map(([name,rows])=>[name,
     [...new Set(rows.flatMap(r=>r.numbers.filter(isNumber)))].sort(byNumber.compare)]));
@@ -210,6 +214,8 @@
     const name=$('navStreet').value,rows=destinations.get(name),named=navIsNamed(name);
     const n=numberValue();
     const found=named?rows[0]:rows.find(r=>r.numbers.includes(n));
+    previousAddress={name,n:found?n:'',row:found||navBase};
+    show('resumeAddress',false);
     $('house').placeholder=$('numberList').value?'':'e.g. 2A';
     const valid=named||isNumber(n);
     const flat=name==='Middleton Court';
@@ -232,7 +238,8 @@
     navTitle=valid?(named?name:flat?'Flat '+n+' · Middleton Court':n+' '+name):'';
     $('startGuide').disabled=$('previewGuide').disabled=!navChoice;
     if(valid&&found&&!navChoice)flags.push('Local routing unavailable for this stop. Check the address in Google Maps.');
-    text('navHelp',navChoice?navChoice.note:valid?'Google Maps opens separately.':'');
+    const example=navChoice&&!usableFix()?' Without nearby GPS, Show route starts at Rookwood.':'';
+    text('navHelp',navChoice?navChoice.note+example:valid?'Google Maps opens separately.':'');
     text('navWarning',flags.join(' '));show('navWarning',!!flags.length);
   }
   function prepareNav(r,n='') {
@@ -254,15 +261,25 @@
     }
     navInput();
   }
-  // The permanent shortcut always opens both frames. Only explicit taps on
-  // a street or number preselect an address. Cancelling keeps the old route.
+  // Keep the whole catalogue one tap away. A dismissed choice is available
+  // for this visit, without silently reusing a previous house number.
   function directions(r=null,n='') {
     $('navStreet').value=n&&!isNumber(n)&&!fixed(n)?n:r?.name||'';
     prepareNav(r,n);
+    show('resumeAddress',!r&&!!previousAddress);
+    if(!r&&previousAddress){
+      const saved=previousAddress;
+      text('resumeAddress','Resume · '+(saved.n?saved.n+' ':'')+saved.name);
+      $('resumeAddress').onclick=()=>{
+        $('navStreet').value=saved.name;
+        prepareNav(saved.row,saved.n);
+        $(navChoice?'previewGuide':'numberList').focus({preventScroll:true});
+      };
+    }
     dialog('navDialog',!r?'navStreet':navChoice?'previewGuide':'numberList');
   }
-  $('navStreet').onchange=()=>prepareNav(null);
-  $('numberList').onchange=()=>{$('house').value='';navInput();};
+  $('navStreet').oninput=$('navStreet').onchange=()=>prepareNav(null);
+  $('numberList').oninput=$('numberList').onchange=()=>{$('house').value='';navInput();};
   $('house').oninput=()=>{$('numberList').value='';navInput();};
   $('previewGuide').onclick=()=>{navInput();beginGuide(navChoice,navTitle,'auto');};
   $('navForm').onsubmit=e=>{
@@ -282,6 +299,17 @@
     setTimeout(close,0);
   };
   $('find').onclick=()=>directions();
+  // Some phone keyboards cover the layout viewport instead of resizing it.
+  // Keep the form actions inside the usable part of the screen in both cases.
+  function fitPicker(){
+    const v=window.visualViewport,d=$('navDialog');
+    if(!v||v.scale!==1)return;
+    d.style.setProperty('--visible-height',v.height+'px');
+    d.style.setProperty('--keyboard',Math.max(0,innerHeight-v.height-v.offsetTop)+'px');
+  }
+  window.visualViewport?.addEventListener('resize',fitPicker);
+  window.visualViewport?.addEventListener('scroll',fitPicker);
+  fitPicker();
 
   // The same GPS watch drives guidance, section matching and optional recording.
   // Route estimates never go into WalkStore or the external directions form.
@@ -294,8 +322,10 @@
     positionOverlay=false;explicitLocation=false;
     flag('showPosition',false);
   }
-  const freshFix=()=>lastFix&&Date.now()-lastFix.timestamp<=20000;
-  const showDot=()=>positionOverlay||(!reviewing&&!guide?.preview);
+  const recent=fix=>!!fix&&Date.now()-fix.timestamp<=20000;
+  const freshFix=()=>!lost&&recent(lastFix);
+  const usableFix=()=>freshFix()&&lastFix.accuracy<=30;
+  const showDot=()=>positionOverlay||(!reviewing&&(!guide?.preview||guide.keepGPS));
   function mountGuide(){
     const positionOnly=google&&!guide&&positionOverlay;
     const inset=!!guide&&google||positionOnly,view=$('frameView'),small=$('guideInset');
@@ -356,7 +386,7 @@
   function guidanceText(result){
     const {state,steps=[],distance=0}=result;
     const from=previewOrigin(guide.preview);
-    const meta=guide.preview?'Preview from '+from+' · '+distanceText(distance):
+    const meta=guide.preview?(guide.preview==='GPS'?'Preview from ':'Example from ')+from+' · '+distanceText(distance):
       distanceText(distance)+' left · '+guide.choice.row.id+' · Estimated';
     const stop=guide.choice.row.name==='Middleton Court'?'Check the flat entrance':
       isNumber(guide.choice.value)?'Look for number '+guide.choice.value:'Check the entrance';
@@ -380,8 +410,8 @@
     }
     const warnings={
       waiting:['Finding your position','Allow precise location to start.'],
-      weak:['Waiting for clearer GPS','Move into the open. Directions will resume.'],
-      lost:['Waiting for GPS','Keep Postie visible for a fresh position.'],
+      weak:['Waiting for clearer GPS','Check precise location for your browser. Retrying automatically.'],
+      lost:['Waiting for GPS','Keep Postie visible. Retrying automatically.'],
       denied:['Location is off','Allow precise location for this site, then retry.'],
       unavailable:['Location unavailable','Open the HTTPS site or preview this route.'],
       outside:['Outside Debden','Live directions start inside the test area.'],
@@ -389,12 +419,14 @@
       uncertain:['Check your position','GPS is too uncertain for the final approach.']
     };
     const [title,detail]=warnings[state]||warnings.waiting;
-    return {symbol:'gps',title,detail,meta:guide.choice.row.id+' · Guidance paused',key:state};
+    const metaPaused=guide.reference?'Paused · dashed line is the last route':guide.choice.row.id+' · Guidance paused';
+    return {symbol:'gps',title,detail,meta:metaPaused,key:state};
   }
   function renderGuide(result,overview=false){
     if(!guide)return;
     const prev=guide.result;
     guide.result=result;
+    if(result.points)guide.reference=result.points;
     const cue=guidanceText(result),preview=!!guide.preview;
     const paused=!result.points;
     const symbol=icon(cue.symbol);
@@ -408,9 +440,9 @@
     text('guideRetry',preview?'Start navigation':'Retry GPS');
     $('guideSteps').disabled=paused;
     show('guideVoice',!preview);
-    const overviewNow=overview||(paused&&!prev);
-    map.setGuide({points:result.points||[],end:guide.choice.end,preview,join:result.state==='join'},overviewNow);
-    if(result.state==='lost')map.locate(null);
+    const overviewNow=overview||(paused&&(!prev||prev.points)&&!!guide.reference);
+    map.setGuide({points:result.points||[],reference:paused?guide.reference:null,
+      end:guide.choice.end,preview,join:result.state==='join'},overviewNow);
     if(!preview&&result.points&&following&&(!prev?.points||overview))map.locate(lastFix,true,true);
     if(result.changed&&prev?.state==='live')toast('Route updated');
     guide.sayKey=cue.key;guide.words=cue.words||cue.title+'. '+cue.detail;
@@ -434,17 +466,19 @@
     if(!choice)return;
     close();mute();
     const oldEnabled=guide?.oldEnabled??enabled;
+    const reference=guide?.choice===choice?guide.reference:null;
+    const keepGPS=watch!==null&&enabled;
     if(reviewing)endReview(false);
     const plan=router.plan(choice);
     // A preview is a snapshot. Don't ask for GPS just to see a route.
     // Only use a fresh, accurate start close to a real walking path.
     let route=null;
     if(preview==='auto'){
-      if(freshFix()&&lastFix.accuracy<=30)route=plan.route(lastFix,true);
-      preview=route?.points&&route.offset<=15?'GPS':'R';
+      if(usableFix())route=plan.route(lastFix,true);
+      preview=route?.points?'GPS':'R';
     }
     clearPositionOverlay();
-    guide={choice,title,preview,plan,oldEnabled};
+    guide={choice,title,preview,plan,oldEnabled,keepGPS,reference};
     if(frame && choice.row.id[0]!==frame)setFrame('');
     expand(false);browsing=false;showOutside=false;following=!preview;
     if(!preview){
@@ -455,15 +489,16 @@
     mountGuide();
     map.size();
     if(preview){
-      map.locate(null);
+      if(!keepGPS)map.locate(null);
       renderGuide(preview==='GPS'?route:plan.route(router.frameStart(preview),true),true);
     }else{
       // Position the camera at the approach first if the previous camera
       // belonged to a different walk, then follow the first reliable fix.
-      renderGuide({state:'waiting'},true);
-      refreshGuide();
+      if(usableFix())refreshGuide();
+      else renderGuide({state:lastFix?.accuracy>30?'weak':'waiting'},true);
     }
     syncWatch();
+    if(!preview)recoverGPS(true);
     map.size();
     $('guideInstruction').focus({preventScroll:true});
   }
@@ -478,7 +513,7 @@
     if(sync)syncWatch();
     if(sync&&restoreFocus)$('find').focus({preventScroll:true});
     if(!google){
-      if(lastFix&&!outside&&enabled){
+      if(usableFix()&&!outside&&enabled){
         following=true;browsing=false;map.locate(lastFix,true,true);updateMatch(lastFix);
       }else if(wasPreview||!lastFix||outside)map.reset();
     }
@@ -490,6 +525,7 @@
     text('stepsStatus',result.points?origin+' · '+distanceText(result.distance):$('guideInstruction').textContent);
     text('approachNote',choice.note);
     show('previewStarts',!!preview);
+    show('stepsStart',!!preview);
     for(const key of ['R','H'])toggle('preview'+key,key===preview);
     const list=$('directionList');list.replaceChildren();
     const steps=result.steps||[];
@@ -508,10 +544,7 @@
   $('insetOpen').onclick=()=>{mode(false);if(!guide)recenter();};
   $('guideOverview').onclick=()=>{close();if(google)mode(false);map.reset();};
   $('guideDemo').onclick=()=>beginGuide(guide.choice,guide.title,'R');
-  $('guideRetry').onclick=()=>{
-    if(!running&&!guide.preview)stopWatch();
-    beginGuide(guide.choice,guide.title);
-  };
+  $('stepsStart').onclick=$('guideRetry').onclick=()=>beginGuide(guide.choice,guide.title);
   for(const key of ['R','H'])$('preview'+key).onclick=()=>{
     guide.preview=key;following=false;
     renderGuide(guide.plan.route(router.frameStart(key),true),true);
@@ -549,7 +582,10 @@
   window.addEventListener('offline',onlineStatus);
   function mode(isGoogle,updateUrl=true) {
     if(isGoogle && reviewing)endReview(false);
-    if(!guide&&!reviewing&&isGoogle!==google)clearPositionOverlay();
+    if(!guide&&!reviewing&&isGoogle!==google){
+      positionOverlay=isGoogle&&explicitLocation;
+      flag('showPosition',positionOverlay);
+    }
     google=isGoogle;flag('google',google);expand(false);
     toggle('frameSwitch',!google);toggle('mapSwitch',google);
     show('googleView',google);mountGuide();
@@ -564,7 +600,7 @@
       }
     }
     if(!google) {
-      if(lastFix&&!outside&&!browsing&&!reviewing)updateMatch(lastFix);
+      if(usableFix()&&!outside&&!browsing&&!reviewing)updateMatch(lastFix);
       requestAnimationFrame(map.size);
     }
   }
@@ -578,8 +614,9 @@
     currentLocation=short;detailLocation=detail;
     text('gpsText',short);text('locationStatus',detail);
     text('positionStatus',short);
+    for(const entry of signalLabels)entry.textContent=short==='Location off'?'Use phone GPS':short;
     $('locateMe').title=short+' · '+detail;
-    flag('tracking',!!lastFix);flag('following',following&&!!lastFix);
+    flag('tracking',usableFix());flag('following',following&&usableFix());
     show('locationToggle',watch!==null);
     $('locationToggle').disabled=running;
     text('gpsAdvice',running?'Pause recording to switch off location.':'After browsing, tap Show my position to follow your walk again.');
@@ -598,6 +635,19 @@
     card(null,'uncertain',msg[live.status]||'Finding your section…',live.status==='ambiguous'?live.candidates:[]);
   }
   let lastReceived=0, lost=false, outside=false,signalTimer=0,signalSince=0;
+  let lastGood=null,weakSince=0,watchStarted=0,retries=0;
+  function lastMarker(centre=false){
+    // A coarse network reading can be hundreds of metres away. Keep the last
+    // accurate dot grey for up to 20 s and never use it for a new instruction.
+    // When there is no recent dot, a local estimate can still show the
+    // search area. Draw its radius alone, without claiming a street.
+    const prior=recent(lastGood)?lastGood:null;
+    const area=!prior&&freshFix()&&lastFix.accuracy<=150&&
+      lastFix.x>=0&&lastFix.x<=data.w&&lastFix.y>=0&&lastFix.y<=data.h;
+    flag('uncertainFix',true);flag('approximate',area);
+    const marker=showDot()?(prior||(area?lastFix:null)):null;
+    map.locate(marker,!!marker&&centre,true);
+  }
   function clearSignalTimer(){
     clearTimeout(signalTimer);signalTimer=0;signalSince=0;
   }
@@ -610,10 +660,21 @@
     if (running && walk) savePoint(sample);
     if (lastFix && sample.time<=lastFix.timestamp)return;
     if (Date.now()-sample.time>20000)return;
+    const p=map.project(sample),first=!usableFix()||outside;
     lost=false;lastReceived=Date.now();
-    const p=map.project(sample),first=!lastFix||outside;
     lastFix={...p,timestamp:sample.time,accuracy:sample.accuracy};
     const accuracy='±'+Math.max(1,Math.round(lastFix.accuracy))+' m';
+    if(!usableFix()){
+      if(!weakSince)weakSince=lastReceived;
+      lastMarker(!guide&&following&&!recent(lastGood)&&!app.classList.contains('approximate'));
+      matcher.reset();live=null;
+      if(!browsing&&!reviewing&&!google)card(null,'uncertain','GPS is imprecise. Allow precise location for your browser. Retrying automatically.');
+      gpsStatus('Weak · '+accuracy,'Your phone reports '+accuracy+'. Check precise location for your browser. Postie will retry automatically.');
+      refreshGuide();
+      if(running)notice('Weak GPS · '+accuracy+'. Recording continues.');
+      return;
+    }
+    weakSince=0;retries=0;lastGood=lastFix;flag('uncertainFix',false);flag('approximate',false);
     outside=p.x<0||p.x>data.w||p.y<0||p.y>data.h;
     if(outside) {
       matcher.reset();live=null;
@@ -634,16 +695,21 @@
   let showOutside=false;
   function losePosition(msg) {
     if(!lost&&running&&walk) changeWalk('gap','signal lost');
-    lost=true;lastFix=null;live=null;matcher.reset();map.locate(null);
+    lost=true;lastFix=null;live=null;matcher.reset();lastMarker();
     if(!browsing&&!reviewing&&!google&&cardSource==='gps')card(null,'uncertain','Waiting for a fresh position.');
     gpsStatus('Waiting for GPS',msg);suspendGuide('lost');
     if(running)notice('No fresh GPS signal. Keep this page visible.');
   }
-  function stopWatch() {
+  function releaseWatch(){
     clearSignalTimer();
     generation++;
     if(watch!==null)navigator.geolocation.clearWatch(watch);
-    watch=null;lastFix=null;live=null;lastReceived=0;outside=false;lost=false;
+    watch=null;
+  }
+  function stopWatch() {
+    releaseWatch();
+    lastFix=null;live=null;lastReceived=0;outside=false;lost=false;
+    lastGood=null;weakSince=0;watchStarted=0;retries=0;flag('uncertainFix',false);flag('approximate',false);
     map.locate(null);matcher.reset();
     if(document.hidden)mute();
     suspendGuide(enabled?'waiting':'denied');
@@ -667,24 +733,41 @@
     signalTimer=setTimeout(()=>{
       clearSignalTimer();
       losePosition('No position available. Move into open sky and keep the page visible. GPS will retry.');
+      recoverGPS();
     },err.code===3?0:1500);
   }
   function syncWatch() {
     const need=!document.hidden && (running || (enabled&&(positionOverlay ||
-      (!reviewing&&(guide?guideLive():!google)))));
+      (!reviewing&&(guide?guideLive()||guide.keepGPS:!google)))));
     if(!need){if(watch!==null)stopWatch();return;}
     if(watch!==null)return;
     if(!window.isSecureContext||!navigator.geolocation){denied(true);return;}
     const version=++generation;
     try {
-      lastReceived=Date.now();
+      watchStarted=Date.now();
+      if(!lastReceived)lastReceived=watchStarted;
       watch=navigator.geolocation.watchPosition(
         pos=>{if(version===generation)position(pos);},
         err=>{if(version===generation)watchError(err);},
         {enableHighAccuracy:true,maximumAge:0,timeout:20000}
       );
-      gpsStatus('Finding GPS…','Waiting for the phone’s location. Select Allow if asked.');
+      if(!weakSince&&!lost&&!lastFix)gpsStatus('Finding GPS…','Waiting for the phone’s location. Select Allow if asked.');
     } catch{denied(true);}
+  }
+  // A registered Android watch can go silent until it is requested again.
+  // Renew just the subscription, without losing a route, pausing recording
+  // or accepting late callbacks from the previous watch. Back off on failure.
+  function recoverGPS(manual=false){
+    if(watch===null||document.hidden||!enabled||signalTimer)return;
+    const now=Date.now(),elapsed=now-watchStarted;
+    const stale=now-lastReceived>=15000;
+    const weak=weakSince&&now-weakSince>=15000;
+    if(manual){
+      if(elapsed<1500||usableFix()&&!stale&&guide?.result?.points)return;
+    }else if(!(lost||stale||weak)||elapsed<Math.min(60000,5000*2**Math.min(retries,4)))return;
+    retries++;
+    releaseWatch();
+    syncWatch();
   }
   function recenter(){
     close();expand(false);
@@ -695,14 +778,15 @@
     mountGuide();
     map.size();
     syncWatch();
-    if(freshFix()){
+    if(!usableFix()||Date.now()-lastReceived>=15000)recoverGPS(true);
+    if(usableFix()){
       map.locate(lastFix,true,true);
       if(!outside&&!reviewing&&!guide?.preview)updateMatch(lastFix);
       gpsStatus((outside?'Off map · ':'GPS ')+'±'+Math.round(lastFix.accuracy)+' m',
         outside?'Your blue dot is outside the Debden artwork. Use Whole area to return.':'Following your position.');
     }else if(watch!==null){
-      map.locate(null);
-      gpsStatus('Finding GPS…','Waiting for a new location from your phone.');
+      lastMarker(true);
+      if(!freshFix())gpsStatus('Finding GPS…','Waiting for a new location from your phone.');
     }
     if(guideLive()&&enabled)refreshGuide();
     if(guide?.preview&&enabled)toast('Preview unchanged. Tap Start navigation for directions from your position.');
@@ -721,17 +805,21 @@
     if(running)return;
     if(watch!==null) {enabled=false;stopWatch();clearPositionOverlay();mountGuide();close();}
   };
-  // A modal makes the map behind it inert. Keep the same shortcuts on
-  // browsing panels, leaving edit forms and confirmations undisturbed.
-  for(const id of ['sectionsDialog','stepsDialog','historyDialog','recordDialog','layersDialog','helpDialog','locationDialog']){
+  // Opening a shortcut dismisses the panel without confirming a deletion,
+  // ending a recording or submitting a work-day form.
+  for(const panel of document.querySelectorAll('dialog:not(#navDialog)')){
     const bar=$('mapActions').cloneNode(true);
     bar.removeAttribute('id');
     const [locate,find]=bar.querySelectorAll('button');
     locate.removeAttribute('id');find.removeAttribute('id');
-    locate.onclick=recenter;
-    find.onclick=()=>directions();
-    $(id).querySelector('.dialogHead').after(bar);
+    function leavePanel(){
+      if(panel.id==='dayDialog')dayDraft=[$('date').value,$('start').value,$('end').value,$('keepAwake').checked];
+    }
+    locate.onclick=()=>{leavePanel();recenter();};
+    find.onclick=()=>{leavePanel();directions();};
+    panel.querySelector('.dialogHead').after(bar);
   }
+  const signalLabels=document.querySelectorAll('.signalLabel');
 
   const pad=x=>String(x).padStart(2,'0');
   const dayKey='postie.workingDay.v1', wakeKey='postie.wakeScreen';
@@ -755,7 +843,7 @@
     } catch {}
     return null;
   }
-  let day=loadDay();
+  let day=loadDay(),dayDraft=null;
   const today=()=>dateId(new Date());
   const inWindow=d=>d&&Date.now()>=d.from&&Date.now()<d.until;
   function formDay(){
@@ -780,6 +868,10 @@
     const d=day||schedule(today(),'08:00','16:00',read(wakeKey,'on')==='on');
     $('date').value=d.date;$('start').value=d.start;$('end').value=d.end;
     $('keepAwake').checked=d.awake;
+    if(dayDraft){
+      [$('date').value,$('start').value,$('end').value,$('keepAwake').checked]=dayDraft;
+      dayDraft=null;
+    }
     text('dayTitle',recording?'Record your walk':'Set up work day');
     dayChanged();dialog('dayDialog');
   }
@@ -1030,13 +1122,15 @@
     }
     if(watch!==null && !lost && lastReceived && Date.now()-lastReceived>45000)
       losePosition('No recent GPS reading. Waiting for your phone.');
+    if(lastGood&&!recent(lastGood)){lastGood=null;lastMarker();}
     if(lastFix&&!freshFix()){
-      lastFix=null;live=null;matcher.reset();
+      lastFix=null;live=null;matcher.reset();weakSince=0;
       if(!browsing&&!reviewing&&!google&&cardSource==='gps')card(null,'uncertain','Waiting for a fresh position.');
-      map.locate(null);
+      lastMarker();
       gpsStatus('Waiting for GPS','Waiting for a new position from your phone.');
       suspendGuide('lost');
     }
+    recoverGPS();
     if($('dayDialog').open)dayChanged();
   },1000);
   const gapsLabel=w=>w.gaps+(w.gaps===1?' gap':' gaps');

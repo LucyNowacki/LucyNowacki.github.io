@@ -171,10 +171,10 @@
       const inMap=p=>p&&p.x>=0&&p.y>=0&&p.x<=frameData.w&&p.y<=frameData.h;
       let previous=null;
       function route(fix,preview=false){
-        if(!inMap(fix)){previous=null;return {state:'outside'};}
-        if(!preview && (!Number.isFinite(fix.accuracy)||fix.accuracy>30)){
+        if(!preview && fix && (!Number.isFinite(fix.accuracy)||fix.accuracy>30)){
           previous=null;return {state:'weak'};
         }
+        if(!inMap(fix)){previous=null;return {state:'outside'};}
         let start=nearest(fix);
         if(!start||start.offset>30){previous=null;return {state:'away'};}
         let changed=false;

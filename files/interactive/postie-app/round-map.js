@@ -92,6 +92,7 @@
     const guidance=add(svg,'g',{id:'walkingLine','pointer-events':'none'});
     svg.insertBefore(guidance,$('locationMarker'));
     const casing=add(guidance,'path',{class:'guideCasing'});
+    const reference=add(guidance,'path',{class:'guideReference'});
     const line=add(guidance,'path',{class:'guideStroke'});
     const ticks=add(guidance,'g',{class:'guideTicks'});
     const origin=add(guidance,'g',{class:'guideOrigin'});
@@ -107,11 +108,13 @@
       show(guidance,!!guide);
       if(!guide){
         if(fit==='guide')fit='';
-        casing.removeAttribute('d');line.removeAttribute('d');ticks.replaceChildren();
+        casing.removeAttribute('d');line.removeAttribute('d');reference.removeAttribute('d');ticks.replaceChildren();
         refresh();return;
       }
-      const path=guide.points.length>1?'M'+guide.points.map(p=>p.x+' '+p.y).join('L'):'';
-      line.setAttribute('d',path);casing.setAttribute('d',path);
+      const path=points=>points?.length>1?'M'+points.map(p=>p.x+' '+p.y).join('L'):'';
+      line.setAttribute('d',path(guide.points));
+      reference.setAttribute('d',path(guide.reference));
+      casing.setAttribute('d',path(guide.reference||guide.points));
       if(overview)fit='guide';
       if(fit==='guide')applyFit();
       refresh();
@@ -181,7 +184,7 @@
     function applyFit() {
       if (!width||!height||!fit) return;
       const selection=streets.find(s=>s.r.id===lastFocus);
-      const bounds = fit==='guide'&&guide?box([...guide.points,guide.end]):fit==='track'&&trackPoints.length?box(trackPoints):
+      const bounds = fit==='guide'&&guide?box([...(guide.reference||guide.points),guide.end]):fit==='track'&&trackPoints.length?box(trackPoints):
         fit==='section'&&selection?selection.b:box(streets.filter(s=>visible(s.r)).flatMap(s=>s.points));
       if(fit==='guide'&&guide){
         const mini=!!canvas.closest('#guideInset');

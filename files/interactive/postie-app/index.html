@@ -96,7 +96,7 @@
     </div>
     <div id="googleView" hidden>
       <div id="googleLoading" role="status">Loading the Debden map…</div>
-      <iframe title="Debden · Google My Maps" allow="geolocation 'none'" data-src="https://www.google.com/maps/d/embed?mid=1vdZnV6li9GaBCY2rLpjopnFb4mjS9o4&amp;ehbc=2E312F&amp;ll=51.65460%2C0.08302&amp;z=15" allowfullscreen referrerpolicy="no-referrer"></iframe>
+      <iframe title="Debden · Google My Maps" allow="geolocation 'none'; fullscreen 'none'" data-src="https://www.google.com/maps/d/embed?mid=1vdZnV6li9GaBCY2rLpjopnFb4mjS9o4&amp;ehbc=2E312F&amp;ll=51.65460%2C0.08302&amp;z=15" referrerpolicy="no-referrer"></iframe>
       <div id="googleOffline" hidden>Google Maps needs a connection. Your frame map works offline. <button class="primary" id="offlineFrame">Show Frame order</button></div>
     </div>
     <button class="float icon" id="full" aria-label="Full screen map" title="Full screen"><svg class="ico" aria-hidden="true"><use href="#i-expand"/></svg></button>
@@ -167,8 +167,8 @@
     </div>
     <div id="googleInfo" hidden>
       <h2>Google map</h2>
+      <p>For directions in Postie, choose <b>Street &amp; number</b>. Google Maps opens separately.</p>
       <a id="openGoogle" href="https://www.google.com/maps/d/viewer?mid=1vdZnV6li9GaBCY2rLpjopnFb4mjS9o4&amp;ll=51.65460%2C0.08302&amp;z=15" rel="noopener noreferrer" target="_blank">Open in Google Maps <svg class="ico" aria-hidden="true"><use href="#i-external"/></svg></a>
-      <p>Tap a coloured line for delivery details. For walking directions, choose <b>Street &amp; number</b>, then <b>Show route</b>.</p>
       <p>To hide blue labels here or in Google Maps, open the map legend and untick <b>Street names in DodgerBlue</b>.</p>
     </div>
     <div id="reviewInfo" hidden>
@@ -179,8 +179,8 @@
     </div>
   </section>
   <nav id="mapActions" class="mapActions" aria-label="Walking shortcuts">
-    <button type="button" class="outline" id="locateMe"><svg class="ico" aria-hidden="true"><use href="#i-gps"/></svg>Show my position</button>
-    <button type="button" class="primary" id="find" aria-haspopup="dialog" aria-controls="navDialog"><svg class="ico" aria-hidden="true"><use href="#i-navigate"/></svg>Street &amp; number</button>
+    <button type="button" class="outline" id="locateMe" aria-label="Show my position"><svg class="ico" aria-hidden="true"><use href="#i-gps"/></svg><span>Show my position<small class="signalLabel">Use phone GPS</small></span></button>
+    <button type="button" class="primary" id="find" aria-label="Street &amp; number" aria-haspopup="dialog" aria-controls="navDialog"><svg class="ico" aria-hidden="true"><use href="#i-navigate"/></svg><span>Street &amp; number<small>Choose destination</small></span></button>
   </nav>
 </main>
 <dialog id="dayDialog" aria-labelledby="dayTitle">
@@ -224,7 +224,8 @@
 <dialog id="locationDialog" aria-labelledby="locationTitle">
   <div class="dialogHead"><h2 id="locationTitle">My location</h2><button class="icon close" type="button" aria-label="Close" data-close><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button></div>
   <p id="locationStatus"></p>
-  <p>Allow precise location on your phone. A blue dot shows your position. Its circle represents the accuracy reported by your device.</p>
+  <p>The blue dot shows your location. The circle shows the accuracy reported by your phone. A grey dot is the last reliable reading. A dashed orange circle shows a rough area when the phone cannot identify your street.</p>
+  <p>On a Galaxy, check that your browser can use precise location in Android settings. Allow location for this website too. Keep Postie visible while walking.</p>
   <p class="secondary" id="gpsAdvice">Choose Show my position to follow your walk again.</p>
   <button id="locationToggle" class="outline wide">Stop location</button>
 </dialog>
@@ -248,6 +249,7 @@
   <div class="dialogHead"><h2 id="guideTitle">Walking route</h2><button type="button" class="icon close" aria-label="Close" data-close><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button></div>
   <p id="stepsTo"></p>
   <p class="secondary" id="stepsStatus"></p>
+  <button type="button" class="primary wide" id="stepsStart" hidden>Start navigation</button>
   <div id="previewStarts" class="filters" aria-label="Preview starting point" role="group" hidden>
     <button id="previewR" aria-pressed="true">Rookwood start</button>
     <button id="previewH" aria-pressed="false">Hanson start</button>
@@ -262,6 +264,7 @@
     <input type="hidden" name="api" value="1"><input type="hidden" id="dest" name="destination">
     <input type="hidden" name="travelmode" value="walking"><input type="hidden" name="dir_action" value="navigate">
     <label class="field">Street or named stop<select id="navStreet" required></select></label>
+    <button id="resumeAddress" type="button" class="outline wide" hidden></button>
     <div class="fieldPair" id="numberField">
       <label class="field"><span id="numberLabel">House number</span><select id="numberList" disabled><option value="">Choose number</option></select></label>
       <label class="field">Or type it<input type="text" maxlength="6" autocomplete="off" autocapitalize="characters" enterkeyhint="go" id="house" placeholder="e.g. 2A" disabled></label>
