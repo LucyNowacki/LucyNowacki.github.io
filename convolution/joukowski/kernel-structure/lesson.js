@@ -223,9 +223,9 @@
   }
   function showStep(index, move=false) {
     step = index;
-    const chapter = ['exterior-circle','frequency-filters','rotating-arrows','tail-disc','pullback-tangents','contour-weights'][step];
+    // Each button carries its chapter URL, including the current film revision.
     const filmLink = root.querySelector('#kf-step-film');
-    filmLink.href = '../../kernel-frequencies-film/' + chapter + '.html';
+    filmLink.href = steps[step].dataset.chapterFilm;
     filmLink.textContent = '▶ Watch ' + steps[step].textContent.split(' · ')[1];
     steps.forEach((button,i) => {
       button.setAttribute('aria-pressed', String(i === step));

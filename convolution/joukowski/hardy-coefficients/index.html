@@ -24,7 +24,7 @@
   <h1>Hardy energy controls the discarded modes</h1>
   <p>Lesson 6 controls the coefficient by the largest modulus on an ellipse. Here the Hardy norm measures the root mean square over one turn of its preimage circle. Fourier orthogonality turns the weighted kernel energy into a diagonal sum minus a neighbour correction. The resulting coefficient decay then competes with mode growth on a smaller ellipse.</p>
   <div class="math-static coefficient-theorem">\[|a_n(f)|\le(2n+1)C_2(\varrho)\,\|f\|_{H^2(E_\varrho)}\,\varrho^{-n}.\]</div>
-<a class="het-film" href="../../hardy-coefficients-film/index.html?v=3369b9a3179e">▶ Watch the narrated lesson · 12:43</a> <a class="het-film" href="../../lemma-1-10-proof/index.html?v=2170830f273f">Watch detailed proof of Lemma 1.10</a> <a class="het-proof-link" href="#het-proof">Explore the proof ↓</a>
+<a class="het-film" href="../../hardy-coefficients-film/index.html?v=db4ee3e4aa23">▶ Watch the narrated lesson · 12:43</a> <a class="het-film" href="../../lemma-1-10-proof/index.html?v=6215f48a6f0b">Watch detailed proof of Lemma 1.10</a> <a class="het-proof-link" href="#het-proof">Explore the proof ↓</a>
 </header>
 <nav class="thesis-switcher" data-lesson-navigation data-lesson="hardy-coefficients" aria-label="Switch thesis lesson"><a href="../index.html"><span>1 · Laurent expansion</span><small>How the finite packet is formed</small></a><a href="../real-line/index.html"><span>2 · Real-line stability</span><small>The neutral radius-one case</small></a><a href="../ellipse-growth/index.html"><span>3 · Geometric growth</span><small>Radial weights on an ellipse</small></a><a href="../contour-coefficients/index.html"><span>4 · Boundary coefficients</span><small>Recover a coefficient from a circuit</small></a><a href="../kernel-structure/index.html"><span>5 · Kernel frequencies</span><small>The surviving parity ladder</small></a><a href="../hinf-coefficients/index.html"><span>6 · Bounded analytic coefficients</span><small>From boundary size to decay</small></a><a href="index.html" aria-current="page"><span>7 · Hardy coefficients and tails</span><small>Viewing this lesson</small></a><a href="../factorisation/index.html"><span>8 · Factorisation and embeddings</span><small>Follow the function through three operations</small></a><a href="../weighted-synthesis/index.html"><span>9 · Weighted synthesis and tails</span><small>Split the coefficient budget</small></a><a href="../hardy-to-uniform/index.html"><span>10 · Hardy to uniform</span><small>From angular energy to a pointwise ceiling</small></a><a href="../uniform-to-hardy/index.html"><span>11 · Uniform to Hardy</span><small>From a ceiling to angular energy</small></a><a href="../transfer-tails/index.html"><span>12 · Two gaps and operator tails</span><small>Balance the input and output restrictions</small></a></nav>
 <noscript><p>The proof below remains readable without the controls. Enable JavaScript to explore the figures and render the formulas.</p></noscript>
@@ -65,7 +65,7 @@
     <div class="het-sweep"><label for="het-theta">Boundary angle <output id="het-theta-value" for="het-theta">45°</output></label><input id="het-theta" type="range" min="0" max="360" step="1" value="45"><button type="button" id="het-play" aria-pressed="false">Play one turn</button></div>
     <section id="het-contour" class="het-scene" aria-labelledby="het-contour-title">
       <h3 id="het-contour-title" data-chapter="angular-energy">One angle on the circle and the ellipse</h3>
-      <a class="het-chapter" href="../../hardy-coefficients-film/angular-energy.html?v=d8404bde0d49">▶ Watch 1 · Angular energy</a>
+      <a class="het-chapter" href="../../hardy-coefficients-film/angular-energy.html?v=dfd8fd025abe">▶ Watch 1 · Angular energy</a>
       <p class="math-static">Move \(z=Re^{i\theta}\) around the preimage circle. The dotted line joins it to \(\omega=J(z)\) on the outer boundary \(\partial E_R\). The arrows give the directions of travel. The red interval marks \([-1,1]\). In True scale its ends are the foci and both axes have the same unit.</p>
       <label class="het-zoom-label">Ellipse view <select data-confocal-size><option value="illustration">Short interval</option><option value="1">True scale</option><option value="2">True scale · half size</option><option value="3">True scale · one-third size</option></select></label>
       <div class="het-panel-grid">
@@ -82,7 +82,7 @@
     </section>
     <section id="het-pairs" class="het-scene" aria-labelledby="het-pair-title" hidden>
       <h3 id="het-pair-title" data-chapter="three-diagonals">Which mode pairs survive a turn?</h3>
-      <a class="het-chapter" href="../../hardy-coefficients-film/three-diagonals.html?v=5511a6b57266">▶ Watch 3 · Three diagonals</a>
+      <a class="het-chapter" href="../../hardy-coefficients-film/three-diagonals.html?v=4498fc1614a8">▶ Watch 3 · Three diagonals</a>
       <p class="math-static">Lesson 5 (Lemma 1.8) supplies the one-sided Fourier series of the kernel. Each square pairs one term of \(Q_{n,L}\) with one term of its complex conjugate. The tangent weight \(W(\theta)=|\Gamma'_R(\theta)|^2\) has frequencies \(0,\,2,\,-2\). Select a square to follow its two coefficients into the integral.</p>
       <div class="het-panel-grid">
         <figure><figcaption>Angular mean for each ordered pair</figcaption><div id="het-matrix-slot"></div><p id="het-matrix-key" class="het-readout"></p></figure>
@@ -92,7 +92,7 @@
     </section>
     <section id="het-bound" class="het-scene" aria-labelledby="het-bound-title" hidden>
       <h3 id="het-bound-title" data-chapter="contour-pairing">Two measurements of the same function</h3>
-      <a class="het-chapter" href="../../hardy-coefficients-film/contour-pairing.html?v=9f448645fffb">▶ Watch 2 · Contour pairing</a>
+      <a class="het-chapter" href="../../hardy-coefficients-film/contour-pairing.html?v=5da70e1fd524">▶ Watch 2 · Contour pairing</a>
       <p class="math-static">Lesson 4 (Lemma 1.7) supplies the contour formula. Use the entire function \(f(\omega)=\omega^2\). Lesson 6 (Bandtlow’s Lemma 1.9) measures its largest modulus on \(\partial E_R\). Lesson 7 (Lemma 1.10) measures its angular mean square on the same ellipse, then takes the square root. Move the point to compare its local value with both full-turn measurements.</p>
       <div class="het-panel-grid"><figure><figcaption>One function on the outer ellipse</figcaption><svg id="het-bound-plot" viewBox="0 0 440 210" role="img" aria-label="Quadratic’s angular modulus with its boundary peak and root mean square"></svg><p id="het-bound-size" class="het-readout"></p></figure>
       <div class="het-note"><h4>From two energies to one coefficient</h4><div class="het-formula">\(\displaystyle |a_n(f)|\le(2n+1)\|f\|_{H^2(E_R)}\sqrt{q_{n,R}}\)</div><p class="math-static">Cauchy–Schwarz pairs the input with the tangent-weighted kernel. Bounding \(\sqrt{q_{n,R}}\) by \(C_2(R)R^{-n}\) gives the Hardy ceiling.</p><div class="het-formula">\(\displaystyle b_L(\theta)=\frac{2n+1}{i}\, f(\Gamma_R(\theta))Q_{n,L}(\theta)\,\Gamma_R^{\prime}(\theta)\)</div><p id="het-bound-local" class="het-readout"></p><p id="het-bound-result" class="het-readout"></p></div></div>
@@ -100,7 +100,7 @@
     </section>
     <section id="het-target" class="het-scene" aria-labelledby="het-target-title" hidden>
       <h3 id="het-target-title" data-chapter="projection-tail">Carry the series to a smaller ellipse</h3>
-      <a class="het-chapter" href="../../hardy-coefficients-film/projection-tail.html?v=59210cc3bf1d">▶ Watch 4 · Projection tail</a>
+      <a class="het-chapter" href="../../hardy-coefficients-film/projection-tail.html?v=67ebbbb9dacf">▶ Watch 4 · Projection tail</a>
       <p class="math-static">On the violet outer ellipse \(E_R\), Bandtlow’s Lemma 1.10 supplies the Hardy coefficient decay \(R^{-n}\). On the gold inner ellipse \(E_r\), Lemma 1.6 from Lesson 3 bounds mode growth by \(r^n\). The dotted line pairs points at equal preimage angles. Restriction evaluates the same analytic function throughout the smaller domain. In True scale the red interval joins the common foci \(-1\) and \(1\).</p>
       <label class="het-zoom-label">Ellipse view <select data-confocal-size><option value="illustration">Wider gaps</option><option value="1">True scale</option><option value="2">True scale · half size</option><option value="3">True scale · one-third size</option></select></label>
       <div class="het-panel-grid"><figure><figcaption>Outer Hardy domain and inner error domain</figcaption><svg id="het-nested" viewBox="0 0 440 382" role="img" aria-label="Source and target ellipse outlines, both sampled at the selected angle"></svg><p id="het-target-radii" class="het-readout"></p></figure>

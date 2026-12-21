@@ -44,7 +44,7 @@
       <section class="ll-step card" id="ll-step-0" aria-labelledby="ll-heading-0">
         <h3 id="ll-heading-0">1. Two circle points, one ellipse point</h3>
         <p>Move the angle: the segment joining the outer point to its reciprocal has a midpoint on the ellipse. That midpoint is the input at which the Legendre polynomial is evaluated.</p>
-        <a class="narrated-film-link" href="../laurent-film/circle-to-ellipse.html?v=d5ab2b212cc9"><span aria-hidden="true">▶</span> Watch this step with narration</a>
+        <a class="narrated-film-link" href="../laurent-film/circle-to-ellipse.html?v=66f6a401dd25"><span aria-hidden="true">▶</span> Watch this step with narration</a>
         <div class="ll-two">
           <figure class="ll-figure"><svg id="ll-circle-plot" role="img" aria-labelledby="ll-circle-title"></svg><figcaption>${tex(T`z=\varrho e^{it},\qquad z^{-1}=\varrho^{-1}e^{-it}`)}</figcaption></figure>
           <figure class="ll-figure"><label>Ellipse view <select data-confocal-size><option value="illustration">Short interval</option><option value="1">True scale</option><option value="2">True scale · half size</option><option value="3">True scale · one-third size</option></select></label><svg id="ll-ellipse-plot" role="img" aria-labelledby="ll-ellipse-title"></svg><figcaption>${tex(T`\omega=\mathit{Jouk}(z)=\mathit{Jouk}(z^{-1})=\tfrac12(z+z^{-1})`)}</figcaption></figure>
@@ -64,7 +64,7 @@
         <p>Fix a point ${tex(T`\omega=\mathit{Jouk}(z)`)} on the ellipse boundary. In the generating function, ${tex(T`s`)} is an independent variable. Its exponent picks the Legendre degree. The coefficient beside ${tex(T`s^2`)} is ${tex(T`P_2(\omega)`)}. Moving the boundary point changes that value while the exponent stays two.</p>
         <div class="math-block ll-formula">${display(T`\begin{aligned}G(\omega,s)&=(1-2\omega s+s^2)^{-1/2}\\&=1+\omega s+\underbrace{\tfrac{3\omega^2-1}{2}}_{P_2(\omega)}s^2+\cdots.\end{aligned}`)}</div>
         <p>Take ${tex(T`s^2z^2`)} from the first factor and ${tex(T`sz^{-1}`)} from the second, with their respective coefficients. Their product has ${tex(T`s^3 z`)}. It supplies frequency one to degree three. The highlighted diagonal collects all pairs for the chosen degree.</p>
-        <a class="narrated-film-link" href="../laurent-film/extract-one-degree.html?v=786c5020ae93"><span aria-hidden="true">▶</span> Watch this step with narration</a>
+        <a class="narrated-film-link" href="../laurent-film/extract-one-degree.html?v=2bc343c3ef99"><span aria-hidden="true">▶</span> Watch this step with narration</a>
         <button type="button" id="ll-open-convolutions">Explore the convolution that builds this diagonal →</button>
         <div class="ll-correspondence-slot" id="ll-match-1"></div>
         <details class="ll-proof"><summary>Why does the exponent give Pascal’s middle entries?</summary>
@@ -93,7 +93,7 @@
       <section class="ll-step card" id="ll-step-2" aria-labelledby="ll-heading-2" hidden>
         <h3 id="ll-heading-2">3. One polynomial becomes a finite packet</h3>
         <p>The same entry determines both the coefficient and the power of the selected term. Change the radius to vary its length, or rotate the angle to turn its arrow.</p>
-        <a class="narrated-film-link" href="../laurent-film/finite-packet.html?v=ba834f4873a7"><span aria-hidden="true">▶</span> Watch this step with narration</a>
+        <a class="narrated-film-link" href="../laurent-film/finite-packet.html?v=93e1f8e85543"><span aria-hidden="true">▶</span> Watch this step with narration</a>
         <div class="ll-correspondence-slot" id="ll-match-2"></div>
         <details class="ll-proof"><summary>Inspect the weights and check the sum</summary>
         <figure class="ll-figure"><svg id="ll-weights-plot" role="img" aria-labelledby="ll-weights-title"></svg><figcaption id="ll-support-note"></figcaption></figure>
@@ -116,7 +116,7 @@
       <section class="ll-step card" id="ll-step-3" aria-labelledby="ll-heading-3" hidden>
         <h3 id="ll-heading-3">4. Swap the preimage and reverse the packet</h3>
         <p>The same index can have a different radial contribution at the other preimage. The partner index supplies exactly the missing contribution, leaving the complete sum unchanged.</p>
-        <a class="narrated-film-link" href="../laurent-film/swap-preimages.html?v=62cc21a63b17"><span aria-hidden="true">▶</span> Watch this step with narration</a>
+        <a class="narrated-film-link" href="../laurent-film/swap-preimages.html?v=0bec29ace5a9"><span aria-hidden="true">▶</span> Watch this step with narration</a>
         <div class="ll-toolbar"><button type="button" id="ll-swap" aria-pressed="false">Use reciprocal preimage</button><span class="ll-status" id="ll-active-preimage" aria-live="polite"></span></div>
         <figure class="ll-figure"><svg id="ll-reciprocal-plot" role="img" aria-labelledby="ll-reciprocal-title"></svg><figcaption>Two magnitudes at each bookkeeping index; a gold outline marks the inspected term.</figcaption></figure>
         <div class="legend"><span class="positive-key">At the outer preimage</span><span class="negative-key">At its reciprocal</span></div>
