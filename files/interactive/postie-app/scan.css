@@ -1,0 +1,205 @@
+/* Scan & Plan uses the same colour and spacing tokens as the walking map. */
+@media (max-width:980px){
+  .top .modes button {padding-inline:9px;font-size:14px}
+  .top .modes button>.ico {display:none}
+  .top .brand>span {font-size:21px}
+}
+@media (max-width:730px){
+  .top .brand>span {display:none}
+}
+@media (max-width:580px){
+  .top .modeTail {display:none}
+  .top .modes button {padding-inline:8px;font-size:13px}
+}
+@media (max-width:395px){
+  .top .modes button {padding-inline:5px;font-size:12.5px}
+  .top .brand,.top #history {min-width:32px;min-height:42px}
+  .top .brand img {width:28px;height:28px}
+  .top {padding-inline:7px;gap:2px}
+}
+@media (max-width:339px){
+  .top .modes button {padding-inline:4px;font-size:12px}
+  .top .modes {gap:0;padding:2px}
+  .top {padding-inline:4px}
+}
+.scanning .stage,.scanning #sheet {display:none}
+#scanView {display:contents}
+.scanSetup,.scanWorkspace {min-height:0;min-width:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scroll-padding-block:10px}
+.scanSetup {grid-area:info;border-right:1px solid var(--edge);padding:16px var(--side)}
+.scanWorkspace {grid-area:map;padding:clamp(18px,3vw,44px);background:var(--panel)}
+.scanHeading {display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:40px}
+.scanHeading h2 {font-size:23px}
+.scanHeading .textButton {min-height:40px;font-size:14px}
+.scanSteps {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;border-bottom:1px solid var(--edge);margin:4px 0 16px}
+.scanSteps button {border:0;border-bottom:3px solid transparent;border-radius:0;gap:5px;padding:0 2px;font-size:14px;color:var(--muted)}
+.scanSteps button[aria-pressed=true] {color:var(--green);border-color:var(--green)}
+.scanSteps span {display:inline-flex;background:var(--panel);color:var(--text);border-radius:9px;min-width:20px;min-height:21px;align-items:center;justify-content:center;font-size:12px;font-variant-numeric:tabular-nums;padding-inline:4px}
+.scanSteps .scanNeeds {background:#fbe1ad;color:#68420a}
+.scanPair {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;align-items:end}
+.scanPair button,.scanManual {min-width:0;min-height:48px;padding:3px 7px;font-size:15px}
+.scanManual {margin-top:9px}
+.scanPrivacy {display:flex;align-items:flex-start;gap:8px;color:var(--muted);margin-top:16px;font-size:13px}
+.scanPrivacy svg {width:17px;height:17px}
+.scanFine,#scanProgressText {color:var(--muted);font-size:14px;line-height:1.45}
+#scanContent {max-width:1050px;margin-inline:auto}
+.scanBlock,.scanSummary,.scanNote,#scanBusy {display:grid;gap:3px;color:var(--text);background:var(--light);padding:12px 14px;margin-top:14px;border-radius:12px;overflow-wrap:anywhere}
+.scanBlock,.scanNote {margin:10px 0}
+.scanBlock {background:var(--paper);border:1px solid var(--edge);padding:16px}
+.scanBlock strong,.scanSummary strong {color:var(--green);font-size:16px}
+.scanSummary span,.scanNote {font-size:14px}
+.scanBlock p,#scanProgressText {margin:0}
+#scanBusy {padding-top:6px}
+#scanProgress {width:100%;height:9px;accent-color:var(--green);margin:3px 0}
+#scanNext {margin-top:12px;min-height:50px}
+#scanWalkSettings select {min-width:0;width:100%;font-size:16px}
+#scanWalkSettings .check {display:flex;align-items:center;gap:7px}
+#scanHint {margin:0}
+#scanWelcome {max-width:520px;text-align:center;margin:clamp(0px,4dvh,50px) auto 0}
+#scanWelcome h2 {font-size:clamp(23px,2vw,31px)}
+#scanWelcome>p {max-width:430px;margin:12px auto 18px}
+#scanWelcome .scanFine {font-size:13px}
+.scanDrawing {width:min(265px,75%);display:block;margin:0 auto 12px;color:var(--muted)}
+.scanExplain {display:grid;gap:17px;margin:22px auto 18px;padding:22px 24px;background:var(--paper);border:1px solid var(--edge);border-radius:19px;text-align:left}
+.scanExplain>div {display:flex;align-items:center;gap:14px;color:var(--muted);font-size:14px}
+.scanExplain b,.scanOrdinal {display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:50%;color:var(--green);background:var(--light);font-size:15px}
+.scanExplain strong {display:block;color:var(--ink);font-size:16px;margin-bottom:2px}
+.scanPhotoGrid,.scanCards {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:13px;align-items:start}
+.scanCards {margin-top:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr))}
+.scanPhoto {padding:4px 12px 12px;min-width:0;background:var(--paper);border:1px solid var(--edge);border-radius:15px}
+.scanPicture {position:relative;background:var(--panel);margin-bottom:8px;overflow:hidden;border-radius:8px}
+.scanPicture img {display:block;width:100%;height:auto}
+.scanBox {position:absolute;display:flex;min-height:0;min-width:0;align-items:flex-start;justify-content:flex-start;
+  border:2px solid #ffb54a;border-radius:4px;padding:0;color:transparent;font-size:12px}
+.scanBox::before {content:attr(data-tag);color:#352200;background:#ffb54a;min-width:15px;padding:1px;border-radius:0 0 4px}
+.scanBox[data-state=confirmed] {border-color:#009e79}
+.scanBox[data-state=confirmed]::before {background:#009e79;color:white}
+.scanBox[data-state=repeat] {border-color:#386dea}
+.scanBox[data-state=repeat]::before {background:#386dea;color:white}
+.scanBox[data-state=aside] {border-color:#606575;border-style:dashed}
+.scanItem {display:flex;gap:12px;background:var(--paper);border:1px solid var(--edge);border-radius:14px;min-width:0;padding:12px;text-align:left;justify-content:flex-start}
+.scanItem img {width:28%;max-width:120px;height:72px;object-fit:contain;border-radius:7px;background:var(--panel)}
+.scanItem[data-state=pending] {border-left:4px solid #dc913a}
+.scanItem[data-state=confirmed] {border-left:4px solid #15977f}
+.scanItem[data-state=repeat] {border-left:4px solid #497fdf}
+.scanInfo {display:grid;gap:5px;flex:1;min-width:0;overflow-wrap:anywhere}
+.scanInfo strong {font-size:16px;line-height:1.25;color:var(--ink)}
+.scanInfo span,.scanInfo small {color:var(--muted);font-weight:500;font-size:13px;line-height:1.32}
+.scanDialog {width:min(520px,calc(100% - 24px));max-height:95dvh;overflow-y:auto;overscroll-behavior:contain;scroll-padding-bottom:15px}
+.scanDialog .mapActions {box-shadow:none;margin:0 0 5px;gap:6px}
+.scanDialog .mapActions button {min-height:42px}
+.scanDialog .mapActions small {display:none}
+.scanDialog .dialogHead {margin-bottom:4px}
+.scanDialog .field input,.scanDialog .field select {font-size:16px;min-width:0;width:100%;padding-inline:9px}
+.scanDialog .field {min-width:0}
+.scanDialog summary {cursor:pointer;padding:11px 0;font-size:14px;color:var(--green);font-weight:700}
+.scanDialog summary:focus-visible {outline:3px solid #1774d0;outline-offset:1px}
+.scanDialog details {margin-top:6px}
+#scanWhere {margin:2px 0 9px}
+#scanEvidence>div {border:1px solid var(--edge);background:var(--panel);padding:12px;border-radius:10px}
+#scanEvidence p {white-space:pre-wrap;overflow-wrap:anywhere;font-family:monospace;font-size:14px;margin:4px 0 10px}
+#scanForm .field {margin-top:8px}
+#scanExtra .field {margin-top:0}
+#scanForm .scanPair {align-items:end}
+#scanEditHint {padding:9px 11px;margin-bottom:0}
+#scanMatch {margin:5px 0}
+#scanExpand {position:relative;width:100%;background:var(--panel);min-height:50px;padding:0;overflow:hidden}
+#scanExpand img {display:block;max-height:min(195px,23dvh);width:100%;object-fit:contain}
+#scanExpand .ico {position:absolute;bottom:6px;right:6px;color:white;background:#132c34df;padding:6px;width:31px;height:31px;border-radius:9px}
+#scanComparePhotos {align-items:stretch}
+.scanCompareSide {display:flex;flex-direction:column;gap:6px;padding:9px;border-radius:12px;overflow-wrap:anywhere;background:var(--panel);min-width:0}
+.scanCompareSide img {height:clamp(84px,15dvh,145px);object-fit:contain;border-radius:5px}
+.scanCompareSide .scanPicture {margin:0}
+.scanCompareSide .scanPicture img {height:auto}
+.scanContextBox {position:absolute;border:2px solid #00edbf;box-shadow:0 0 0 800px #0d263b7a}
+#scanContext {font-size:14px;min-height:38px}
+#scanCompare .field {margin-top:4px}
+.scanCompareSide b {font-size:14px;color:var(--green)}
+.scanCompareSide strong {font-size:15px}
+#scanImage {width:min(820px,98%);text-align:center}
+#scanSurface {display:inline-block;position:relative;touch-action:none;cursor:crosshair;overflow:hidden;max-width:100%;vertical-align:top;border-radius:7px;user-select:none}
+#scanSurface img {max-width:100%;max-height:52dvh;display:block;pointer-events:none}
+#scanMark {position:absolute;outline:3px solid #05a887;outline-offset:-3px;box-shadow:0 0 0 1800px #0d283991;pointer-events:none}
+#scanCropTools {margin-top:12px}
+.scanUnplanned,.scanLeg {display:flex;justify-content:space-between;align-items:center;gap:9px;overflow-wrap:anywhere;padding:13px 14px;border-radius:12px;background:var(--paper);margin-top:6px}
+.scanUnplanned span {color:var(--green);font-size:13px}
+.scanDistance {display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:10px 0}
+.scanDistance strong {font-size:26px;letter-spacing:-.03em;color:var(--green)}
+.scanDistance span {font-weight:550}
+.scanOverview {position:relative;margin:12px 0;background:#e2f0e9;border-radius:15px;overflow:hidden;border:1px solid var(--edge)}
+.scanMap {display:block;width:100%;max-height:43dvh;overflow:hidden}
+.scanAttribution {position:absolute;color:#17393e;right:0;transform:translateY(-100%);background:#ffffffdd;padding:2px 6px;font-size:10px}
+.scanOverview figcaption {display:flex;justify-content:space-between;background:var(--paper);color:var(--ink);padding:12px 14px;gap:7px;font-size:15px}
+.scanOverview figcaption span {flex:none;color:var(--muted);font-size:14px}
+.scanItinerary {padding:0;margin:12px 0}
+.scanLeg {padding:8px 12px;border:1px solid var(--edge)}
+.scanLeg.selected {border-color:#347be3}
+.scanLeg.selected .scanOrdinal {background:#155dda;color:white}
+.scanLeg.done .scanInfo strong {text-decoration:line-through}
+.scanFocus {flex:1;min-width:0;text-align:left;gap:11px}
+#scanInGuide {display:flex;gap:7px;align-items:center;justify-content:space-between;padding-top:6px}
+#scanGuideList {min-width:0;overflow-wrap:anywhere;font-size:14px;color:var(--green);text-decoration:underline;text-underline-offset:3px}
+#scanArrived {flex:none;min-height:42px;padding:0 12px;font-size:14px}
+@media (hover:hover){
+  .scanItem:hover,.scanFocus:hover {background:var(--light)}
+}
+@media (max-width:800px) and (min-height:541px),(max-width:549px){
+  .scanning main {grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"shift" "scan" "shortcuts"}
+  #scanView {display:block;grid-area:scan;overflow-y:auto;overscroll-behavior:contain}
+  .scanSetup,.scanWorkspace {overflow:visible;border:0;padding:8px var(--side) 12px}
+  .scanSetup>.scanHeading {min-height:36px}
+  .scanHeading h2 {font-size:20px}
+  .scanSetup>.scanHeading .textButton {font-size:13px;min-height:36px}
+  .scanSteps {margin:0 0 10px}
+  .scanSteps button {min-height:42px}
+  .scanPrivacy {margin-top:10px;font-size:12.5px}
+  .scanSummary {padding:9px 11px;margin-top:9px}
+  #scanView:not([data-page=Batch]) .scanPrivacy {display:none}
+  #scanView[data-page=Plan] .scanDistance {margin-block:4px}
+  #scanView[data-page=Plan] .scanOverview {margin-top:6px}
+  #scanView[data-page=Review] .scanManual {margin-top:0}
+  #scanView[data-page=Review] #scanAddPanel .scanPair {display:none}
+  #scanNext {min-height:46px;margin-top:8px}
+  .scanDrawing {width:148px;margin-bottom:6px}
+  #scanWelcome {margin:4px auto}
+  #scanWelcome {display:flex;flex-direction:column;align-items:center}
+  #scanWelcome .scanExplain {order:2;width:100%}
+  #scanWelcome .scanFine {order:3}
+  #scanWelcome h2 {font-size:21px}
+  #scanWelcome>p {font-size:14px;margin:8px auto 12px}
+  .scanExplain {padding:16px;margin:12px 0;gap:12px}
+  .scanLeg {padding:8px;gap:6px}
+  .scanLeg .icon {min-width:42px}
+  .scanInfo strong {font-size:15px}
+  .scanOrdinal {width:28px;height:28px;font-size:13px}
+  .scanMap {max-height:34dvh}
+}
+@media (max-width:580px){
+  .scanDialog,#scanImage {width:100%;margin-bottom:var(--keyboard,0px);max-height:min(96dvh,calc(var(--visible-height,100dvh) - 4px));padding:15px var(--side) 18px}
+  .scanDialog .dialogHead h2 {font-size:21px}
+  .scanDialog .field select,.scanDialog .field input {height:45px}
+  .scanCompareSide {padding:8px}
+  .scanDialog .wide {margin-top:9px;min-height:46px}
+  #scanEdit .dialogHead {margin-bottom:2px}
+}
+@media (max-height:540px) and (min-width:550px){
+  .scanSetup,.scanWorkspace {padding:8px 12px}
+  .scanDrawing {width:130px;margin-bottom:5px}
+  .scanHeading h2 {font-size:19px}
+  .scanSteps {margin:0 0 8px}
+  .scanSteps button {min-height:40px;font-size:13px}
+  .scanSetup>.scanHeading {min-height:33px}
+  .scanSetup .scanPair button {min-height:44px;font-size:14px}
+  #scanWelcome {margin-top:0}
+  .scanMap {max-height:62dvh}
+}
+@media (max-width:345px){
+  .scanPair button {font-size:14px;gap:5px}
+  .scanDialog .field {font-size:13px}
+  .scanSteps button {font-size:13px}
+}
+@media (max-width:580px) and (max-height:800px){
+  #scanExpand img {max-height:16dvh}
+  #scanMatch {font-size:13px}
+  #scanEdit #scanSave {margin-top:5px}
+  .scanCompareSide img {height:12dvh}
+}

@@ -1,7 +1,7 @@
 {
   "name": "Postie App · Debden",
   "short_name": "Postie",
-  "description": "Follow the Debden delivery round and record your walk on this device.",
+  "description": "Scan and verify parcels, plan a walking route, sort deliveries and record your Debden round.",
   "id": "./index.html",
   "start_url": "./index.html#frame-order",
   "scope": "./",

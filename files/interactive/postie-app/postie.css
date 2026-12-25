@@ -749,3 +749,136 @@ dialog .dialogHead {scroll-margin-top:0}
   #navDialog .field input,#navDialog .field select {font-size:16px}
   #navForm #navOptions {margin-top:4px}
 }
+
+/* Sorting shares the work day and walking shortcuts. */
+@media (max-width:690px) {
+  .modes button>.ico {display:none}
+}
+@media (max-width:450px) {
+  .brand>span {display:none}
+  .modes button {padding:0 8px}
+}
+@media (max-width:360px) {
+  .top .modes button {padding:0 5px;font-size:12px}
+  .top {gap:2px}
+}
+.sorting .stage,.sorting #sheet {display:none}
+#sortingView {display:contents}
+.sortSetup,.sortWorkspace {min-width:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.sortSetup {grid-area:info;padding:14px var(--side) 20px;border-right:1px solid var(--edge)}
+.sortWorkspace {grid-area:map;background:var(--panel);padding:var(--side);container-type:inline-size}
+.sortHeading {display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;margin-bottom:8px}
+.sortHeading h2 {font-size:22px}
+#sortClear {font-size:14px;min-width:48px;min-height:42px}
+#sortClear:disabled {visibility:hidden}
+#sortPdf {display:inline-flex;align-items:center;gap:6px;min-height:44px;font-weight:650}
+#sortFrame {font-size:14px;color:var(--muted);text-align:right}
+.sortChoices,.sortFields {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.sortChoices button {
+  flex-direction:column;align-items:flex-start;gap:4px;padding:12px;text-align:left;
+  border:1px solid var(--edge);border-radius:14px
+}
+.sortChoices button[aria-pressed=true] {
+  background:var(--light);color:var(--green);border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green)
+}
+.sortChoices small {font-size:13px;font-weight:500}
+.sortDuties {margin-top:14px}
+.sortDuties button {flex:1}
+.sortFields {grid-template-columns:minmax(0,1fr) minmax(90px,29%)}
+.sortFields .field select {height:45px;font-size:16px;padding:0 8px;text-overflow:ellipsis}
+#sortResult {
+  display:grid;gap:3px;line-height:1.35;margin-top:14px;padding:12px;
+  border-radius:12px;font-size:14px;scroll-margin:10px
+}
+#sortResult:not(.warn) {background:var(--light);color:var(--green)}
+#sortResult strong {font-size:16px}
+#sortResult:not(.warn) span {color:var(--text)}
+#sortShelves {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:9px;align-items:start}
+.sortRow {border:1px solid var(--edge);background:var(--paper);border-radius:12px}
+.sortRow[open] {grid-column:1/-1}
+.sortRow summary {display:flex;align-items:center;gap:12px;cursor:pointer;list-style:none;padding:12px;font-weight:700}
+.sortRow summary::-webkit-details-marker {display:none}
+.sortRow summary::after {content:'+';font-size:21px;color:var(--green);margin-left:auto}
+.sortRow[open] summary::after {content:'−'}
+.sortRow small {display:block;font-size:13px;font-weight:500;margin-top:2px}
+.sortBadge {padding:6px 8px;border-radius:5px;border-left:5px solid var(--strip);background:var(--panel);font-size:14px}
+.sortStops {display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:0 12px 14px}
+
+/* Both A4 plans use these positions. Duty 64 leaves the right side empty. */
+#sortBoxes {
+  display:grid;gap:clamp(4px,1cqw,14px);width:100%;max-width:1280px;margin:auto;
+  grid-template-columns:repeat(4,minmax(0,1fr));grid-template-areas:
+    "top1  top2   top3   top4"
+    "left1 centre centre right1"
+    "left2 centre centre right2";
+  grid-template-rows:repeat(3,minmax(clamp(140px,21cqw,29dvh),auto))
+}
+.sortBox {
+  display:flex;flex-direction:column;gap:0;padding:9px 5px;min-width:0;
+  border:2px dashed var(--muted);background:var(--paper);border-radius:10px;
+  font-size:clamp(13px,2.1cqw,26px);letter-spacing:-.025em;line-height:1.2
+}
+.sortBox[aria-pressed=true] {
+  border:2px solid var(--green);background:var(--green);color:var(--paper);
+  box-shadow:inset 0 0 0 2px var(--paper),var(--shadow)
+}
+.sortBox[aria-pressed=true] small {color:inherit}
+.sortBox:focus-visible {outline-offset:-4px}
+.sortContents {display:flex;flex-direction:column;justify-content:center;flex:1;max-width:100%;overflow-wrap:anywhere}
+.sortEntry+.sortEntry:before {content:'';display:block;width:23px;height:1px;background:currentColor;opacity:.52;margin:.48em auto}
+.sortRange {display:block;font-weight:550;font-size:.92em;margin-top:3px;letter-spacing:0;text-wrap:balance}
+.sortCentre {grid-area:centre;display:flex;flex-direction:column;padding:0 min(1.6cqw,20px) min(2cqw,24px)}
+.sortCaption {display:flex;align-items:center;gap:10px;font-size:clamp(15px,2.8cqw,30px);margin:0 auto .4em;width:100%}
+.sortCaption:before,.sortCaption:after {content:'';height:1px;flex:1;background:var(--muted)}
+.sortInner {
+  display:grid;grid-template-areas:"backL backR" "frontL frontR";grid-template-columns:repeat(2,minmax(0,1fr));
+  grid-template-rows:repeat(2,1fr);flex:1;gap:3px
+}
+.sortInner .sortBox {font-size:clamp(13px,1.94cqw,24px);padding:0}
+.sortInner .sortContents {padding:7px 4px}
+.sortCorner {width:100%;font-size:clamp(11px,1.38cqw,16px);font-weight:700;text-transform:uppercase;letter-spacing:.055em;padding:6px 2px;border-bottom:1px dashed}
+[data-place^="front"] .sortCorner {order:1;border-top:1px dashed;border-bottom:0}
+@media (hover:hover) {
+  .sortBox:hover:not([aria-pressed=true]),.sortChoices button:hover,.sortRow summary:hover {background:var(--light)}
+}
+@media (max-width:800px) and (min-height:541px),(max-width:549px) {
+  .sorting main {grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"shift" "sort" "shortcuts"}
+  #sortingView {display:block;grid-area:sort;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+  .sortSetup,.sortWorkspace {overflow:visible;border:0;padding:8px var(--side)}
+  .sortWorkspace {min-height:40%;padding-top:0}
+  .sortSetup {position:relative}
+  .sortSetup .sortHeading {display:contents}
+  .sortSetup h2 {display:none}
+  .sortHeading {min-height:38px;margin-bottom:0}
+  .sortHeading h2 {font-size:19px}
+  .sortChoices button {padding:7px 10px;gap:2px}
+  .sortDuties,#sortResult,.sortFields .field {margin-top:6px}
+  .sortDuties button {min-height:38px;font-size:14px}
+  .sortFields .field {gap:3px;font-size:13px}
+  #sortResult {padding:7px 10px;font-size:13px;min-height:50px}
+  #sortResult strong {font-size:15px}
+  #sortClear {position:absolute;right:calc(var(--side) + 6px);bottom:12px;min-height:42px}
+  .sortSetup:has(#sortClear:enabled) #sortResult {padding-right:60px}
+}
+@media (max-width:549px) and (max-height:825px) {
+  .sortChoices button {align-items:center;min-height:44px}
+  .sortChoices small {display:none}
+  .sortSetup {padding-top:6px;padding-bottom:4px}
+  #sortPdf {min-height:40px}
+  #sortClear {bottom:8px}
+}
+@container (max-width:555px) {
+  #sortBoxes {gap:4px;grid-template-rows:minmax(84px,auto) repeat(2,minmax(93px,auto))}
+  .sortInner {grid-template-rows:auto auto}
+  .sortBox,.sortInner .sortBox {font-size:clamp(11px,3.43cqw,14px);padding:4px 2px;border-width:1px;border-radius:7px}
+  .sortEntry+.sortEntry:before {margin:.34em auto}
+  .sortInner .sortBox {padding:0}
+  .sortInner .sortContents {padding:4px 1px}
+  .sortCentre {padding:0}
+  .sortCorner {font-size:clamp(10px,2.65cqw,12px);letter-spacing:0;padding:4px 1px}
+  .sortRange {font-size:1em}
+  .sortCaption {margin-bottom:4px}
+}
+@media (min-height:850px) and (max-width:549px) {
+  #sortBoxes {grid-template-rows:repeat(3,minmax(12dvh,auto))}
+}

@@ -5,10 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <meta name="theme-color" content="#103c45">
 <meta name="referrer" content="no-referrer">
-<title>Postie App · Debden walking round</title>
+<title>Postie App · Debden walking, sorting and Scan &amp; Plan</title>
 <link rel="icon" href="marker.svg" type="image/svg+xml">
 <link rel="manifest" href="postie.webmanifest">
 <link rel="stylesheet" href="postie.css">
+<link rel="stylesheet" href="scan.css">
 </head>
 <body>
 <svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><symbol id="i-route" viewBox="0 0 24 24"><path d="M6 19h11a4 4 0 0 0 0-8H7a3 3 0 0 1 0-6h10 M18 2l3 3-3 3 M6 19a2 2 0 1 1-4 0 2 2 0 1 1 4 0Z"/></symbol>
@@ -48,12 +49,19 @@
 <symbol id="i-turn-right" viewBox="0 0 24 24"><path d="M5 21v-9a4 4 0 0 1 4-4h12m-6-6 6 6-6 6"/></symbol>
 <symbol id="i-turn-back" viewBox="0 0 24 24"><path d="M18 21V9a6 6 0 0 0-12 0v9m-4-4 4 4 4-4"/></symbol>
 <symbol id="i-adjust" viewBox="0 0 24 24"><path d="M3 7h10m4 0h4M3 17h4m4 0h10M17 7a2 2 0 1 1-4 0 2 2 0 1 1 4 0ZM11 17a2 2 0 1 1-4 0 2 2 0 1 1 4 0Z"/></symbol></svg>
+<svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-camera" viewBox="0 0 24 24"><path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/></symbol>
+  <symbol id="i-photos" viewBox="0 0 24 24"><rect x="6" y="3" width="15" height="15" rx="2"/><path d="m7 14 4-4 4 4 3-3 3 3M3 6v14a1 1 0 0 0 1 1h13"/><circle cx="16" cy="7" r="1"/></symbol>
+  <symbol id="i-scan" viewBox="0 0 24 24"><path d="M3 8V3h5m8 0h5v5m0 8v5h-5M8 21H3v-5m3-4h12M8 8h8m-8 8h5"/></symbol>
+</svg>
 <div id="app">
 <header class="top">
   <button class="brand clear" id="logo" aria-label="Postie App help"><img src="marker.svg" alt="" width="39" height="39"><span>Postie<span class="appWord"> App</span></span></button>
-  <nav class="modes" aria-label="Route views">
-    <button id="frameSwitch" aria-pressed="true" aria-controls="frameView"><svg class="ico" aria-hidden="true"><use href="#i-route"/></svg>Frame order</button>
-    <button id="mapSwitch" aria-pressed="false" aria-controls="googleView"><svg class="ico" aria-hidden="true"><use href="#i-map"/></svg>Google map</button>
+  <nav class="modes" aria-label="Postie views">
+    <button id="frameSwitch" aria-label="Frame order" aria-pressed="true" aria-controls="frameView"><svg class="ico" aria-hidden="true"><use href="#i-route"/></svg><span>Frame<span class="modeTail"> order</span></span></button>
+    <button id="mapSwitch" aria-label="Google map" aria-pressed="false" aria-controls="googleView"><svg class="ico" aria-hidden="true"><use href="#i-map"/></svg><span>Google<span class="modeTail"> map</span></span></button>
+    <button id="sortSwitch" aria-pressed="false" aria-controls="sortingView"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="m3 7 9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5v4"/></svg>Sorting</button>
+    <button id="scanSwitch" aria-pressed="false" aria-controls="scanView"><svg class="ico" aria-hidden="true"><use href="#i-scan"/></svg>Scan &amp; Plan</button>
   </nav>
   <div class="headerActions">
     <button class="clear" id="history" aria-label="Saved walks" title="Saved walks"><svg class="ico" aria-hidden="true"><use href="#i-history"/></svg><span>Saved walks</span></button>
@@ -130,6 +138,7 @@
           <div id="guideMeta"></div>
         </div>
       </div>
+      <div id="scanInGuide" hidden><button id="scanGuideList" class="clear"></button><button class="primary" id="scanArrived">Delivered</button></div>
       <div class="guideTools">
         <button class="outline" id="guideSteps"><svg class="ico" aria-hidden="true"><use href="#i-list"/></svg>Steps</button>
         <button class="outline" id="guideFlip"></button>
@@ -178,11 +187,162 @@
       <div class="actions"><button id="exportTrack" class="primary"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>Export GPS</button><button id="backToWalk" class="outline">Back to round</button></div>
     </div>
   </section>
+  <section id="sortingView" aria-label="Parcel sorting" hidden>
+    <div class="sortSetup">
+      <div class="sortHeading">
+        <h2>Parcel sorting</h2>
+        <button id="sortClear" class="textButton" disabled>Clear</button>
+      </div>
+      <div class="sortChoices" role="group" aria-label="Parcel volume">
+        <button id="sortNormal" aria-pressed="true"><b>Normal amount</b><small>Top shelves</small></button>
+        <button id="sortMany" aria-pressed="false"><b>Many parcels</b><small>Set out boxes</small></button>
+      </div>
+      <div class="sortDuties filters" role="group" aria-label="Sorting duty">
+        <button id="duty63" aria-pressed="true">Duty 63</button>
+        <button id="duty64" aria-pressed="false">Duty 64</button>
+      </div>
+      <div class="sortFields">
+        <label class="field">Street or stop<select id="sortStreet"></select></label>
+        <label class="field">Number<select id="sortNumber" disabled></select></label>
+      </div>
+      <div id="sortResult" role="status" aria-atomic="true"></div>
+    </div>
+    <div class="sortWorkspace">
+      <div class="sortHeading">
+        <h2 id="sortTitle">Top shelves</h2>
+        <a id="sortPdf" href="sorting-duties.pdf" download="Postie - Duty 63 and 64 - Dashed boxes.pdf" hidden><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>A4 PDF</a>
+        <span id="sortFrame"></span>
+      </div>
+      <div id="sortShelves" aria-label="Sections in frame order"></div>
+      <div id="sortBoxes" role="group" aria-label="Box positions" hidden></div>
+    </div>
+  </section>
+  <section id="scanView" aria-label="Scan and plan" hidden>
+    <div class="scanSetup">
+      <div class="scanHeading">
+        <h2>Scan &amp; Plan</h2>
+        <button class="textButton" id="scanClear" hidden>Clear batch</button>
+      </div>
+      <nav class="scanSteps" aria-label="Scan and plan steps">
+        <button id="scanBatchTab" aria-pressed="true">Photos<span id="scanPhotoCount">0</span></button>
+        <button id="scanReviewTab" aria-pressed="false">Review<span id="scanCount">0</span></button>
+        <button id="scanPlanTab" aria-pressed="false">Walk<span id="scanStopCount">0</span></button>
+      </nav>
+      <div id="scanAddPanel">
+        <input type="file" id="scanFiles" hidden multiple accept="image/*">
+        <input type="file" id="scanCamera" hidden capture="environment" accept="image/*">
+        <div class="scanPair">
+          <button class="primary" id="scanUpload"><svg class="ico" aria-hidden="true"><use href="#i-photos"/></svg>Add photos</button>
+          <button class="outline" id="scanSnap"><svg class="ico" aria-hidden="true"><use href="#i-camera"/></svg>Camera</button>
+        </div>
+        <button class="scanManual outline wide" id="scanManual"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg>Enter address by hand</button>
+      </div>
+      <div id="scanBusy" hidden>
+        <div class="scanHeading"><b id="scanBusyTitle"></b><button id="scanCancel" class="textButton">Cancel</button></div>
+        <progress id="scanProgress"></progress><p id="scanProgressText" role="status"></p>
+      </div>
+      <p id="scanAlert" class="warn" role="alert" hidden></p>
+      <div id="scanSummary" class="scanSummary" aria-live="polite" hidden></div>
+      <div id="scanWalkSettings" hidden>
+        <label class="field">Start from<select id="scanOrigin"><option value="GPS">My GPS position</option><option value="R">Rookwood frame start</option><option value="H">Hanson frame start</option></select></label>
+        <label class="check"><input type="checkbox" id="scanLoop" checked>Return to start</label>
+        <p class="scanFine" id="scanHint">Choose a frame start to preview without GPS.</p>
+      </div>
+      <button class="primary wide" id="scanNext" hidden></button>
+      <div class="scanPrivacy"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg><span>Photos stay in this tab. Clearing the batch or reloading removes them from Postie.</span></div>
+    </div>
+    <div class="scanWorkspace">
+      <div id="scanWelcome">
+        <svg class="scanDrawing" viewBox="0 0 300 174" aria-hidden="true">
+          <ellipse cx="149" cy="145" rx="127" ry="11" fill="currentColor" opacity=".1"/>
+          <g transform="translate(47 42) rotate(-9 58 42)">
+            <rect width="130" height="99" rx="7" fill="#ad7445"/>
+            <rect width="130" height="87" rx="7" fill="#e5b879"/>
+            <path d="M48 0h27v87H48z" fill="#c99556"/><path d="M48 87h27v12H48z" fill="#996437"/>
+            <rect x="18" y="20" width="58" height="37" rx="3" fill="#fffcf3"/>
+            <path d="M26 30h27m-27 7h37m-37 7h17" fill="none" stroke="#41616b" stroke-linecap="round" stroke-width="3"/>
+          </g>
+          <g transform="translate(131 33) rotate(7 58 42)">
+            <rect width="117" height="113" rx="7" fill="#b47a45"/>
+            <rect width="117" height="100" rx="7" fill="#efc781"/>
+            <path d="M43 0h28v100H43z" fill="#d9a35e"/><path d="M43 100h28v13H43z" fill="#985f35"/>
+            <rect x="19" y="25" width="80" height="54" rx="3" fill="#fff"/>
+            <path d="M28 37h30m-30 9h48m-48 9h35m-35 9h14" stroke="#174d58" stroke-width="3.2" stroke-linecap="round"/>
+            <path d="M12 34V18h16m62 0h16v16m0 36v16H90m-62 0H12V70" stroke="#007b73" fill="none" stroke-width="4"/>
+            <circle cx="98" cy="75" r="17" fill="#087468"/><path d="m90 75 6 5 10-11" stroke="white" fill="none" stroke-width="3.5" stroke-linecap="round"/>
+          </g>
+        </svg>
+        <h2>Plan a walk from your photos</h2>
+        <p>Show the delivery labels clearly. Include one parcel or several in each photo. Overlapping photos are fine.</p>
+        <div class="scanExplain">
+          <div><b>1</b><span><strong>Read the labels</strong>TrOCR and PaddleOCR run on this device.</span></div>
+          <div><b>2</b><span><strong>Check each parcel</strong>Correct addresses and compare possible repeats.</span></div>
+          <div><b>3</b><span><strong>Optimise your walk</strong>Group deliveries and follow the Debden paths.</span></div>
+        </div>
+        <button id="scanExample" class="outline"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg>Try two sample photos</button>
+        <p class="scanFine">First scan loads about 90 MB of local models and software. Only use photos you have permission to process.</p>
+      </div>
+      <div id="scanContent" hidden></div>
+    </div>
+  </section>
   <nav id="mapActions" class="mapActions" aria-label="Walking shortcuts">
     <button type="button" class="outline" id="locateMe" aria-label="Show my position"><svg class="ico" aria-hidden="true"><use href="#i-gps"/></svg><span>Show my position<small class="signalLabel">Use phone GPS</small></span></button>
     <button type="button" class="primary" id="find" aria-label="Street &amp; number" aria-haspopup="dialog" aria-controls="navDialog"><svg class="ico" aria-hidden="true"><use href="#i-navigate"/></svg><span>Street &amp; number<small>Choose destination</small></span></button>
   </nav>
 </main>
+<dialog class="scanDialog" id="scanEdit" aria-labelledby="scanEditTitle">
+  <div class="dialogHead"><h2 id="scanEditTitle">Check address</h2><button class="icon close" aria-label="Close" data-close><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+  <p class="scanFine" id="scanWhere"></p>
+  <button id="scanExpand" class="scanExpand" aria-label="See whole photo"><img id="scanPatch" alt="Delivery label"><svg class="ico" aria-hidden="true"><use href="#i-expand"/></svg></button>
+  <p id="scanEditHint" class="scanNote"></p>
+  <details id="scanEvidence"><summary>Compare readings</summary><div><b>PaddleOCR</b><p id="scanPp" dir="auto"></p><b>TrOCR</b><p id="scanTr" dir="auto"></p></div></details>
+  <form id="scanForm" autocomplete="off">
+    <label class="field">Street or named stop<select id="scanStreet"><option value="">Choose a street</option></select></label>
+    <label class="field" id="scanUnlistedField" hidden>Unlisted street<input type="text" id="scanUnlisted" maxlength="90" placeholder="Enter street by hand"></label>
+    <div class="scanPair">
+      <label class="field" id="scanNumberField">House number<input type="text" placeholder="e.g. 151B" list="scanNumbers" maxlength="10" autocapitalize="characters" id="scanNumber"></label>
+      <label class="field">Postcode (optional)<input type="text" id="scanPost" maxlength="10" placeholder="e.g. IG10 2AB" autocapitalize="characters"></label>
+    </div>
+    <datalist id="scanNumbers"></datalist>
+    <details id="scanExtra"><summary>Flat or parcel reference</summary><div class="scanPair">
+      <label class="field">Flat or unit<input id="scanFlat" type="text" maxlength="20"></label>
+      <label class="field">Parcel reference<input id="scanRef" type="text" maxlength="42" autocapitalize="characters"></label>
+    </div></details>
+    <p id="scanMatch" class="scanFine"></p>
+    <p id="scanError" role="alert" class="warn" hidden></p>
+    <button type="submit" class="primary wide" id="scanSave">Confirm address</button>
+    <div class="scanPair">
+      <button type="button" class="textButton" id="scanLink">Match a repeat</button>
+      <button type="button" class="textButton" id="scanAside">Set aside</button>
+    </div>
+  </form>
+</dialog>
+<dialog class="scanDialog" id="scanCompare" aria-labelledby="scanCompareTitle">
+  <div class="dialogHead"><h2 id="scanCompareTitle">Same parcel?</h2><button class="icon close" aria-label="Close" data-close><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+  <p id="scanWhy"></p>
+  <div id="scanComparePhotos" class="scanPair"></div>
+  <button type="button" class="textButton" id="scanContext" aria-pressed="false">Compare whole photos</button>
+  <label class="field">Compare with<select id="scanOther"></select></label>
+  <p class="scanFine" id="scanCompareHelp"></p>
+  <button class="primary wide" id="scanSeparate">Keep as a separate parcel</button>
+  <button class="outline wide" id="scanRepeat">Same parcel · link photos</button>
+  <button class="textButton wide" id="scanBackEdit">Back to address</button>
+</dialog>
+<dialog class="scanDialog" id="scanImage" aria-labelledby="scanImageTitle">
+  <div class="dialogHead"><h2 id="scanImageTitle">Check photo</h2><button class="icon close" aria-label="Close" data-close><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+  <p id="scanImageHint" class="scanFine"></p>
+  <div id="scanSurface"><img id="scanOriginal" alt="Batch photo"><div id="scanMark"></div></div>
+  <div class="scanPair" id="scanCropTools">
+    <button id="scanRotate" class="outline">Rotate 90°</button>
+    <button id="scanReadCrop" class="primary">Read selection</button>
+  </div>
+  <button id="scanManualCrop" class="outline wide">Enter by hand</button>
+</dialog>
+<dialog id="scanResetDialog" class="scanDialog" aria-labelledby="scanResetTitle">
+  <div class="dialogHead"><h2 id="scanResetTitle">Clear this batch?</h2></div>
+  <p>Remove all photos, addresses and this walking plan from Postie. Your saved walks and sorting settings stay on this device.</p>
+  <div class="actions"><button class="outline" data-close>Cancel</button><button id="scanReset" class="red">Clear batch</button></div>
+</dialog>
 <dialog id="dayDialog" aria-labelledby="dayTitle">
   <form id="dayForm">
     <div class="dialogHead"><h2 id="dayTitle">Set up work day</h2><button class="icon close" type="button" aria-label="Close" data-close><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button></div>
@@ -282,6 +442,10 @@
 </dialog>
 <dialog id="helpDialog" aria-labelledby="helpTitle">
   <div class="dialogHead"><h2 id="helpTitle">Your Debden round</h2><button class="icon close" type="button" aria-label="Close" data-close><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+  <h3>Sort parcels</h3>
+  <p>Open <b>Sorting</b> and choose your duty. Use the top shelves for a normal amount. For many parcels, set out the boxes as shown. Choose a street and number to highlight its place, or tap a box to see its labels. The A4 PDF includes both duties.</p>
+  <h3>Scan &amp; Plan</h3>
+  <p>Add overlapping photos or enter a delivery by hand. Compare each label with the suggested address. Only link repeated views of the same physical parcel. Set aside any stop outside the Debden catalogue. Check the parcel count before starting the walk.</p>
   <h3>Follow the frame</h3>
   <p>Choose a frame or tap a coloured section. The arrows follow the label order. R marks Rookwood, H marks Hanson. Green pins start each frame and burgundy pins end it.</p>
   <p>GPS highlights the likely section. On shared paths, walk a little farther to identify the pass. Tap <b>Show my position</b> to follow your blue dot again. On the Google tab the dot appears in Postie’s own map beside the Google map.</p>
@@ -304,6 +468,11 @@
 <script src="walk-store.js"></script>
 <script src="walking-network.js"></script>
 <script src="walking-guide.js"></script>
+<script src="sorting.js"></script>
+<script src="scan-core.js"></script>
+<script src="scan-route.js"></script>
+<script src="scan-ocr.js"></script>
+<script src="scan.js"></script>
 <script src="postie.js"></script>
 </body>
 </html>

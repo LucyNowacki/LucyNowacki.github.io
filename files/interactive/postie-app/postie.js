@@ -66,7 +66,7 @@
     if(Math.abs(d)>14)expand(d<0);
   },{passive:true});
   $('helpLink').onclick=$('logo').onclick=$('help').onclick=()=>dialog('helpDialog');
-  let frame='', current=null, google=false, reviewing=null, realPoints=[];
+  let frame='', current=null, google=false, sorting=false, scanning=false, scan=null, reviewing=null, realPoints=[];
   let following=true, browsing=false, enabled=true, watch=null, generation=0, lastFix=null, live=null;
   let db=null, walk=null, running=false, sleeping=false, wake=null, wantedWake=false;
   let guide=null,navChoice=null,navTitle='';
@@ -302,7 +302,7 @@
   // Some phone keyboards cover the layout viewport instead of resizing it.
   // Keep the form actions inside the usable part of the screen in both cases.
   function fitPicker(){
-    const v=window.visualViewport,d=$('navDialog');
+    const v=window.visualViewport,d=app;
     if(!v||v.scale!==1)return;
     d.style.setProperty('--visible-height',v.height+'px');
     d.style.setProperty('--keyboard',Math.max(0,innerHeight-v.height-v.offsetTop)+'px');
@@ -335,6 +335,7 @@
     if(small.parentElement!==parent)parent.prepend(small);
     flag('guiding',!!guide);flag('previewing',!!guide?.preview);
     show('guidePanel',!!guide);show('guideInset',inset);
+    scan?.syncGuide(guide);
     // Only Postie's SVG moves. The Google frame keeps its own pan and zoom.
     if(inset&&view.parentElement!==small)small.prepend(view);
     if(!inset&&view.parentElement===small)$('googleView').before(view);
@@ -479,6 +480,8 @@
     }
     clearPositionOverlay();
     guide={choice,title,preview,plan,oldEnabled,keepGPS,reference};
+    // Decide whether this is a GPS-free preview before switching to the map.
+    if(sorting||scanning)mode(false);
     if(frame && choice.row.id[0]!==frame)setFrame('');
     expand(false);browsing=false;showOutside=false;following=!preview;
     if(!preview){
@@ -580,7 +583,69 @@
   }
   window.addEventListener('online',onlineStatus);
   window.addEventListener('offline',onlineStatus);
+  let sortingReady=false;
+  function setScanning(on){
+    scanning=on;
+    flag('scanning',on);show('scanView',on);toggle('scanSwitch',on);
+  }
+  function scanOrigin(){
+    if(usableFix())return Promise.resolve(lastFix);
+    return new Promise((resolve,reject)=>{
+      if(!window.isSecureContext||!navigator.geolocation){
+        reject(Error('GPS needs location access. Choose a frame start to preview.'));return;
+      }
+      navigator.geolocation.getCurrentPosition(pos=>{
+        const sample=WalkStore.rawFix(pos);
+        if(!sample||sample.accuracy>30||Date.now()-sample.time>20000){
+          reject(Error('Weak GPS. Try again outside or choose a frame start.'));return;
+        }
+        resolve(map.project(sample));
+      },()=>reject(Error('GPS unavailable. Allow precise location or choose a frame start.')),
+      {enableHighAccuracy:true,maximumAge:5000,timeout:14000});
+    });
+  }
+  function openScan(updateUrl=true){
+    if(app.classList.contains('full')){
+      if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
+      fullUI(false);
+    }
+    expand(false);
+    if(sorting)setSorting(false);
+    setScanning(true);
+    toggle('frameSwitch',false);toggle('mapSwitch',false);
+    if(!scan)scan=window.initScan({catalogue,navIsNamed,destinations,sections,router,icon,el,btn,show,text,
+      dialog,close,toast,toggle,scanOrigin,openScan,
+      navigate:(choice,title)=>beginGuide(choice,title),
+      stopBatch:()=>{if(guide?.choice.batch)endGuide();},
+      active:()=>scanning
+    });
+    if(updateUrl)history.replaceState(null,'','#scan');
+    syncWatch();
+    scan.resume();
+  }
+  function setSorting(on){
+    sorting=on;
+    flag('sorting',on);show('sortingView',on);toggle('sortSwitch',on);
+  }
+  function openSorting(updateUrl=true){
+    if(scanning)setScanning(false);
+    if(!sortingReady){
+      window.initSorting({sections,shelf,isNumber,read,store,el,btn,show,text,toggle});
+      sortingReady=true;
+    }
+    if(app.classList.contains('full')){
+      if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
+      fullUI(false);
+    }
+    expand(false);
+    setSorting(true);
+    toggle('frameSwitch',false);toggle('mapSwitch',false);
+    if(updateUrl)history.replaceState(null,'','#sorting');
+    syncWatch();
+  }
   function mode(isGoogle,updateUrl=true) {
+    if(scanning)setScanning(false);
+    if(sorting)setSorting(false);
     if(isGoogle && reviewing)endReview(false);
     if(!guide&&!reviewing&&isGoogle!==google){
       positionOverlay=isGoogle&&explicitLocation;
@@ -606,7 +671,14 @@
   }
   $('frameSwitch').onclick=$('offlineFrame').onclick=()=>mode(false);
   $('mapSwitch').onclick=()=>mode(true);
-  window.addEventListener('hashchange',()=>mode(location.hash==='#google-map',false));
+  $('sortSwitch').onclick=()=>openSorting();
+  $('scanSwitch').onclick=()=>openScan();
+  function viewFromHash(){
+    if(location.hash==='#scan'||(!location.hash&&document.body.dataset.start==='scan'))openScan(false);
+    else if(location.hash==='#sorting'||(!location.hash&&document.body.dataset.start==='sorting'))openSorting(false);
+    else mode(location.hash==='#google-map',false);
+  }
+  window.addEventListener('hashchange',viewFromHash);
 
   // Section matching is advisory. Never snap or filter the saved trace by
   // whether the fix matches the Debden round.
@@ -737,7 +809,7 @@
     },err.code===3?0:1500);
   }
   function syncWatch() {
-    const need=!document.hidden && (running || (enabled&&(positionOverlay ||
+    const need=!document.hidden && (running || (enabled&&(!(sorting||scanning)||guideLive())&&(positionOverlay ||
       (!reviewing&&(guide?guideLive()||guide.keepGPS:!google)))));
     if(!need){if(watch!==null)stopWatch();return;}
     if(watch!==null)return;
@@ -771,6 +843,7 @@
   }
   function recenter(){
     close();expand(false);
+    if(sorting||scanning)mode(false);
     browsing=false;following=true;showOutside=true;enabled=true;
     explicitLocation=true;
     positionOverlay=!!(reviewing||guide?.preview||(google&&!guide));
@@ -1214,7 +1287,7 @@
   if(sample){
     if(navigator.onLine)mode(true,false);
     beginGuide(sample,exampleNumber+' '+row.name,'R');
-  }else mode(location.hash==='#google-map',false);
+  }else viewFromHash();
   WalkStore.open().then(async store=>{
     db=store;
     await restore();
@@ -1226,7 +1299,7 @@
   if('serviceWorker' in navigator && location.protocol!=='file:') {
     navigator.serviceWorker.register('./postie-sw.js',{scope:'./',updateViaCache:'none'})
       .then(()=>navigator.serviceWorker.ready).then(()=>{
-        text('offlineStatus','Frame order and Postie guidance work offline in this browser. You can add Postie to your Galaxy home screen.');
+        text('offlineStatus','Sorting, Frame order and Postie guidance work offline in this browser. You can add Postie to your Galaxy home screen.');
       }).catch(()=>{});
   }
 })();

@@ -201,10 +201,22 @@
         const join=!preview&&start.offset>15;
         return {...path,state:preview?'preview':near?'near':join?'join':'live',changed};
       }
-      return {route,reset(){previous=null;}};
+      // The multi-stop solver uses the same shortest-path tree, without
+      // building turn instructions for every pair of parcel destinations.
+      function metresFrom(start){
+        if(start.edge===goal.edge)return distance(start,goal);
+        const {a,b}=start.edge;
+        return Math.min(distance(start,a)+cost[a.id],distance(start,b)+cost[b.id]);
+      }
+      return {route,metresFrom,walkFrom:walk,reset(){previous=null;}};
     }
     const frameStart=key=>points(frameData.route.find(r=>r.id===key+'01'))[0];
-    return {destination,plan,frameStart};
+    function startingPoint(p){
+      if(!p||!Number.isFinite(p.x)||!Number.isFinite(p.y)||p.x<0||p.y<0||p.x>frameData.w||p.y>frameData.h)return null;
+      const point=nearest(p);
+      return point?.offset<=30?point:null;
+    }
+    return {destination,plan,frameStart,startingPoint};
   }
   window.PostieGuide={create};
 })();
